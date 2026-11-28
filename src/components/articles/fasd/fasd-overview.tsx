@@ -1,6 +1,15 @@
 import { useSearchParams } from 'react-router-dom';
 import { ImageWithFallback } from '../../figma/ImageWithFallback';
-import { Brain, Activity, Users, Baby, ShieldCheck, Heart, AlertTriangle, Search, FileText, Zap, Compass, CheckCircle, Network } from 'lucide-react';
+import {
+  Brain,
+  Activity,
+  Heart,
+  AlertTriangle,
+  Search,
+  FileText,
+  Compass,
+  Network
+} from 'lucide-react';
 
 interface FASDOverviewProps {
   setCurrentArticle?: (article: string) => void;
@@ -16,31 +25,22 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
   };
 
   return (
-    <article className="max-w-6xl mx-auto font-spartan animate-in fade-in duration-300 w-full min-w-0">
+    <article className="space-y-6 text-[#0c264d] font-spartan max-w-full w-full min-w-0 animate-in fade-in duration-300">
       
-      {/* HEADER & DESKTOP BACK BUTTON */}
-      <div className="pb-2 border-b-2 border-[#0c264d] mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <h1 className="text-3xl text-[#0c264d] font-normal">
+      {/* HEADER */}
+      <div className="pb-6 border-b-4 border-[#0c264d] mb-10 mt-6 flex flex-col md:flex-row md:items-start justify-between gap-6">
+        <h1 className="text-3xl font-normal text-[#0c264d]">
           Fetal Alcohol Spectrum Disorder: Overview
         </h1>
 
         <button 
           onClick={() => setCurrentArticle?.('fasd')}
-          className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white font-normal py-2.5 px-5 rounded-lg transition-all duration-200 flex items-center gap-2 shadow-sm shrink-0 md:block hidden"
+          className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm"
         >
           <span className="text-xl">←</span>
           All About FASD
         </button>
       </div>
-
-      {/* MOBILE BACK BUTTON */}
-      <button 
-        onClick={() => setCurrentArticle?.('fasd')}
-        className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white font-normal py-2.5 px-5 rounded-lg transition-all duration-200 flex items-center gap-2 shadow-sm shrink-0 md:hidden mb-6"
-      >
-        <span className="text-xl">←</span>
-        All About FASD
-      </button>
 
       {/* TAB NAVIGATION */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 clear-both">
@@ -89,7 +89,7 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
             <ImageWithFallback 
               src="/images/fasd/fasd-overview-understanding-1.webp"
               alt="Conceptual visual of the diverse neurodevelopmental spectrum of FASD"
-              className="block mx-auto w-64 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
+              className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
             />
             
             <p className="text-sm text-slate-700 leading-relaxed mb-6 text-center max-w-3xl mx-auto">
@@ -139,7 +139,7 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
                   <FileText className="w-5 h-5" />
                 </div>
                 <h3 className="text-[#0c264d] font-bold text-sm mb-2 w-full border-b border-[#2abcd4] border-opacity-20 pb-2">ND-PAE</h3>
-                <p className="text-xs text-slate-700 leading-relaxed">Neurobehavioral Disorder Associated with Prenatal Alcohol Exposure is the DSM-5 diagnostic category emphasizing the neurobehavioral profile.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup></p>
+                <p className="text-xs text-slate-700 leading-relaxed">Neurobehavioral Disorder Associated with Prenatal Alcohol Exposure is the DSM-5-TR diagnostic category emphasizing the neurobehavioral profile.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup></p>
               </div>
             </div>
           </div>
@@ -151,11 +151,10 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
             <ImageWithFallback 
               src="/images/fasd/fasd-overview-prevalence-1.webp"
               alt="Global map overlay highlighting the widespread, invisible nature of FASD"
-              className="block mx-auto w-64 max-w-full h-auto mb-8 rounded-lg shadow-sm border border-[#0c264d]"
+              className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
             />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
-              
               <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden flex flex-col justify-between">
                 <div className="absolute left-0 top-0 bottom-0 w-2.5 bg-[#2abcd4]"></div>
                 <div className="pl-3 py-1">
@@ -179,8 +178,18 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
                   <p className="text-xs text-slate-700 leading-relaxed">Because the physical facial features only appear if alcohol is consumed during a highly specific window in the first trimester, the vast majority of individuals with FASD have no outward physical markers. Consequently, many individuals remain completely undiagnosed into adulthood.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">9</sup></p>
                 </div>
               </div>
-
             </div>
+          </div>
+
+          {/* FOOTER BUTTON */}
+          <div className="mt-8 mb-12 flex justify-end w-full">
+            <button 
+              onClick={() => setCurrentArticle?.('fasd')}
+              className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm"
+            >
+              <span className="text-xl">←</span>
+              All About FASD
+            </button>
           </div>
 
           {/* TAB 1 REFERENCES */}
@@ -192,16 +201,26 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
                 Cited Studies & Statistics
               </h4>
               <div className="text-xs space-y-3 text-slate-600 leading-relaxed break-words" style={{ textIndent: 0 }}>
-                <p>1. Hoyme, H. E., et al. (2016). "Updated clinical guidelines for diagnosing fetal alcohol spectrum disorders." <i>Pediatrics</i>.</p>
-                <p>2. Lange, S., et al. (2017). "Global prevalence of fetal alcohol spectrum disorder among children and youth." <i>JAMA Pediatrics</i>.</p>
-                <p>3. Bertrand, J., et al. (2004). "Fetal alcohol syndrome: Guidelines for referral and diagnosis." <i>CDC</i>.</p>
-                <p>4. Guerri, C., Bazinet, A., & Riley, E. P. (2009). "Foetal alcohol spectrum disorders and alterations in brain and behaviour." <i>Alcohol and Alcoholism</i>.</p>
-                <p>5. American Psychiatric Association. (2013). <i>Diagnostic and statistical manual of mental disorders (5th ed.)</i>.</p>
-                <p>6. May, P. A., et al. (2018). "Prevalence of fetal alcohol spectrum disorders in 4 US communities." <i>JAMA</i>.</p>
-                <p>7. Centers for Disease Control and Prevention. (2020). <i>Data and statistics: Fetal alcohol spectrum disorders</i>.</p>
-                <p>8. Popova, S., et al. (2017). "Estimation of national, regional, and global prevalence of alcohol use during pregnancy." <i>BMC Medicine</i>.</p>
-                <p>9. Streissguth, A. P., et al. (2004). "Risk factors for adverse life outcomes in fetal alcohol syndrome and fetal alcohol effects." <i>Journal of Developmental and Behavioral Pediatrics</i>.</p>
+                <p>1. Hoyme, H. E., et al. (2016). Updated clinical guidelines for diagnosing fetal alcohol spectrum disorders. <i>Pediatrics</i>.</p>
+                <p>2. Lange, S., et al. (2017). Global prevalence of fetal alcohol spectrum disorder among children and youth. <i>JAMA Pediatrics</i>.</p>
+                <p>3. Bertrand, J., et al. (2004). Fetal alcohol syndrome: Guidelines for referral and diagnosis. <i>CDC</i>.</p>
+                <p>4. Guerri, C., Bazinet, A., & Riley, E. P. (2009). Foetal alcohol spectrum disorders and alterations in brain and behaviour. <i>Alcohol and Alcoholism</i>.</p>
+                <p>5. American Psychiatric Association. (2022). <i>Diagnostic and Statistical Manual of Mental Disorders</i> (5th ed., text rev.). American Psychiatric Publishing.</p>
+                <p>6. May, P. A., et al. (2018). Prevalence of fetal alcohol spectrum disorders in 4 US communities. <i>JAMA</i>.</p>
+                <p>7. Centers for Disease Control and Prevention. (2020). <i>Data and Statistics: Fetal Alcohol Spectrum Disorders</i>.</p>
+                <p>8. Popova, S., et al. (2017). Estimation of national, regional, and global prevalence of alcohol use during pregnancy. <i>BMC Medicine</i>.</p>
+                <p>9. Streissguth, A. P., et al. (2004). Risk factors for adverse life outcomes in fetal alcohol syndrome and fetal alcohol effects. <i>Journal of Developmental and Behavioral Pediatrics</i>.</p>
               </div>
+            </div>
+
+            <div>
+              <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
+                Background Sources
+              </h4>
+              <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0 break-words" style={{ textIndent: 0 }}>
+                <li>National Institute on Alcohol Abuse and Alcoholism (NIAAA). (2023). <i>Understanding Fetal Alcohol Spectrum Disorders</i>.</li>
+                <li>Riley, E. P., Infante, M. A., & Warren, K. R. (2011). Fetal alcohol spectrum disorders: An overview. <i>Neuropsychology Review</i>.</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -220,7 +239,7 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
             <ImageWithFallback 
               src="/images/fasd/fasd-overview-brain-1.webp"
               alt="Microscopic representation of disrupted neuronal migration during fetal development"
-              className="block mx-auto w-64 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
+              className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
             />
             
             <p className="text-sm text-slate-700 leading-relaxed mb-8 text-center max-w-3xl mx-auto">
@@ -228,11 +247,10 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl mx-auto">
-              
               <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden flex flex-col justify-between">
-                <div className="absolute left-0 top-0 bottom-0 w-2.5 bg-[#2abcd4]"></div>
+                <div className="absolute left-0 top-0 bottom-0 w-2.5 bg-[#0c264d]"></div>
                 <div className="pl-3 py-1">
-                  <h3 className="text-[#0c264d] font-bold text-sm mb-2 border-b border-[#2abcd4] border-opacity-30 pb-2">Cell Death</h3>
+                  <h3 className="text-[#0c264d] font-bold text-sm mb-2 border-b border-gray-100 pb-2">Cell Death</h3>
                   <p className="text-xs text-slate-700 leading-relaxed">Alcohol actively triggers apoptosis (programmed cell death) in developing neurons, particularly during periods of intense brain growth.</p>
                 </div>
               </div>
@@ -240,7 +258,7 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
               <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden flex flex-col justify-between">
                 <div className="absolute left-0 top-0 bottom-0 w-2.5 bg-[#ffd166]"></div>
                 <div className="pl-3 py-1">
-                  <h3 className="text-[#0c264d] font-bold text-sm mb-2 border-b border-[#ffd166] border-opacity-60 pb-2">Disrupted Migration</h3>
+                  <h3 className="text-[#0c264d] font-bold text-sm mb-2 border-b border-gray-100 pb-2">Disrupted Migration</h3>
                   <p className="text-xs text-slate-700 leading-relaxed">Neurons completely fail to migrate to their correct, intended positions in the cortex, causing structural disorganization.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup></p>
                 </div>
               </div>
@@ -248,7 +266,7 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
               <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden flex flex-col justify-between">
                 <div className="absolute left-0 top-0 bottom-0 w-2.5 bg-[#576d8e]"></div>
                 <div className="pl-3 py-1">
-                  <h3 className="text-[#0c264d] font-bold text-sm mb-2 border-b border-[#576d8e] border-opacity-30 pb-2">Impaired Myelination</h3>
+                  <h3 className="text-[#0c264d] font-bold text-sm mb-2 border-b border-gray-100 pb-2">Impaired Myelination</h3>
                   <p className="text-xs text-slate-700 leading-relaxed">Alcohol disrupts the formation of myelin sheaths (the brain's "insulation"), severely slowing down neural transmission and processing speed.</p>
                 </div>
               </div>
@@ -256,26 +274,24 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
               <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden flex flex-col justify-between">
                 <div className="absolute left-0 top-0 bottom-0 w-2.5 bg-[#0A9DC4]"></div>
                 <div className="pl-3 py-1">
-                  <h3 className="text-[#0c264d] font-bold text-sm mb-2 border-b border-[#0A9DC4] border-opacity-30 pb-2">Oxidative Stress & Genes</h3>
+                  <h3 className="text-[#0c264d] font-bold text-sm mb-2 border-b border-gray-100 pb-2">Oxidative Stress & Genes</h3>
                   <p className="text-xs text-slate-700 leading-relaxed">Alcohol metabolism generates free radicals that damage developing cells,<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup> while epigenetic changes permanently alter how genes are expressed throughout life.</p>
                 </div>
               </div>
-
             </div>
           </div>
 
-          {/* Neurodiversity Card (Yellow) - DOUBLE RINGS */}
+          {/* Neurodiversity Card (Yellow) - HORIZONTAL DOUBLE RINGS */}
           <div className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm">
             <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">The FASD Brain: A Neurodiversity Perspective</h2>
             
             <ImageWithFallback 
               src="/images/fasd/fasd-overview-neurodiversity-1.webp"
               alt="Artistic representation of a neurodivergent brain showing unique pathways and strengths"
-              className="block mx-auto w-64 max-w-full h-auto mb-8 rounded-lg shadow-sm border border-[#ffd166]"
+              className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
             />
 
             <div className="space-y-4 max-w-4xl mx-auto">
-              
               <div className="flex flex-col sm:flex-row gap-5 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
                 <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#2abcd4] opacity-50"></div>
                 <div className="w-12 h-12 rounded-full bg-[#0c264d] text-[#ffd166] flex items-center justify-center font-bold shrink-0 shadow-md ring-2 ring-offset-2 ring-[#2abcd4] mt-1 ml-1">
@@ -297,8 +313,18 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
                   <p className="text-xs text-slate-700 leading-relaxed">A strengths-based approach recognizes that behavioral challenges arise from a mismatch between the FASD brain's needs and environmental demands. The neurodiversity framework does not minimize the real struggles of FASD, but it situates the condition within a broader understanding of natural brain variation.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup></p>
                 </div>
               </div>
-
             </div>
+          </div>
+
+          {/* FOOTER BUTTON */}
+          <div className="mt-8 mb-12 flex justify-end w-full">
+            <button 
+              onClick={() => setCurrentArticle?.('fasd')}
+              className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm"
+            >
+              <span className="text-xl">←</span>
+              All About FASD
+            </button>
           </div>
 
           {/* TAB 2 REFERENCES */}
@@ -310,12 +336,22 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
                 Cited Studies & Statistics
               </h4>
               <div className="text-xs space-y-3 text-slate-600 leading-relaxed break-words" style={{ textIndent: 0 }}>
-                <p>1. Sokol, R. J., Delaney-Black, V., & Nordstrom, B. (2003). "Fetal alcohol spectrum disorder." <i>JAMA</i>.</p>
-                <p>2. Clarren, S. K., et al. (1978). "Brain malformations related to prenatal exposure to ethanol." <i>Journal of Pediatrics</i>.</p>
-                <p>3. Brocardo, P. S., Gil-Mohapel, J., & Christie, B. R. (2011). "The role of oxidative stress in fetal alcohol spectrum disorders." <i>Brain Research Reviews</i>.</p>
-                <p>4. Kully-Martens, K., et al. (2012). "A review of social skills deficits in individuals with fetal alcohol spectrum disorders." <i>Alcoholism: Clinical and Experimental Research</i>.</p>
-                <p>5. Paley, B., & O'Connor, M. J. (2011). "Behavioral interventions for children and adolescents with fetal alcohol spectrum disorders." <i>Alcohol Research and Health</i>.</p>
+                <p>1. Sokol, R. J., Delaney-Black, V., & Nordstrom, B. (2003). Fetal alcohol spectrum disorder. <i>JAMA</i>.</p>
+                <p>2. Clarren, S. K., et al. (1978). Brain malformations related to prenatal exposure to ethanol. <i>Journal of Pediatrics</i>.</p>
+                <p>3. Brocardo, P. S., Gil-Mohapel, J., & Christie, B. R. (2011). The role of oxidative stress in fetal alcohol spectrum disorders. <i>Brain Research Reviews</i>.</p>
+                <p>4. Kully-Martens, K., et al. (2012). A review of social skills deficits in individuals with fetal alcohol spectrum disorders. <i>Alcoholism: Clinical and Experimental Research</i>.</p>
+                <p>5. Paley, B., & O'Connor, M. J. (2011). Behavioral interventions for children and adolescents with fetal alcohol spectrum disorders. <i>Alcohol Research and Health</i>.</p>
               </div>
+            </div>
+
+            <div>
+              <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
+                Background Sources
+              </h4>
+              <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0 break-words" style={{ textIndent: 0 }}>
+                <li>Flannigan, K., et al. (2021). Characterizing strength-based approaches in FASD research and practice. <i>Research in Developmental Disabilities</i>.</li>
+                <li>Walker, N. (2021). <i>Neuroqueer Heresies: Notes on the Neurodiversity Paradigm</i>. Autonomous Press.</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -334,7 +370,7 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
             <ImageWithFallback 
               src="/images/fasd/fasd-overview-conditions-1.webp"
               alt="Visual demonstrating the complex overlap of FASD with ADHD and Anxiety"
-              className="block mx-auto w-64 max-w-full h-auto mb-8 rounded-lg shadow-sm border border-[#ffd166]"
+              className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
             />
             
             <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
@@ -342,7 +378,6 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
-              
               <div className="bg-white p-5 rounded-xl shadow-sm border border-[#ffd166] flex flex-col items-center text-center">
                 <div className="w-10 h-10 rounded-full bg-[#0c264d] text-[#ffd166] flex items-center justify-center mb-3 shadow-md ring-2 ring-offset-2 ring-[#0c264d]">
                   <Activity className="w-5 h-5" />
@@ -364,9 +399,8 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
                   <Brain className="w-5 h-5" />
                 </div>
                 <h3 className="text-[#0c264d] font-bold text-sm mb-2 w-full border-b border-[#ffd166] border-opacity-50 pb-2">Neurodevelopmental Overlap</h3>
-                <p className="text-xs text-slate-700 leading-relaxed">Autism spectrum disorder frequently co-occurs due to overlapping sensory and social features. While Intellectual Disability is present in full FAS, it is <em>not</em> present in all types of FASD.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup></p>
+                <p className="text-xs text-slate-700 leading-relaxed">Autism (∞) frequently co-occurs due to overlapping sensory and social features. While Intellectual Disability is present in full FAS, it is <em>not</em> present in all types of FASD.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup></p>
               </div>
-
             </div>
           </div>
 
@@ -377,7 +411,7 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
             <ImageWithFallback 
               src="/images/fasd/fasd-overview-protective-1.webp"
               alt="Supportive family environment providing stability for a child with FASD"
-              className="block mx-auto w-64 max-w-full h-auto mb-8 rounded-lg shadow-sm border border-[#2abcd4]"
+              className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
             />
             
             <p className="text-sm text-slate-700 leading-relaxed text-center mb-6 max-w-3xl mx-auto">
@@ -386,7 +420,6 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
 
             <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 max-w-4xl mx-auto">
               <div className="grid md:grid-cols-2 gap-4">
-                
                 <div className="flex items-start gap-3">
                   <div className="w-2.5 h-2.5 rounded-full bg-[#0c264d] mt-1.5 shrink-0"></div>
                   <p className="text-sm text-slate-700 leading-relaxed"><strong>Early Diagnosis:</strong> Receiving an accurate diagnosis before age 6 leads to significantly better outcomes.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup></p>
@@ -416,9 +449,19 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
                   <div className="w-2.5 h-2.5 rounded-full bg-[#0c264d] mt-1.5 shrink-0"></div>
                   <p className="text-sm text-slate-700 leading-relaxed"><strong>Supported Adulthood:</strong> Living in a stable home as an adult rather than attempting independent living before developmentally ready.</p>
                 </div>
-
               </div>
             </div>
+          </div>
+
+          {/* FOOTER BUTTON */}
+          <div className="mt-8 mb-12 flex justify-end w-full">
+            <button 
+              onClick={() => setCurrentArticle?.('fasd')}
+              className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm"
+            >
+              <span className="text-xl">←</span>
+              All About FASD
+            </button>
           </div>
 
           {/* TAB 3 REFERENCES */}
@@ -430,27 +473,26 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
                 Cited Studies & Statistics
               </h4>
               <div className="text-xs space-y-3 text-slate-600 leading-relaxed break-words" style={{ textIndent: 0 }}>
-                <p>1. Landgraf, M. N., et al. (2013). "The diagnosis of fetal alcohol syndrome." <i>Deutsches Ärzteblatt International</i>.</p>
-                <p>2. Jan, J. E., et al. (2010). "Sleep health issues for children with FASD." <i>International Journal of Pediatrics</i>.</p>
-                <p>3. Mattson, S. N., Crocker, N., & Nguyen, T. T. (2011). "Fetal alcohol spectrum disorders: Neuropsychological and behavioral features." <i>Neuropsychology Review</i>.</p>
-                <p>4. Streissguth, A. P., et al. (2004). "Risk factors for adverse life outcomes in fetal alcohol syndrome." <i>Journal of Developmental and Behavioral Pediatrics</i>.</p>
-                <p>5. Astley, S. J., et al. (2009). "Neuropsychological and behavioral outcomes from a comprehensive magnetic resonance study of children with fetal alcohol spectrum disorders." <i>Canadian Journal of Clinical Pharmacology</i>.</p>
+                <p>1. Landgraf, M. N., et al. (2013). The diagnosis of fetal alcohol syndrome. <i>Deutsches Ärzteblatt International</i>.</p>
+                <p>2. Jan, J. E., et al. (2010). Sleep health issues for children with FASD. <i>International Journal of Pediatrics</i>.</p>
+                <p>3. Mattson, S. N., Crocker, N., & Nguyen, T. T. (2011). Fetal alcohol spectrum disorders: Neuropsychological and behavioral features. <i>Neuropsychology Review</i>.</p>
+                <p>4. Streissguth, A. P., et al. (2004). Risk factors for adverse life outcomes in fetal alcohol syndrome. <i>Journal of Developmental and Behavioral Pediatrics</i>.</p>
+                <p>5. Astley, S. J., et al. (2009). Neuropsychological and behavioral outcomes from a comprehensive magnetic resonance study of children with fetal alcohol spectrum disorders. <i>Canadian Journal of Clinical Pharmacology</i>.</p>
               </div>
+            </div>
+
+            <div>
+              <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
+                Background Sources
+              </h4>
+              <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0 break-words" style={{ textIndent: 0 }}>
+                <li>Popova, S., et al. (2016). Comorbidity of fetal alcohol spectrum disorder: A systematic review and meta-analysis. <i>The Lancet</i>.</li>
+                <li>Weyrauch, D., et al. (2017). Comorbid mental disorders in fetal alcohol spectrum disorders: A systematic review. <i>Journal of Developmental and Behavioral Pediatrics</i>.</li>
+              </ul>
             </div>
           </div>
         </div>
       )}
-
-      {/* FOOTER BUTTON */}
-      <div className="flex justify-end my-8 w-full clear-both">
-        <button 
-          onClick={() => setCurrentArticle?.('fasd')}
-          className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 shadow-md whitespace-nowrap"
-        >
-          <span className="text-xl">←</span>
-          All About FASD
-        </button>
-      </div>
 
     </article>
   );
