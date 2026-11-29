@@ -1,5 +1,6 @@
 import React from 'react';
 import { BookOpen, List, Users, FileText, Target } from 'lucide-react';
+import { ImageWithFallback } from '../figma/ImageWithFallback';
 
 export function ArticleAbout() {
   return (
@@ -9,23 +10,35 @@ export function ArticleAbout() {
       </h1>
 
       {/* APPROACH SECTION: Flexbox allows text to naturally hug the smaller image */}
-      <section className="flex flex-col md:flex-row items-center md:items-start gap-8 mb-16">
-        <div className="flex-1 space-y-6">
-          <h2 className="text-2xl font-bold text-[#0c264d]">Our Approach</h2>
-          <p className="leading-relaxed text-lg">
-            Brainopedia is an innovative online encyclopedia dedicated to neurodivergent conditions. The aim is to make learning about neurodivergence informative, respectful, and accessible to all.
-
-            Brainopedia is a proud project of Neurodiverse Endeavors, a registered 501(c)(3) nonprofit organization.
-          </p>
-        </div>
-        <div className="shrink-0 flex justify-center mt-4 md:mt-0">
-          <img 
-            src="/images/home-brain-on-book.webp" 
-            alt="Brainopedia Concept"
-            className="w-48 md:w-56 h-auto rounded-2xl shadow-xl rotate-2 hover:rotate-0 transition-transform duration-500"
-          />
-        </div>
-      </section>
+<section className="flex flex-col md:flex-row items-center md:items-start gap-8 mb-16">
+  <div className="flex-1 space-y-6">
+    <h2 className="text-2xl font-bold text-[#0c264d]">Our Approach</h2>
+    <p className="leading-relaxed text-lg">
+      Brainopedia is an innovative online encyclopedia dedicated to neurodivergent conditions. The aim is to make learning about neurodivergence informative, respectful, and accessible to all.
+    </p>
+    <p className="leading-relaxed text-lg">
+      Brainopedia is a proud project of Neurodiverse Endeavors, a registered 501(c)(3) nonprofit organization.
+    </p>
+  </div>
+  <div className="shrink-0 flex justify-center mt-4 md:mt-0">
+    <video
+      poster="/images/home-brain-on-book.webp"
+      className="w-48 md:w-56 max-w-full h-auto rounded-2xl shadow-xl rotate-2 hover:rotate-0 transition-transform duration-500"
+      autoPlay
+      loop
+      muted
+      playsInline
+      aria-label="Brainopedia Concept"
+    >
+      <source src="/images/home-brain-on-book.mp4" type="video/mp4" />
+      <ImageWithFallback
+        src="/images/home-brain-on-book.webp"
+        alt="Brainopedia Concept"
+        className="w-48 md:w-56 max-w-full h-auto rounded-2xl shadow-xl rotate-2 hover:rotate-0 transition-transform duration-500"
+      />
+    </video>
+  </div>
+</section>
 
       {/* POP-OUT CARDS: Staggered colors with Dark Gold */}
       <div className="grid sm:grid-cols-2 gap-6 mb-16">
