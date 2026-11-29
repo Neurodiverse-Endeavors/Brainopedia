@@ -1,4 +1,4 @@
-import React from 'react';
+import type { MouseEvent } from 'react';
 import { InfoBox } from '../InfoBox';
 import { TableOfContents } from '../TableOfContents';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
@@ -9,50 +9,50 @@ interface ArticleAPDProps {
 
 export function ArticleAPD({ setCurrentArticle }: ArticleAPDProps) {
   const sections = [
-    { 
-      id: 'overview', 
+    {
+      id: 'overview',
       title: 'Overview',
-      onClick: (e: React.MouseEvent) => {
+      onClick: (e: MouseEvent) => {
         e.preventDefault();
         setCurrentArticle?.('apd-overview');
       }
     },
-    { 
-      id: 'characteristics', 
+    {
+      id: 'characteristics',
       title: 'Symptoms & Characteristics',
-      onClick: (e: React.MouseEvent) => {
+      onClick: (e: MouseEvent) => {
         e.preventDefault();
         setCurrentArticle?.('apd-symptoms');
       }
     },
-    { 
-      id: 'causes', 
+    {
+      id: 'causes',
       title: 'Causes & Origins',
-      onClick: (e: React.MouseEvent) => {
+      onClick: (e: MouseEvent) => {
         e.preventDefault();
         setCurrentArticle?.('apd-causes');
       }
     },
-    { 
-      id: 'diagnosis', 
+    {
+      id: 'diagnosis',
       title: 'Testing & Diagnosing',
-      onClick: (e: React.MouseEvent) => {
+      onClick: (e: MouseEvent) => {
         e.preventDefault();
         setCurrentArticle?.('apd-diagnosis');
       }
     },
-    { 
-      id: 'support', 
+    {
+      id: 'support',
       title: 'Support & Management',
-      onClick: (e: React.MouseEvent) => {
+      onClick: (e: MouseEvent) => {
         e.preventDefault();
         setCurrentArticle?.('apd-support');
       }
     },
-    { 
-      id: 'living', 
+    {
+      id: 'living',
       title: 'Living with APD',
-      onClick: (e: React.MouseEvent) => {
+      onClick: (e: MouseEvent) => {
         e.preventDefault();
         setCurrentArticle?.('apd-living');
       }
@@ -60,25 +60,13 @@ export function ArticleAPD({ setCurrentArticle }: ArticleAPDProps) {
   ];
 
   return (
-    <article className="max-w-6xl font-spartan">
+    <article className="max-w-6xl mx-auto font-spartan animate-in fade-in duration-300 w-full min-w-0">
       <h1 className="pb-2 border-b-2 border-[#0c264d] mb-6 text-3xl text-[#0c264d] font-normal">
         Auditory Processing Disorder (APD)
       </h1>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        {/* Left column - Intro paragraph and Quick Links stacked */}
-        <div className="space-y-6">
-          <p className="text-slate-700 leading-relaxed">
-            <strong className="text-[#0c264d]">Auditory Processing Disorder (APD)</strong>, also known as Central Auditory Processing 
-            Disorder (CAPD), is a neurological condition where the brain has difficulty processing and 
-            interpreting auditory information. While hearing sensitivity is typically normal, the brain 
-            struggles to make sense of what the ears detect—creating a unique auditory neurotype.
-          </p>
-          
-          <TableOfContents sections={sections} subtitle="QUICK LINKS" variant="navy" />
-        </div>
 
-        {/* Right column - InfoBox */}
+      {/* INFOBOX FIRST (Top on Mobile, Left on Desktop), INTRO + QUICK LINKS SECOND */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 items-start">
         <div className="w-full">
           <InfoBox
             title="Auditory Processing Disorder"
@@ -86,30 +74,35 @@ export function ArticleAPD({ setCurrentArticle }: ArticleAPDProps) {
             data={[
               { label: 'Other names', value: 'APD, CAPD, Central Auditory Processing Disorder' },
               { label: 'Specialty', value: 'Audiology, Speech-Language Pathology' },
-              { label: 'Symptoms', value: 'Difficulty processing auditory information' },
-              { label: 'Key distinction', value: 'Not a hearing loss, but brain processing difference' },
+              { label: 'Characteristics', value: 'Differences in filtering, analyzing, and interpreting sound' },
+              { label: 'Key distinction', value: 'Not hearing loss, but a central brain processing difference' },
               { label: 'Frequency', value: 'Approximately 5% of school-aged children' },
-              { label: 'Related to', value: 'Often co-occurs with ADHD, dyslexia, autism' },
+              { label: 'Related to', value: 'Often co-occurs with ADHD, dyslexia, autism (∞)' },
             ]}
           />
         </div>
+
+        <div className="space-y-6">
+          <p className="text-sm text-slate-700 leading-relaxed">
+            <strong className="text-[#0c264d]">Auditory Processing Disorder (APD)</strong>, also known as Central Auditory Processing Disorder (CAPD), is a neurological profile in which the brain processes and interprets auditory information differently despite typical hearing sensitivity. While the ears detect sound accurately, the central auditory system handles speech clarity, timing, and background noise in its own distinct way—often alongside strong visual or written processing abilities.
+          </p>
+
+          <TableOfContents sections={sections} subtitle="QUICK LINKS" variant="navy" />
+        </div>
       </div>
 
-      <div className="space-y-8 mt-12 clear-both">
-        
+      <div className="space-y-8 mt-20 clear-both">
         {/* SECTION: OVERVIEW */}
         <section id="overview" className="bg-white border-2 border-[#2abcd4] rounded-lg p-6 shadow-sm flow-root">
-          <ImageWithFallback 
+          <ImageWithFallback
             src="/images/apd/apd-overview-intro.webp"
             alt="Overview of APD"
-            className="w-56 h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 rounded-lg shadow-sm"
+            className="w-56 max-w-full h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 mt-1 rounded-lg shadow-sm border border-[#2abcd4]"
           />
           <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Overview</h2>
-          
-          <p className="mb-4 text-slate-700 leading-relaxed">
-            Affecting approximately 5% of school-aged children, APD alters how the central auditory nervous system filters, analyzes, and integrates sound despite normal hearing sensitivity.<sup className="text-[#10b981] font-bold ml-0.5">1</sup> The condition creates distinct challenges in distinguishing similar sounds, filtering background noise, and processing verbal instructions, often co-occurring with neurodivergent profiles like ADHD or dyslexia.
+          <p className="mb-4 text-sm text-slate-700 leading-relaxed">
+            Affecting an estimated 5% of school-aged children, auditory processing disorder (APD) shapes how the central auditory nervous system filters, analyzes, and interprets sound despite typical hearing sensitivity.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> This distinct auditory neurotype influences how a person separates speech from background noise and follows spoken directions, and it frequently co-occurs alongside profiles such as ADHD, dyslexia, or autism (∞).
           </p>
-          
           <button
             onClick={(e) => {
               e.preventDefault();
@@ -123,17 +116,15 @@ export function ArticleAPD({ setCurrentArticle }: ArticleAPDProps) {
 
         {/* SECTION: CHARACTERISTICS */}
         <section id="characteristics" className="bg-white border-2 border-[#2abcd4] rounded-lg p-6 shadow-sm flow-root">
-          <ImageWithFallback 
+          <ImageWithFallback
             src="/images/apd/apd-symptoms-intro.webp"
             alt="Symptoms of APD"
-            className="w-56 h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 rounded-lg shadow-sm"
+            className="w-56 max-w-full h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 mt-1 rounded-lg shadow-sm border border-[#2abcd4]"
           />
-          <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Symptoms & Characteristics</h2>
-          
-          <p className="mb-4 text-slate-700 leading-relaxed">
-            Individuals with APD typically experience significant challenges with auditory discrimination, working memory, and processing speed, especially when trying to understand speech in noisy environments. These differences manifest as delayed responses to verbal instructions, difficulty distinguishing similar-sounding words, and feeling rapidly overwhelmed in acoustically busy spaces.
+          <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Symptoms &amp; Characteristics</h2>
+          <p className="mb-4 text-sm text-slate-700 leading-relaxed">
+            Individuals with APD commonly experience differences in auditory discrimination, auditory working memory, and processing speed—especially when listening to speech in echoing or noisy spaces. In everyday life, these traits can appear as needing extra time to process spoken instructions, mixing up similar-sounding words, or feeling fatigued in loud environments, often alongside strong visual or written comprehension.
           </p>
-
           <button
             onClick={(e) => {
               e.preventDefault();
@@ -147,17 +138,15 @@ export function ArticleAPD({ setCurrentArticle }: ArticleAPDProps) {
 
         {/* SECTION: CAUSES */}
         <section id="causes" className="bg-white border-2 border-[#2abcd4] rounded-lg p-6 shadow-sm flow-root">
-          <ImageWithFallback 
+          <ImageWithFallback
             src="/images/apd/apd-causes-intro.webp"
             alt="Causes of APD"
-            className="w-56 h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 rounded-lg shadow-sm"
+            className="w-56 max-w-full h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 mt-1 rounded-lg shadow-sm border border-[#2abcd4]"
           />
-          <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Causes & Origins</h2>
-          
-          <p className="mb-4 text-slate-700 leading-relaxed">
-            Brain imaging studies reveal that APD stems from distinct neurological differences in how the central auditory nervous system processes, filters, and integrates sound.<sup className="text-[#10b981] font-bold ml-0.5">2</sup> While the exact genetic or developmental origins remain under investigation, it represents a core difference in brain wiring rather than a peripheral hearing deficit.
+          <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Causes &amp; Origins</h2>
+          <p className="mb-4 text-sm text-slate-700 leading-relaxed">
+            Neurophysiological and brainstem research demonstrates that APD stems from distinct differences in how the central auditory nervous system encodes, filters, and integrates sound signals.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup> Although specific genetic and developmental contributors are still being mapped, APD reflects a brain-based variation in auditory processing pathways rather than peripheral hearing loss.
           </p>
-
           <button
             onClick={(e) => {
               e.preventDefault();
@@ -171,17 +160,15 @@ export function ArticleAPD({ setCurrentArticle }: ArticleAPDProps) {
 
         {/* SECTION: DIAGNOSIS */}
         <section id="diagnosis" className="bg-white border-2 border-[#2abcd4] rounded-lg p-6 shadow-sm flow-root">
-          <ImageWithFallback 
+          <ImageWithFallback
             src="/images/apd/apd-diagnosis-intro.webp"
             alt="Diagnosing APD"
-            className="w-56 h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 rounded-lg shadow-sm"
+            className="w-56 max-w-full h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 mt-1 rounded-lg shadow-sm border border-[#2abcd4]"
           />
-          <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Testing & Diagnosing</h2>
-          
-          <p className="mb-4 text-slate-700 leading-relaxed">
-            Diagnosis requires a specialized battery of tests administered by an audiologist—typically after age seven when auditory pathways are more mature—to measure how the brain interprets complex sounds and speech in noise. This comprehensive evaluation explicitly rules out peripheral hearing loss and distinguishes APD from overlapping neurodivergent traits like ADHD or language disorders.
+          <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Testing &amp; Diagnosing</h2>
+          <p className="mb-4 text-sm text-slate-700 leading-relaxed">
+            Formal diagnosis requires a specialized central auditory test battery administered by an audiologist—typically from age seven onward once auditory pathways mature—to evaluate how the brain interprets speech in noise and complex acoustic patterns. This comprehensive evaluation confirms peripheral hearing health while carefully distinguishing APD from overlapping neurodivergent traits such as ADHD or language differences.
           </p>
-
           <button
             onClick={(e) => {
               e.preventDefault();
@@ -195,17 +182,15 @@ export function ArticleAPD({ setCurrentArticle }: ArticleAPDProps) {
 
         {/* SECTION: SUPPORT */}
         <section id="support" className="bg-white border-2 border-[#2abcd4] rounded-lg p-6 shadow-sm flow-root">
-          <ImageWithFallback 
+          <ImageWithFallback
             src="/images/apd/apd-support-intro.webp"
             alt="Support for APD"
-            className="w-56 h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 rounded-lg shadow-sm"
+            className="w-56 max-w-full h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 mt-1 rounded-lg shadow-sm border border-[#2abcd4]"
           />
-          <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Support & Management</h2>
-          
-          <p className="mb-4 text-slate-700 leading-relaxed">
-            Effective management heavily relies on environmental accommodations, such as reducing background noise, utilizing personal FM amplification systems, and explicitly pairing verbal instructions with visual or written supports. Individuals also benefit significantly from compensatory technologies like closed captioning, noise-canceling headphones, and targeted auditory training therapies.
+          <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Support &amp; Management</h2>
+          <p className="mb-4 text-sm text-slate-700 leading-relaxed">
+            Practical management centers on acoustic and environmental accommodations, including reducing background noise, pairing spoken directions with written or visual cues, and using personal FM or remote-microphone systems. Everyday tools such as live captions, noise-filtering headphones, and targeted auditory training therapies help lower listening fatigue and support confident communication.
           </p>
-
           <button
             onClick={(e) => {
               e.preventDefault();
@@ -219,17 +204,15 @@ export function ArticleAPD({ setCurrentArticle }: ArticleAPDProps) {
 
         {/* SECTION: LIVING */}
         <section id="living" className="bg-white border-2 border-[#2abcd4] rounded-lg p-6 shadow-sm flow-root">
-          <ImageWithFallback 
+          <ImageWithFallback
             src="/images/apd/apd-living-intro.webp"
             alt="Living with APD"
-            className="w-56 h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 rounded-lg shadow-sm"
+            className="w-56 max-w-full h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 mt-1 rounded-lg shadow-sm border border-[#2abcd4]"
           />
           <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Living with APD</h2>
-          
-          <p className="mb-4 text-slate-700 leading-relaxed">
-            With self-understanding and appropriate accommodations, individuals with APD successfully navigate their environments and thrive in diverse professional fields. Long-term success involves mastering self-advocacy, utilizing compensatory technologies to prevent auditory fatigue, and leaning into visual or hands-on strengths.
+          <p className="mb-4 text-sm text-slate-700 leading-relaxed">
+            With self-understanding and accessible listening environments, people with APD navigate daily life smoothly and excel across a wide range of academic and professional fields. Thriving over the long term involves building on visual, written, or hands-on strengths, using practical captioning and acoustic tools, and advocating clearly for communication-friendly spaces.
           </p>
-
           <button
             onClick={(e) => {
               e.preventDefault();
@@ -242,30 +225,31 @@ export function ArticleAPD({ setCurrentArticle }: ArticleAPDProps) {
         </section>
       </div>
 
+      {/* ===== REFERENCES SECTION ===== */}
       <div className="clear-both mt-16 font-spartan">
         <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
-        
+
         {/* CITED STUDIES: GREEN */}
-        <div className="mb-8">
-          <h4 className="font-bold text-sm uppercase tracking-wider text-[#10b981] mb-4 border-b border-[#10b981] border-opacity-20 pb-1">
-            Cited Studies & Statistics
+        <div className="mb-6">
+          <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
+            Cited Studies &amp; Statistics
           </h4>
-          <div className="text-xs space-y-4 text-slate-700 leading-relaxed" style={{ textIndent: 0 }}>
-            <p>1. Chermak, G. D., Tucker, E., & Seikel, J. A. (2002). Behavioral characteristics of auditory processing disorder and attention-deficit hyperactivity disorder: Predominantly inattentive type. <i>Journal of the American Academy of Audiology</i>.</p>
-            <p>2. Banai, K., & Kraus, N. (2008). The dynamic brainstem: Implications for auditory processing disorder. In D. B. McFarland & A. T. Cacace (Eds.), <i>Current controversies in central auditory processing disorder</i>. Plural Publishing.</p>
+          <div className="text-xs space-y-3 text-slate-600 leading-relaxed" style={{ textIndent: 0 }}>
+            <p>1. Chermak, G. D., Tucker, E., &amp; Seikel, J. A. (2002). Behavioral characteristics of auditory processing disorder and attention-deficit hyperactivity disorder: Predominantly inattentive type. <i>Journal of the American Academy of Audiology</i>.</p>
+            <p>2. Banai, K., &amp; Kraus, N. (2008). The dynamic brainstem: Implications for auditory processing disorder. In D. B. McFarland &amp; A. T. Cacace (Eds.), <i>Current Controversies in Central Auditory Processing Disorder</i>. Plural Publishing.</p>
           </div>
         </div>
 
         {/* BACKGROUND SOURCES: CYAN */}
         <div>
-          <h4 className="font-bold text-sm uppercase tracking-wider text-[#2abcd4] mb-4 border-b border-[#2abcd4] border-opacity-20 pb-1">
+          <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
             Background Sources
           </h4>
-          <div className="text-xs space-y-4 text-slate-700 leading-relaxed" style={{ textIndent: 0 }}>
-            <p>American Speech-Language-Hearing Association. (2005). <i>(Central) Auditory Processing Disorders—The Role of the Audiologist - Technical Report</i>.</p>
-            <p>Bellis, T. J. (2003). <i>Assessment and management of central auditory processing disorders in the educational setting: From science to practice</i> (2nd ed.). Thomson Delmar Learning.</p>
-            <p>Moore, D. R. (2007). Auditory processing disorders: Acquisition and treatment. <i>Journal of Communication Disorders</i>.</p>
-          </div>
+          <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
+            <li>American Speech-Language-Hearing Association. (2005). <i>(Central) Auditory Processing Disorders—The Role of the Audiologist: Technical Report</i>.</li>
+            <li>Bellis, T. J. (2003). <i>Assessment and Management of Central Auditory Processing Disorders in the Educational Setting: From Science to Practice</i> (2nd ed.). Thomson Delmar Learning.</li>
+            <li>Moore, D. R. (2007). Auditory processing disorders: Acquisition and treatment. <i>Journal of Communication Disorders</i>.</li>
+          </ul>
         </div>
       </div>
     </article>

@@ -1,4 +1,4 @@
-import React from 'react';
+import type { MouseEvent } from 'react';
 import { InfoBox } from '../InfoBox';
 import { TableOfContents } from '../TableOfContents';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
@@ -9,50 +9,50 @@ interface ArticleSPDProps {
 
 export function ArticleSPD({ setCurrentArticle }: ArticleSPDProps) {
   const sections = [
-    { 
-      id: 'overview', 
+    {
+      id: 'overview',
       title: 'Overview',
-      onClick: (e: React.MouseEvent) => {
+      onClick: (e: MouseEvent) => {
         e.preventDefault();
         setCurrentArticle?.('spd-overview');
       }
     },
-    { 
-      id: 'characteristics', 
+    {
+      id: 'characteristics',
       title: 'Symptoms & Characteristics',
-      onClick: (e: React.MouseEvent) => {
+      onClick: (e: MouseEvent) => {
         e.preventDefault();
         setCurrentArticle?.('spd-symptoms');
       }
     },
-    { 
-      id: 'causes', 
+    {
+      id: 'causes',
       title: 'Causes & Origins',
-      onClick: (e: React.MouseEvent) => {
+      onClick: (e: MouseEvent) => {
         e.preventDefault();
         setCurrentArticle?.('spd-causes');
       }
     },
-    { 
-      id: 'diagnosis', 
+    {
+      id: 'diagnosis',
       title: 'Testing & Diagnosing',
-      onClick: (e: React.MouseEvent) => {
+      onClick: (e: MouseEvent) => {
         e.preventDefault();
         setCurrentArticle?.('spd-diagnosis');
       }
     },
-    { 
-      id: 'support', 
+    {
+      id: 'support',
       title: 'Support & Management',
-      onClick: (e: React.MouseEvent) => {
+      onClick: (e: MouseEvent) => {
         e.preventDefault();
         setCurrentArticle?.('spd-support');
       }
     },
-    { 
-      id: 'living', 
+    {
+      id: 'living',
       title: 'Living with SPD',
-      onClick: (e: React.MouseEvent) => {
+      onClick: (e: MouseEvent) => {
         e.preventDefault();
         setCurrentArticle?.('spd-living');
       }
@@ -60,24 +60,13 @@ export function ArticleSPD({ setCurrentArticle }: ArticleSPDProps) {
   ];
 
   return (
-    <article className="max-w-6xl font-spartan">
+    <article className="max-w-6xl mx-auto font-spartan animate-in fade-in duration-300 w-full min-w-0">
       <h1 className="pb-2 border-b-2 border-[#0c264d] mb-6 text-3xl text-[#0c264d] font-normal">
         Sensory Processing Disorder (SPD)
       </h1>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div className="space-y-6">
-          <p className="text-slate-700 leading-relaxed">
-            <strong className="text-[#0c264d]">Sensory Processing Disorder (SPD)</strong> is a neurodevelopmental condition where the 
-            brain has difficulty receiving, organizing, and responding to sensory information from the body 
-            and environment. Individuals with SPD experience the world with heightened or reduced sensitivity, 
-            creating a unique sensory neurotype that shapes how they interact with their surroundings.
-          </p>
-          
-          <TableOfContents sections={sections} subtitle="QUICK LINKS" variant="navy" />
-        </div>
 
-       {/* Right column - InfoBox */}
+      {/* INFOBOX FIRST (Top on Mobile, Left on Desktop), INTRO + QUICK LINKS SECOND */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 items-start">
         <div className="w-full">
           <InfoBox
             title="Sensory Processing Disorder"
@@ -85,36 +74,41 @@ export function ArticleSPD({ setCurrentArticle }: ArticleSPDProps) {
             data={[
               { label: 'Other names', value: 'SPD, Sensory Integration Dysfunction' },
               { label: 'Specialty', value: 'Occupational Therapy, Neurology' },
-              { label: 'Symptoms', value: 'Altered sensory responses, sensitivity variations' },
-              { label: 'Related to', value: 'Often co-occurs with autism, ADHD' },
+              { label: 'Characteristics', value: 'Heightened or reduced sensory responsivity and integration differences' },
+              { label: 'Related to', value: 'Often co-occurs with autism (∞), ADHD' },
               { label: 'Frequency', value: 'Approximately 5% of children' },
-              { label: 'Sensory systems', value: 'All 8 sensory systems can be affected' },
+              { label: 'Sensory systems', value: 'All 8 sensory systems can be involved' },
             ]}
           />
         </div>
+
+        <div className="space-y-6">
+          <p className="text-sm text-slate-700 leading-relaxed">
+            <strong className="text-[#0c264d]">Sensory Processing Disorder (SPD)</strong> is a neurodevelopmental profile in which the nervous system receives, filters, and integrates sensory signals from the body and environment differently. People with SPD experience the world through heightened, reduced, or deeply textured sensory perception—shaping both their everyday environmental needs and their keen awareness of detail.
+          </p>
+
+          <TableOfContents sections={sections} subtitle="QUICK LINKS" variant="navy" />
+        </div>
       </div>
 
-      <div className="space-y-8 mt-12 clear-both">
-        
+      <div className="space-y-8 mt-20 clear-both">
         {/* SECTION: OVERVIEW */}
         <section id="overview" className="bg-white border-2 border-[#2abcd4] rounded-lg p-6 shadow-sm flow-root">
-          <ImageWithFallback 
+          <ImageWithFallback
             src="/images/spd/spd-overview-intro.webp"
             alt="Overview of SPD"
-            className="w-56 h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 rounded-lg shadow-sm"
+            className="w-56 max-w-full h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 mt-1 rounded-lg shadow-sm border border-[#2abcd4]"
           />
           <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Overview</h2>
-          
-          <p className="mb-4 text-slate-700 leading-relaxed">
-            Research suggests that approximately 1 in 20 children experience sensory processing challenges significant enough to impact their daily functioning.<sup className="text-[#10b981] font-bold ml-0.5">1</sup> The condition affects how the nervous system detects, modulates, and integrates input across all eight sensory systems, essentially changing how the brain's filters process the constant stream of environmental information.
+          <p className="mb-4 text-sm text-slate-700 leading-relaxed">
+            Research estimates that at least 1 in 20 children experience sensory processing differences substantial enough to shape everyday routines.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> SPD influences how the nervous system detects, modulates, and coordinates input across all eight sensory systems, tuning the brain's internal filters to process environmental cues in a distinctive way.
           </p>
-          
           <button
             onClick={(e) => {
               e.preventDefault();
               setCurrentArticle?.('spd-overview');
             }}
-            className="mt-2 px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded hover:bg-[#0c264d] hover:text-white transition-colors font-bold clear-both"
+            className="mt-2 px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded hover:bg-[#0c264d] hover:text-white transition-colors font-bold"
           >
             Read more →
           </button>
@@ -122,23 +116,21 @@ export function ArticleSPD({ setCurrentArticle }: ArticleSPDProps) {
 
         {/* SECTION: CHARACTERISTICS */}
         <section id="characteristics" className="bg-white border-2 border-[#2abcd4] rounded-lg p-6 shadow-sm flow-root">
-          <ImageWithFallback 
+          <ImageWithFallback
             src="/images/spd/spd-symptoms-intro.webp"
             alt="Symptoms of SPD"
-            className="w-56 h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 rounded-lg shadow-sm"
+            className="w-56 max-w-full h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 mt-1 rounded-lg shadow-sm border border-[#2abcd4]"
           />
-          <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Symptoms & Characteristics</h2>
-          
-          <p className="mb-4 text-slate-700 leading-relaxed">
-            SPD typically manifests in three primary patterns: sensory over-responsivity (hypersensitivity to stimuli like textures or sounds), sensory under-responsivity (requiring intense input to register sensation), and sensory discrimination challenges. These processing differences can significantly impact daily functioning across self-care routines, sleep patterns, social interactions, and emotional regulation.
+          <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Symptoms &amp; Characteristics</h2>
+          <p className="mb-4 text-sm text-slate-700 leading-relaxed">
+            SPD commonly appears across three primary patterns: sensory over-responsivity (heightened sensitivity to textures, lighting, or sound), sensory under-responsivity (needing stronger input to register sensation), and sensory discrimination differences. Understanding these individualized sensory thresholds illuminates everyday patterns across clothing comfort, sleep, movement, focus, and emotional regulation.
           </p>
-
           <button
             onClick={(e) => {
               e.preventDefault();
               setCurrentArticle?.('spd-symptoms');
             }}
-            className="mt-2 px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded hover:bg-[#0c264d] hover:text-white transition-colors font-bold clear-both"
+            className="mt-2 px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded hover:bg-[#0c264d] hover:text-white transition-colors font-bold"
           >
             Read more →
           </button>
@@ -146,23 +138,21 @@ export function ArticleSPD({ setCurrentArticle }: ArticleSPDProps) {
 
         {/* SECTION: CAUSES */}
         <section id="causes" className="bg-white border-2 border-[#2abcd4] rounded-lg p-6 shadow-sm flow-root">
-          <ImageWithFallback 
+          <ImageWithFallback
             src="/images/spd/spd-causes-intro.webp"
             alt="Causes of SPD"
-            className="w-56 h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 rounded-lg shadow-sm"
+            className="w-56 max-w-full h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 mt-1 rounded-lg shadow-sm border border-[#2abcd4]"
           />
-          <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Causes & Origins</h2>
-          
-          <p className="mb-4 text-slate-700 leading-relaxed">
-            Brain imaging research has revealed that SPD stems from distinct neurological differences in white matter microstructure and altered connectivity patterns within the brain's sensory pathways.<sup className="text-[#10b981] font-bold ml-0.5">2</sup> While the exact developmental mechanisms are still being studied, it is recognized as a fundamental difference in nervous system wiring that frequently runs in families.
+          <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Causes &amp; Origins</h2>
+          <p className="mb-4 text-sm text-slate-700 leading-relaxed">
+            Diffusion tensor imaging (DTI) research reveals measurable differences in posterior white-matter microstructure and sensory-pathway connectivity in children with SPD.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup> While researchers continue exploring genetic and developmental pathways, SPD is recognized as a brain-based variation in nervous-system wiring that frequently runs in families.
           </p>
-
           <button
             onClick={(e) => {
               e.preventDefault();
               setCurrentArticle?.('spd-causes');
             }}
-            className="mt-2 px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded hover:bg-[#0c264d] hover:text-white transition-colors font-bold clear-both"
+            className="mt-2 px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded hover:bg-[#0c264d] hover:text-white transition-colors font-bold"
           >
             Read more →
           </button>
@@ -170,23 +160,21 @@ export function ArticleSPD({ setCurrentArticle }: ArticleSPDProps) {
 
         {/* SECTION: DIAGNOSIS */}
         <section id="diagnosis" className="bg-white border-2 border-[#2abcd4] rounded-lg p-6 shadow-sm flow-root">
-          <ImageWithFallback 
+          <ImageWithFallback
             src="/images/spd/spd-diagnosis-intro.webp"
             alt="Diagnosing SPD"
-            className="w-56 h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 rounded-lg shadow-sm"
+            className="w-56 max-w-full h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 mt-1 rounded-lg shadow-sm border border-[#2abcd4]"
           />
-          <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Testing & Diagnosing</h2>
-          
-          <p className="mb-4 text-slate-700 leading-relaxed">
-            Diagnosis requires a comprehensive evaluation by an occupational therapist specializing in sensory integration, utilizing standardized assessments, detailed sensory histories, and clinical observations. This multidisciplinary testing identifies specific patterns of responsivity across all eight sensory systems and explicitly evaluates how these processing differences impact the individual's daily life.
+          <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Testing &amp; Diagnosing</h2>
+          <p className="mb-4 text-sm text-slate-700 leading-relaxed">
+            Identification involves a comprehensive evaluation by an occupational therapist trained in sensory integration, combining standardized sensory profiles, developmental histories, and structured clinical observation. This collaborative assessment maps responsivity across all eight sensory systems to pinpoint practical supports tailored to home, school, or work.
           </p>
-
           <button
             onClick={(e) => {
               e.preventDefault();
               setCurrentArticle?.('spd-diagnosis');
             }}
-            className="mt-2 px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded hover:bg-[#0c264d] hover:text-white transition-colors font-bold clear-both"
+            className="mt-2 px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded hover:bg-[#0c264d] hover:text-white transition-colors font-bold"
           >
             Read more →
           </button>
@@ -194,23 +182,21 @@ export function ArticleSPD({ setCurrentArticle }: ArticleSPDProps) {
 
         {/* SECTION: SUPPORT */}
         <section id="support" className="bg-white border-2 border-[#2abcd4] rounded-lg p-6 shadow-sm flow-root">
-          <ImageWithFallback 
+          <ImageWithFallback
             src="/images/spd/spd-support-intro.webp"
             alt="Support for SPD"
-            className="w-56 h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 rounded-lg shadow-sm"
+            className="w-56 max-w-full h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 mt-1 rounded-lg shadow-sm border border-[#2abcd4]"
           />
-          <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Support & Management</h2>
-          
-          <p className="mb-4 text-slate-700 leading-relaxed">
-            Effective management centers on specialized occupational therapy to help the nervous system process input more effectively and the implementation of a personalized "sensory diet" of regulating activities. Individuals also benefit heavily from environmental modifications, such as noise-canceling headphones or weighted blankets, combined with learning strong self-advocacy skills to communicate their sensory boundaries.
+          <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Support &amp; Management</h2>
+          <p className="mb-4 text-sm text-slate-700 leading-relaxed">
+            Affirming support pairs sensory-integration occupational therapy with a personalized "sensory diet" of movement, deep pressure, and calming routines that help the nervous system stay regulated. Everyday adaptations—such as noise-reducing headphones, soft lighting, seamless clothing, and weighted tools—work alongside self-advocacy skills to keep daily spaces comfortable.
           </p>
-
           <button
             onClick={(e) => {
               e.preventDefault();
               setCurrentArticle?.('spd-support');
             }}
-            className="mt-2 px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded hover:bg-[#0c264d] hover:text-white transition-colors font-bold clear-both"
+            className="mt-2 px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded hover:bg-[#0c264d] hover:text-white transition-colors font-bold"
           >
             Read more →
           </button>
@@ -218,23 +204,21 @@ export function ArticleSPD({ setCurrentArticle }: ArticleSPDProps) {
 
         {/* SECTION: LIVING */}
         <section id="living" className="bg-white border-2 border-[#2abcd4] rounded-lg p-6 shadow-sm flow-root">
-          <ImageWithFallback 
+          <ImageWithFallback
             src="/images/spd/spd-living-intro.webp"
             alt="Living with SPD"
-            className="w-56 h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 rounded-lg shadow-sm"
+            className="w-56 max-w-full h-auto block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 mt-1 rounded-lg shadow-sm border border-[#2abcd4]"
           />
           <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Living with SPD</h2>
-          
-          <p className="mb-4 text-slate-700 leading-relaxed">
-            With self-understanding and appropriate environmental accommodations, individuals with SPD develop effective strategies for navigating sensory challenges and lead highly successful lives. Long-term thriving involves understanding one's unique sensory profile, proactively managing visually or acoustically demanding environments, and recognizing sensory differences as a valid neurological experience rather than a behavioral issue.
+          <p className="mb-4 text-sm text-slate-700 leading-relaxed">
+            With self-awareness and supportive sensory environments, individuals with SPD build effective regulation strategies and thrive across creative, analytical, and hands-on paths. Long-term flourishing centers on honoring one's unique sensory profile, designing comfortable spaces, and recognizing sensory differences as a valid neurological experience rather than a behavioral flaw.
           </p>
-
           <button
             onClick={(e) => {
               e.preventDefault();
               setCurrentArticle?.('spd-living');
             }}
-            className="mt-2 px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded hover:bg-[#0c264d] hover:text-white transition-colors font-bold clear-both"
+            className="mt-2 px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded hover:bg-[#0c264d] hover:text-white transition-colors font-bold"
           >
             Read more →
           </button>
@@ -242,30 +226,28 @@ export function ArticleSPD({ setCurrentArticle }: ArticleSPDProps) {
       </div>
 
       {/* ===== REFERENCES SECTION ===== */}
-      <div className="clear-both"></div>
-      
       <div className="clear-both mt-16 font-spartan">
         <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
-        
+
         {/* CITED STUDIES: GREEN */}
         <div className="mb-6">
-          <h4 className="text-sm uppercase tracking-wider text-green-700 font-bold mb-3 border-b border-green-700 border-opacity-10 pb-1">
-            Cited Studies & Statistics
+          <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
+            Cited Studies &amp; Statistics
           </h4>
           <div className="text-xs space-y-3 text-slate-600 leading-relaxed" style={{ textIndent: 0 }}>
-            <p>1. Ahn, R. R., Miller, L. J., Milberger, S., & McIntosh, D. N. (2004). Prevalence of parents' perceptions of sensory processing disorders among kindergarten children. <i>American Journal of Occupational Therapy</i>.</p>
+            <p>1. Ahn, R. R., Miller, L. J., Milberger, S., &amp; McIntosh, D. N. (2004). Prevalence of parents' perceptions of sensory processing disorders among kindergarten children. <i>American Journal of Occupational Therapy</i>.</p>
             <p>2. Owen, J. P., Marco, E. J., Desai, S., et al. (2013). Abnormal white matter microstructure in children with sensory processing disorders. <i>NeuroImage: Clinical</i>.</p>
           </div>
         </div>
-        
+
         {/* BACKGROUND SOURCES: CYAN */}
         <div>
-          <h4 className="text-sm uppercase tracking-wider text-cyan-500 font-bold mb-3 border-b border-cyan-500 border-opacity-10 pb-1">
+          <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
             Background Sources
           </h4>
           <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
-            <li>Ayres, A. J. (1972). <i>Sensory integration and learning disorders</i>. Western Psychological Services.</li>
-            <li>Kranowitz, C. S. (2005). <i>The out-of-sync child: Recognizing and coping with sensory processing disorder</i> (Rev. ed.). Penguin.</li>
+            <li>Ayres, A. J. (1972). <i>Sensory Integration and Learning Disorders</i>. Western Psychological Services.</li>
+            <li>Kranowitz, C. S. (2005). <i>The Out-of-Sync Child: Recognizing and Coping with Sensory Processing Disorder</i> (Rev. ed.). Penguin.</li>
           </ul>
         </div>
       </div>
