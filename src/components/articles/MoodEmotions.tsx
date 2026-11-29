@@ -222,15 +222,11 @@ export function MoodEmotions({ setCurrentArticle, initialTab }: MoodEmotionsProp
               The Neurological Impact
             </h2>
             
-            <div className="w-full mb-6">
-              <div className="mx-auto w-full md:w-64">
-                <ImageWithFallback 
-                  src="/images/mental-health/mood-rsd-brain.webp"
-                  alt="Brain map showing emotional flooding during RSD"
-                  className="w-full h-auto rounded-lg shadow-sm"
-                />
-              </div>
-            </div>
+<ImageWithFallback
+  src="/images/mental-health/mood-rsd-brain.webp"
+  alt="Woman calming self in response to RSD response"
+  className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm"
+/>
 
             <div className="mb-6 max-w-3xl mx-auto text-center">
               <p className="text-sm text-slate-700 leading-relaxed">
