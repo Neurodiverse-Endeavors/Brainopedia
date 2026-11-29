@@ -8,9 +8,7 @@ export const learningDifferencesRoutes: RouteMap = {
   'dyslexia': lazy(() => import('../ArticleDyslexia').then(m => ({ default: m.ArticleDyslexia }))),
   'dyslexia-overview': lazy(() => import('../dyslexia/DyslexiaOverview').then(m => ({ default: m.DyslexiaOverview }))),
   
-  // ==========================================
-  // DYSLEXIA - symptoms (FIXED to match buttons and filenames)
-  // ==========================================
+
 // ==========================================
   // DYSLEXIA - symptoms
   // ==========================================
@@ -22,8 +20,11 @@ export const learningDifferencesRoutes: RouteMap = {
   'dyslexia-symptoms-core': lazy(() => import('../dyslexia/dyslexia-symptoms/SymptomsCore').then(m => ({ default: m.DyslexiaSymptomsCore }))),
   'dyslexia-symptoms-impact': lazy(() => import('../dyslexia/dyslexia-symptoms/SymptomsImpact').then(m => ({ default: m.DyslexiaSymptomsImpact }))),
   'dyslexia-symptoms-strengths': lazy(() => import('../dyslexia/dyslexia-symptoms/SymptomsStrengths').then(m => ({ default: m.DyslexiaSymptomsStrengths }))),
+  
   // DYSLEXIA - causes 
   // ==========================================
+ 'dyslexia-causes': lazy(() => import('../dyslexia/dyslexia-causes/DyslexiaCausesBrain').then(m => ({ default: m.DyslexiaCausesBrain }))),
+ 
   'dyslexia-causes-brain': lazy(() => import('../dyslexia/dyslexia-causes/DyslexiaCausesBrain').then(m => ({ default: m.DyslexiaCausesBrain }))),
   'dyslexia-causes-genetics': lazy(() => import('../dyslexia/dyslexia-causes/DyslexiaCausesGenetics').then(m => ({ default: m.DyslexiaCausesGenetics }))),
   'dyslexia-causes-risk': lazy(() => import('../dyslexia/dyslexia-causes/DyslexiaCausesRisk').then(m => ({ default: m.DyslexiaCausesRisk }))),
@@ -31,6 +32,8 @@ export const learningDifferencesRoutes: RouteMap = {
   // ==========================================
   // DYSLEXIA - diagnosis 
   // ==========================================
+'dyslexia-diagnosis': lazy(() => import('../dyslexia/dyslexia-diagnosis/DiagnosisOverview').then(m => ({ default: m.DiagnosisOverview }))),
+
   'dyslexia-diagnosis-overview': lazy(() => import('../dyslexia/dyslexia-diagnosis/DiagnosisOverview').then(m => ({ default: m.DiagnosisOverview }))),
   'dyslexia-diagnosis-ages': lazy(() => import('../dyslexia/dyslexia-diagnosis/DiagnosisAges').then(m => ({ default: m.DiagnosisAges }))),
   'dyslexia-diagnosis-evaluation': lazy(() => import('../dyslexia/dyslexia-diagnosis/DiagnosisEvaluation').then(m => ({ default: m.DiagnosisEvaluation }))),
@@ -43,6 +46,8 @@ export const learningDifferencesRoutes: RouteMap = {
   // ==========================================
   // DYSLEXIA - support
   // ==========================================
+  'dyslexia-support': lazy(() => import('../dyslexia/dyslexia-support/SupportInterventions').then(m => ({ default: m.SupportInterventions }))),
+  
   'dyslexia-support-interventions': lazy(() => import('../dyslexia/dyslexia-support/SupportInterventions').then(m => ({ default: m.SupportInterventions }))),
   'dyslexia-support-tutoring': lazy(() => import('../dyslexia/dyslexia-support/SupportTutoring').then(m => ({ default: m.SupportTutoring }))),
   'dyslexia-support-multisensory': lazy(() => import('../dyslexia/dyslexia-support/SupportMultisensory').then(m => ({ default: m.SupportMultisensory }))),
