@@ -1,385 +1,576 @@
 import { ImageWithFallback } from "../../../figma/ImageWithFallback";
 
-/* ─── THE GUEST LIST (Interface) ─── */
 interface WhatIsAuDHDProps {
   setCurrentArticle?: (article: string) => void;
 }
 
-/* ─── MAIN COMPONENT ─── */
 export function WhatIsAuDHD({ setCurrentArticle }: WhatIsAuDHDProps) {
   return (
-    <article className="space-y-6 text-[#0c264d] font-spartan max-w-full w-full [&_sup]:text-[#10b981] [&_sup]:font-bold [&_sup]:ml-[2px] [&_sup]:text-[10px]">
-      <div className="bg-[#f0f9ff] p-6 rounded-lg">
-        <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">What is AuDHD?</h2>
-        
-        <p className="mb-6">
-          "AuDHD" is a community-created term used primarily within neurodivergent communities to describe individuals 
-          who are both autistic and have ADHD. While not an official medical diagnosis in the DSM-5-TR, this dual diagnosis 
-          is increasingly recognized by clinicians and researchers as a very real and common pattern with unique characteristics 
-          and support needs.
+    <article className="space-y-8 text-[#0c264d] font-spartan max-w-full w-full min-w-0 animate-in fade-in duration-300">
+      {/* SECTION 1: INTRO (Cyan Card + Centered w-96 Graphic 1) */}
+      <div className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm">
+        <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+          What is AuDHD?
+        </h2>
+
+        <ImageWithFallback
+          src="/images/autism/autism-diagnosis-WhatAuDHDtab-Lightning-Gold Infinity.webp"
+          alt="Lightning bolt with gold infinity symbol representing autism and ADHD combined as AuDHD"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
+        />
+
+        <p className="text-sm text-slate-700 leading-relaxed text-center max-w-3xl mx-auto">
+          &ldquo;AuDHD&rdquo; is a community-created term used widely across neurodivergent spaces to describe individuals who are both autistic (∞) and have ADHD. Although it is not listed as a single combined diagnosis in the DSM-5-TR, this dual neurotype is increasingly recognized by clinicians and researchers as a common, distinct profile with its own interplay of strengths, rhythms, and support needs.
         </p>
       </div>
 
-      {/* --- CENTERED GRAPHIC SECTION 1 --- */} 
-      <div className="text-center w-full mb-8"> 
-        <div className="mx-auto w-48 md:w-64"> 
-          <ImageWithFallback 
-            src="/images/autism/autism-diagnosis-WhatAuDHDtab-Lightning-Gold Infinity.webp" 
-            alt="lightning with gold infinity in it symbolizing autism and ADHD combined or AuDHD"
-          /> 
-        </div> 
-      </div>
- 
-      {/* Prevalence and Co-occurrence */}
-      <div className="bg-white p-5 rounded-md border-l-4 border-[#0c264d] shadow-sm mb-6">
-        <h3 className="text-[#0c264d] font-bold mb-4 text-lg">How Common is AuDHD?</h3>
-        
-        <p className="text-sm mb-4">
-          Research shows that autism and ADHD co-occur at remarkably high rates:
-        </p>
-        
-        <ul className="text-sm space-y-2 ml-6 mb-4">
-          <li className="mb-2">• <strong>50-70%</strong> of autistic individuals meet criteria for ADHD<sup>1</sup></li>
-          <li className="mb-2">• <strong>30-50%</strong> of individuals with ADHD meet criteria for autism<sup>2</sup></li>
-          <li className="mb-2">• Until the DSM-5 (2013), dual diagnosis was not officially permitted, leading to historical underdiagnosis</li>
-          <li className="mb-2">• Studies indicate AuDHD may represent one of the most common forms of neurodevelopmental comorbidity<sup>3</sup></li>
-        </ul>
+      {/* SECTION 2: PREVALENCE & CO-OCCURRENCE (Gold Card + Multi-Colored CSS Diamonds) */}
+      <div className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm">
+        <h2 className="text-[#0c264d] font-bold mb-4 text-2xl text-center">
+          How Common is AuDHD?
+        </h2>
 
-        <div className="bg-[#f0f9ff] p-4 rounded-md border border-[#2abcd4]">
-          <p className="text-sm">
-            <strong>Historical Context:</strong> Before 2013, clinicians could not officially diagnose someone with 
-            both autism and ADHD simultaneously according to DSM criteria. The DSM-5 removed this exclusionary criterion, 
-            acknowledging that the conditions frequently co-occur and require recognition of both diagnoses for 
-            appropriate treatment planning.
+        <p className="text-sm text-slate-700 leading-relaxed mb-6 text-center max-w-3xl mx-auto">
+          Research consistently demonstrates that autism (∞) and ADHD co-occur at remarkably high rates:
+        </p>
+
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-[#ffd166]/60 max-w-4xl mx-auto mb-6">
+          <div className="space-y-3">
+            <div className="flex items-start gap-3">
+              <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                <strong className="text-[#0c264d]">50–70%</strong> of autistic (∞) individuals also meet diagnostic criteria for ADHD.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
+              </p>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="w-2.5 h-2.5 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                <strong className="text-[#0c264d]">30–50%</strong> of individuals with ADHD also meet diagnostic criteria for autism (∞).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
+              </p>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] mt-1.5 shrink-0"></div>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                Until the publication of the DSM-5 in 2013, dual diagnosis was formally excluded, contributing to decades of under-recognition.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
+              </p>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                Clinical studies indicate that AuDHD represents one of the most frequent forms of neurodevelopmental co-occurrence.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white border-l-4 border-[#0c264d] p-4 rounded-lg max-w-4xl mx-auto shadow-sm">
+          <p className="text-sm text-slate-700 leading-relaxed">
+            <strong className="text-[#0c264d]">Historical Context:</strong> Prior to 2013, diagnostic manuals prevented clinicians from formally diagnosing autism (∞) and ADHD in the same person. Removing that exclusionary rule in the DSM-5 acknowledged that both neurotypes frequently co-occur and deserve coordinated recognition and support.
           </p>
         </div>
       </div>
 
-      {/* How They Interact */}
-      <div className="bg-white p-5 rounded-md border-l-4 border-[#0c264d] shadow-sm mb-6">
-        <h3 className="text-[#0c264d] font-bold mb-4 text-lg">How Autism and ADHD Interact</h3>
-        
-        <p className="text-sm mb-4">
-          When autism and ADHD co-occur, they don't simply exist side-by-side—they interact in complex ways 
-          that create a unique neurodevelopmental profile:
+      {/* SECTION 3: HOW THEY INTERACT (Navy Card + 3D Accent Border Mini-Cards, No Icons/Bullets) */}
+      <div className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm">
+        <h2 className="text-[#0c264d] font-bold mb-4 text-2xl text-center">
+          How Autism (∞) and ADHD Interact
+        </h2>
+
+        <p className="text-sm text-slate-700 leading-relaxed mb-6 text-center max-w-3xl mx-auto">
+          When autism (∞) and ADHD co-occur, they do not simply sit side by side—they interact dynamically to shape a distinct neurodevelopmental experience:
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-          <div className="bg-[#f0f9ff] p-4 rounded-md border border-[#2abcd4]">
-            <h4 className="text-[#0c264d] font-bold text-sm mb-2">Overlapping Traits:</h4>
-            <ul className="text-sm space-y-1">
-              <li>• Executive function challenges</li>
-              <li>• Emotional regulation difficulties</li>
-              <li>• Sensory sensitivities</li>
-              <li>• Social difficulties</li>
-              <li>• Sleep problems</li>
-            </ul>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto mb-6">
+          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+            <div className="pl-2">
+              <h3 className="text-[#0c264d] font-bold text-sm mb-2 border-b border-gray-100 pb-1">
+                Overlapping Traits
+              </h3>
+              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                <li>Executive-function differences in planning, initiation, and working memory</li>
+                <li>Intense emotional experiencing and nervous-system regulation needs</li>
+                <li>Heightened or reduced sensory sensitivities across environments</li>
+                <li>Distinct social communication styles and friendship dynamics</li>
+                <li>Circadian rhythm differences and sleep disruption</li>
+              </ul>
+            </div>
           </div>
 
-          <div className="bg-[#f0f9ff] p-4 rounded-md border border-[#2abcd4]">
-            <h4 className="text-[#0c264d] font-bold text-sm mb-2">Compounding Effects:</h4>
-            <ul className="text-sm space-y-1">
-              <li>• Greater functional impairment than either alone</li>
-              <li>• More severe executive dysfunction</li>
-              <li>• Increased anxiety and depression</li>
-              <li>• More complex support needs</li>
-            </ul>
+          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+            <div className="pl-2">
+              <h3 className="text-[#0c264d] font-bold text-sm mb-2 border-b border-gray-100 pb-1">
+                Compounding &amp; Dynamic Effects
+              </h3>
+              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                <li>Internal push-pull between craving predictability and seeking novelty</li>
+                <li>Higher cumulative executive-function and energy-pacing demands</li>
+                <li>Increased vulnerability to anxiety, masking fatigue, or burnout without tailored support</li>
+                <li>Creative, nonlinear problem-solving paired with deep focused expertise</li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <p className="text-sm">
-          Research indicates that individuals with both conditions often experience more severe difficulties across 
-          multiple domains compared to those with either condition alone, highlighting the importance of recognizing 
-          and addressing both diagnoses.
+        <p className="text-sm text-slate-700 leading-relaxed text-center max-w-3xl mx-auto">
+          Research shows that individuals navigating both profiles often have more complex daily support needs than those with either neurotype alone, underscoring how valuable it is to recognize and support both sides together.
         </p>
       </div>
 
-      {/* --- 2nd CENTERED GRAPHIC SECTION --- */} 
-      <div className="text-center w-full mb-8"> 
-        <div className="mx-auto w-48 md:w-64"> 
-          <ImageWithFallback 
-            src="/images/autism/autism-diagnosis-WhatAuDHDtab-gold-blue-splitface.webp" 
-            alt="split face - AuDHD"
-          /> 
-        </div> 
-      </div>
+      {/* SECTION 4: SHARED AND SOLE SYMPTOMS (Cyan Card + Centered w-96 Graphic 2 + Improved 3 Columns) */}
+      <div className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm">
+        <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+          Shared and Sole Traits
+        </h2>
 
-      {/* AuDHD Diagram */}
-      <div className="bg-white p-5 rounded-md border-l-4 border-[#0c264d] shadow-sm mb-6">
-        <h3 className="text-[#0c264d] font-bold mb-4 text-lg">Shared and Sole Symptoms</h3>
-        
-        <div className="mb-4 bg-[#f0f9ff] p-4 rounded-md border border-[#2abcd4]">
-          <p className="text-sm text-center">
-            <strong>Important:</strong> Individuals with AuDHD experience a variety of symptoms or traits from <strong>all three columns</strong>—
-            ADHD-only traits, autism-only traits, <em>and</em> the shared traits in the middle. Since there is no DSM-5-TR diagnosis 
-            for autism and ADHD combined together, there isn't a quantifiable way of determining a specific number of traits from 
-            each category required for a combined diagnosis. However, they can be diagnosed independently using the ADHD-only or 
-            autism-only criteria. If both are diagnosed, it can make sense for someone to identify as AuDHD unofficially.
+        <ImageWithFallback
+          src="/images/autism/autism-diagnosis-WhatAuDHDtab-gold-blue-splitface.webp"
+          alt="Split face illustration in gold and blue representing AuDHD"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
+        />
+
+        <div className="bg-white border-l-4 border-[#0c264d] p-4 rounded-lg mb-6 max-w-4xl mx-auto shadow-sm">
+          <p className="text-sm text-slate-700 leading-relaxed text-center">
+            <strong className="text-[#0c264d]">Important:</strong> Individuals with AuDHD experience traits from <strong className="text-[#0c264d]">all three columns</strong>—ADHD-specific traits, autism-specific (∞) traits, <em>and</em> the shared traits in the middle. Because the DSM-5-TR does not list a single combined AuDHD diagnosis, clinicians evaluate each profile using its own criteria; when both apply, many individuals embrace &ldquo;AuDHD&rdquo; to describe their lived experience.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* ADHD Only Column */}
-          <div className="bg-white md:bg-[#ffd166] md:bg-opacity-30 p-3 md:p-5 rounded-lg border-l-4 md:border-l-0 md:border-2 border-[#ffd166]">
-            <h4 className="text-[#0c264d] font-bold text-center mb-4 text-lg">ADHD Only</h4>
-            <ul className="text-sm space-y-2 md:space-y-3">
-              <li className="flex items-start">
-                <span className="text-[#0c264d] mr-2 flex-shrink-0">•</span>
-                <span>Hyperactivity or restlessness</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-[#0c264d] mr-2 flex-shrink-0">•</span>
-                <span>Impulsivity or risk-taking</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-[#0c264d] mr-2 flex-shrink-0">•</span>
-                <span>Difficulty sustaining attention on non-preferred tasks</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-[#0c264d] mr-2 flex-shrink-0">•</span>
-                <span>Difficulty with time management skills</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-[#0c264d] mr-2 flex-shrink-0">•</span>
-                <span>Interrupting/talking excessively</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-[#0c264d] mr-2 flex-shrink-0">•</span>
-                <span>Hyperfocus on stimulating activities</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-[#0c264d] mr-2 flex-shrink-0">•</span>
-                <span>Forgetfulness with daily tasks</span>
-              </li>
-            </ul>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {/* Column 1: ADHD Only (Gold) */}
+          <div className="bg-white rounded-xl border-2 border-[#ffd166] shadow-sm overflow-hidden flex flex-col">
+            <div className="bg-[#ffd166] px-4 py-3 text-center">
+              <h3 className="text-[#0c264d] font-bold text-lg">ADHD Only</h3>
+            </div>
+            <div className="p-5 space-y-2.5 flex-1">
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Hyperactivity or internal restlessness</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Impulsivity or novelty-seeking spontaneity</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#ffd166] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Difficulty sustaining attention on low-interest tasks</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Challenges with time management and task pacing</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Fast-paced verbal processing or speaking out of turn</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#ffd166] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Hyperfocus on stimulating, rapidly changing activities</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Forgetfulness with routine everyday errands</span>
+              </div>
+            </div>
           </div>
 
-          {/* Shared/AuDHD Column */}
-          <div className="bg-white md:bg-[#0c264d] md:bg-opacity-80 p-3 md:p-5 rounded-lg border-l-4 md:border-l-0 md:border-2 border-[#0c264d] text-[#0c264d] md:text-white">
-            <h4 className="font-bold text-center mb-4 text-lg">AuDHD (Both)</h4>
-            <ul className="text-sm space-y-2 md:space-y-3">
-              <li className="flex items-start">
-                <span className="mr-2 flex-shrink-0">•</span>
-                <span>Executive dysfunction</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mr-2 flex-shrink-0">•</span>
-                <span>Sensory processing differences</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mr-2 flex-shrink-0">•</span>
-                <span>Emotional regulation challenges</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mr-2 flex-shrink-0">•</span>
-                <span>Social difficulties</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mr-2 flex-shrink-0">•</span>
-                <span>Struggles with transitions/change</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mr-2 flex-shrink-0">•</span>
-                <span>Sleep issues</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mr-2 flex-shrink-0">•</span>
-                <span>Time perception differences</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mr-2 flex-shrink-0">•</span>
-                <span>Rejection sensitivity</span>
-              </li>
-            </ul>
+          {/* Column 2: Shared/AuDHD (Navy) */}
+          <div className="bg-[#0c264d] rounded-xl border-2 border-[#0c264d] shadow-md overflow-hidden flex flex-col text-white">
+            <div className="bg-[#0c264d] px-4 py-3 text-center border-b-2 border-[#ffd166]">
+              <h3 className="text-[#ffd166] font-bold text-lg">AuDHD (Both)</h3>
+            </div>
+            <div className="p-5 space-y-2.5 flex-1">
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#ffd166] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-white/95 leading-relaxed">Executive functioning differences</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-white/95 leading-relaxed">Sensory processing differences</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#ffd166] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-white/95 leading-relaxed">Emotional regulation intensity</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-white/95 leading-relaxed">Social communication navigation</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#ffd166] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-white/95 leading-relaxed">Friction with sudden transitions or change</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-white/95 leading-relaxed">Sleep and circadian rhythm differences</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#ffd166] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-white/95 leading-relaxed">Time perception differences</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-white/95 leading-relaxed">Rejection sensitivity</span>
+              </div>
+            </div>
           </div>
 
-          {/* Autism Only Column */}
-          <div className="bg-white md:bg-[#2abcd4] md:bg-opacity-30 p-3 md:p-5 rounded-lg border-l-4 md:border-l-0 md:border-2 border-[#2abcd4]">
-            <h4 className="text-[#0c264d] font-bold text-center mb-4 text-lg">Autism Only</h4>
-            <ul className="text-sm space-y-2 md:space-y-3">
-              <li className="flex items-start">
-                <span className="text-[#0c264d] mr-2 flex-shrink-0">•</span>
-                <span>Deep, narrow special interests</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-[#0c264d] mr-2 flex-shrink-0">•</span>
-                <span>Stimming for self-regulation</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-[#0c264d] mr-2 flex-shrink-0">•</span>
-                <span>Need for sameness/rigid routines</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-[#0c264d] mr-2 flex-shrink-0">•</span>
-                <span>Literal thinking/difficulty with figurative language</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-[#0c264d] mr-2 flex-shrink-0">•</span>
-                <span>Difficulty reading social cues/body language</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-[#0c264d] mr-2 flex-shrink-0">•</span>
-                <span>Monotropic attention (intense singular focus)</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-[#0c264d] mr-2 flex-shrink-0">•</span>
-                <span>Strong pattern recognition</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      {/* Diagnostic Challenges */}
-      <div className="bg-white p-5 rounded-md border-l-4 border-[#0c264d] shadow-sm mb-6">
-        <h3 className="text-[#0c264d] font-bold mb-4 text-lg">Diagnostic Considerations for AuDHD</h3>
-        
-        <p className="text-sm mb-4">
-          Identifying both autism and ADHD in the same individual can be diagnostically complex:
-        </p>
-
-        <div className="bg-[#f0f9ff] p-4 rounded-md border border-[#2abcd4] mb-4">
-          <h4 className="text-[#0c264d] font-bold text-sm mb-2">Common Diagnostic Challenges:</h4>
-          <ul className="text-sm space-y-2">
-            <li><strong>Symptom overlap:</strong> Attention difficulties, social challenges, and executive dysfunction 
-            appear in both conditions, making it hard to determine which diagnosis (or both) explains specific behaviors</li>
-            <li><strong>Masking effects:</strong> Symptoms of one condition may overshadow or mask symptoms of the other, 
-            particularly in verbal, intellectually capable individuals</li>
-            <li><strong>Sequential diagnosis:</strong> Often one condition is diagnosed first (frequently ADHD in early 
-            childhood), with autism identified later when support needs aren't fully met</li>
-            <li><strong>Assessment bias:</strong> Some clinicians may assume attention difficulties in autistic individuals 
-            are part of autism rather than recognizing co-occurring ADHD</li>
-          </ul>
-        </div>
-
-        <p className="text-sm mb-4">
-          <strong>Best Practice:</strong> Comprehensive evaluation should systematically assess for both conditions, 
-          especially when initial interventions for one diagnosis don't fully address the individual's challenges. 
-          Studies show that many autistic individuals benefit from ADHD-specific interventions once ADHD is 
-          properly identified.<sup>4</sup>
-        </p>
-      </div>
-
-      {/* Why Dual Diagnosis Matters */}
-      <div className="bg-white p-5 rounded-md border-l-4 border-[#0c264d] shadow-sm mb-6">
-        <h3 className="text-[#0c264d] font-bold mb-4 text-lg">Why Recognizing Both Conditions Matters</h3>
-        
-        <p className="text-sm mb-4">
-          Accurate identification of both autism and ADHD has significant implications for treatment and support:
-        </p>
-
-        <ul className="text-sm space-y-2 ml-6 mb-4">
-          <li><strong>Comprehensive treatment planning:</strong> Addressing only one condition leaves significant 
-          needs unmet; both require targeted intervention</li>
-          <li><strong>Medication considerations:</strong> Stimulant medications for ADHD can be helpful for autistic 
-          individuals with co-occurring ADHD, but may require careful monitoring</li>
-          <li><strong>Educational accommodations:</strong> Students need supports for both conditions—autism-specific 
-          supports (social skills, sensory accommodations) AND ADHD supports (organizational help, attention strategies)</li>
-          <li><strong>Self-understanding:</strong> Understanding both aspects of their neurodivergence helps individuals 
-          develop effective strategies and advocate for appropriate support</li>
-          <li><strong>Realistic expectations:</strong> Recognizing both conditions helps families, educators, and clinicians 
-          set appropriate goals and understand the full scope of challenges and strengths</li>
-        </ul>
-      </div>
- 
- {/* --- 3rd CENTERED GRAPHIC SECTION 1 --- */}
-     <div className="text-center w-full mb-8">
-       {/* The Wrapper: Centers the image and restricts its width */}
-       <div className="mx-auto w-48 md:w-64">
-         <ImageWithFallback
-           src="/images/autism/autism-diagnosis-WhatAuDHDtab-silhouette-splatter.webp"
-           alt="AuDHD silhouette with splatter effect"
-         />
-       </div>
-     </div>
-
-      {/* Support Strategies */}
-      <div className="bg-white p-5 rounded-md border-l-4 border-[#0c264d] shadow-sm mb-6">
-        <h3 className="text-[#0c264d] font-bold mb-4 text-lg">Supporting Individuals with AuDHD</h3>
-        
-        <p className="text-sm mb-4">
-          Effective support for AuDHD requires integrating strategies from both autism and ADHD interventions:
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-[#f0f9ff] p-4 rounded-md border border-[#2abcd4]">
-            <h4 className="text-[#0c264d] font-bold text-sm mb-2">From Autism Support:</h4>
-            <ul className="text-sm space-y-1">
-              <li>• Social skills instruction</li>
-              <li>• Sensory accommodations</li>
-              <li>• Predictability and routine</li>
-              <li>• Clear, direct communication</li>
-              <li>• Special interest incorporation</li>
-            </ul>
-          </div>
-
-          <div className="bg-[#f0f9ff] p-4 rounded-md border border-[#2abcd4]">
-            <h4 className="text-[#0c264d] font-bold text-sm mb-2">From ADHD Support:</h4>
-            <ul className="text-sm space-y-1">
-              <li>• Executive function coaching</li>
-              <li>• Organizational systems</li>
-              <li>• Attention and focus strategies</li>
-              <li>• Time management tools</li>
-              <li>• Behavioral interventions</li>
-              <li>• Possible medication management</li>
-            </ul>
+          {/* Column 3: Autism Only (Cyan) */}
+          <div className="bg-white rounded-xl border-2 border-[#2abcd4] shadow-sm overflow-hidden flex flex-col">
+            <div className="bg-[#2abcd4] px-4 py-3 text-center">
+              <h3 className="text-[#0c264d] font-bold text-lg">Autism (∞) Only</h3>
+            </div>
+            <div className="p-5 space-y-2.5 flex-1">
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Deep, enduring focused interests</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Stimming for sensory and emotional self-regulation</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#ffd166] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Comfort in sameness and predictable routines</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Direct, literal interpretation of language</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Different reading of unspoken social cues or body language</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#ffd166] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Monotropic attention (deep singular absorption)</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Strong detail-oriented pattern recognition</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Community Recognition */}
-      <div className="bg-white p-5 rounded-md border-l-4 border-[#0c264d] shadow-sm mb-6">
-        <h3 className="text-[#0c264d] font-bold mb-4 text-lg">AuDHD in the Neurodivergent Community</h3>
-        
-        <p className="text-sm mb-4">
-          While "AuDHD" is not found in diagnostic manuals, it has become widely embraced within neurodivergent 
-          communities because:
+      {/* SECTION 5: DIAGNOSTIC CONSIDERATIONS (Gold Card + Multi-Colored CSS Diamonds) */}
+      <div className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm">
+        <h2 className="text-[#0c264d] font-bold mb-4 text-2xl text-center">
+          Diagnostic Considerations for AuDHD
+        </h2>
+
+        <p className="text-sm text-slate-700 leading-relaxed mb-6 text-center max-w-3xl mx-auto">
+          Identifying both autism (∞) and ADHD in the same person takes careful, nuanced clinical assessment:
         </p>
 
-        <ul className="text-sm space-y-2 ml-6">
-          <li>• It acknowledges the unique experience of having both conditions simultaneously</li>
-          <li>• It provides identity and community for those who don't fit neatly into either "autistic" or "ADHD" categories alone</li>
-          <li>• It validates the complex, sometimes contradictory experiences (e.g., craving routine vs. seeking novelty; 
-          social difficulties from different sources)</li>
-          <li>• It raises awareness that these conditions frequently co-occur and require integrated understanding</li>
-        </ul>
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-[#ffd166]/60 max-w-4xl mx-auto mb-6">
+          <h3 className="text-[#0c264d] font-bold text-base mb-4 border-b border-gray-100 pb-2">
+            Common Diagnostic Nuances
+          </h3>
+
+          <div className="space-y-4">
+            <div className="flex items-start gap-3">
+              <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
+              <div>
+                <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">Trait Overlap</h4>
+                <p className="text-xs text-slate-700 leading-relaxed">
+                  Attention shifts, social navigation differences, and executive-function hurdles appear in both neurotypes, requiring thoughtful evaluation to see whether one or both profiles are present.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="w-2.5 h-2.5 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
+              <div>
+                <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">Mutual Masking Effects</h4>
+                <p className="text-xs text-slate-700 leading-relaxed">
+                  Traits of one neurotype can camouflage the other—for example, ADHD spontaneity and conversational warmth can obscure autistic (∞) social effort, while autistic (∞) structure can partially mask ADHD disorganization.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] mt-1.5 shrink-0"></div>
+              <div>
+                <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">Sequential Recognition</h4>
+                <p className="text-xs text-slate-700 leading-relaxed">
+                  Often one profile is identified first (frequently ADHD in childhood), with autism (∞) recognized later once ADHD supports alone leave sensory or social needs unaddressed.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
+              <div>
+                <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">Diagnostic Overshadowing</h4>
+                <p className="text-xs text-slate-700 leading-relaxed">
+                  Clinicians may mistakenly attribute attention or executive-function differences solely to autism (∞) rather than screening for co-occurring ADHD.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white border-l-4 border-[#0c264d] p-4 rounded-lg max-w-4xl mx-auto shadow-sm">
+          <p className="text-sm text-slate-700 leading-relaxed">
+            <strong className="text-[#0c264d]">Best Practice:</strong> Comprehensive evaluations should routinely consider both profiles, especially when support plans tailored to a single diagnosis leave meaningful needs unmet. Clinical reviews show that many autistic (∞) individuals benefit significantly from ADHD-specific supports once co-occurring ADHD is accurately recognized.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
+          </p>
+        </div>
       </div>
-      
-      {/* --- BOTTOM BACK BUTTON --- */}
-      <div className="flex justify-end mt-8 mb-6 clear-both">
-        <button 
-          onClick={() => setCurrentArticle?.('autism')}
-          className="bg-[#ffd166] text-[#0c264d] px-5 py-2.5 rounded-lg font-normal text-sm shadow-sm hover:bg-[#0c264d] hover:text-white transition-all flex items-center gap-2 font-spartan whitespace-nowrap shrink-0"
+
+      {/* SECTION 6: WHY DUAL RECOGNITION MATTERS (Navy Card + 3D Accent Border Mini-Cards, No Icons/Diamonds) */}
+      <div className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm">
+        <h2 className="text-[#0c264d] font-bold mb-4 text-2xl text-center">
+          Why Recognizing Both Conditions Matters
+        </h2>
+
+        <p className="text-sm text-slate-700 leading-relaxed mb-6 text-center max-w-3xl mx-auto">
+          Accurately identifying both autism (∞) and ADHD unlocks whole-person understanding and far more effective everyday support:
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
+          <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+            <div className="pl-2">
+              <h3 className="text-[#0c264d] font-bold text-sm mb-1 border-b border-gray-100 pb-1">
+                Comprehensive Support Planning
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Supporting only one side leaves key sensory, communication, or executive-function needs unmet; addressing both creates a balanced, sustainable toolkit.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+            <div className="pl-2">
+              <h3 className="text-[#0c264d] font-bold text-sm mb-1 border-b border-gray-100 pb-1">
+                Medication Considerations
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                ADHD medications can meaningfully support focus and energy regulation for autistic (∞) individuals, though starting slowly and monitoring sensory sensitivity is often helpful.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+            <div className="pl-2">
+              <h3 className="text-[#0c264d] font-bold text-sm mb-1 border-b border-gray-100 pb-1">
+                Educational &amp; Workplace Accommodations
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Students and professionals benefit from pairing autism-affirming accommodations (sensory comfort, clear written communication) with ADHD scaffolding (visual timers, flexible structure).
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+            <div className="pl-2">
+              <h3 className="text-[#0c264d] font-bold text-sm mb-1 border-b border-gray-100 pb-1">
+                Deeper Self-Understanding
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Understanding both halves of one&rsquo;s neurodivergence clarifies why seemingly opposite needs coexist and strengthens confident self-advocacy.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden md:col-span-2">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+            <div className="pl-2">
+              <h3 className="text-[#0c264d] font-bold text-sm mb-1 border-b border-gray-100 pb-1">
+                Realistic, Strengths-Informed Expectations
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Recognizing both profiles helps families, educators, and clinicians honor the full spectrum of an individual&rsquo;s talents, creativity, and support needs without unfair assumptions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* SECTION 7: SUPPORT STRATEGIES (Cyan Card + Centered w-96 Graphic 3 + Multi-Colored CSS Diamonds) */}
+      <div className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm">
+        <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+          Supporting Individuals with AuDHD
+        </h2>
+
+        <ImageWithFallback
+          src="/images/autism/autism-diagnosis-WhatAuDHDtab-silhouette-splatter.webp"
+          alt="AuDHD silhouette with vibrant splatter artwork representing combined neurodivergence"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
+        />
+
+        <p className="text-sm text-slate-700 leading-relaxed mb-6 text-center max-w-3xl mx-auto">
+          Effective AuDHD support blends autism-affirming predictability and sensory care with flexible ADHD executive-function tools:
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <div className="bg-white p-5 rounded-xl shadow-sm border-t-4 border-[#2abcd4]">
+            <h3 className="text-[#0c264d] font-bold text-base mb-4 border-b border-gray-100 pb-2">
+              From Autism (∞) Support
+            </h3>
+            <div className="space-y-2.5">
+              <div className="flex items-start gap-2.5">
+                <div className="w-2.5 h-2.5 rotate-45 bg-[#2abcd4] mt-1 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Affirming communication and social-navigation supports</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Proactive sensory accommodations (lighting, acoustics, quiet recovery spaces)</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] mt-1 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Predictable anchors and gentle transition buffers</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2.5 h-2.5 rotate-45 bg-[#2abcd4] mt-1 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Clear, direct, literal expectations</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Incorporating passionate focused interests into learning and work</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white p-5 rounded-xl shadow-sm border-t-4 border-[#ffd166]">
+            <h3 className="text-[#0c264d] font-bold text-base mb-4 border-b border-gray-100 pb-2">
+              From ADHD Support
+            </h3>
+            <div className="space-y-2.5">
+              <div className="flex items-start gap-2.5">
+                <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] mt-1 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Strengths-based executive-function coaching</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Visual organizational systems and body doubling</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2.5 h-2.5 rotate-45 bg-[#2abcd4] mt-1 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Flexible attention, pacing, and novelty-friendly task variety</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] mt-1 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">External time-management cues and reminders</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Neuro-affirming behavioral and emotional regulation tools</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2.5 h-2.5 rotate-45 bg-[#2abcd4] mt-1 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Individualized medical options when chosen by the individual</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* SECTION 8: COMMUNITY RECOGNITION (Gold Card + Multi-Colored CSS Diamonds) */}
+      <div className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm">
+        <h2 className="text-[#0c264d] font-bold mb-4 text-2xl text-center">
+          AuDHD in the Neurodivergent Community
+        </h2>
+
+        <p className="text-sm text-slate-700 leading-relaxed mb-6 text-center max-w-3xl mx-auto">
+          Although &ldquo;AuDHD&rdquo; does not appear in formal diagnostic manuals, it has been warmly embraced across neurodivergent communities because:
+        </p>
+
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-[#ffd166]/60 max-w-4xl mx-auto">
+          <div className="space-y-3">
+            <div className="flex items-start gap-3">
+              <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                It honors the distinct lived experience of navigating autism (∞) and ADHD simultaneously rather than treating them as unrelated checklists.
+              </p>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="w-2.5 h-2.5 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                It offers shared identity and belonging for people who never felt fully reflected in solely autistic (∞) or solely ADHD spaces.
+              </p>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] mt-1.5 shrink-0"></div>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                It validates the everyday paradoxes of AuDHD—such as deeply needing reliable routine while simultaneously craving novelty and stimulation.
+              </p>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                It builds broader public and clinical awareness that these two neurotypes frequently co-occur and flourish with integrated understanding.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* BOTTOM BACK BUTTON */}
+      <div className="mt-8 mb-12 flex justify-end w-full clear-both">
+        <button
+          onClick={() => setCurrentArticle?.("autism")}
+          className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm"
         >
-          <span className="text-lg">←</span>All About Autism
+          <span className="text-xl">←</span>
+          Back to All About Autism
         </button>
       </div>
 
       {/* ===== REFERENCES SECTION ===== */}
       <div className="clear-both mt-16 font-spartan">
         <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
-        
+
         {/* CITED STUDIES: GREEN */}
         <div className="mb-6">
-          <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-10 pb-1">
-            Cited Studies & Statistics
+          <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
+            Cited Studies &amp; Statistics
           </h4>
           <div className="text-xs space-y-3 text-slate-600 leading-relaxed" style={{ textIndent: 0 }}>
-            <p>1. Antshel, K. M., & Russo, N. (2019). Autism spectrum disorders and ADHD: Overlapping phenomenology, diagnostic issues, and treatment considerations. <i>Current Psychiatry Reports</i>.</p>
-            <p>2. Leitner, Y. (2014). The co-occurrence of autism and attention deficit hyperactivity disorder in children–what do we know? <i>Frontiers in Human Neuroscience</i>.</p>
-            <p>3. Jang, J., et al. (2013). Rates of comorbid symptoms in children with ASD, ADHD, and comorbid ASD and ADHD. <i>Research in Developmental Disabilities</i>.</p>
-            <p>4. Mulligan, A., et al. (2009). Autism symptoms in attention-deficit/hyperactivity disorder: A familial trait which correlates with conduct, oppositional defiant, language and motor disorders. <i>Journal of Autism and Developmental Disorders</i>.</p>
+            <p>
+              1. Antshel, K. M., &amp; Russo, N. (2019). Autism spectrum disorders and ADHD: Overlapping phenomenology, diagnostic issues, and treatment considerations. <i>Current Psychiatry Reports</i>.
+            </p>
+            <p>
+              2. Leitner, Y. (2014). The co-occurrence of autism and attention deficit hyperactivity disorder in children—what do we know? <i>Frontiers in Human Neuroscience</i>.
+            </p>
+            <p>
+              3. American Psychiatric Association. (2013). <i>Diagnostic and Statistical Manual of Mental Disorders</i> (5th ed.). American Psychiatric Publishing.
+            </p>
+            <p>
+              4. Jang, J., et al. (2013). Rates of comorbid symptoms in children with ASD, ADHD, and comorbid ASD and ADHD. <i>Research in Developmental Disabilities</i>.
+            </p>
           </div>
         </div>
 
         {/* BACKGROUND SOURCES: CYAN */}
         <div>
-          <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-10 pb-1">
+          <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
             Background Sources
           </h4>
-          <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}> 
-            <li>American Psychiatric Association. (2022). <i>Diagnostic and Statistical Manual of Mental Disorders</i> (5th ed., text rev.). American Psychiatric Publishing.</li>
-            <li>Lord, C., et al. (2018). Autism spectrum disorder. <i>The Lancet</i>.</li>
+          <ul
+            className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0"
+            style={{ textIndent: 0 }}
+          >
+            <li>
+              American Psychiatric Association. (2022). <i>Diagnostic and Statistical Manual of Mental Disorders</i> (5th ed., text rev.). American Psychiatric Publishing.
+            </li>
+            <li>
+              Lord, C., et al. (2018). Autism spectrum disorder. <i>The Lancet</i>.
+            </li>
+            <li>
+              Mulligan, A., et al. (2009). Autism symptoms in attention-deficit/hyperactivity disorder: A familial trait which correlates with conduct, oppositional defiant, language and motor disorders. <i>Journal of Autism and Developmental Disorders</i>.
+            </li>
           </ul>
         </div>
       </div>

@@ -1,11 +1,8 @@
 import {
   Baby,
-  BookOpen,
   User,
   ArrowDown,
   AlertCircle,
-  HelpCircle,
-  Lightbulb,
   Users,
   EyeOff,
   School,
@@ -15,295 +12,325 @@ import {
   Sparkles,
 } from 'lucide-react';
 
-/* ─── Sub-card inside each stage ─── */
-function SubCard({
-  icon: Icon,
-  title,
-  accentColor,
-  bgColor,
-  children,
-}: {
-  icon: React.ElementType;
-  title: string;
-  accentColor: string;
-  bgColor: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div
-      className="rounded-lg p-4 flex gap-3"
-      style={{ backgroundColor: bgColor, borderLeft: `4px solid ${accentColor}` }}
-    >
-      <Icon size={20} color={accentColor} className="shrink-0 mt-0.5" />
-      <div>
-        <div className="font-bold text-[#0c264d] mb-1" style={{ fontSize: '0.92rem' }}>
-          {title}
-        </div>
-        <div className="text-sm text-gray-700">{children}</div>
-      </div>
-    </div>
-  );
-}
-
-/* ─── Stage header bar ─── */
-function StageHeader({
-  icon: Icon,
-  label,
-  ages,
-  bgColor,
-  textColor = '#ffffff',
-}: {
-  icon: React.ElementType;
-  label: string;
-  ages: string;
-  bgColor: string;
-  textColor?: string;
-}) {
-  return (
-    <div
-      className="flex items-center gap-4 rounded-t-xl px-6 py-4"
-      style={{ backgroundColor: bgColor }}
-    >
-      <div
-        className="rounded-full p-2 flex items-center justify-center"
-        style={{ backgroundColor: 'rgba(255,255,255,0.2)' }}
-      >
-        <Icon size={28} color={textColor} />
-      </div>
-      <div>
-        <div className="font-bold" style={{ color: textColor, fontSize: '1.1rem' }}>
-          {label}
-        </div>
-        <div className="text-sm" style={{ color: textColor, opacity: 0.85 }}>
-          {ages}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ─── Flow connector between stages ─── */
-function FlowConnector({ label }: { label: string }) {
-  return (
-    <div className="flex flex-col items-center my-2">
-      <div className="w-px h-4 bg-[#2abcd4]" />
-      <div className="flex items-center gap-2 bg-[#2abcd4] text-white rounded-full px-4 py-1 text-xs font-bold">
-        <ArrowDown size={13} />
-        {label}
-      </div>
-      <div className="w-px h-4 bg-[#2abcd4]" />
-    </div>
-  );
-}
-
-/* ─── THE GUEST LIST (Interface) ─── */
 interface AcrossLifespanProps {
   setCurrentArticle?: (article: string) => void;
 }
 
-/* ─── MAIN COMPONENT ─── */
 export function AcrossLifespan({ setCurrentArticle }: AcrossLifespanProps) {
   return (
-    <article className="space-y-6 text-[#0c264d] font-spartan max-w-full w-full [&_sup]:text-[#10b981] [&_sup]:font-bold [&_sup]:ml-[2px] [&_sup]:text-[10px]">
-      
-      <div className="bg-[#f0f9ff] p-6 rounded-lg">
-        <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Diagnosis Across the Lifespan</h2>
+    <article className="space-y-8 text-[#0c264d] font-spartan max-w-full w-full min-w-0 animate-in fade-in duration-300">
+      {/* INTRO CARD (Cyan Container) */}
+      <div className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm">
+        <h2 className="text-[#0c264d] font-bold mb-4 text-2xl text-center">
+          Diagnosis Across the Lifespan
+        </h2>
 
-        {/* Key Fact */}
-        <div className="bg-[#ffd166] border-l-4 border-[#0c264d] p-4 rounded">
-          <p className="text-sm">
-            <strong>Key Fact:</strong> Current autism prevalence is approximately 1 in 36 children.
-            Autism can be reliably diagnosed by age 2, but many individuals — especially girls, women,
-            and those without intellectual disability — are not diagnosed until adolescence or adulthood.
+        <p className="text-sm text-slate-700 leading-relaxed text-center max-w-3xl mx-auto mb-5">
+          Autism (∞) is a lifelong neurodevelopmental profile that can be recognized at any stage of life as social environments, daily expectations, and self-understanding evolve.
+        </p>
+
+        {/* Key Fact Callout */}
+        <div className="bg-[#ffffff] border-l-4 border-[#0c264d] p-4 rounded-lg max-w-3xl mx-auto">
+          <p className="text-sm text-slate-700 leading-relaxed">
+            <strong className="text-[#0c264d]">Key Fact:</strong> Surveillance data estimates autism (∞) prevalence at approximately 1 in 36 children.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> While autism (∞) can be reliably identified by age 2,<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup> many people—especially girls, women, high-masking individuals, and those without co-occurring intellectual disability—are not identified until adolescence or adulthood.
           </p>
         </div>
       </div>
 
-      {/* ── STAGE 1: Early Childhood ── */}
-      <div className="rounded-xl shadow-md overflow-hidden mb-2">
-        <StageHeader
-          icon={Baby}
-          label="Early Childhood"
-          ages="Under 3 Years"
-          bgColor="#0c264d"
-        />
-        <div className="bg-white p-5 rounded-b-xl space-y-3">
-          <p className="text-sm text-gray-700 mb-1">
-            Autism can be reliably diagnosed by age 2, sometimes earlier:
+      {/* ── STAGE 1: Early Childhood (Navy Card + 3D Accent Borders, No Inner Icons) ── */}
+      <div className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl shadow-sm overflow-hidden">
+        <div className="bg-[#0c264d] px-6 py-4 flex items-center gap-4">
+          <div className="w-12 h-12 rounded-full bg-[#ffd166]/20 border border-[#ffd166] text-[#ffd166] flex items-center justify-center shrink-0 shadow-sm">
+            <Baby className="w-6 h-6" />
+          </div>
+          <div>
+            <h2 className="font-bold text-xl text-white">Early Childhood</h2>
+            <p className="text-xs text-white/85">Under 3 Years</p>
+          </div>
+        </div>
+
+        <div className="p-6 space-y-4">
+          <p className="text-sm text-slate-700 leading-relaxed">
+            Autism (∞) can often be reliably identified by age 2, and early developmental signs frequently emerge during infancy and toddlerhood:
           </p>
 
-          <SubCard icon={AlertCircle} title="Early Signs to Watch For" accentColor="#0A9DC4" bgColor="#f0f9ff">
-            <ul className="space-y-0.5 mt-1">
-              <li>• Lack of pointing by 12 months</li>
-              <li>• Reduced or unusual eye contact</li>
-              <li>• Lack of response to name by 12 months</li>
-              <li>• Loss of previously acquired skills (regression)</li>
-              <li>• Lack of babbling or gesturing by 12 months</li>
-              <li>• Limited social smiling or social engagement</li>
-              <li>• Repetitive behaviors (hand flapping, spinning, lining up toys)</li>
-            </ul>
-          </SubCard>
+          <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+            <div className="pl-2">
+              <h3 className="text-[#0c264d] font-bold text-sm mb-2 border-b border-gray-100 pb-1">
+                Early Developmental Signs to Observe
+              </h3>
+              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                <li>Differences in joint attention, such as less frequent pointing or showing objects by 12 months</li>
+                <li>Distinctive eye-contact comfort or nonverbal communication styles</li>
+                <li>Consistent deep focus on objects or surroundings rather than orienting to a spoken name by 12 months</li>
+                <li>Shifts or regression in previously used speech, babbling, or social skills</li>
+                <li>Delayed spoken babbling or gesturing alongside strong visual or pattern-oriented play</li>
+                <li>Subtle or selective social smiling and shared facial expressions</li>
+                <li>Self-regulatory movements (stimming, such as hand-flapping or spinning) and lining up toys in precise orders</li>
+              </ul>
+            </div>
+          </div>
 
-          <SubCard icon={HelpCircle} title="Challenges in Early Diagnosis" accentColor="#ffd166" bgColor="#fffdf0">
-            Developmental variability in toddlers, overlap with other developmental delays, and
-            some traits that emerge only later as social demands increase.
-          </SubCard>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+              <div className="pl-2">
+                <h3 className="text-[#0c264d] font-bold text-sm mb-1 border-b border-gray-100 pb-1">
+                  Nuances in Early Assessment
+                </h3>
+                <p className="text-xs text-slate-700 leading-relaxed">
+                  Wide developmental variability among toddlers, overlap with speech or motor differences, and traits that become clearer only as social complexity grows can make early evaluation nuanced.
+                </p>
+              </div>
+            </div>
 
-          <SubCard icon={Lightbulb} title="Why Early Diagnosis Matters" accentColor="#10b981" bgColor="#f0fdf4">
-            Earlier diagnosis enables earlier intervention, which research shows can significantly
-            improve outcomes. Early Intervention services (birth–3) provide support during critical
-            developmental windows.
-          </SubCard>
+            <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+              <div className="pl-2">
+                <h3 className="text-[#0c264d] font-bold text-sm mb-1 border-b border-gray-100 pb-1">
+                  Why Early Identification Matters
+                </h3>
+                <p className="text-xs text-slate-700 leading-relaxed">
+                  Timely identification connects families with responsive communication, sensory, and developmental supports during key early learning windows (birth–3) to nurture long-term thriving.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <FlowConnector label="Growing Up" />
+      {/* FLOW CONNECTOR 1 */}
+      <div className="flex flex-col items-center my-2">
+        <div className="w-0.5 h-4 bg-[#576d8e]/50" />
+        <div className="flex items-center gap-2 bg-[#576d8e] text-white rounded-full px-4 py-1 text-xs font-bold shadow-sm">
+          <ArrowDown className="w-3.5 h-3.5" />
+          Growing Up
+        </div>
+        <div className="w-0.5 h-4 bg-[#576d8e]/50" />
+      </div>
 
-      {/* ── STAGE 2: School Age ── */}
-      <div className="rounded-xl shadow-md overflow-hidden mb-2">
-        <StageHeader
-          icon={School}
-          label="School Age"
-          ages="3 – 18 Years"
-          bgColor="#2abcd4"
-          textColor="#0c264d"
-        />
-        <div className="bg-white p-5 rounded-b-xl space-y-3">
-          <p className="text-sm text-gray-700 mb-1">
-            Most autism diagnoses occur during this period:
+      {/* ── STAGE 2: School Age (Yellow Card + Horizontal Rounded-Square Badges) ── */}
+      <div className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl shadow-sm overflow-hidden">
+        <div className="bg-[#ffd166] px-6 py-4 flex items-center gap-4 border-b border-[#0c264d]/10">
+          <div className="w-12 h-12 rounded-full bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-sm">
+            <School className="w-6 h-6" />
+          </div>
+          <div>
+            <h2 className="font-bold text-xl text-[#0c264d]">School Age</h2>
+            <p className="text-xs text-[#0c264d]/85">3 – 18 Years</p>
+          </div>
+        </div>
+
+        <div className="p-6 space-y-4">
+          <p className="text-sm text-slate-700 leading-relaxed">
+            Most formal autism (∞) evaluations take place during the school years as classroom sensory and social expectations expand:
           </p>
 
-          <SubCard icon={AlertCircle} title="Common Triggers for Evaluation" accentColor="#0A9DC4" bgColor="#f0f9ff">
-            <ul className="space-y-0.5 mt-1">
-              <li>• Social difficulties at school (trouble making/keeping friends, playground struggles)</li>
-              <li>• Academic challenges despite apparent intelligence</li>
-              <li>• Behavioral concerns (meltdowns, rigidity, difficulty with transitions)</li>
-              <li>• Teacher observations of "different" social interaction or play</li>
-              <li>• Sensory sensitivities affecting school participation</li>
-            </ul>
-          </SubCard>
+          <div className="flex flex-col sm:flex-row items-start gap-5 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+            <div className="w-12 h-12 rounded-lg bg-[#e0f2fe] text-[#0A9DC4] flex items-center justify-center shrink-0 shadow-sm border border-[#bae6fd]">
+              <AlertCircle className="w-6 h-6" />
+            </div>
+            <div className="pr-2">
+              <h3 className="text-[#0c264d] font-bold text-sm mb-2">
+                Common Catalysts for Evaluation
+              </h3>
+              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                <li>Navigating peer dynamics and unstructured social spaces such as playgrounds or cafeterias</li>
+                <li>Asynchronous learning profiles pairing strong analytical or creative abilities with executive-functioning support needs</li>
+                <li>Nervous-system overload around rapid transitions, unpredictable schedule shifts, or cumulative classroom stress</li>
+                <li>Educator observations of distinctive communication, play, or deep-interest patterns</li>
+                <li>Sensory sensitivities to classroom noise, lighting, or crowding that affect daily comfort</li>
+              </ul>
+            </div>
+          </div>
 
-          <SubCard icon={EyeOff} title="Important Considerations" accentColor="#f59e0b" bgColor="#fffbeb">
-            Some children, particularly girls, may have developed coping strategies or "masking"
-            that hide autistic traits.<sup>1</sup> This can delay
-            diagnosis despite genuine struggles. Burnout from masking often becomes apparent in
-            middle school or high school.
-          </SubCard>
+          <div className="flex flex-col sm:flex-row items-start gap-5 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+            <div className="w-12 h-12 rounded-lg bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-sm">
+              <EyeOff className="w-6 h-6" />
+            </div>
+            <div className="pr-2">
+              <h3 className="text-[#0c264d] font-bold text-sm mb-1">
+                Important Considerations: Masking
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Many youth—particularly girls and high-masking students—develop conscious or unconscious social camouflaging strategies that hide autistic (∞) traits in school.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup> While masking can delay formal recognition, the sustained cognitive effort frequently surfaces as exhaustion or burnout in middle or high school.
+              </p>
+            </div>
+          </div>
 
-          <SubCard icon={Users} title="School-Based vs. Clinical Diagnosis" accentColor="#8b5cf6" bgColor="#f5f3ff">
-            Schools can identify students as "eligible for services under autism," but this is an
-            educational classification, not a medical diagnosis. Clinical diagnosis by a qualified
-            professional is recommended.
-          </SubCard>
+          <div className="flex flex-col sm:flex-row items-start gap-5 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+            <div className="w-12 h-12 rounded-lg bg-[#576d8e] text-white flex items-center justify-center shrink-0 shadow-sm">
+              <Users className="w-6 h-6" />
+            </div>
+            <div className="pr-2">
+              <h3 className="text-[#0c264d] font-bold text-sm mb-1">
+                School-Based Eligibility vs. Clinical Diagnosis
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Public schools determine educational eligibility for special education accommodations under IDEA, which is distinct from a clinical medical diagnosis. Pursuing an independent clinical evaluation with a qualified specialist helps families secure comprehensive medical, therapeutic, and lifelong community supports.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
-      <FlowConnector label="Into Adulthood" />
+      {/* FLOW CONNECTOR 2 */}
+      <div className="flex flex-col items-center my-2">
+        <div className="w-0.5 h-4 bg-[#0c264d]/40" />
+        <div className="flex items-center gap-2 bg-[#0c264d] text-[#ffd166] rounded-full px-4 py-1 text-xs font-bold shadow-sm">
+          <ArrowDown className="w-3.5 h-3.5" />
+          Into Adulthood
+        </div>
+        <div className="w-0.5 h-4 bg-[#0c264d]/40" />
+      </div>
 
-      {/* ── STAGE 3: Adulthood ── */}
-      <div className="rounded-xl shadow-md overflow-hidden mb-6">
-        <StageHeader
-          icon={User}
-          label="Adulthood"
-          ages="18 + Years"
-          bgColor="#0A9DC4"
-        />
-        <div className="bg-white p-5 rounded-b-xl space-y-3">
-          <p className="text-sm text-gray-700 mb-1">
-            Increasing numbers of adults seek autism diagnosis:
+      {/* ── STAGE 3: Adulthood (Cyan Card + Accessible Maroon Barrier Card & Varied Double Rings) ── */}
+      <div className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl shadow-sm overflow-hidden">
+        <div className="bg-[#0A9DC4] px-6 py-4 flex items-center gap-4">
+          <div className="w-12 h-12 rounded-full bg-white/20 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <User className="w-6 h-6" />
+          </div>
+          <div>
+            <h2 className="font-bold text-xl text-white">Adulthood</h2>
+            <p className="text-xs text-white/90">18+ Years</p>
+          </div>
+        </div>
+
+        <div className="p-6 space-y-5">
+          <p className="text-sm text-slate-700 leading-relaxed">
+            Growing numbers of adults seek formal autism (∞) evaluations as public awareness of diverse neurodivergent presentations expands:
           </p>
 
-          <SubCard icon={ShieldAlert} title="Barriers to Adult Diagnosis" accentColor="#ef4444" bgColor="#fef2f2">
-            <ul className="space-y-0.5 mt-1">
-              <li>• Fewer specialists trained in adult autism assessment</li>
-              <li>• Lack of adult-specific diagnostic tools</li>
-              <li>• Insurance coverage issues (some insurers don't cover adult evaluation)</li>
-              <li>• Misconception that autism only affects children</li>
-              <li>• Long wait lists (6–24+ months)</li>
-            </ul>
-          </SubCard>
+          {/* Accessible Maroon/Pink Systemic Impact Card (replaces banned bright red) */}
+          <div className="bg-[#fdf2f8] border-2 border-[#be185d] rounded-xl p-5 shadow-sm flex flex-col sm:flex-row items-start gap-4">
+            <div className="w-12 h-12 rounded-full bg-white text-[#be185d] border border-[#be185d] flex items-center justify-center shrink-0 shadow-sm">
+              <ShieldAlert className="w-6 h-6" />
+            </div>
+            <div>
+              <h3 className="text-[#831843] font-bold text-sm mb-2">
+                Systemic Barriers to Adult Diagnosis
+              </h3>
+              <ul className="list-disc ml-5 text-xs text-[#831843] space-y-1.5 leading-relaxed">
+                <li>Limited availability of clinicians trained in adult and high-masking autism (∞) presentations</li>
+                <li>Fewer assessment instruments normed specifically for diverse adult populations</li>
+                <li>Insurance coverage gaps and out-of-pocket evaluation costs for adults</li>
+                <li>Outdated misconceptions that autism (∞) only affects children</li>
+                <li>Extended clinical waitlists that can stretch across many months or years</li>
+              </ul>
+            </div>
+          </div>
 
-          <SubCard icon={EyeOff} title="Challenges in Adult Assessment" accentColor="#f59e0b" bgColor="#fffbeb">
-            <ul className="space-y-0.5 mt-1">
-              <li>• Retrospective developmental history (parents may not be available or remember details)</li>
-              <li>• Learned compensation strategies mask traits<sup>1</sup></li>
-              <li>• Co-occurring conditions (anxiety, depression) developed over years of struggling</li>
-              <li>• Adult life demands differ from childhood contexts</li>
-            </ul>
-          </SubCard>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col items-center text-center">
+              <div className="w-12 h-12 rounded-full bg-[#0c264d] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mb-3">
+                <EyeOff className="w-6 h-6" />
+              </div>
+              <h3 className="text-[#0c264d] font-bold text-sm mb-2">
+                Nuances in Adult Assessment
+              </h3>
+              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 text-left w-full leading-relaxed">
+                <li>Reconstructing early developmental history when childhood records or caregivers are unavailable</li>
+                <li>Decades of learned compensation and masking strategies that obscure traits in brief office visits</li>
+                <li>Untangling co-occurring anxiety, burnout, or depression shaped by years of unmet sensory or social needs</li>
+                <li>Evaluating how workplace, caregiving, and independent-living demands differ from childhood contexts</li>
+              </ul>
+            </div>
 
-          <SubCard icon={ClipboardList} title="Adapted Tools for Adults" accentColor="#0A9DC4" bgColor="#f0f9ff">
-            Some tools have been modified for adult populations. Clinical judgment by experienced
-            professionals is crucial. ADOS-2 includes a module for adults. Self-report measures
-            like the AQ (Autism Quotient) can supplement assessment but do not replace comprehensive
-            evaluation.
-          </SubCard>
+            <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col items-center text-center">
+              <div className="w-12 h-12 rounded-full bg-[#2abcd4] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d] mb-3">
+                <ClipboardList className="w-6 h-6" />
+              </div>
+              <h3 className="text-[#0c264d] font-bold text-sm mb-2">
+                Adapted Tools for Adults
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed text-left">
+                Experienced clinical judgment remains central in adult evaluations. The ADOS-2 includes Module 4 for verbally fluent adolescents and adults,<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup> while structured self-report questionnaires such as the Autism-Spectrum Quotient (AQ) help capture internal lived experience alongside a comprehensive developmental interview.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup>
+              </p>
+            </div>
 
-          <SubCard icon={GitBranch} title="Common Pathways to Adult Diagnosis" accentColor="#8b5cf6" bgColor="#f5f3ff">
-            <ul className="space-y-0.5 mt-1">
-              <li>• Parent diagnosed after child receives autism diagnosis</li>
-              <li>• Burnout from years of masking</li>
-              <li>• Mental health treatment for anxiety/depression reveals underlying autism</li>
-              <li>• Learning about autism and recognizing oneself</li>
-              <li>• Seeking explanation for lifelong feelings of being "different"</li>
-            </ul>
-          </SubCard>
+            <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col items-center text-center">
+              <div className="w-12 h-12 rounded-full bg-[#576d8e] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mb-3">
+                <GitBranch className="w-6 h-6" />
+              </div>
+              <h3 className="text-[#0c264d] font-bold text-sm mb-2">
+                Common Pathways to Recognition
+              </h3>
+              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 text-left w-full leading-relaxed">
+                <li>Parents recognizing shared traits while navigating their child&rsquo;s autism (∞) evaluation</li>
+                <li>Autistic burnout following years of sustained masking in school, work, or relationships</li>
+                <li>Therapy for anxiety or depression uncovering underlying sensory and neurodevelopmental patterns</li>
+                <li>Encountering autistic (∞) adults&rsquo; lived accounts and recognizing one&rsquo;s own internal experience</li>
+              </ul>
+            </div>
 
-          <SubCard icon={Sparkles} title="Impact of Late Diagnosis" accentColor="#10b981" bgColor="#f0fdf4">
-            Can provide profound clarity and relief, validation of lifelong struggles, access to
-            accommodations and services, connection to the autistic community and identity, and
-            reframing of past experiences in a neurodiversity-affirming way.
-          </SubCard>
+            <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col items-center text-center">
+              <div className="w-12 h-12 rounded-full bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#2abcd4] mb-3">
+                <Sparkles className="w-6 h-6" />
+              </div>
+              <h3 className="text-[#0c264d] font-bold text-sm mb-2">
+                Affirming Impact of Late Identification
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed text-left">
+                Adult identification frequently brings deep clarity and relief—validating lifelong sensory and social experiences, unlocking workplace or academic accommodations, connecting individuals with autistic (∞) community, and reframing earlier life chapters through self-compassion rather than self-blame.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Bottom callout */}
-      <div className="bg-[#ffd166] border-l-4 border-[#0c264d] p-4 rounded">
-        <p className="text-sm">
-          <strong>It's Never Too Late:</strong> Many autistic adults describe diagnosis as
-          life-changing, even in their 30s, 40s, 50s, or beyond. Understanding your neurology
-          helps you advocate for your needs, find community, and practice self-compassion. If you
-          suspect you might be autistic, seeking evaluation is valid at any age.
+      {/* BOTTOM CALLOUT */}
+      <div className="bg-[#ffd166]/30 border-2 border-[#ffd166] rounded-xl p-5 shadow-sm">
+        <p className="text-sm text-slate-700 leading-relaxed">
+          <strong className="text-[#0c264d]">It&rsquo;s Never Too Late:</strong> Many autistic (∞) adults describe receiving clarity in their 30s, 40s, 50s, or beyond as transformative. Understanding how your brain works empowers you to honor your sensory boundaries, advocate for meaningful accommodations, connect with community, and practice genuine self-compassion at every age.
         </p>
       </div>
 
-      {/* --- BOTTOM BACK BUTTON --- */}
-      <div className="flex justify-end mt-8 mb-6 clear-both">
-        <button 
+      {/* BOTTOM BACK BUTTON */}
+      <div className="mt-8 mb-12 flex justify-end w-full clear-both">
+        <button
           onClick={() => setCurrentArticle?.('autism')}
-          className="bg-[#ffd166] text-[#0c264d] px-5 py-2.5 rounded-lg font-normal text-sm shadow-sm hover:bg-[#0c264d] hover:text-white transition-all flex items-center gap-2 font-spartan whitespace-nowrap shrink-0"
+          className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm"
         >
-          <span className="text-lg">←</span>All About Autism
+          <span className="text-xl">←</span>
+          Back to All About Autism
         </button>
       </div>
 
       {/* ===== REFERENCES SECTION ===== */}
       <div className="clear-both mt-16 font-spartan">
         <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
-        
+
         {/* CITED STUDIES: GREEN */}
         <div className="mb-6">
-          <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-10 pb-1">
-            Cited Studies & Statistics
+          <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
+            Cited Studies &amp; Statistics
           </h4>
           <div className="text-xs space-y-3 text-slate-600 leading-relaxed" style={{ textIndent: 0 }}>
-            <p>1. Hull, L., et al. (2017). Putting on my best normal: Social camouflaging in adults with autism spectrum conditions. <i>Journal of Autism and Developmental Disorders</i>.</p>
+            <p>1. Maenner, M. J., et al. (2023). Prevalence and characteristics of autism spectrum disorder among children aged 8 years—Autism and Developmental Disabilities Monitoring Network, 11 sites, United States, 2020. <i>MMWR Surveillance Summaries</i>.</p>
+            <p>2. Zwaigenbaum, L., et al. (2015). Early identification and interventions for autism spectrum disorder: Executive summary. <i>Pediatrics</i>.</p>
+            <p>3. Hull, L., et al. (2017). Putting on my best normal: Social camouflaging in adults with autism spectrum conditions. <i>Journal of Autism and Developmental Disorders</i>.</p>
+            <p>4. Lord, C., Rutter, M., DiLavore, P. C., Risi, S., Gotham, K., &amp; Bishop, S. L. (2012). <i>Autism Diagnostic Observation Schedule, Second Edition (ADOS-2) Manual</i>. Western Psychological Services.</p>
+            <p>5. Baron-Cohen, S., Wheelwright, S., Skinner, R., Martin, J., &amp; Clubley, E. (2001). The Autism-Spectrum Quotient (AQ): Evidence from Asperger syndrome/high-functioning autism, males and females, scientists and mathematicians. <i>Journal of Autism and Developmental Disorders</i>.</p>
           </div>
         </div>
-        
+
         {/* BACKGROUND SOURCES: CYAN */}
         <div>
-          <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-10 pb-1">
+          <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
             Background Sources
           </h4>
           <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
-            <li>Howlin, P., et al. (2004). Adult outcome for children with autism. <i>Journal of Child Psychology and Psychiatry</i>.</li>
-            <li>Lai, M. C., et al. (2014). Autism. <i>The Lancet</i>.</li>
-            <li>Zwaigenbaum, L., et al. (2015). Early identification and interventions for autism spectrum disorder: Executive summary. <i>Pediatrics</i>.</li>
+            <li>American Psychiatric Association. (2022). <i>Diagnostic and Statistical Manual of Mental Disorders</i> (5th ed., text rev.). American Psychiatric Publishing.</li>
+            <li>Bargiela, S., Steward, R., &amp; Mandy, W. (2016). The experiences of late-diagnosed women with autism spectrum conditions: An investigation of the female autism phenotype. <i>Journal of Autism and Developmental Disorders</i>.</li>
+            <li>Howlin, P., Goode, S., Hutton, J., &amp; Rutter, M. (2004). Adult outcome for children with autism. <i>Journal of Child Psychology and Psychiatry</i>.</li>
+            <li>Lai, M. C., Lombardo, M. V., &amp; Baron-Cohen, S. (2014). Autism. <i>The Lancet</i>.</li>
           </ul>
         </div>
       </div>
-      
     </article>
   );
 }
