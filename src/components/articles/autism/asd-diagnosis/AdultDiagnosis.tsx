@@ -11,6 +11,7 @@ import {
   CreditCard,
   Stethoscope,
 } from 'lucide-react';
+import { ImageWithFallback } from '../../../figma/ImageWithFallback';
 
 interface AdultDiagnosisProps {
   setCurrentArticle?: (article: string) => void;
@@ -21,13 +22,20 @@ export function AdultDiagnosis({ setCurrentArticle }: AdultDiagnosisProps) {
     <article className="space-y-6 text-[#0c264d] font-spartan max-w-full w-full min-w-0 animate-in fade-in duration-300">
       {/* ── SECTION 1: OVERVIEW & 3 CORE PILLARS (Cyan Card + Multi-Color Rounded Squares) ── */}
       <div className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm">
-        <div className="text-center max-w-3xl mx-auto mb-8">
+<div className="text-center max-w-3xl mx-auto mb-8">
           <span className="inline-block px-3 py-1 rounded-full bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider mb-3">
             Lifespan Evaluation
           </span>
-          <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">
+          <h2 className="text-[#0c264d] font-bold mb-6 text-2xl">
             Adult Diagnostic Process
           </h2>
+
+          <ImageWithFallback
+            src="/images/autism/autism-diagnosis-adult-process-1.webp"
+            alt="Adult autism diagnostic evaluation combining lived experience and clinical dialogue"
+            className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
+          />
+
           <p className="text-sm text-slate-700 leading-relaxed mb-3">
             While the foundational criteria for autism (∞) remain consistent across the lifespan, the assessment tools and clinical methods used with adults differ meaningfully from early-childhood evaluations.
           </p>

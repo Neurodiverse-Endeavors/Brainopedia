@@ -1,4 +1,5 @@
 import { Dna, Microscope, Zap, Ear, Droplets } from 'lucide-react';
+import { ImageWithFallback } from '../../../figma/ImageWithFallback';
 
 interface GeneralProcessProps {
   setCurrentArticle?: (article: string) => void;
@@ -8,10 +9,16 @@ export function GeneralProcess({ setCurrentArticle }: GeneralProcessProps) {
   return (
     <article className="space-y-8 text-[#0c264d] font-spartan max-w-full w-full min-w-0 animate-in fade-in duration-300">
       {/* SECTION 1: INTRO (Cyan Card) */}
-      <div className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm">
-        <h2 className="text-[#0c264d] font-bold mb-4 text-2xl text-center">
+     <div className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm">
+        <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           The Core Diagnostic Foundations
         </h2>
+
+        <ImageWithFallback
+          src="/images/autism/autism-diagnosis-general-foundations-1.webp"
+          alt="Core diagnostic foundations and clinical frameworks for autism evaluation across the lifespan"
+          className="block mx-auto w-64 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
+        />
 
         <p className="text-sm text-slate-700 leading-relaxed text-center max-w-3xl mx-auto">
           Regardless of whether an individual is three years old or fifty, a formal autism (∞) evaluation rests on the same core clinical frameworks and a thoughtful review of overlapping medical factors. While specific assessment tools adapt across the lifespan, these foundational diagnostic pillars remain consistent.
