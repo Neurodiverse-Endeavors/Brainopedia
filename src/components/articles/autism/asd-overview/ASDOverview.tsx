@@ -96,7 +96,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
           {/* SECTION 1: INTRO (Cyan Card + Centered w-96 Graphic + Horizontal Left-Icon Cards) */}
           <div className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm">
             <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-              ∞ What is Autism Spectrum Disorder?
+              What is Autism Spectrum Disorder?
             </h2>
 
             <ImageWithFallback
@@ -107,10 +107,10 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
 
             <div className="max-w-3xl mx-auto space-y-4 mb-8 text-center">
               <p className="text-sm text-slate-700 leading-relaxed">
-                Autism spectrum disorder (ASD, ∞) is a lifelong neurodevelopmental variation characterized by distinct patterns of social communication and interaction alongside focused interests, sensory processing differences, and regulating routines. It is called a &ldquo;spectrum&rdquo; because every autistic (∞) person has a unique combination of strengths, sensory wiring, and support needs.
+                Autism spectrum disorder (ASD) is a lifelong neurodevelopmental variation characterized by distinct patterns of social communication and interaction alongside focused interests, sensory processing differences, and regulating routines. It is called a &ldquo;spectrum&rdquo; because every autistic person has a unique combination of strengths, sensory wiring, and support needs.
               </p>
               <p className="text-sm text-slate-700 leading-relaxed">
-                According to 2023 CDC surveillance data, autism (∞) is identified in approximately 1 in 36 children in the United States.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> Rising identification rates over the past two decades reflect broader public awareness, more accurate diagnostic criteria, and improved recognition across diverse communities rather than a sudden epidemic.
+                According to 2023 CDC surveillance data, autism is identified in approximately 1 in 36 children in the United States.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> Rising identification rates over the past two decades reflect broader public awareness, more accurate diagnostic criteria, and improved recognition across diverse communities rather than a sudden epidemic.
               </p>
             </div>
 
@@ -124,7 +124,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
                 <div className="pr-2">
                   <h3 className="text-[#0c264d] font-bold text-sm mb-1">Lifelong Neurotype</h3>
                   <p className="text-xs text-slate-700 leading-relaxed">
-                    Autism (∞) is present across the entire lifespan, though strengths, coping tools, and daily support needs evolve as environments and life stages change.
+                    Autism is present across the entire lifespan, though strengths, coping tools, and daily support needs evolve as environments and life stages change.
                   </p>
                 </div>
               </div>
@@ -137,7 +137,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
                 <div className="pr-2">
                   <h3 className="text-[#0c264d] font-bold text-sm mb-1">Neurological Difference</h3>
                   <p className="text-xs text-slate-700 leading-relaxed">
-                    Not a disease or mental illness—autism (∞) represents a natural difference in how the nervous system develops, perceives sensory input, and processes information.
+                    Not a disease or mental illness—autism represents a natural difference in how the nervous system develops, perceives sensory input, and processes information.
                   </p>
                 </div>
               </div>
@@ -147,7 +147,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
             <div className="bg-[#ffd166]/45 border-l-4 border-[#0c264d] p-4 rounded-lg shadow-sm max-w-4xl mx-auto flex items-start gap-3">
               <ShieldCheck className="w-5 h-5 text-[#0c264d] shrink-0 mt-0.5" />
               <p className="text-sm text-slate-700 leading-relaxed">
-                <strong className="text-[#0c264d]">Important:</strong> Autism (∞) is not caused by parenting style, vaccines, or debunked myths. It is a natural neurological variation that deserves understanding, respect, and responsive support.
+                <strong className="text-[#0c264d]">Important:</strong> Autism is not caused by parenting style, vaccines, or debunked myths. It is a natural neurological variation that deserves understanding, respect, and responsive support.
               </p>
             </div>
           </div>
@@ -155,7 +155,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
           {/* SECTION 2: CORE FEATURES (Deep Teal Card + Centered w-96 Graphic + Multi-Colored CSS Diamonds) */}
           <div className="bg-[#0f766e]/15 border-2 border-[#0f766e] rounded-xl p-6 shadow-sm">
             <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-              Core Features of Autism (∞)
+              Core Features of Autism
             </h2>
 
             <ImageWithFallback
@@ -165,7 +165,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
             />
 
             <p className="text-sm text-slate-700 leading-relaxed mb-8 text-center max-w-3xl mx-auto">
-              In the DSM-5-TR clinical framework, autism (∞) is identified through two core domains of characteristics that begin in early development:<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
+              In the DSM-5-TR clinical framework, autism is identified through two core domains of characteristics that begin in early development:<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
@@ -242,7 +242,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
             />
 
             <p className="text-sm text-slate-700 leading-relaxed mb-8 text-center max-w-3xl mx-auto">
-              The autism (∞) spectrum is not a straight line running from &ldquo;mild&rdquo; to &ldquo;severe.&rdquo; Instead, it operates like a multi-dimensional color wheel where every individual displays a distinct constellation of strengths, sensory thresholds, and support needs across multiple domains.
+              The autism spectrum is not a straight line running from &ldquo;mild&rdquo; to &ldquo;severe.&rdquo; Instead, it operates like a multi-dimensional color wheel where every individual displays a distinct constellation of strengths, sensory thresholds, and support needs across multiple domains.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
@@ -385,7 +385,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
             </h2>
 
             <p className="text-sm text-slate-700 leading-relaxed mb-6 text-center max-w-3xl mx-auto">
-              Autism (∞) encompasses both real everyday barriers and remarkable strengths, with a balance that is deeply personal to each individual:
+              Autism encompasses both real everyday barriers and remarkable strengths, with a balance that is deeply personal to each individual:
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
@@ -498,7 +498,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
             />
 
             <p className="text-sm text-slate-700 leading-relaxed mb-8 text-center max-w-3xl mx-auto">
-              Many autistic (∞) individuals, clinicians, and advocates embrace the neurodiversity paradigm, which views autism (∞) as a natural, valuable variation in human neurology rather than a flaw to be &ldquo;cured.&rdquo; Coined and pioneered by sociologist Judy Singer in the late 1990s,<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> this framework has transformed how society approaches support and inclusion.
+              Many autistic individuals, clinicians, and advocates embrace the neurodiversity paradigm, which views autism as a natural, valuable variation in human neurology rather than a flaw to be &ldquo;cured.&rdquo; Coined and pioneered by sociologist Judy Singer in the late 1990s,<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> this framework has transformed how society approaches support and inclusion.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto mb-6">
@@ -509,7 +509,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
                     Natural Variation
                   </h3>
                   <p className="text-xs text-slate-700 leading-relaxed">
-                    Human brains naturally wire in diverse ways; autism (∞) is an authentic form of biodiversity rather than an illness.
+                    Human brains naturally wire in diverse ways; autism is an authentic form of biodiversity rather than an illness.
                   </p>
                 </div>
               </div>
@@ -521,7 +521,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
                     Affirming Support
                   </h3>
                   <p className="text-xs text-slate-700 leading-relaxed">
-                    Prioritizes accommodations, communication access, and dignity rather than pressuring autistic (∞) people to hide who they are.
+                    Prioritizes accommodations, communication access, and dignity rather than pressuring autistic people to hide who they are.
                   </p>
                 </div>
               </div>
@@ -541,7 +541,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
 
             <div className="bg-[#ffd166]/45 border-l-4 border-[#0c264d] p-4 rounded-lg shadow-sm max-w-5xl mx-auto">
               <p className="text-sm text-slate-700 leading-relaxed">
-                <strong className="text-[#0c264d]">Important Note:</strong> Embracing neurodiversity never minimizes genuine challenges or the substantial daily supports many autistic (∞) people rely on. Instead, it insists that support should honor autonomy, comfort, and neurological differences.
+                <strong className="text-[#0c264d]">Important Note:</strong> Embracing neurodiversity never minimizes genuine challenges or the substantial daily supports many autistic people rely on. Instead, it insists that support should honor autonomy, comfort, and neurological differences.
               </p>
             </div>
           </div>
@@ -559,7 +559,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
             />
 
             <p className="text-sm text-slate-700 leading-relaxed mb-8 text-center max-w-3xl mx-auto">
-              How we speak about autism (∞) shapes how autistic people are treated and understood. While individual preferences always come first, many autistic adults prefer identity-first language because autism (∞) is woven into how they think, feel, and experience the world rather than an external add-on.
+              How we speak about autism shapes how autistic people are treated and understood. While individual preferences always come first, many autistic adults prefer identity-first language because autism is woven into how they think, feel, and experience the world rather than an external add-on.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
@@ -578,7 +578,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
                         &ldquo;Autistic person&rdquo; (Identity-First)
                       </h4>
                       <p className="text-xs text-slate-700 leading-relaxed">
-                        Preferred by a broad majority of autistic (∞) adults and self-advocates as a neutral, respectful descriptor.
+                        Preferred by a broad majority of autistic adults and self-advocates as a neutral, respectful descriptor.
                       </p>
                     </div>
                   </div>
@@ -592,7 +592,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
                         &ldquo;Neurodiversity-Affirming&rdquo;
                       </h4>
                       <p className="text-xs text-slate-700 leading-relaxed">
-                        Describes therapies, classrooms, and workplaces that respect autistic (∞) communication and sensory needs.
+                        Describes therapies, classrooms, and workplaces that respect autistic communication and sensory needs.
                       </p>
                     </div>
                   </div>
@@ -728,7 +728,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
                 <div className="pr-2">
                   <h3 className="text-[#0c264d] font-bold text-base mb-2">Current Statistics</h3>
                   <p className="text-sm text-slate-700 leading-relaxed mb-3">
-                    As of 2023, the CDC estimates autism (∞) is identified in approximately <strong className="text-[#0c264d]">1 in 36 children (2.8%)</strong> in the United States.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
+                    As of 2023, the CDC estimates autism is identified in approximately <strong className="text-[#0c264d]">1 in 36 children (2.8%)</strong> in the United States.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
                   </p>
                   <p className="text-xs bg-[#ffd166]/30 p-2.5 rounded-lg text-[#0c264d] leading-relaxed">
                     <strong>Why the increase?</strong> Expanded awareness, broader diagnostic criteria, and earlier screening account for the vast majority of the rise.
@@ -744,7 +744,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
                 <div className="pr-2">
                   <h3 className="text-[#0c264d] font-bold text-base mb-2">Gender Differences</h3>
                   <p className="text-sm text-slate-700 leading-relaxed mb-3">
-                    Historically, autism (∞) has been diagnosed more frequently in boys than girls, often cited around a <strong className="text-[#0c264d]">3–4:1</strong> ratio.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
+                    Historically, autism has been diagnosed more frequently in boys than girls, often cited around a <strong className="text-[#0c264d]">3–4:1</strong> ratio.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
                   </p>
                   <p className="text-xs bg-[#0f766e]/10 p-2.5 rounded-lg text-slate-700 leading-relaxed">
                     Growing evidence shows diagnostic bias plays a major role—girls, women, and gender-diverse people often present differently and camouflage traits.
@@ -792,7 +792,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
           {/* SECTION 3: WHAT CAUSES AUTISM (Cyan Card + Centered w-96 Graphic + Warm Ochre Myth Panel — Zero Pink/Red) */}
           <div className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm">
             <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-              What Causes Autism (∞)?
+              What Causes Autism?
             </h2>
 
             <ImageWithFallback
@@ -802,14 +802,14 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
             />
 
             <p className="text-sm text-slate-700 leading-relaxed mb-8 text-center max-w-3xl mx-auto">
-              Autism (∞) arises from complex neurodevelopmental pathways. Scientific evidence consistently demonstrates that autism (∞) is <strong className="text-[#0c264d]">highly heritable</strong>—involving hundreds of interacting genetic variations alongside early prenatal biological factors—which is why neurodivergence frequently runs in families.
+              Autism arises from complex neurodevelopmental pathways. Scientific evidence consistently demonstrates that autism is <strong className="text-[#0c264d]">highly heritable</strong>—involving hundreds of interacting genetic variations alongside early prenatal biological factors—which is why neurodivergence frequently runs in families.
             </p>
 
             <div className="bg-[#fef3c7] border-2 border-[#b45309] rounded-xl p-5 max-w-4xl mx-auto shadow-sm">
               <div className="flex items-center justify-center gap-2 mb-4">
                 <ShieldAlert className="w-5 h-5 text-[#b45309] shrink-0" />
                 <h3 className="font-bold text-[#78350f] text-sm uppercase tracking-wider">
-                  What Does NOT Cause Autism (∞)
+                  What Does NOT Cause Autism
                 </h3>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -817,13 +817,13 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
                   <strong className="text-[#78350f]">Vaccines:</strong> Thoroughly debunked across large international studies.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
                 </div>
                 <div className="bg-white p-3.5 rounded-lg border-l-4 border-[#b45309] shadow-sm text-xs text-slate-700">
-                  <strong className="text-[#78350f]">Parenting Style:</strong> Warmth or attachment styles do not cause autism (∞).
+                  <strong className="text-[#78350f]">Parenting Style:</strong> Warmth or attachment styles do not cause autism.
                 </div>
                 <div className="bg-white p-3.5 rounded-lg border-l-4 border-[#b45309] shadow-sm text-xs text-slate-700">
-                  <strong className="text-[#78350f]">Childhood Trauma:</strong> Trauma can co-occur, but it does not create an autistic (∞) brain.
+                  <strong className="text-[#78350f]">Childhood Trauma:</strong> Trauma can co-occur, but it does not create an autistic brain.
                 </div>
                 <div className="bg-white p-3.5 rounded-lg border-l-4 border-[#b45309] shadow-sm text-xs text-slate-700">
-                  <strong className="text-[#78350f]">Diet:</strong> Nutrition may support physical comfort, but it does not cause autism (∞).
+                  <strong className="text-[#78350f]">Diet:</strong> Nutrition may support physical comfort, but it does not cause autism.
                 </div>
               </div>
             </div>
@@ -836,7 +836,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
             </h2>
 
             <p className="text-sm text-slate-700 leading-relaxed mb-8 text-center max-w-3xl mx-auto">
-              Understanding of autism (∞) has evolved dramatically over the past century. Explore any domain below to learn about the researchers, clinicians, and autistic (∞) self-advocates who shaped modern knowledge of the spectrum.
+              Understanding of autism has evolved dramatically over the past century. Explore any domain below to learn about the researchers, clinicians, and autistic self-advocates who shaped modern knowledge of the spectrum.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -850,7 +850,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
                 </div>
                 <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 flex-grow mb-5 leading-relaxed">
                   <li>
-                    <strong className="text-[#0c264d]">Leo Kanner &amp; Hans Asperger:</strong> Authored the earliest formal clinical descriptions in the 1940s.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup><sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup>
+                    <strong className="text-[#0c264d]">Leo Kanner &amp; Hans Asperger:</strong> Authored the earliest formal clinical descriptions in 1943<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup> and 1944.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup>
                   </li>
                   <li>
                     <strong className="text-[#0c264d]">Dr. Bernard Rimland:</strong> Helped dismantle the harmful &ldquo;refrigerator mother&rdquo; theory in 1964.
@@ -913,7 +913,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
                     <strong className="text-[#0c264d]">Dr. Martha Herbert:</strong> Championed a systems-biology approach examining whole-body health alongside neurology.
                   </li>
                   <li>
-                    <strong className="text-[#0c264d]">Drs. Timothy Buie &amp; Alessio Fasano:</strong> Advanced clinical consensus on gastrointestinal comfort and gut-microbiome health in autism (∞).
+                    <strong className="text-[#0c264d]">Drs. Timothy Buie &amp; Alessio Fasano:</strong> Advanced clinical consensus on gastrointestinal comfort and gut-microbiome health in autism.
                   </li>
                   <li>
                     <strong className="text-[#0c264d]">Drs. Richard Frye &amp; S. Jill James:</strong> Investigated cellular energy metabolism, oxidative stress, and folate pathways.
@@ -943,7 +943,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
                     <strong className="text-[#0c264d]">Jim Sinclair:</strong> Pioneering self-advocate who authored the foundational 1993 essay &ldquo;Don&rsquo;t Mourn For Us.&rdquo;
                   </li>
                   <li>
-                    <strong className="text-[#0c264d]">Dr. Damian Milton:</strong> Autistic (∞) sociologist who formulated the &ldquo;Double Empathy Problem,&rdquo; reframing cross-neurotype communication mismatches as mutual.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup>
+                    <strong className="text-[#0c264d]">Dr. Damian Milton:</strong> Autistic sociologist who formulated the &ldquo;Double Empathy Problem,&rdquo; reframing cross-neurotype communication mismatches as mutual.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup>
                   </li>
                 </ul>
                 <button

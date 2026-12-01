@@ -6,7 +6,7 @@ import {
   ShieldCheck,
   Search,
   MessageSquare,
-  Repeat
+  Repeat,
 } from 'lucide-react';
 
 interface CoreSymptomsProps {
@@ -49,7 +49,7 @@ export function CoreSymptoms({ setCurrentArticle }: CoreSymptomsProps) {
 
         <div className="max-w-3xl mx-auto mb-6 text-center">
           <p className="text-sm text-slate-700 leading-relaxed">
-            The characteristics of autism spectrum disorder (∞) are highly variable, falling into two main
+            The characteristics of autism spectrum disorder are highly variable, falling into two main
             categories defined by the DSM-5-TR:<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> persistent
             differences in social communication and interaction, alongside focused, repetitive patterns of
             behavior, interests, sensory processing, or routines.
@@ -60,7 +60,7 @@ export function CoreSymptoms({ setCurrentArticle }: CoreSymptomsProps) {
           <AlertCircle className="w-5 h-5 mt-0.5 shrink-0 text-[#0c264d]" />
           <p className="text-sm text-slate-700 leading-relaxed">
             <strong className="text-[#0c264d]">Remember:</strong> These characteristics exist on a multidimensional
-            spectrum with tremendous variation in strengths and support needs. No two autistic (∞) people
+            spectrum with tremendous variation in strengths and support needs. No two autistic people
             present in exactly the same way.
           </p>
         </div>
@@ -76,7 +76,7 @@ export function CoreSymptoms({ setCurrentArticle }: CoreSymptomsProps) {
           <ImageWithFallback
             src="/images/autism/autism-symptoms-Coretab-2core-venn.webp"
             alt="Autism Diagnostic Criteria Venn Diagram"
-            className="block mx-auto w-full max-w-full h-auto rounded-lg shadow-sm border border-[#ffd166]"
+            className="block mx-auto w-full max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
           />
         </div>
 
@@ -107,7 +107,7 @@ export function CoreSymptoms({ setCurrentArticle }: CoreSymptomsProps) {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 p-5 bg-[#f4f4f4]/60 rounded-xl border border-gray-200 shadow-sm">
-              <div className="w-12 h-12 rounded-lg bg-[#576d8e] text-white flex items-center justify-center shrink-0 shadow-sm">
+              <div className="w-12 h-12 rounded-lg bg-[#0f766e] text-white flex items-center justify-center shrink-0 shadow-sm">
                 <Repeat className="w-6 h-6" />
               </div>
               <div>
@@ -187,13 +187,13 @@ export function CoreSymptoms({ setCurrentArticle }: CoreSymptomsProps) {
                 Presence
               </h3>
               <p className="text-xs text-slate-700 leading-relaxed">
-                Every autistic (∞) person has a unique combination of traits; no individual shows every characteristic.
+                Every autistic person has a unique combination of traits; no individual shows every characteristic.
               </p>
             </div>
           </div>
 
           <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0f766e]"></div>
             <div className="pl-2">
               <h3 className="text-[#0c264d] font-bold text-sm mb-1 border-b border-gray-100 pb-1">
                 Support Needs
@@ -217,13 +217,13 @@ export function CoreSymptoms({ setCurrentArticle }: CoreSymptomsProps) {
           </div>
 
           <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2c5282]"></div>
             <div className="pl-2">
               <h3 className="text-[#0c264d] font-bold text-sm mb-1 border-b border-gray-100 pb-1">
                 Masking
               </h3>
               <p className="text-xs text-slate-700 leading-relaxed">
-                Camouflaging natural autistic (∞) traits to fit neurotypical expectations can hide real support needs and cause fatigue.
+                Camouflaging natural autistic traits to fit neurotypical expectations can hide real support needs and cause fatigue.
               </p>
             </div>
           </div>
