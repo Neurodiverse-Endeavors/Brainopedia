@@ -1,13 +1,11 @@
 import { ImageWithFallback } from '../../../figma/ImageWithFallback';
-import { 
-  Users, 
-  RefreshCw, 
-  Clock, 
-  AlertCircle, 
-  ShieldCheck, 
+import {
+  Users,
+  Clock,
+  ShieldCheck,
   Search,
   MessageSquare,
-  Repeat
+  Repeat,
 } from 'lucide-react';
 
 interface CoreSymptomsProps {
@@ -16,148 +14,230 @@ interface CoreSymptomsProps {
 
 export function CoreSymptoms({ setCurrentArticle }: CoreSymptomsProps) {
   return (
-    <article className="space-y-6 text-[#0c264d] font-spartan max-w-full w-full [&_sup]:text-[#10b981] [&_sup]:font-bold [&_sup]:ml-[2px] [&_sup]:text-[10px]">
-      {/* Introduction with Image Wrap */}
-      <div className="bg-[#f0f9ff] p-6 rounded-lg">
-        <div className="block">
-          <ImageWithFallback 
-            src="/images/autism/autism-symptoms-Coretab-manuals.webp" 
-            alt="Colorful patterned brain representing autism diversity"
-            className="w-48 h-auto float-right ml-6 mb-4 rounded-md border border-gray-300 shadow-sm"
-          />
-          
-          <h2 className="font-bold mb-4 text-2xl">Understanding Core Characteristics</h2>
-          <p className="mb-4 leading-relaxed">
-            The characteristics of autism spectrum disorder are highly variable, but they fall into two main 
-            categories as defined by the DSM-5-TR:<sup>1</sup> persistent differences in social communication and interaction, 
-            and restricted, repetitive patterns of behavior, interests, or activities.
-          </p>
-        </div>
-        
-        <div className="bg-[#ffd166] border-l-4 border-[#0c264d] p-4 rounded flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 mt-0.5 shrink-0" />
-          <p className="text-sm">
-            <strong>Remember:</strong> These characteristics exist on a spectrum with tremendous variation between individuals. 
-            No two autistic people present exactly the same way.
-          </p>
+    <article className="space-y-8 text-[#0c264d] font-spartan max-w-full w-full min-w-0 animate-in fade-in duration-300">
+      {/* SECTION 1: INTRODUCTION (NAVY CARD + CENTERED w-96 GRAPHIC + ICON-FREE 3D CALLOUT) */}
+      <div className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm">
+        <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+          Understanding Core Characteristics
+        </h2>
+
+        <ImageWithFallback
+          src="/images/autism/autism-symptoms-Coretab-intro.webp"
+          alt="Colorful patterned brain representing autism diversity"
+          className="block mx-auto w-80 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
+        />
+
+        <p className="text-sm text-slate-700 leading-relaxed text-center max-w-3xl mx-auto mb-6">
+          The characteristics of autism spectrum disorder are highly variable, falling into two main categories as defined by the DSM-5-TR:<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> persistent differences in social communication and interaction, alongside focused, repetitive patterns of behavior, interests, sensory processing, or routines.
+        </p>
+
+        <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden max-w-3xl mx-auto">
+          <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+          <div className="pl-2">
+            <h3 className="text-[#0c264d] font-bold text-sm mb-1 border-b border-gray-100 pb-1">
+              Remember
+            </h3>
+            <p className="text-xs text-slate-700 leading-relaxed">
+              These characteristics exist on a multidimensional spectrum with tremendous variation in strengths and support needs. No two autistic people present in exactly the same way.
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* DSM-5-TR Symptom Chart */}
-      <div className="bg-[#f0f9ff] p-6 rounded-lg">
-        <h2 className="font-bold mb-6 text-2xl text-center">DSM-5-TR Diagnostic Categories</h2>
+      {/* SECTION 2: DSM-5-TR DIAGNOSTIC CATEGORIES (CYAN CARD + OVERSIZED DIAGRAM + INVERTED NAVY/CYAN BADGES) */}
+      <div className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm">
+        <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+          DSM-5-TR Diagnostic Categories
+        </h2>
 
-        <div className="flex justify-center mb-8">
-          <ImageWithFallback 
+        <div className="w-full max-w-2xl mx-auto mb-8">
+          <ImageWithFallback
             src="/images/autism/autism-symptoms-Coretab-2core-venn.webp"
-            alt="AUTISM Diagnostic Criteria Venn Diagram"
-            className="w-full max-w-2xl rounded shadow-md"
+            alt="Autism Diagnostic Criteria Venn Diagram"
+            className="block mx-auto w-full max-w-full h-auto rounded-lg shadow-sm border border-[#2abcd4] bg-white"
           />
         </div>
-        
-        <div className="bg-white p-6 rounded-lg shadow-sm border-l-4 border-[#2abcd4]">
-          <h3 className="font-bold mb-4 text-lg flex items-center gap-2">
-            <Search className="text-[#2abcd4]" /> Two Core Diagnostic Domains
-          </h3>
-          
-          <div className="space-y-4">
-            <div className="bg-[#f0f9ff] bg-opacity-50 p-4 rounded-md border-l-2 border-[#2abcd4]">
-              <div className="font-bold mb-1 flex items-center gap-2">
-                <MessageSquare size={18} className="text-[#2abcd4]" />
-                1. Social Communication & Interaction
+
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-[#2abcd4]/60 space-y-6 max-w-5xl mx-auto">
+          <div className="flex items-center gap-3 border-b border-gray-100 pb-3">
+            <div className="w-10 h-10 rounded-lg bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-sm">
+              <Search className="w-5 h-5" />
+            </div>
+            <h3 className="font-bold text-lg text-[#0c264d]">
+              Two Core Diagnostic Domains
+            </h3>
+          </div>
+
+          {/* Horizontal Feature Cards: Standard Navy/Cyan + Inverted Twin */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-[#f4f4f4]/60 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+              <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+              <div className="w-12 h-12 rounded-lg bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-sm">
+                <MessageSquare className="w-6 h-6" />
               </div>
-              <div className="text-sm leading-relaxed">Persistent differences in social-emotional reciprocity, nonverbal communication, and developing/maintaining relationships.</div>
+              <div className="pr-2">
+                <h4 className="font-bold text-sm text-[#0c264d] mb-1">
+                  1. Social Communication &amp; Interaction
+                </h4>
+                <p className="text-xs text-slate-700 leading-relaxed">
+                  Persistent differences in social-emotional reciprocity, nonverbal communication styles, and developing, navigating, or maintaining relationships across contexts.
+                </p>
+              </div>
             </div>
 
-            <div className="bg-[#f0f9ff] bg-opacity-50 p-4 rounded-md border-l-2 border-[#2abcd4]">
-              <div className="font-bold mb-1 flex items-center gap-2">
-                <Repeat size={18} className="text-[#2abcd4]" />
-                2. Restricted & Repetitive Patterns
+            <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-[#f4f4f4]/60 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+              <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+              <div className="w-12 h-12 rounded-lg bg-[#2abcd4] text-[#0c264d] flex items-center justify-center shrink-0 shadow-sm">
+                <Repeat className="w-6 h-6" />
               </div>
-              <div className="text-sm leading-relaxed">Including stereotyped movements, insistence on sameness, highly restricted interests, or sensory sensitivities.</div>
+              <div className="pr-2">
+                <h4 className="font-bold text-sm text-[#0c264d] mb-1">
+                  2. Restricted &amp; Repetitive Patterns
+                </h4>
+                <p className="text-xs text-slate-700 leading-relaxed">
+                  Self-regulatory movements (stimming), preference for predictable routines, deep and passionate focused interests, or heightened and reduced sensory reactivity.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Criteria C, D, E: Alternating Inverted Double Rings */}
+          <div className="pt-4 border-t border-gray-100 grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="flex flex-col items-center text-center p-4 bg-white rounded-xl border border-gray-200 shadow-sm">
+              <div className="w-10 h-10 rounded-full bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#2abcd4] mb-3">
+                <Clock className="w-5 h-5" />
+              </div>
+              <h4 className="font-bold text-xs uppercase tracking-wider text-[#0c264d] mb-1">
+                Criterion C
+              </h4>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                <strong className="text-[#0c264d]">Early Onset:</strong> Traits are present in the early developmental period, though they may become more visible as social demands grow.
+              </p>
             </div>
 
-            {/* Criteria C, D, E with Icon Anchors */}
-            <div className="pt-4 grid md:grid-cols-3 gap-4">
-              <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-2 font-bold text-sm uppercase tracking-wider text-cyan-600">
-                  <Clock size={14} /> Criterion C
-                </div>
-                <div className="text-[11px] leading-snug"><strong>Early Onset:</strong> Symptoms present in early development.</div>
+            <div className="flex flex-col items-center text-center p-4 bg-white rounded-xl border border-gray-200 shadow-sm">
+              <div className="w-10 h-10 rounded-full bg-[#2abcd4] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d] mb-3">
+                <ShieldCheck className="w-5 h-5" />
               </div>
-              <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-2 font-bold text-sm uppercase tracking-wider text-cyan-600">
-                  <ShieldCheck size={14} /> Criterion D
-                </div>
-                <div className="text-[11px] leading-snug"><strong>Impairment:</strong> Causes clinically significant functional challenges.</div>
+              <h4 className="font-bold text-xs uppercase tracking-wider text-[#0c264d] mb-1">
+                Criterion D
+              </h4>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                <strong className="text-[#0c264d]">Functional Impact:</strong> Characteristics create meaningful support needs across daily social, educational, occupational, or sensory environments.
+              </p>
+            </div>
+
+            <div className="flex flex-col items-center text-center p-4 bg-white rounded-xl border border-gray-200 shadow-sm">
+              <div className="w-10 h-10 rounded-full bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#2abcd4] mb-3">
+                <Users className="w-5 h-5" />
               </div>
-              <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-2 font-bold text-sm uppercase tracking-wider text-cyan-600">
-                  <Users size={14} /> Criterion E
-                </div>
-                <div className="text-[11px] leading-snug"><strong>Differential:</strong> Not better explained by ID or GDD.</div>
-              </div>
+              <h4 className="font-bold text-xs uppercase tracking-wider text-[#0c264d] mb-1">
+                Criterion E
+              </h4>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                <strong className="text-[#0c264d]">Differential Clarity:</strong> Differences are not better explained by intellectual disability (ID) or global developmental delay (GDD) alone.
+              </p>
             </div>
           </div>
         </div>
       </div>
-              
-      {/* Variation Section */}
-      <div className="bg-[#f0f9ff] p-6 rounded-lg">
-        <h2 className="font-bold mb-4 text-2xl">Variation Across the Spectrum</h2>
-        
-        <div className="bg-white rounded-md border-2 border-[#2abcd4] p-6 mb-6 text-center">
-          <p className="italic text-lg">"If you've met one person with autism, you've met one person with autism."</p>
-          <p className="text-sm font-bold mt-1">— Dr. Stephen Shore</p>
+
+      {/* SECTION 3: VARIATION ACROSS THE SPECTRUM (NAVY CARD + ICON-FREE 3D ACCENT BORDERS) */}
+      <div className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm">
+        <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+          Variation Across the Spectrum
+        </h2>
+
+        <div className="bg-white rounded-xl border-2 border-[#2abcd4] p-6 mb-6 text-center max-w-3xl mx-auto shadow-sm">
+          <p className="italic text-base text-[#0c264d]">
+            &ldquo;If you&rsquo;ve met one person with autism, you&rsquo;ve met one person with autism.&rdquo;
+          </p>
+          <p className="text-xs font-bold mt-2 text-[#576d8e]">&mdash; Dr. Stephen Shore</p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
-          {[
-            { title: "Presence", desc: "Not all individuals have all characteristics." },
-            { title: "Severity", desc: "Ranges from mild to requiring very substantial support." },
-            { title: "Context", desc: "Challenges fluctuate based on environment and stress." },
-            { title: "Masking", desc: "Camouflaging traits to fit into neurotypical settings." }
-          ].map((item, idx) => (
-            <div key={idx} className="bg-white p-4 rounded-md shadow-sm border-l-4 border-orange-400">
-              <h4 className="font-bold text-sm mb-1">{item.title}</h4>
-              <p className="text-xs">{item.desc}</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
+          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+            <div className="pl-2">
+              <h3 className="text-[#0c264d] font-bold text-sm mb-1 border-b border-gray-100 pb-1">
+                Presence
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Every autistic person has a unique combination of traits; no individual displays every characteristic.
+              </p>
             </div>
-          ))}
+          </div>
+
+          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+            <div className="pl-2">
+              <h3 className="text-[#0c264d] font-bold text-sm mb-1 border-b border-gray-100 pb-1">
+                Support Needs
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Support needs vary widely across domains, ranging from light environmental accommodations to very substantial daily support.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+            <div className="pl-2">
+              <h3 className="text-[#0c264d] font-bold text-sm mb-1 border-b border-gray-100 pb-1">
+                Context
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Daily capacity and comfort fluctuate based on sensory environments, predictability, stress, and energy levels.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+            <div className="pl-2">
+              <h3 className="text-[#0c264d] font-bold text-sm mb-1 border-b border-gray-100 pb-1">
+                Masking
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Camouflaging natural autistic traits to fit neurotypical expectations can obscure real support needs and lead to exhaustion.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
-
-      {/* --- BOTTOM BACK BUTTON --- */}
-      <div className="flex justify-end mt-8 mb-6 clear-both">
-        <button 
+      {/* BOTTOM BACK BUTTON */}
+      <div className="mt-8 mb-12 flex justify-end w-full clear-both">
+        <button
           onClick={() => setCurrentArticle?.('autism')}
-          className="bg-[#ffd166] text-[#0c264d] px-5 py-2.5 rounded-lg font-normal text-sm shadow-sm hover:bg-[#0c264d] hover:text-white transition-all flex items-center gap-2 font-spartan whitespace-nowrap shrink-0"
+          className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm"
         >
-          <span className="text-lg">←</span>All About Autism
+          <span className="text-xl">←</span>
+          Back to All About Autism
         </button>
       </div>
 
       {/* ===== REFERENCES SECTION ===== */}
       <div className="clear-both mt-16 font-spartan">
         <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
-        
+
         {/* CITED STUDIES: GREEN */}
         <div className="mb-6">
-          <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-10 pb-1">
-            Cited Studies & Statistics
+          <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
+            Cited Studies &amp; Statistics
           </h4>
           <div className="text-xs space-y-3 text-slate-600 leading-relaxed" style={{ textIndent: 0 }}>
-            <p>1. American Psychiatric Association. (2022). <i>Diagnostic and statistical manual of mental disorders</i> (5th ed., text rev.). American Psychiatric Publishing.</p>
+            <p>1. American Psychiatric Association. (2022). <i>Diagnostic and Statistical Manual of Mental Disorders</i> (5th ed., text rev.). American Psychiatric Publishing.</p>
           </div>
         </div>
-        
+
         {/* BACKGROUND SOURCES: CYAN */}
         <div>
-          <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-10 pb-1">
+          <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
             Background Sources
           </h4>
           <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
-            <li>Constantino, J. N., & Charman, T. (2016). Diagnosis of autism spectrum disorder: reconciling the syndrome, its diverse etiology, and variation in expression. <i>The Lancet Neurology</i>.</li>
+            <li>Constantino, J. N., &amp; Charman, T. (2016). Diagnosis of autism spectrum disorder: Reconciling the syndrome, its diverse etiology, and variation in expression. <i>The Lancet Neurology</i>.</li>
             <li>Hull, L., et al. (2017). Putting on My Best Normal: Social Camouflaging in Adults with Autism Spectrum Conditions. <i>Journal of Autism and Developmental Disorders</i>.</li>
             <li>Lord, C., et al. (2020). Autism spectrum disorder. <i>Nature Reviews Disease Primers</i>.</li>
           </ul>
