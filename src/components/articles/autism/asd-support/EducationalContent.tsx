@@ -1,238 +1,458 @@
-import { ImageWithFallback } from "../../../figma/ImageWithFallback";
+import { ImageWithFallback } from '../../../figma/ImageWithFallback';
+import {
+  FileText,
+  ShieldCheck,
+  Users,
+  HeartHandshake,
+  Compass,
+  SlidersHorizontal,
+  BookOpen,
+  ClipboardCheck,
+  MessageCircle,
+  Scale,
+} from 'lucide-react';
 
 interface EducationalContentProps {
   setCurrentArticle?: (article: string) => void;
 }
 
+const placementOptions = [
+  {
+    num: '1',
+    label: 'General Education with Supports',
+    desc: 'Full inclusion in general education classroom with accommodations, modifications, and support services. Student participates in all typical classroom activities with appropriate supports.',
+    inverted: false,
+  },
+  {
+    num: '2',
+    label: 'Resource Room',
+    desc: 'Part-time specialized instruction in a resource room for specific subjects or skills, with the rest of the day spent in general education. Often used for reading, math, or academic support.',
+    inverted: true,
+  },
+  {
+    num: '3',
+    label: 'Special Education Classroom',
+    desc: 'Self-contained classroom with smaller class size, specialized curriculum, and intensive support. May include opportunities for inclusion in general education for certain subjects or activities.',
+    inverted: false,
+  },
+  {
+    num: '4',
+    label: 'Specialized School',
+    desc: 'School specifically designed for students with disabilities, with specialized staff, programs, and therapeutic services on-site. May be public or private.',
+    inverted: true,
+  },
+  {
+    num: '5',
+    label: 'Homeschooling',
+    desc: 'Some families choose to homeschool with support from online programs, co-ops, therapists, and educational consultants. May still access some school services depending on state laws.',
+    inverted: false,
+  },
+];
+
 export function EducationalContent({ setCurrentArticle }: EducationalContentProps) {
   return (
-    <article className="space-y-6 text-[#0c264d] font-spartan max-w-full w-full [&_sup]:text-[#10b981] [&_sup]:font-bold [&_sup]:ml-[2px] [&_sup]:text-[10px]">
-      <div>
-        <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Educational Support</h2>
-        
-        <p className="mb-6">
-          Under the Individuals with Disabilities Education Act (IDEA), autistic students are entitled to 
-          a free appropriate public education (FAPE) with services tailored to their unique needs.<sup>1</sup>
+    <article className="space-y-8 text-[#0c264d] font-spartan max-w-full w-full min-w-0">
+      {/* ==========================================
+          SECTION 1: EDUCATIONAL SUPPORT & SPECIAL EDUCATION SERVICES (Gold)
+      ========================================== */}
+      <div className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
+        <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+          Educational Support
+        </h2>
+
+        {/* Centered Looping MP4/WebP Video */}
+        <div className="mx-auto w-96 max-w-full mb-6">
+          <video
+            poster="/images/autism/autism-support-EduSuptab-scales.webp"
+            className="w-full h-auto rounded-lg shadow-sm border border-[#ffd166]"
+            autoPlay
+            loop
+            muted
+            playsInline
+            aria-label="Animation displaying educational scales and supports"
+          >
+            <source src="/images/autism/autism-support-EduSuptab-scales.mp4" type="video/mp4" />
+            <ImageWithFallback
+              src="/images/autism/autism-support-EduSuptab-scales.webp"
+              alt="Animation displaying educational scales and supports"
+              className="block mx-auto w-96 max-w-full h-auto rounded-lg shadow-sm border border-[#ffd166]"
+            />
+          </video>
+        </div>
+
+        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+          Under the Individuals with Disabilities Education Act (IDEA), autistic students are entitled to a free appropriate public education (FAPE) with services tailored to their unique needs.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
         </p>
-        
-        {/* --- CENTERED SCALES VIDEO --- */} 
-        <div className="text-center w-full mb-8"> 
-          <div className="mx-auto w-64"> 
-            <div className="rounded-lg shadow-md overflow-hidden bg-white">
-              <video 
-                src="/images/autism/autism-support-EduSuptab-scales.mp4" 
-                poster="/images/autism/autism-support-EduSuptab-scales.webp"
-                autoPlay 
-                loop 
-                muted 
-                playsInline
-                className="w-full h-auto block"
-                aria-label="Animation displaying educational scales and supports"
-              />
-            </div>
-          </div> 
-        </div>
 
-        {/* Special Education Services */}
-        <div className="bg-[#f0f9ff] p-6 rounded-lg mb-8">
-          <h3 className="text-[#0c264d] font-bold mb-4 text-lg">Special Education Services</h3>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-white p-5 rounded-md border-l-4 border-[#0c264d] shadow-sm">
-              <div className="flex items-center gap-3 mb-3">
-                <h4 className="text-[#0c264d] font-bold text-lg">IEP (Individualized Education Program)</h4>
-              </div>
-              <p className="text-sm mb-3">
-                Legally binding document outlining goals, services, and accommodations for students ages 3-21.<sup>2</sup>
+        <h3 className="text-[#0c264d] font-bold mb-5 text-lg text-center">
+          Special Education Services
+        </h3>
+
+        {/* 2-Column Feature Cards — Big Double-Ring Circle Badges + 2-Color Diamonds */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
+          {/* Standard Badge (Slate + Gold) */}
+          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+            <div className="w-12 h-12 rounded-full bg-[#576d8e] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166]">
+              <FileText className="w-6 h-6" />
+            </div>
+            <div className="pr-2 flex-1">
+              <h4 className="text-[#0c264d] font-bold text-sm mb-1">
+                IEP (Individualized Education Program)
+              </h4>
+              <p className="text-xs text-slate-700 leading-relaxed mb-3">
+                Legally binding document outlining goals, services, and accommodations for students ages 3-21.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
               </p>
-              <ul className="space-y-1 text-xs">
-                <li>• Annual goals and progress monitoring</li>
-                <li>• Specialized instruction and services</li>
-                <li>• Accommodations and modifications</li>
-                <li>• Placement decisions</li>
-              </ul>
-            </div>
-
-            <div className="bg-white p-5 rounded-md border-l-4 border-[#2abcd4] shadow-sm">
-              <div className="flex items-center gap-3 mb-3">
-                <h4 className="text-[#0c264d] font-bold text-lg">504 Plan</h4>
-              </div>
-              <p className="text-sm mb-3">
-                Accommodations for students who don't need specialized instruction.<sup>3</sup>
-              </p>
-              <ul className="space-y-1 text-xs">
-                <li>• Covers K-12 and college</li>
-                <li>• Focuses on access and barriers</li>
-                <li>• Less intensive than IEP</li>
-                <li>• Covers broader disabilities</li>
-              </ul>
-            </div>
-
-            <div className="bg-white p-5 rounded-md border-l-4 border-[#ffd166] shadow-sm">
-              <div className="flex items-center gap-3 mb-3">
-                <h4 className="text-[#0c264d] font-bold text-lg">Least Restrictive Environment (LRE)</h4>
-              </div>
-              <p className="text-sm">
-                Students should be educated with non-disabled peers to the maximum extent appropriate, 
-                with supports provided as needed.<sup>4</sup>
-              </p>
-            </div>
-
-            <div className="bg-white p-5 rounded-md border-l-4 border-[#ffd166] shadow-sm">
-              <div className="flex items-center gap-3 mb-3">
-                <h4 className="text-[#0c264d] font-bold text-lg">Related Services</h4>
-              </div>
-              <p className="text-sm mb-2">
-                Support services necessary for students to benefit from special education:
-              </p>
-              <ul className="space-y-1 text-xs">
-                <li>• Speech-language therapy</li>
-                <li>• Occupational therapy</li>
-                <li>• Counseling services</li>
-                <li>• Transportation</li>
-                <li>• Assistive technology</li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="mt-6 bg-white p-5 rounded-md border-l-4 border-[#0c264d] shadow-sm">
-            <div className="flex items-center gap-3 mb-3">
-              <h4 className="text-[#0c264d] font-bold text-lg">Transition Planning</h4>
-            </div>
-            <p className="text-sm">
-              Beginning at age 14-16, IEPs must include transition planning for post-secondary education, 
-              employment, and independent living.<sup>5</sup>
-            </p>
-          </div>
-        </div>
-
-        {/* --- CENTERED ACCOMMODATIONS VIDEO --- */} 
-        <div className="text-center w-full mb-8"> 
-          <div className="mx-auto w-64"> 
-            <div className="rounded-lg shadow-md overflow-hidden bg-white">
-              <video 
-                src="/images/autism/autism-support-EduSuptab-Accommodations.mp4" 
-                poster="/images/autism/autism-support-EduSuptab-Accommodations.webp"
-                autoPlay 
-                loop 
-                muted 
-                playsInline
-                className="w-full h-auto block"
-                aria-label="Animation displaying educational accommodations and supports"
-              />
-            </div>
-          </div> 
-        </div>
-
-        {/* Educational Accommodations */}
-        <div className="bg-[#e0f7fa] p-6 rounded-lg mb-8">
-          <h3 className="text-[#0c264d] font-bold mb-4 text-lg">Educational Accommodations</h3>
-          <p className="mb-6 text-sm">
-            Common helpful accommodations that can support autistic students in accessing the curriculum:<sup>6</sup>
-          </p>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-white p-4 rounded-md shadow-sm">
-              <h4 className="text-[#0c264d] font-bold mb-3 text-center">Environmental</h4>
-              <ul className="space-y-2 text-sm">
-                <li className="flex items-start gap-2"><span className="text-[#2abcd4] mt-1">✓</span><span>Quiet workspace</span></li>
-                <li className="flex items-start gap-2"><span className="text-[#2abcd4] mt-1">✓</span><span>Noise-canceling headphones</span></li>
-                <li className="flex items-start gap-2"><span className="text-[#2abcd4] mt-1">✓</span><span>Sensory-friendly lighting</span></li>
-                <li className="flex items-start gap-2"><span className="text-[#2abcd4] mt-1">✓</span><span>Movement breaks</span></li>
-                <li className="flex items-start gap-2"><span className="text-[#2abcd4] mt-1">✓</span><span>Fidget tools allowed</span></li>
-              </ul>
-            </div>
-
-            <div className="bg-white p-4 rounded-md shadow-sm">
-              <h4 className="text-[#0c264d] font-bold mb-3 text-center">Instructional</h4>
-              <ul className="space-y-2 text-sm">
-                <li className="flex items-start gap-2"><span className="text-[#10b981] mt-1">✓</span><span>Visual schedules</span></li>
-                <li className="flex items-start gap-2"><span className="text-[#10b981] mt-1">✓</span><span>Written instructions</span></li>
-                <li className="flex items-start gap-2"><span className="text-[#10b981] mt-1">✓</span><span>Advance notice of changes</span></li>
-                <li className="flex items-start gap-2"><span className="text-[#10b981] mt-1">✓</span><span>Reduced homework</span></li>
-                <li className="flex items-start gap-2"><span className="text-[#10b981] mt-1">✓</span><span>Modified assignments</span></li>
-              </ul>
-            </div>
-
-            <div className="bg-white p-4 rounded-md shadow-sm">
-              <h4 className="text-[#0c264d] font-bold mb-3 text-center">Assessment</h4>
-              <ul className="space-y-2 text-sm">
-                <li className="flex items-start gap-2"><span className="text-[#ffd166] mt-1">✓</span><span>Extended time on tests</span></li>
-                <li className="flex items-start gap-2"><span className="text-[#ffd166] mt-1">✓</span><span>Alternative formats</span></li>
-                <li className="flex items-start gap-2"><span className="text-[#ffd166] mt-1">✓</span><span>Quiet testing room</span></li>
-                <li className="flex items-start gap-2"><span className="text-[#ffd166] mt-1">✓</span><span>Oral responses allowed</span></li>
-                <li className="flex items-start gap-2"><span className="text-[#ffd166] mt-1">✓</span><span>Calculator/computer use</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="mt-6 bg-white p-5 rounded-md border-l-4 border-[#0c264d] shadow-sm">
-            <div className="flex items-center gap-3 mb-3">
-              <h4 className="text-[#0c264d] font-bold text-lg">Social Skills Support</h4>
-            </div>
-            <p className="text-sm">
-              Social skills groups, lunch bunches, peer buddy systems, and structured recess support can 
-              help autistic students navigate social situations at school.
-            </p>
-          </div>
-        </div>
-
-        {/* Educational Placement Options */}
-        <div className="bg-[#f0f9ff] p-6 rounded-lg mb-8">
-          <h3 className="text-[#0c264d] font-bold mb-4 text-lg">Educational Placement Options</h3>
-          <p className="mb-6 text-sm">
-            Placement should be determined by the student's individual needs, following the principle of 
-            least restrictive environment:
-          </p>
-
-          <div className="space-y-4">
-            {[
-              { num: '1', bg: 'bg-[#10b981]', text: 'text-white', label: 'General Education with Supports', desc: 'Full inclusion in general education classroom with accommodations, modifications, and support services. Student participates in all typical classroom activities with appropriate supports.' },
-              { num: '2', bg: 'bg-[#2abcd4]', text: 'text-white', label: 'Resource Room', desc: 'Part-time specialized instruction in a resource room for specific subjects or skills, with the rest of the day spent in general education. Often used for reading, math, or academic support.' },
-              { num: '3', bg: 'bg-[#ffd166]', text: 'text-[#0c264d]', label: 'Special Education Classroom', desc: 'Self-contained classroom with smaller class size, specialized curriculum, and intensive support. May include opportunities for inclusion in general education for certain subjects or activities.' },
-              { num: '4', bg: 'bg-[#0c264d]', text: 'text-white', label: 'Specialized School', desc: 'School specifically designed for students with disabilities, with specialized staff, programs, and therapeutic services on-site. May be public or private.' },
-              { num: '5', bg: 'bg-[#10b981]', text: 'text-white', label: 'Homeschooling', desc: "Some families choose to homeschool with support from online programs, co-ops, therapists, and educational consultants. May still access some school services depending on state laws." },
-            ].map((item) => (
-              <div key={item.num} className="flex items-start gap-3">
-                <div className={`${item.bg} ${item.text} rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 font-bold`}>{item.num}</div>
-                <div className="flex-1">
-                  <div className="font-bold text-[#0c264d] mb-1">{item.label}</div>
-                  <div className="text-sm">{item.desc}</div>
+              <div className="space-y-2">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Annual goals and progress monitoring</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] mt-1 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Specialized instruction and services</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Accommodations and modifications</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] mt-1 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Placement decisions</span>
                 </div>
               </div>
-            ))}
+            </div>
+          </div>
+
+          {/* Inverted Twin Badge (Gold + Slate) */}
+          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+            <div className="w-12 h-12 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#576d8e]">
+              <ShieldCheck className="w-6 h-6" />
+            </div>
+            <div className="pr-2 flex-1">
+              <h4 className="text-[#0c264d] font-bold text-sm mb-1">504 Plan</h4>
+              <p className="text-xs text-slate-700 leading-relaxed mb-3">
+                Accommodations for students who don't need specialized instruction.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
+              </p>
+              <div className="space-y-2">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] mt-1 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Covers K-12 and college</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Focuses on access and barriers</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] mt-1 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Less intensive than IEP</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Covers broader disabilities</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Inverted Twin Badge (Gold + Slate) */}
+          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+            <div className="w-12 h-12 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#576d8e]">
+              <Users className="w-6 h-6" />
+            </div>
+            <div className="pr-2 flex-1">
+              <h4 className="text-[#0c264d] font-bold text-sm mb-1">
+                Least Restrictive Environment (LRE)
+              </h4>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Students should be educated with non-disabled peers to the maximum extent appropriate, with supports provided as needed.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup>
+              </p>
+            </div>
+          </div>
+
+          {/* Standard Badge (Slate + Gold) */}
+          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+            <div className="w-12 h-12 rounded-full bg-[#576d8e] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166]">
+              <HeartHandshake className="w-6 h-6" />
+            </div>
+            <div className="pr-2 flex-1">
+              <h4 className="text-[#0c264d] font-bold text-sm mb-1">Related Services</h4>
+              <p className="text-xs text-slate-700 leading-relaxed mb-3">
+                Support services necessary for students to benefit from special education:
+              </p>
+              <div className="space-y-2">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Speech-language therapy</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] mt-1 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Occupational therapy</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Counseling services</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] mt-1 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Transportation</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Assistive technology</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="bg-[#ffd166] border-2 border-[#2abcd4] p-5 rounded-lg shadow-md">
-          <h3 className="text-[#2abcd4] font-bold mb-3 text-lg flex items-center gap-2">
-            Remember
-          </h3>
-          <p className="text-sm">
-            Parents are equal members of the IEP team. You have the right to participate fully in educational 
-            decisions, request evaluations, bring advocates, and if needed, pursue dispute resolution. Don't 
-            hesitate to ask questions and advocate for your child's needs.
-          </p>
+        {/* Wide Full-Width Card — Big Rounded Square Badge */}
+        <div className="mt-5 max-w-5xl mx-auto flex flex-col sm:flex-row items-start gap-5 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+          <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+          <div className="w-14 h-14 rounded-lg bg-[#576d8e] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166]">
+            <Compass className="w-7 h-7" />
+          </div>
+          <div className="flex-1 pr-2">
+            <h4 className="text-[#0c264d] font-bold text-base mb-1">Transition Planning</h4>
+            <p className="text-xs text-slate-700 leading-relaxed">
+              Beginning at age 14-16, IEPs must include transition planning for post-secondary education, employment, and independent living.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup>
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* --- BOTTOM BACK BUTTON --- */}
-      <div className="flex justify-end mt-8 mb-6 clear-both">
-        <button 
+      {/* ==========================================
+          SECTION 2: EDUCATIONAL ACCOMMODATIONS (Canva Slate)
+      ========================================== */}
+      <div className="bg-[#576d8e]/20 border-2 border-[#576d8e] rounded-xl p-6 shadow-sm flow-root">
+        <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+          Educational Accommodations
+        </h2>
+
+        {/* Centered Looping MP4/WebP Video */}
+        <div className="mx-auto w-96 max-w-full mb-6">
+          <video
+            poster="/images/autism/autism-support-EduSuptab-Accommodations.webp"
+            className="w-full h-auto rounded-lg shadow-sm border border-[#576d8e]"
+            autoPlay
+            loop
+            muted
+            playsInline
+            aria-label="Animation displaying educational accommodations and supports"
+          >
+            <source
+              src="/images/autism/autism-support-EduSuptab-Accommodations.mp4"
+              type="video/mp4"
+            />
+            <ImageWithFallback
+              src="/images/autism/autism-support-EduSuptab-Accommodations.webp"
+              alt="Animation displaying educational accommodations and supports"
+              className="block mx-auto w-96 max-w-full h-auto rounded-lg shadow-sm border border-[#576d8e]"
+            />
+          </video>
+        </div>
+
+        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+          Common helpful accommodations that can support autistic students in accessing the curriculum:<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup>
+        </p>
+
+        {/* 3-Column Short Cards — Small Rounded Square Badges + 2-Color CSS Dots */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+          {/* Standard Small Square Badge (Slate + Gold) */}
+          <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex flex-col">
+            <div className="flex items-center gap-3 mb-4 pb-3 border-b border-gray-100">
+              <div className="w-10 h-10 rounded-lg bg-[#576d8e] text-[#ffd166] flex items-center justify-center shrink-0 shadow-sm">
+                <SlidersHorizontal className="w-5 h-5" />
+              </div>
+              <h3 className="text-[#0c264d] font-bold text-sm">Environmental</h3>
+            </div>
+            <div className="space-y-2.5">
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rounded-full bg-[#576d8e] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Quiet workspace</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Noise-canceling headphones</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rounded-full bg-[#576d8e] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Sensory-friendly lighting</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Movement breaks</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rounded-full bg-[#576d8e] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Fidget tools allowed</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Inverted Small Square Badge (Gold + Navy) */}
+          <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex flex-col">
+            <div className="flex items-center gap-3 mb-4 pb-3 border-b border-gray-100">
+              <div className="w-10 h-10 rounded-lg bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-sm">
+                <BookOpen className="w-5 h-5" />
+              </div>
+              <h3 className="text-[#0c264d] font-bold text-sm">Instructional</h3>
+            </div>
+            <div className="space-y-2.5">
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Visual schedules</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rounded-full bg-[#576d8e] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Written instructions</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Advance notice of changes</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rounded-full bg-[#576d8e] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Reduced homework</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Modified assignments</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Standard Small Square Badge (Slate + Gold) */}
+          <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex flex-col">
+            <div className="flex items-center gap-3 mb-4 pb-3 border-b border-gray-100">
+              <div className="w-10 h-10 rounded-lg bg-[#576d8e] text-[#ffd166] flex items-center justify-center shrink-0 shadow-sm">
+                <ClipboardCheck className="w-5 h-5" />
+              </div>
+              <h3 className="text-[#0c264d] font-bold text-sm">Assessment</h3>
+            </div>
+            <div className="space-y-2.5">
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rounded-full bg-[#576d8e] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Extended time on tests</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Alternative formats</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rounded-full bg-[#576d8e] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Quiet testing room</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Oral responses allowed</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <div className="w-2 h-2 rounded-full bg-[#576d8e] mt-1.5 shrink-0"></div>
+                <span className="text-xs text-slate-700 leading-relaxed">Calculator/computer use</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Wide Full-Width Card — Naked Bare Icon (No Shape) */}
+        <div className="mt-5 max-w-5xl mx-auto flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+          <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+          <MessageCircle className="w-7 h-7 text-[#576d8e] shrink-0 mt-0.5" />
+          <div className="pr-2">
+            <h3 className="text-[#0c264d] font-bold text-sm mb-1">Social Skills Support</h3>
+            <p className="text-xs text-slate-700 leading-relaxed">
+              Social skills groups, lunch bunches, peer buddy systems, and structured recess support can help autistic students navigate social situations at school.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* ==========================================
+          SECTION 3: EDUCATIONAL PLACEMENT OPTIONS (Gold)
+      ========================================== */}
+      <div className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
+        <h2 className="text-[#0c264d] font-bold mb-4 text-2xl text-center">
+          Educational Placement Options
+        </h2>
+
+        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+          Placement should be determined by the student's individual needs, following the principle of least restrictive environment:
+        </p>
+
+        {/* 5 Wide Stacked Cards — Alternating Slate & Gold Double-Ring Numbered Circles */}
+        <div className="space-y-4 max-w-4xl mx-auto">
+          {placementOptions.map((item) => (
+            <div
+              key={item.num}
+              className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden"
+            >
+              <div
+                className={`absolute right-0 top-0 bottom-0 w-1.5 ${
+                  item.inverted ? 'bg-[#ffd166]' : 'bg-[#576d8e]'
+                }`}
+              ></div>
+              <div
+                className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 font-bold text-sm shadow-md ring-2 ring-offset-2 ${
+                  item.inverted
+                    ? 'bg-[#ffd166] text-[#0c264d] ring-[#576d8e]'
+                    : 'bg-[#576d8e] text-[#ffd166] ring-[#ffd166]'
+                }`}
+              >
+                {item.num}
+              </div>
+              <div className="pr-2 flex-1">
+                <h3 className="text-[#0c264d] font-bold text-sm mb-1">{item.label}</h3>
+                <p className="text-xs text-slate-700 leading-relaxed">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ==========================================
+          SECTION 4: PARENT RIGHTS & ADVOCACY (Canva Slate)
+      ========================================== */}
+      <div className="bg-[#576d8e]/20 border-2 border-[#576d8e] rounded-xl p-6 shadow-sm flow-root">
+        <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">Remember</h2>
+
+        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+          <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+          <div className="w-12 h-12 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#576d8e]">
+            <Scale className="w-6 h-6" />
+          </div>
+          <div className="pr-2 flex-1">
+            <h3 className="text-[#0c264d] font-bold text-sm mb-1">
+              Equal Partners on the IEP Team
+            </h3>
+            <p className="text-xs text-slate-700 leading-relaxed">
+              Parents are equal members of the IEP team. You have the right to participate fully in educational decisions, request evaluations, bring advocates, and if needed, pursue dispute resolution. Don't hesitate to ask questions and advocate for your child's needs.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* BOTTOM BACK BUTTON */}
+      <div className="mt-8 mb-12 flex justify-end w-full clear-both">
+        <button
           onClick={() => setCurrentArticle?.('autism')}
-          className="bg-[#ffd166] text-[#0c264d] px-5 py-2.5 rounded-lg font-normal text-sm shadow-sm hover:bg-[#0c264d] hover:text-white transition-all flex items-center gap-2 font-spartan whitespace-nowrap shrink-0"
+          className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm"
         >
-          <span className="text-lg">←</span>All About Autism
+          <span className="text-xl">←</span>
+          All About Autism
         </button>
       </div>
 
       {/* ===== REFERENCES SECTION ===== */}
       <div className="clear-both mt-16 font-spartan">
         <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
-        
+
         {/* CITED STUDIES: GREEN */}
         <div className="mb-6">
-          <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-4 border-b-2 border-[#10b981] pb-2">
+          <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
             Cited Studies & Statistics
           </h4>
           <div className="text-xs space-y-3 text-slate-600 leading-relaxed" style={{ textIndent: 0 }}>
@@ -244,10 +464,10 @@ export function EducationalContent({ setCurrentArticle }: EducationalContentProp
             <p>6. Hume, K., et al. (2021). Evidence-based practices for children, youth, and young adults with autism spectrum disorder: A comprehensive review. <i>Journal of Autism and Developmental Disorders</i>.</p>
           </div>
         </div>
-        
+
         {/* BACKGROUND SOURCES: CYAN */}
         <div>
-          <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-4 border-b-2 border-[#2abcd4] pb-2">
+          <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
             Background Sources
           </h4>
           <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>

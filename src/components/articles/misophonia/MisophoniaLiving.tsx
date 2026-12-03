@@ -1,6 +1,15 @@
 import { useSearchParams } from 'react-router-dom';
 import { ImageWithFallback } from '../../figma/ImageWithFallback';
-import { Brain, Heart, ShieldCheck, Users, MessageCircle, VolumeX, Headphones, BatteryCharging, Megaphone } from 'lucide-react';
+import {
+  Brain,
+  Heart,
+  ShieldCheck,
+  Users,
+  MessageCircle,
+  VolumeX,
+  Headphones,
+  BatteryCharging,
+} from 'lucide-react';
 
 interface MisophoniaLivingProps {
   setCurrentArticle?: (article: string) => void;
@@ -17,18 +26,17 @@ export function MisophoniaLiving({ setCurrentArticle, initialTab }: MisophoniaLi
 
   return (
     <article className="max-w-6xl mx-auto font-spartan animate-in fade-in duration-300 w-full min-w-0">
-
       {/* HEADER */}
-      <div className="pb-2 border-b-2 border-[#0c264d] mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div className="pb-6 border-b-4 border-[#0c264d] mb-10 mt-6 flex flex-col md:flex-row md:items-start justify-between gap-6">
         <h1 className="text-3xl text-[#0c264d] font-normal">
           Living with Misophonia
         </h1>
 
-        <button 
+        <button
           onClick={() => setCurrentArticle?.('misophonia')}
-          className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white font-normal py-2.5 px-5 rounded-lg transition-all duration-200 flex items-center gap-2 shadow-sm shrink-0 whitespace-nowrap"
+          className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm"
         >
-          <span className="text-lg">←</span>
+          <span className="text-xl">←</span>
           All About Misophonia
         </button>
       </div>
@@ -68,75 +76,97 @@ export function MisophoniaLiving({ setCurrentArticle, initialTab }: MisophoniaLi
       </div>
 
       {/* ==========================================
-          TAB 1: MINDSET
+          TAB 1: MINDSET (Cyan #2abcd4 + Navy #0c264d)
       ========================================== */}
       {activeTab === 'mindset' && (
         <div className="space-y-8 animate-fadeIn">
-
           <p className="text-sm text-slate-700 leading-relaxed">
             Living with misophonia requires constant, exhausting navigation of the auditory environment. While it can be a deeply isolating condition, building a self-affirming perspective and a practical toolkit allows many individuals to lead rich, connected lives.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
           </p>
 
           {/* Self-Compassion Card (Cyan) */}
-          <div className="bg-cyan-50 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
-            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">Self-Compassion & Reframing</h2>
-            
-            <ImageWithFallback 
-              src="/images/misophonia/misophonia-living-mindset.webp" 
-              alt="Person reflecting in deep self-compassion, with vibrant, neural-like colors visualising inner thought" 
-              className="w-56 h-auto rounded-md border border-[#2abcd4] block mx-auto float-none md:float-right md:ml-6 mb-6 md:mb-4 mt-1 shadow-sm" 
+          <div className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
+            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+              Self-Compassion & Reframing
+            </h2>
+
+            <ImageWithFallback
+              src="/images/misophonia/misophonia-living-mindset.webp"
+              alt="Person reflecting in deep self-compassion, with vibrant, neural-like colors visualising inner thought"
+              className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
             />
-            
-            <p className="text-sm text-slate-700 leading-relaxed mb-6">
+
+            <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
               The most significant internal hurdle in misophonia is often the shame that follows an intense reaction. Living well involves reframing how you view your own nervous system:
             </p>
 
-            <div className="space-y-4">
-              <div className="flex items-start gap-4 bg-white p-4 rounded-xl border border-cyan-100 shadow-sm relative overflow-hidden">
-                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
-                <div className="pl-2 flex items-start gap-3">
-                  <div className="bg-[#f0f9ff] p-2 rounded-lg shrink-0">
-                    <Brain className="text-[#0A9DC4] w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-[#0c264d] font-bold text-sm mb-1">"It's My Brain, Not My Character"</h3>
-                    <p className="text-xs text-slate-700 leading-relaxed">Recognize that the intense rage or disgust is a neurological "glitch" in the brain's salience network, not a reflection of your actual feelings toward a person.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup></p>
-                  </div>
+            <div className="space-y-4 max-w-4xl mx-auto">
+              {/* Standard Badge (Navy + Cyan) */}
+              <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+                <div className="w-12 h-12 rounded-full bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#2abcd4]">
+                  <Brain className="w-6 h-6" />
+                </div>
+                <div className="pr-2">
+                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">
+                    "It's My Brain, Not My Character"
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Recognize that the intense rage or disgust is a neurological "glitch" in the brain's salience network, not a reflection of your actual feelings toward a person.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
+                  </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 bg-white p-4 rounded-xl border border-cyan-100 shadow-sm relative overflow-hidden">
-                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
-                <div className="pl-2 flex items-start gap-3">
-                  <div className="bg-[#f0f9ff] p-2 rounded-lg shrink-0">
-                    <ShieldCheck className="text-[#0A9DC4] w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-[#0c264d] font-bold text-sm mb-1">Accepting Limitations</h3>
-                    <p className="text-xs text-slate-700 leading-relaxed">Understand that on some days, your sensory tolerance will simply be lower due to stress or fatigue. It is completely acceptable to step away or prioritize a quiet environment without guilt.</p>
-                  </div>
+              {/* Inverted Twin Badge (Cyan + Navy) */}
+              <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+                <div className="w-12 h-12 rounded-full bg-[#2abcd4] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d]">
+                  <ShieldCheck className="w-6 h-6" />
+                </div>
+                <div className="pr-2">
+                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">
+                    Accepting Limitations
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Understand that on some days, your sensory tolerance will simply be lower due to stress or fatigue. It is completely acceptable to step away or prioritize a quiet environment without guilt.
+                  </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 bg-white p-4 rounded-xl border border-cyan-100 shadow-sm relative overflow-hidden">
-                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
-                <div className="pl-2 flex items-start gap-3">
-                  <div className="bg-[#f0f9ff] p-2 rounded-lg shrink-0">
-                    <Heart className="text-[#0A9DC4] w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-[#0c264d] font-bold text-sm mb-1">Differentiating "Annoyance" from "Trigger"</h3>
-                    <p className="text-xs text-slate-700 leading-relaxed">Learn to identify the physical sensations that separate when a sound is merely annoying versus when it is actively triggering a severe "fight-or-flight" survival response.</p>
-                  </div>
+              {/* Standard Badge (Navy + Cyan) */}
+              <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+                <div className="w-12 h-12 rounded-full bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#2abcd4]">
+                  <Heart className="w-6 h-6" />
+                </div>
+                <div className="pr-2">
+                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">
+                    Differentiating "Annoyance" from "Trigger"
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Learn to identify the physical sensations that separate when a sound is merely annoying versus when it is actively triggering a severe "fight-or-flight" survival response.
+                  </p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* TAB 1 REFERENCES */}
+          {/* BOTTOM BACK BUTTON */}
+          <div className="mt-8 mb-12 flex justify-end w-full clear-both">
+            <button
+              onClick={() => setCurrentArticle?.('misophonia')}
+              className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm"
+            >
+              <span className="text-xl">←</span>
+              All About Misophonia
+            </button>
+          </div>
+
+          {/* ===== TAB 1 REFERENCES SECTION ===== */}
           <div className="clear-both mt-16 font-spartan">
             <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
-            
+
+            {/* CITED STUDIES: GREEN */}
             <div className="mb-6">
               <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
                 Cited Studies & Statistics
@@ -147,6 +177,7 @@ export function MisophoniaLiving({ setCurrentArticle, initialTab }: MisophoniaLi
               </div>
             </div>
 
+            {/* BACKGROUND SOURCES: CYAN */}
             <div>
               <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
                 Background Sources
@@ -156,24 +187,24 @@ export function MisophoniaLiving({ setCurrentArticle, initialTab }: MisophoniaLi
               </ul>
             </div>
           </div>
-
         </div>
       )}
 
       {/* ==========================================
-          TAB 2: SOCIAL & ADVOCACY
+          TAB 2: SOCIAL & ADVOCACY (Navy #0c264d + Gold #ffd166)
       ========================================== */}
       {activeTab === 'social' && (
         <div className="space-y-8 animate-fadeIn">
-
-          {/* Social Navigation Card (Yellow) */}
+          {/* Social Navigation Card (Gold) */}
           <div className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
-            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">Social Navigation</h2>
-            
-            <ImageWithFallback 
-              src="/images/misophonia/misophonia-living-social.webp" 
-              alt="Artistic representation of people conversing in a shared environment, showcasing vibrant social connectivity" 
-              className="block mx-auto w-64 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]" 
+            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+              Social Navigation
+            </h2>
+
+            <ImageWithFallback
+              src="/images/misophonia/misophonia-living-social.webp"
+              alt="Artistic representation of people conversing in a shared environment, showcasing vibrant social connectivity"
+              className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
             />
 
             <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
@@ -181,55 +212,87 @@ export function MisophoniaLiving({ setCurrentArticle, initialTab }: MisophoniaLi
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
-              <div className="flex items-start gap-3 bg-white p-5 rounded-xl border border-yellow-200 shadow-sm relative overflow-hidden">
-                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-                <div className="pl-2 flex items-start gap-3">
-                  <Users className="text-[#ffd166] w-5 h-5 shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="text-[#0c264d] font-bold text-sm mb-1">The "Dine-and-Dash" Alternative</h3>
-                    <p className="text-xs text-slate-700 leading-relaxed">Choose social activities that don't center around food, or eat a meal beforehand so you can focus on the conversation rather than the terrifying anticipation of chewing noises.</p>
-                  </div>
+              {/* Standard Badge (Navy + Gold) */}
+              <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+                <div className="w-12 h-12 rounded-full bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166]">
+                  <Users className="w-6 h-6" />
+                </div>
+                <div className="pr-2">
+                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">
+                    The "Dine-and-Dash" Alternative
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Choose social activities that don't center around food, or eat a meal beforehand so you can focus on the conversation rather than the terrifying anticipation of chewing noises.
+                  </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 bg-white p-5 rounded-xl border border-yellow-200 shadow-sm relative overflow-hidden">
-                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-                <div className="pl-2 flex items-start gap-3">
-                  <MessageCircle className="text-[#ffd166] w-5 h-5 shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="text-[#0c264d] font-bold text-sm mb-1">Transparent Communication</h3>
-                    <p className="text-xs text-slate-700 leading-relaxed">Tell friends upfront: "I have a sensory condition that makes certain sounds very physically distressing; I might need to step away or use headphones sometimes."</p>
-                  </div>
+              {/* Inverted Twin Badge (Gold + Navy) */}
+              <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+                <div className="w-12 h-12 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d]">
+                  <MessageCircle className="w-6 h-6" />
+                </div>
+                <div className="pr-2">
+                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">
+                    Transparent Communication
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Tell friends upfront: "I have a sensory condition that makes certain sounds very physically distressing; I might need to step away or use headphones sometimes."
+                  </p>
                 </div>
               </div>
-              
-              <div className="flex items-start gap-3 bg-white p-5 rounded-xl border border-yellow-200 shadow-sm md:col-span-2 max-w-2xl mx-auto w-full relative overflow-hidden">
-                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-                <div className="pl-2 flex items-start gap-3">
-                  <Heart className="text-[#ffd166] w-5 h-5 shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="text-[#0c264d] font-bold text-sm mb-1">Identifying "Safe" People</h3>
-                    <p className="text-xs text-slate-700 leading-relaxed">Prioritize relationships with individuals who understand your neurological boundaries and do not take it personally when you need to abruptly leave a triggering situation.</p>
-                  </div>
+
+              {/* Standard Badge (Navy + Gold) */}
+              <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm md:col-span-2 max-w-2xl mx-auto w-full relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+                <div className="w-12 h-12 rounded-full bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166]">
+                  <Heart className="w-6 h-6" />
+                </div>
+                <div className="pr-2">
+                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">
+                    Identifying "Safe" People
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Prioritize relationships with individuals who understand your neurological boundaries and do not take it personally when you need to abruptly leave a triggering situation.
+                  </p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Advocacy Card (Slate) */}
-          <div className="bg-slate-50 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root mt-8">
-            <h2 className="text-[#0c264d] font-bold mb-4 text-2xl text-center flex items-center justify-center gap-3">
-              <Megaphone className="text-[#0c264d] w-6 h-6" /> The Power of Advocacy
+          {/* Advocacy Card (Navy Outer Card — Icon-Free 3D Accent) */}
+          <div className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
+            <h2 className="text-[#0c264d] font-bold mb-4 text-2xl text-center">
+              The Power of Advocacy
             </h2>
-            <p className="text-sm text-slate-700 leading-relaxed text-center max-w-3xl mx-auto">
-              Connecting with dedicated organizations like the <strong>Misophonia Association</strong> or <strong>soquiet.org</strong> provides invaluable resources and a profound sense of community. Actively advocating for misophonia awareness helps dismantle the stigma and the exhausting "invisible" nature of the condition.
-            </p>
+            <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden max-w-3xl mx-auto">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+              <div className="pl-2">
+                <p className="text-sm text-slate-700 leading-relaxed text-center">
+                  Connecting with dedicated organizations like the <strong>Misophonia Association</strong> or <strong>soquiet.org</strong> provides invaluable resources and a profound sense of community. Actively advocating for misophonia awareness helps dismantle the stigma and the exhausting "invisible" nature of the condition.
+                </p>
+              </div>
+            </div>
           </div>
 
-          {/* TAB 2 REFERENCES */}
+          {/* BOTTOM BACK BUTTON */}
+          <div className="mt-8 mb-12 flex justify-end w-full clear-both">
+            <button
+              onClick={() => setCurrentArticle?.('misophonia')}
+              className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm"
+            >
+              <span className="text-xl">←</span>
+              All About Misophonia
+            </button>
+          </div>
+
+          {/* ===== TAB 2 REFERENCES SECTION ===== */}
           <div className="clear-both mt-16 font-spartan">
             <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
-            
+
+            {/* CITED STUDIES: GREEN */}
             <div className="mb-6">
               <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
                 Cited Studies & Statistics
@@ -239,6 +302,7 @@ export function MisophoniaLiving({ setCurrentArticle, initialTab }: MisophoniaLi
               </div>
             </div>
 
+            {/* BACKGROUND SOURCES: CYAN */}
             <div>
               <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
                 Background Sources
@@ -248,65 +312,95 @@ export function MisophoniaLiving({ setCurrentArticle, initialTab }: MisophoniaLi
               </ul>
             </div>
           </div>
-
         </div>
       )}
 
       {/* ==========================================
-          TAB 3: DAILY STRATEGIES
+          TAB 3: DAILY STRATEGIES (Gold #ffd166 + Canva Slate #576d8e)
       ========================================== */}
       {activeTab === 'strategies' && (
         <div className="space-y-8 animate-fadeIn">
+          {/* Layered Approach Card (Canva Slate) */}
+          <div className="bg-[#576d8e]/20 border-2 border-[#576d8e] rounded-xl p-6 shadow-sm flow-root">
+            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+              Daily Strategy: The Layered Approach
+            </h2>
 
-          {/* Layered Approach Card (Slate) */}
-          <div className="bg-slate-50 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
-            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">Daily Strategy: The Layered Approach</h2>
-            
-            <ImageWithFallback 
-              src="/images/misophonia/misophonia-living-strategies.webp" 
-              alt="Detailed visualization of headphones and barrier strategies to manage triggers, showcasing a protective sensory response" 
-              className="block mx-auto w-64 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]" 
+            <ImageWithFallback
+              src="/images/misophonia/misophonia-living-strategies.webp"
+              alt="Detailed visualization of headphones and barrier strategies to manage triggers, showcasing a protective sensory response"
+              className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#576d8e]"
             />
 
             <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
               Many successful individuals use multiple, overlapping layers of auditory protection to maintain their focus and prevent panic in public or shared spaces.
             </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-              <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-                <div className="pl-3 flex flex-col items-start gap-2">
-                  <VolumeX className="text-[#0c264d] w-6 h-6 mb-1" />
-                  <h3 className="text-[#0c264d] font-bold text-base">Passive Protection</h3>
-                  <p className="text-xs text-slate-700 leading-relaxed">Using high-fidelity earplugs (like Loop or Flare Audio) that slightly lower the overall decibel volume and soften sharp frequencies without completely blocking out human speech.</p>
+<div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+              {/* Standard Badge (Navy + Cyan) */}
+              <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+                <div className="w-12 h-12 rounded-full bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#2abcd4]">
+                  <VolumeX className="w-6 h-6" />
+                </div>
+                <div className="pr-2">
+                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">
+                    Passive Protection
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Using high-fidelity earplugs (like Loop or Flare Audio) that slightly lower the overall decibel volume and soften sharp frequencies without completely blocking out human speech.
+                  </p>
                 </div>
               </div>
 
-              <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-                <div className="pl-3 flex flex-col items-start gap-2">
-                  <Headphones className="text-[#0c264d] w-6 h-6 mb-1" />
-                  <h3 className="text-[#0c264d] font-bold text-base">Active Protection</h3>
-                  <p className="text-xs text-slate-700 leading-relaxed">Deploying premium active noise-canceling (ANC) headphones, usually paired with a favorite highly predictable playlist, white noise, or heavy brown noise to entirely mask the environment.</p>
+              {/* Inverted Twin Badge (Cyan + Navy) */}
+              <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+                <div className="w-12 h-12 rounded-full bg-[#2abcd4] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d]">
+                  <Headphones className="w-6 h-6" />
+                </div>
+                <div className="pr-2">
+                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">
+                    Active Protection
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Deploying premium active noise-canceling (ANC) headphones, usually paired with a favorite highly predictable playlist, white noise, or heavy brown noise to entirely mask the environment.
+                  </p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Quiet Reserve Card (Cyan) */}
-          <div className="bg-cyan-50 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root mt-8">
-            <h2 className="text-[#0c264d] font-bold mb-4 text-2xl text-center flex items-center justify-center gap-3">
-              <BatteryCharging className="text-[#0A9DC4] w-7 h-7" /> Building a "Quiet Reserve"
-            </h2>
+          {/* Quiet Reserve Card (Gold) */}
+          <div className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
+            <div className="flex flex-col items-center mb-4">
+              <div className="w-12 h-12 rounded-full bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#2abcd4] mb-3">
+                <BatteryCharging className="w-6 h-6" />
+              </div>
+              <h2 className="text-[#0c264d] font-bold text-2xl text-center">
+                Building a "Quiet Reserve"
+              </h2>
+            </div>
             <p className="text-sm text-slate-700 leading-relaxed text-center max-w-3xl mx-auto">
               Living with misophonia is mentally and physically exhausting because the brain's salience network is constantly scanning the environment for threats. Creating a "quiet reserve"—dedicated, scheduled times of the day with absolutely zero trigger sounds—is essential for lowering the nervous system's baseline irritability and preventing burnout.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
             </p>
           </div>
 
-          {/* TAB 3 REFERENCES */}
+          {/* BOTTOM BACK BUTTON */}
+          <div className="mt-8 mb-12 flex justify-end w-full clear-both">
+            <button
+              onClick={() => setCurrentArticle?.('misophonia')}
+              className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm"
+            >
+              <span className="text-xl">←</span>
+              All About Misophonia
+            </button>
+          </div>
+
+          {/* ===== TAB 3 REFERENCES SECTION ===== */}
           <div className="clear-both mt-16 font-spartan">
             <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
-            
+
+            {/* CITED STUDIES: GREEN */}
             <div className="mb-6">
               <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
                 Cited Studies & Statistics
@@ -316,6 +410,7 @@ export function MisophoniaLiving({ setCurrentArticle, initialTab }: MisophoniaLi
               </div>
             </div>
 
+            {/* BACKGROUND SOURCES: CYAN */}
             <div>
               <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
                 Background Sources
@@ -326,21 +421,8 @@ export function MisophoniaLiving({ setCurrentArticle, initialTab }: MisophoniaLi
               </ul>
             </div>
           </div>
-
         </div>
       )}
-
-      {/* FOOTER BUTTON */}
-      <div className="flex justify-end my-8 w-full clear-both">
-        <button 
-          onClick={() => setCurrentArticle?.('misophonia')}
-          className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 shadow-md whitespace-nowrap"
-        >
-          <span className="text-xl">←</span>
-          All About Misophonia
-        </button>
-      </div>
-
     </article>
   );
 }
