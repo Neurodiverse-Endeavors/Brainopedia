@@ -6,7 +6,7 @@ export function ADHDMedicationComparison() {
       
       {/* Title Section */}
       <rect x="0" y="0" width="800" height="80" fill="#0c264d"/>
-      <text x="400" y="35" fontFamily="League Spartan, sans-serif" fontSize="32" fontWeight="bold" fill="#ffd166" textAnchor="middle">
+      <text x="400" y="35" fontFamily="League Spartan, sans-serif" fontSize="32" fontWeight="normal" fill="#ffd166" textAnchor="middle">
         ADHD Medication Types Comparison
       </text>
       <text x="400" y="60" fontFamily="League Spartan, sans-serif" fontSize="14" fill="#ffffff" textAnchor="middle">
@@ -297,14 +297,16 @@ export function ADHDMedicationComparison() {
       
       {/* Key Points Section */}
       <rect x="20" y="850" width="760" height="35" fill="#0c264d"/>
-      <text x="40" y="870" fontFamily="League Spartan, sans-serif" fontSize="11" fill="#ffffff">
-        💊 Stimulants work for 70-80% of people | ⚕️ Non-stimulants may have fewer side effects | 👨‍⚕️ Consult your doctor for personalized treatment
+      <text x="40" y="870" fontFamily="League Spartan, sans-serif" fontSize="12" fill="#ffffff">
+        Stimulants work for 70-80% of people | ⚕️ Non-stimulants may have fewer side effects | Consult your doctor for personalized treatment
       </text>
       
       {/* Branding */}
-      <text x="400" y="895" fontFamily="League Spartan, sans-serif" fontSize="9" fill="#0c264d" textAnchor="middle">
+      <div>
+      <text x="400" y="895" fontFamily="League Spartan, sans-serif" fontSize="22" fill="#0c264d" textAnchor="middle">
         brainopedia.org
       </text>
+      </div>
     </svg>
   );
 }
