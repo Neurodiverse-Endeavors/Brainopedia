@@ -8,12 +8,12 @@ import { ADHDSymptomsTabMore } from './ADHDSymptomsTabMore';
 import { ADHDSymptomsTabFemales } from './ADHDSymptomsTabFemales';
 import { ADHDSymptomsTabMyths } from './ADHDSymptomsTabMyths';
 
-interface ASDSymptomsProps {
+interface ADHDSymptomsProps {
   setCurrentArticle?: (article: string) => void;
   initialTab?: string;
 }
 
-export function ADHDSymptoms({ setCurrentArticle, initialTab }: ASDSymptomsProps) {
+export function ADHDSymptoms({ setCurrentArticle, initialTab }: ADHDSymptomsProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   const activeTab = searchParams.get('tab') || initialTab || 'core';
 
@@ -22,38 +22,21 @@ export function ADHDSymptoms({ setCurrentArticle, initialTab }: ASDSymptomsProps
   };
 
   return (
-    <article className="max-w-full w-full">
-      <style>
-        {`
-          sup {
-            color: #10b981;
-          }
-        `}
-      </style>
-      
-      <div className="pb-2 border-b-2 border-[#0c264d] mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <h1 className="text-3xl">
+    <article className="max-w-full w-full min-w-0 font-spartan text-[#0c264d]">
+      {/* HEADER */}
+      <div className="pb-6 border-b-4 border-[#0c264d] mb-10 mt-6 flex flex-col md:flex-row md:items-start justify-between gap-6">
+        <h1 className="text-3xl font-normal text-[#0c264d]">
           ADHD: Symptoms & Characteristics
         </h1>
 
-        {/* Desktop "All About ADHD" Button - Unbolded */}
-<button 
-  onClick={() => setCurrentArticle?.('adhd')}
-  className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white font-normal text-sm font-spartan py-2.5 px-5 rounded-lg transition-all duration-200 flex items-center gap-2 whitespace-nowrap shadow-sm shrink-0"
->
-  <span className="text-lg">←</span>
-  All About ADHD
-</button>
+        <button
+          onClick={() => setCurrentArticle?.('adhd')}
+          className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm self-start"
+        >
+          <span className="text-xl">←</span>
+          All About ADHD
+        </button>
       </div>
-
-      {/* Mobile button - shows only on small screens below title - Unbolded */}
-      <button 
-        onClick={() => setCurrentArticle?.('adhd')}
-        className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white font-normal text-sm py-2.5 px-5 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap md:hidden mb-6 shadow-sm"
-      >
-        <span className="text-xl">←</span>
-        All About ADHD
-      </button>
 
       <Tabs defaultValue={activeTab} value={activeTab} onValueChange={handleTabChange} className="w-full">
         <TabsList className="grid w-full grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 mb-12 bg-transparent h-auto p-0">
@@ -87,20 +70,20 @@ export function ADHDSymptoms({ setCurrentArticle, initialTab }: ASDSymptomsProps
 
         {/* Inattention Tab */}
         <TabsContent value="inattention" className="space-y-8">
-          <ADHDSymptomsTabInattention />
+          <ADHDSymptomsTabInattention setCurrentArticle={setCurrentArticle} />
         </TabsContent>
 
         {/* Hyperactivity Tab */}
         <TabsContent value="hyperactivity" className="space-y-8">
-          <ADHDSymptomsTabHyperactivity />
+          <ADHDSymptomsTabHyperactivity setCurrentArticle={setCurrentArticle} />
         </TabsContent>
 
         {/* Impulsivity Tab */}
         <TabsContent value="impulsivity" className="space-y-8">
-          <ADHDSymptomsTabImpulsivity />
+          <ADHDSymptomsTabImpulsivity setCurrentArticle={setCurrentArticle} />
         </TabsContent>
 
-        {/* More Symptoms Tab (Extra mobile button removed here) */}
+        {/* More Symptoms Tab */}
         <TabsContent value="more" className="space-y-8">
           <div className="bg-[#f0f9ff] p-6 rounded-lg">
             <ADHDSymptomsTabMore setCurrentArticle={setCurrentArticle} />
@@ -109,16 +92,14 @@ export function ADHDSymptoms({ setCurrentArticle, initialTab }: ASDSymptomsProps
 
         {/* ADHD in Females Tab */}
         <TabsContent value="females" className="space-y-8">
-          <ADHDSymptomsTabFemales />
+          <ADHDSymptomsTabFemales setCurrentArticle={setCurrentArticle} />
         </TabsContent>
 
         {/* Myths & Misconceptions Tab */}
         <TabsContent value="myths" className="space-y-8">
-          <ADHDSymptomsTabMyths />
+          <ADHDSymptomsTabMyths setCurrentArticle={setCurrentArticle} />
         </TabsContent>
-
       </Tabs>
-
     </article>
   );
 }
