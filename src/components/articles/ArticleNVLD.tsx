@@ -77,7 +77,7 @@ export function ArticleNVLD({ setCurrentArticle }: ArticleNVLDProps) {
               { label: 'Characteristics', value: 'Strong verbal abilities alongside visual-spatial and motor differences' },
               { label: 'Key pattern', value: 'Verbal strengths paired with visual-spatial processing differences' },
               { label: 'Frequency', value: 'Approximately 3–4% of population' },
-              { label: 'Often confused with', value: 'Autism spectrum (∞) (distinct profile)' },
+              { label: 'Often confused with', value: 'Autism spectrum  (distinct profile)' },
             ]}
           />
         </div>
@@ -101,7 +101,7 @@ export function ArticleNVLD({ setCurrentArticle }: ArticleNVLDProps) {
           />
           <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Overview</h2>
           <p className="mb-4 text-sm text-slate-700 leading-relaxed">
-            NVLD represents a distinct neurocognitive profile—affecting an estimated 3–4% of the population<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>—in which strong verbal reasoning and language skills coexist with visual-spatial processing differences. Although it shares some social-perception overlap with autism (∞), NVLD is a distinct neurological profile with its own characteristic strengths and support needs.
+            NVLD represents a distinct neurocognitive profile—affecting an estimated 3–4% of the population<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>—in which strong verbal reasoning and language skills coexist with visual-spatial processing differences. Although it shares some social-perception overlap with autism , NVLD is a distinct neurological profile with its own characteristic strengths and support needs.
           </p>
           <button
             onClick={(e) => {

@@ -72,7 +72,7 @@ export function ArticleAutism({ setCurrentArticle }: ArticleAutismProps) {
             title="Autism Spectrum Disorder ∞"
             image="/images/autism/autism-main-infobox.webp"
             data={[
-              { label: 'Other names', value: 'Autism (∞), ASD' },
+              { label: 'Other names', value: 'Autism , ASD' },
               { label: 'Specialty', value: 'Psychiatry, Pediatrics, Neurology' },
               { label: 'Characteristics', value: 'Social communication differences, focused interests, sensory & routine patterns' },
               { label: 'Usual onset', value: 'Early childhood' },
@@ -101,7 +101,7 @@ export function ArticleAutism({ setCurrentArticle }: ArticleAutismProps) {
           />
           <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Overview</h2>
           <p className="mb-4 text-sm text-slate-700 leading-relaxed">
-            Autism (∞) is a lifelong neurodevelopmental profile that shapes how a person experiences, processes, and connects with the world around them. Identified in approximately 1 in 36 children in the United States,<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> it is recognized within the neurodiversity paradigm as a natural human variation to be respected and accommodated rather than cured.
+            Autism  is a lifelong neurodevelopmental profile that shapes how a person experiences, processes, and connects with the world around them. Identified in approximately 1 in 36 children in the United States,<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> it is recognized within the neurodiversity paradigm as a natural human variation to be respected and accommodated rather than cured.
           </p>
           <button
             onClick={(e) => {
@@ -123,7 +123,7 @@ export function ArticleAutism({ setCurrentArticle }: ArticleAutismProps) {
           />
           <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Symptoms &amp; Characteristics</h2>
           <p className="mb-4 text-sm text-slate-700 leading-relaxed">
-            Autistic traits encompass distinct styles of social communication, heightened or reduced sensory processing, and comfort in predictable routines. Because autism (∞) is a multidimensional spectrum, each individual combines everyday support needs with notable strengths such as deep focus, integrity, creative thinking, and pattern recognition.
+            Autistic traits encompass distinct styles of social communication, heightened or reduced sensory processing, and comfort in predictable routines. Because autism  is a multidimensional spectrum, each individual combines everyday support needs with notable strengths such as deep focus, integrity, creative thinking, and pattern recognition.
           </p>
           <button
             onClick={(e) => {
@@ -145,7 +145,7 @@ export function ArticleAutism({ setCurrentArticle }: ArticleAutismProps) {
           />
           <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Causes &amp; Origins</h2>
           <p className="mb-4 text-sm text-slate-700 leading-relaxed">
-            Autism (∞) originates in early prenatal brain development through a strongly heritable interplay of polygenic and prenatal environmental factors, with twin and family studies estimating heritability around 80%.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup> Neuroimaging research highlights distinct patterns of synaptic and regional brain connectivity that underlie autistic sensory perception and information processing.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
+            Autism  originates in early prenatal brain development through a strongly heritable interplay of polygenic and prenatal environmental factors, with twin and family studies estimating heritability around 80%.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup> Neuroimaging research highlights distinct patterns of synaptic and regional brain connectivity that underlie autistic sensory perception and information processing.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
           </p>
           <button
             onClick={(e) => {
@@ -167,7 +167,7 @@ export function ArticleAutism({ setCurrentArticle }: ArticleAutismProps) {
           />
           <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Testing &amp; Diagnosing</h2>
           <p className="mb-4 text-sm text-slate-700 leading-relaxed">
-            Rather than relying on a single lab test, clinicians identify autism (∞) through developmental history and comprehensive neurodevelopmental evaluations guided by criteria such as the DSM-5-TR.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup> Although many children are identified early, a growing number of adolescents and adults receive affirming diagnoses later in life after years of masking.
+            Rather than relying on a single lab test, clinicians identify autism  through developmental history and comprehensive neurodevelopmental evaluations guided by criteria such as the DSM-5-TR.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup> Although many children are identified early, a growing number of adolescents and adults receive affirming diagnoses later in life after years of masking.
           </p>
           <button
             onClick={(e) => {

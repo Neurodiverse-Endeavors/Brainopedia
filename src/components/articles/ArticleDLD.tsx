@@ -75,7 +75,7 @@ export function ArticleDLD({ setCurrentArticle }: ArticleDLDProps) {
               { label: 'Other names', value: 'DLD, formerly Specific Language Impairment (SLI)' },
               { label: 'Specialty', value: 'Speech-Language Pathology' },
               { label: 'Characteristics', value: 'Persistent spoken and written language-processing differences' },
-              { label: 'Not caused by', value: 'Hearing loss, autism (∞), intellectual disability' },
+              { label: 'Not caused by', value: 'Hearing loss, autism , intellectual disability' },
               { label: 'Frequency', value: 'Approximately 7–10% of children' },
               { label: 'Duration', value: 'Lifelong, though presentations evolve' },
             ]}
@@ -101,7 +101,7 @@ export function ArticleDLD({ setCurrentArticle }: ArticleDLDProps) {
           />
           <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Overview</h2>
           <p className="mb-4 text-sm text-slate-700 leading-relaxed">
-            DLD affects an estimated 7–10% of children, making it one of the most common yet under-recognized neurodevelopmental profiles.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 2</sup> Unlike temporary language delays, DLD is a lifelong language-processing neurotype—not caused by hearing loss, autism (∞), or intellectual disability—that shapes how the brain organizes grammar, vocabulary, and conversation.
+            DLD affects an estimated 7–10% of children, making it one of the most common yet under-recognized neurodevelopmental profiles.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 2</sup> Unlike temporary language delays, DLD is a lifelong language-processing neurotype—not caused by hearing loss, autism , or intellectual disability—that shapes how the brain organizes grammar, vocabulary, and conversation.
           </p>
           <button
             onClick={(e) => {

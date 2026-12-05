@@ -75,7 +75,7 @@ export function ArticleSPD({ setCurrentArticle }: ArticleSPDProps) {
               { label: 'Other names', value: 'SPD, Sensory Integration Dysfunction' },
               { label: 'Specialty', value: 'Occupational Therapy, Neurology' },
               { label: 'Characteristics', value: 'Heightened or reduced sensory responsivity and integration differences' },
-              { label: 'Related to', value: 'Often co-occurs with autism (∞), ADHD' },
+              { label: 'Related to', value: 'Often co-occurs with autism , ADHD' },
               { label: 'Frequency', value: 'Approximately 5% of children' },
               { label: 'Sensory systems', value: 'All 8 sensory systems can be involved' },
             ]}

@@ -115,7 +115,7 @@ export function IDCauses({ setCurrentArticle, initialTab }: IDCausesProps) {
                 <Brain className="w-7 h-7 text-[#0A9DC4] mb-3" />
                 <h3 className="text-[#0c264d] font-bold text-sm mb-2">Shared Neurodevelopmental Genetics</h3>
                 <p className="text-xs text-slate-700 leading-relaxed">
-                  Many of the genes that guide early synaptic wiring and neuronal migration are shared across intellectual disability, autism (∞), and epilepsy.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> Because <i>de novo</i> variations and conditions like Fragile X syndrome often influence multiple brain networks at once, these neurotypes frequently co-occur biologically.
+                  Many of the genes that guide early synaptic wiring and neuronal migration are shared across intellectual disability, autism , and epilepsy.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> Because <i>de novo</i> variations and conditions like Fragile X syndrome often influence multiple brain networks at once, these neurotypes frequently co-occur biologically.
                 </p>
               </div>
             </div>

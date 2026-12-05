@@ -33,7 +33,7 @@ export function AfterDiagnosis({ setCurrentArticle }: AfterDiagnosisProps) {
         </h2>
 
         <p className="text-sm text-slate-700 leading-relaxed mb-5 text-center max-w-3xl mx-auto">
-          Receiving an autism (∞) diagnosis can bring a mix of emotions—relief, grief, confusion, hope, or all of the above. Whatever you are feeling is completely valid, and each stage of adjustment opens new pathways toward self-understanding and support.
+          Receiving an autism  diagnosis can bring a mix of emotions—relief, grief, confusion, hope, or all of the above. Whatever you are feeling is completely valid, and each stage of adjustment opens new pathways toward self-understanding and support.
         </p>
 
         <div className="bg-white border-l-4 border-[#0c264d] p-4 rounded-lg flex items-start gap-3 max-w-3xl mx-auto">
@@ -125,7 +125,7 @@ export function AfterDiagnosis({ setCurrentArticle }: AfterDiagnosisProps) {
               Community Connection
             </h3>
             <p className="text-xs text-slate-700 leading-relaxed">
-              Connects you with autistic (∞) culture, peers, and shared identity—reminding you that you are part of a vibrant community of people who understand your lived experience.
+              Connects you with autistic  culture, peers, and shared identity—reminding you that you are part of a vibrant community of people who understand your lived experience.
             </p>
           </div>
 
@@ -138,7 +138,7 @@ export function AfterDiagnosis({ setCurrentArticle }: AfterDiagnosisProps) {
               Better Support Strategies
             </h3>
             <p className="text-xs text-slate-700 leading-relaxed">
-              Replaces one-size-fits-all advice with practical tools designed to work with autistic (∞) thinking, energy pacing, and sensory wiring rather than against them.
+              Replaces one-size-fits-all advice with practical tools designed to work with autistic  thinking, energy pacing, and sensory wiring rather than against them.
             </p>
           </div>
 
@@ -176,10 +176,10 @@ export function AfterDiagnosis({ setCurrentArticle }: AfterDiagnosisProps) {
             </div>
             <div className="pr-2">
               <h3 className="text-[#0c264d] font-bold text-sm mb-1">
-                1. Learn About Autism (∞)
+                1. Learn About Autism 
               </h3>
               <p className="text-xs text-slate-700 leading-relaxed">
-                <strong className="text-[#0c264d]">Explore autistic voices alongside clinical resources.</strong> Read books by autistic authors, follow neurodiversity-affirming educators, and learn how autism (∞) represents a distinct neurological way of experiencing the world rather than a disease to cure.
+                <strong className="text-[#0c264d]">Explore autistic voices alongside clinical resources.</strong> Read books by autistic authors, follow neurodiversity-affirming educators, and learn how autism  represents a distinct neurological way of experiencing the world rather than a disease to cure.
               </p>
             </div>
           </div>
@@ -195,7 +195,7 @@ export function AfterDiagnosis({ setCurrentArticle }: AfterDiagnosisProps) {
                 2. Connect with Community
               </h3>
               <p className="text-xs text-slate-700 leading-relaxed">
-                Seek out online or local spaces—especially peer-led autistic (∞) groups—where shared communication styles and sensory needs are understood intuitively. Finding welcoming peers can be deeply validating.
+                Seek out online or local spaces—especially peer-led autistic  groups—where shared communication styles and sensory needs are understood intuitively. Finding welcoming peers can be deeply validating.
               </p>
             </div>
           </div>
@@ -352,7 +352,7 @@ export function AfterDiagnosis({ setCurrentArticle }: AfterDiagnosisProps) {
         </h2>
 
         <p className="text-sm text-slate-700 leading-relaxed mb-6 text-center max-w-3xl mx-auto">
-          Autism (∞) science continues to evolve toward earlier, more inclusive, and more accurate assessment methods across every age and background.
+          Autism  science continues to evolve toward earlier, more inclusive, and more accurate assessment methods across every age and background.
         </p>
 
         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 max-w-4xl mx-auto">
@@ -365,7 +365,7 @@ export function AfterDiagnosis({ setCurrentArticle }: AfterDiagnosisProps) {
                   Earlier Identification
                 </h3>
                 <p className="text-xs text-slate-700 leading-relaxed">
-                  Developing reliable developmental screening tools to recognize early autistic (∞) communication and sensory patterns under 18 months.
+                  Developing reliable developmental screening tools to recognize early autistic  communication and sensory patterns under 18 months.
                 </p>
               </div>
             </div>
@@ -391,7 +391,7 @@ export function AfterDiagnosis({ setCurrentArticle }: AfterDiagnosisProps) {
                   Understanding Profiles &amp; Subgroups
                 </h3>
                 <p className="text-xs text-slate-700 leading-relaxed">
-                  Mapping biological and cognitive profiles beneath surface traits to better personalize supports across the broad autism (∞) constellation.
+                  Mapping biological and cognitive profiles beneath surface traits to better personalize supports across the broad autism  constellation.
                 </p>
               </div>
             </div>
@@ -438,7 +438,7 @@ export function AfterDiagnosis({ setCurrentArticle }: AfterDiagnosisProps) {
 
           <div className="mt-6 pt-4 border-t border-gray-100">
             <p className="text-sm text-slate-700 leading-relaxed text-center">
-              Future diagnostic approaches increasingly partner directly with autistic (∞) researchers and self-advocates—centering on how to help individuals flourish rather than cataloging deficits alone.
+              Future diagnostic approaches increasingly partner directly with autistic  researchers and self-advocates—centering on how to help individuals flourish rather than cataloging deficits alone.
             </p>
           </div>
         </div>

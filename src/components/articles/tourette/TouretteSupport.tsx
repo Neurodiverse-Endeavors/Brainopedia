@@ -317,7 +317,7 @@ export function TouretteSupport({ setCurrentArticle, initialTab }: TouretteSuppo
                       <td className="p-3 text-slate-700 text-xs">Reduces premonitory urges, tic frequency, and motor discomfort</td>
                     </tr>
                     <tr className="bg-slate-50 border-b border-gray-200">
-                      <td className="p-3 border-r border-gray-200 font-bold text-[#0c264d]">Autism (∞)</td>
+                      <td className="p-3 border-r border-gray-200 font-bold text-[#0c264d]">Autism </td>
                       <td className="p-3 border-r border-gray-200 text-slate-700 text-xs">Prefrontal Cortex (rTMS / tDCS) & Vagus Nerve</td>
                       <td className="p-3 border-r border-gray-200 text-slate-700 text-xs">Stabilizes excitation/inhibition balance and parasympathetic tone</td>
                       <td className="p-3 text-slate-700 text-xs">Eases sensory overload, severe anxiety, and sleep disruption</td>

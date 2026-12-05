@@ -145,7 +145,7 @@ export function ArticleHyperlexia({ setCurrentArticle }: ArticleHyperlexiaProps)
           />
           <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Causes &amp; Origins</h2>
           <p className="mb-4 text-sm text-slate-700 leading-relaxed">
-            Functional neuroimaging research indicates that hyperlexia reflects a distinctive brain organization in which visual word-recognition and phonological decoding networks activate exceptionally early.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup> Although hyperlexia frequently co-occurs with autism spectrum disorder (∞), researchers recognize it as a distinct neurodevelopmental phenomenon in its own right.
+            Functional neuroimaging research indicates that hyperlexia reflects a distinctive brain organization in which visual word-recognition and phonological decoding networks activate exceptionally early.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup> Although hyperlexia frequently co-occurs with autism spectrum disorder , researchers recognize it as a distinct neurodevelopmental phenomenon in its own right.
           </p>
           <button
             onClick={(e) => {

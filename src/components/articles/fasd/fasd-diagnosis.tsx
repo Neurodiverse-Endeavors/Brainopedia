@@ -478,9 +478,9 @@ export function FASDDiagnosis({ setCurrentArticle, initialTab }: FASDDiagnosisPr
                 <div className="w-10 h-10 rounded-full bg-[#ffd166]/25 text-[#0c264d] flex items-center justify-center shrink-0 shadow-sm border border-[#ffd166] mb-3">
                   <Target className="w-5 h-5" />
                 </div>
-                <h3 className="text-[#0c264d] font-bold text-sm mb-2">ADHD & Autism (∞)</h3>
+                <h3 className="text-[#0c264d] font-bold text-sm mb-2">ADHD & Autism </h3>
                 <p className="text-xs text-slate-700 leading-relaxed">
-                  ADHD shares the highest diagnostic overlap with FASD. Social-communication differences and sensory sensitivities can also overlap with autism (∞).
+                  ADHD shares the highest diagnostic overlap with FASD. Social-communication differences and sensory sensitivities can also overlap with autism .
                 </p>
               </div>
 

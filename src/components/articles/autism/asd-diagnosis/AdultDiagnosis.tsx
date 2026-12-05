@@ -37,7 +37,7 @@ export function AdultDiagnosis({ setCurrentArticle }: AdultDiagnosisProps) {
           />
 
           <p className="text-sm text-slate-700 leading-relaxed mb-3">
-            While the foundational criteria for autism (∞) remain consistent across the lifespan, the assessment tools and clinical methods used with adults differ meaningfully from early-childhood evaluations.
+            While the foundational criteria for autism  remain consistent across the lifespan, the assessment tools and clinical methods used with adults differ meaningfully from early-childhood evaluations.
           </p>
           <p className="text-sm text-slate-700 leading-relaxed">
             Adult evaluations center on lived-experience self-reporting, collaborative clinical interviews, and recognizing adaptive strategies like social camouflaging (&ldquo;masking&rdquo;) built over years of navigating neurotypical expectations.
@@ -80,7 +80,7 @@ export function AdultDiagnosis({ setCurrentArticle }: AdultDiagnosisProps) {
               Unpacking Masking
             </h3>
             <p className="text-xs text-slate-700 leading-relaxed">
-              Identifies lifelong compensation habits that can conceal autistic (∞) traits during brief clinical visits.
+              Identifies lifelong compensation habits that can conceal autistic  traits during brief clinical visits.
             </p>
           </div>
         </div>
@@ -114,7 +114,7 @@ export function AdultDiagnosis({ setCurrentArticle }: AdultDiagnosisProps) {
 
         <div className="p-6">
           <p className="text-sm text-slate-700 leading-relaxed mb-6 text-center max-w-3xl mx-auto">
-            Before a formal clinical interview, evaluators commonly use standardized self-report questionnaires to establish a clear baseline of autistic (∞) traits, sensory patterns, and camouflaging strategies.
+            Before a formal clinical interview, evaluators commonly use standardized self-report questionnaires to establish a clear baseline of autistic  traits, sensory patterns, and camouflaging strategies.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
@@ -170,7 +170,7 @@ export function AdultDiagnosis({ setCurrentArticle }: AdultDiagnosisProps) {
                   Camouflaging Autistic Traits Questionnaire
                 </p>
                 <p className="text-xs text-slate-700 leading-relaxed">
-                  Vital in adult evaluations, this questionnaire measures compensation, masking, and assimilation strategies that frequently obscure autistic (∞) traits on conventional observation-only assessments.
+                  Vital in adult evaluations, this questionnaire measures compensation, masking, and assimilation strategies that frequently obscure autistic  traits on conventional observation-only assessments.
                 </p>
               </div>
             </div>
@@ -206,7 +206,7 @@ export function AdultDiagnosis({ setCurrentArticle }: AdultDiagnosisProps) {
 
         <div className="p-6 space-y-6">
           <p className="text-sm text-slate-700 leading-relaxed text-center max-w-3xl mx-auto">
-            No single questionnaire is diagnostic on its own. The cornerstone of an accurate adult autism (∞) evaluation is a rich clinical conversation synthesizing self-report insights, developmental history, and authentic everyday functioning.
+            No single questionnaire is diagnostic on its own. The cornerstone of an accurate adult autism  evaluation is a rich clinical conversation synthesizing self-report insights, developmental history, and authentic everyday functioning.
           </p>
 
           <div className="space-y-4 max-w-4xl mx-auto">
@@ -290,7 +290,7 @@ export function AdultDiagnosis({ setCurrentArticle }: AdultDiagnosisProps) {
                 <div>
                   <h4 className="text-[#0c264d] font-bold text-xs mb-0.5">Differential Clarity</h4>
                   <p className="text-xs text-slate-700 leading-relaxed">
-                    Distinguishing autism (∞) from or alongside ADHD, anxiety, and burnout.
+                    Distinguishing autism  from or alongside ADHD, anxiety, and burnout.
                   </p>
                 </div>
               </div>
@@ -334,7 +334,7 @@ export function AdultDiagnosis({ setCurrentArticle }: AdultDiagnosisProps) {
                 Clinical Bias &amp; Misdiagnosis
               </h3>
               <p className="text-xs text-slate-700 leading-relaxed">
-                Because clinical training has historically focused on young boys, autistic (∞) adults—especially women, gender-diverse people, and high-masking individuals—are frequently misdiagnosed with anxiety, mood, or personality disorders before their autism (∞) is accurately recognized.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7</sup>
+                Because clinical training has historically focused on young boys, autistic  adults—especially women, gender-diverse people, and high-masking individuals—are frequently misdiagnosed with anxiety, mood, or personality disorders before their autism  is accurately recognized.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7</sup>
               </p>
             </div>
           </div>

@@ -21,7 +21,7 @@ export function GeneralProcess({ setCurrentArticle }: GeneralProcessProps) {
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-center max-w-3xl mx-auto">
-          Regardless of whether an individual is three years old or fifty, a formal autism (∞) evaluation rests on the same core clinical frameworks and a thoughtful review of overlapping medical factors. While specific assessment tools adapt across the lifespan, these foundational diagnostic pillars remain consistent.
+          Regardless of whether an individual is three years old or fifty, a formal autism  evaluation rests on the same core clinical frameworks and a thoughtful review of overlapping medical factors. While specific assessment tools adapt across the lifespan, these foundational diagnostic pillars remain consistent.
         </p>
       </div>
 
@@ -32,7 +32,7 @@ export function GeneralProcess({ setCurrentArticle }: GeneralProcessProps) {
         </h2>
 
         <p className="text-sm text-slate-700 leading-relaxed mb-6 text-center max-w-3xl mx-auto">
-          Before selecting age-specific evaluations, clinicians rely on standardized international manuals to define autism (∞) criteria. Every observation, developmental interview, and assessment measure is interpreted against these shared frameworks.
+          Before selecting age-specific evaluations, clinicians rely on standardized international manuals to define autism  criteria. Every observation, developmental interview, and assessment measure is interpreted against these shared frameworks.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
@@ -69,7 +69,7 @@ export function GeneralProcess({ setCurrentArticle }: GeneralProcessProps) {
         </h2>
 
         <p className="text-sm text-slate-700 leading-relaxed mb-8 text-center max-w-3xl mx-auto">
-          Although autism (∞) itself is identified clinically rather than through lab work, medical and genetic screenings are commonly offered across ages to uncover helpful genetic insights and rule out medical factors that can overlap with autistic (∞) traits.
+          Although autism  itself is identified clinically rather than through lab work, medical and genetic screenings are commonly offered across ages to uncover helpful genetic insights and rule out medical factors that can overlap with autistic  traits.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">

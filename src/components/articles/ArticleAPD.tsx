@@ -77,7 +77,7 @@ export function ArticleAPD({ setCurrentArticle }: ArticleAPDProps) {
               { label: 'Characteristics', value: 'Differences in filtering, analyzing, and interpreting sound' },
               { label: 'Key distinction', value: 'Not hearing loss, but a central brain processing difference' },
               { label: 'Frequency', value: 'Approximately 5% of school-aged children' },
-              { label: 'Related to', value: 'Often co-occurs with ADHD, dyslexia, autism (∞)' },
+              { label: 'Related to', value: 'Often co-occurs with ADHD, dyslexia, autism ' },
             ]}
           />
         </div>
@@ -101,7 +101,7 @@ export function ArticleAPD({ setCurrentArticle }: ArticleAPDProps) {
           />
           <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Overview</h2>
           <p className="mb-4 text-sm text-slate-700 leading-relaxed">
-            Affecting an estimated 5% of school-aged children, auditory processing disorder (APD) shapes how the central auditory nervous system filters, analyzes, and interprets sound despite typical hearing sensitivity.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> This distinct auditory neurotype influences how a person separates speech from background noise and follows spoken directions, and it frequently co-occurs alongside profiles such as ADHD, dyslexia, or autism (∞).
+            Affecting an estimated 5% of school-aged children, auditory processing disorder (APD) shapes how the central auditory nervous system filters, analyzes, and interprets sound despite typical hearing sensitivity.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> This distinct auditory neurotype influences how a person separates speech from background noise and follows spoken directions, and it frequently co-occurs alongside profiles such as ADHD, dyslexia, or autism .
           </p>
           <button
             onClick={(e) => {

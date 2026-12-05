@@ -120,7 +120,7 @@ export function MoodEmotions({ setCurrentArticle, initialTab }: MoodEmotionsProp
 
             <div className="mb-8 max-w-3xl mx-auto text-center">
               <p className="text-sm text-slate-700 leading-relaxed">
-                For many autistic (∞) and ADHD individuals, existing in neurotypical spaces requires actively suppressing who they are to appear "normal" and avoid rejection. Over time, this chronic suppression erodes self-esteem and leads to a profound sense of isolation, which can catalyze depressive episodes.
+                For many autistic  and ADHD individuals, existing in neurotypical spaces requires actively suppressing who they are to appear "normal" and avoid rejection. Over time, this chronic suppression erodes self-esteem and leads to a profound sense of isolation, which can catalyze depressive episodes.
               </p>
             </div>
             
@@ -200,7 +200,7 @@ export function MoodEmotions({ setCurrentArticle, initialTab }: MoodEmotionsProp
                   Therapeutic Shifts
                 </h3>
                 <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 text-left">
-                  <li><strong>Neuro-affirming therapy:</strong> Working with clinicians who recognize that autism (∞) or ADHD are not defects, and prioritize practical accommodations.</li>
+                  <li><strong>Neuro-affirming therapy:</strong> Working with clinicians who recognize that autism  or ADHD are not defects, and prioritize practical accommodations.</li>
                   <li><strong>Special interest engagement:</strong> Using deep passions as a restorative bridge back to energy and joy rather than framing them as "obsessions."</li>
                 </ul>
               </div>
@@ -273,7 +273,7 @@ export function MoodEmotions({ setCurrentArticle, initialTab }: MoodEmotionsProp
             />
             <div className="max-w-3xl mx-auto text-center">
               <p className="text-slate-700 leading-relaxed text-sm">
-                Rejection Sensitive Dysphoria (RSD) is characterized by intense emotional pain triggered by the perception of being rejected, teased, or criticized by important people in one's life.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> While not a standalone DSM-5-TR diagnosis, it is a widely recognized, visceral experience for many individuals with ADHD and autism (∞).
+                Rejection Sensitive Dysphoria (RSD) is characterized by intense emotional pain triggered by the perception of being rejected, teased, or criticized by important people in one's life.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> While not a standalone DSM-5-TR diagnosis, it is a widely recognized, visceral experience for many individuals with ADHD and autism .
               </p>
             </div>
           </div>
@@ -496,7 +496,7 @@ export function MoodEmotions({ setCurrentArticle, initialTab }: MoodEmotionsProp
                   <Compass className="w-6 h-6" />
                 </div>
                 <h3 className="text-[#0c264d] font-bold mb-2 text-sm w-full border-b border-[#ffd166]/50 pb-2">
-                  Autism (∞) vs. Bipolar
+                  Autism  vs. Bipolar
                 </h3>
                 <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 text-left">
                   <li><strong>Burnout vs. Depression:</strong> Autistic burnout stems directly from cumulative sensory and masking overload and responds first to rest and reduced demands.</li>
@@ -559,7 +559,7 @@ export function MoodEmotions({ setCurrentArticle, initialTab }: MoodEmotionsProp
             />
             <div className="max-w-3xl mx-auto text-center">
               <p className="text-slate-700 leading-relaxed text-sm">
-                Emotional dysregulation—difficulty modulating the speed, intensity, and recovery time of emotional responses—cuts across many neurodivergent profiles, from ADHD and autism (∞) to trauma and sensory processing differences. Understanding it as a nervous-system stress response shifts support from control to safety.
+                Emotional dysregulation—difficulty modulating the speed, intensity, and recovery time of emotional responses—cuts across many neurodivergent profiles, from ADHD and autism  to trauma and sensory processing differences. Understanding it as a nervous-system stress response shifts support from control to safety.
               </p>
             </div>
           </div>
@@ -668,7 +668,7 @@ export function MoodEmotions({ setCurrentArticle, initialTab }: MoodEmotionsProp
                 onClick={() => setCurrentArticle?.('autism-dysregulation')}
                 className="mt-2 px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded hover:bg-[#0c264d] hover:text-white transition-colors font-bold shadow-sm"
               >
-                Autism (∞) Dysregulation Guide →
+                Autism  Dysregulation Guide →
               </button>
             </div>
           </div>

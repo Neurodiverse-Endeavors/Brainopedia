@@ -303,7 +303,7 @@ export function TwiceExceptionalSupport({ setCurrentArticle, initialTab }: Twice
                 <MessageSquare className="text-[#0A9DC4] w-6 h-6 mb-3 shrink-0" />
                 <h3 className="text-[#0c264d] font-bold text-sm mb-2">Concept-Driven Social Learning</h3>
                 <p className="text-xs text-slate-700 leading-relaxed">
-                  For 2e learners on the autism spectrum (∞) or with ADHD, social dynamics become far clearer when instruction explains the underlying logic and perspective-taking theory behind interactions rather than demanding rote compliance.
+                  For 2e learners on the autism spectrum  or with ADHD, social dynamics become far clearer when instruction explains the underlying logic and perspective-taking theory behind interactions rather than demanding rote compliance.
                 </p>
               </div>
             </div>

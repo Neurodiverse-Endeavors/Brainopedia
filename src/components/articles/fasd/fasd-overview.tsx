@@ -399,7 +399,7 @@ export function FASDOverview({ setCurrentArticle, initialTab }: FASDOverviewProp
                   <Brain className="w-5 h-5" />
                 </div>
                 <h3 className="text-[#0c264d] font-bold text-sm mb-2 w-full border-b border-[#ffd166] border-opacity-50 pb-2">Neurodevelopmental Overlap</h3>
-                <p className="text-xs text-slate-700 leading-relaxed">Autism (∞) frequently co-occurs due to overlapping sensory and social features. While Intellectual Disability is present in full FAS, it is <em>not</em> present in all types of FASD.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup></p>
+                <p className="text-xs text-slate-700 leading-relaxed">Autism  frequently co-occurs due to overlapping sensory and social features. While Intellectual Disability is present in full FAS, it is <em>not</em> present in all types of FASD.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup></p>
               </div>
             </div>
           </div>

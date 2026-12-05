@@ -26,13 +26,13 @@ export function AcrossLifespan({ setCurrentArticle }: AcrossLifespanProps) {
         </h2>
 
         <p className="text-sm text-slate-700 leading-relaxed text-center max-w-3xl mx-auto mb-5">
-          Autism (∞) is a lifelong neurodevelopmental profile that can be recognized at any stage of life as social environments, daily expectations, and self-understanding evolve.
+          Autism  is a lifelong neurodevelopmental profile that can be recognized at any stage of life as social environments, daily expectations, and self-understanding evolve.
         </p>
 
         {/* Key Fact Callout */}
         <div className="bg-[#ffffff] border-l-4 border-[#0c264d] p-4 rounded-lg max-w-3xl mx-auto">
           <p className="text-sm text-slate-700 leading-relaxed">
-            <strong className="text-[#0c264d]">Key Fact:</strong> Surveillance data estimates autism (∞) prevalence at approximately 1 in 36 children.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> While autism (∞) can be reliably identified by age 2,<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup> many people—especially girls, women, high-masking individuals, and those without co-occurring intellectual disability—are not identified until adolescence or adulthood.
+            <strong className="text-[#0c264d]">Key Fact:</strong> Surveillance data estimates autism  prevalence at approximately 1 in 36 children.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> While autism  can be reliably identified by age 2,<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup> many people—especially girls, women, high-masking individuals, and those without co-occurring intellectual disability—are not identified until adolescence or adulthood.
           </p>
         </div>
       </div>
@@ -51,7 +51,7 @@ export function AcrossLifespan({ setCurrentArticle }: AcrossLifespanProps) {
 
         <div className="p-6 space-y-4">
           <p className="text-sm text-slate-700 leading-relaxed">
-            Autism (∞) can often be reliably identified by age 2, and early developmental signs frequently emerge during infancy and toddlerhood:
+            Autism  can often be reliably identified by age 2, and early developmental signs frequently emerge during infancy and toddlerhood:
           </p>
 
           <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
@@ -124,7 +124,7 @@ export function AcrossLifespan({ setCurrentArticle }: AcrossLifespanProps) {
 
         <div className="p-6 space-y-4">
           <p className="text-sm text-slate-700 leading-relaxed">
-            Most formal autism (∞) evaluations take place during the school years as classroom sensory and social expectations expand:
+            Most formal autism  evaluations take place during the school years as classroom sensory and social expectations expand:
           </p>
 
           <div className="flex flex-col sm:flex-row items-start gap-5 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
@@ -156,7 +156,7 @@ export function AcrossLifespan({ setCurrentArticle }: AcrossLifespanProps) {
                 Important Considerations: Masking
               </h3>
               <p className="text-xs text-slate-700 leading-relaxed">
-                Many youth—particularly girls and high-masking students—develop conscious or unconscious social camouflaging strategies that hide autistic (∞) traits in school.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup> While masking can delay formal recognition, the sustained cognitive effort frequently surfaces as exhaustion or burnout in middle or high school.
+                Many youth—particularly girls and high-masking students—develop conscious or unconscious social camouflaging strategies that hide autistic  traits in school.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup> While masking can delay formal recognition, the sustained cognitive effort frequently surfaces as exhaustion or burnout in middle or high school.
               </p>
             </div>
           </div>
@@ -202,7 +202,7 @@ export function AcrossLifespan({ setCurrentArticle }: AcrossLifespanProps) {
 
         <div className="p-6 space-y-5">
           <p className="text-sm text-slate-700 leading-relaxed">
-            Growing numbers of adults seek formal autism (∞) evaluations as public awareness of diverse neurodivergent presentations expands:
+            Growing numbers of adults seek formal autism  evaluations as public awareness of diverse neurodivergent presentations expands:
           </p>
 
           {/* Accessible Maroon/Pink Systemic Impact Card (replaces banned bright red) */}
@@ -215,10 +215,10 @@ export function AcrossLifespan({ setCurrentArticle }: AcrossLifespanProps) {
                 Systemic Barriers to Adult Diagnosis
               </h3>
               <ul className="list-disc ml-5 text-xs text-[#831843] space-y-1.5 leading-relaxed">
-                <li>Limited availability of clinicians trained in adult and high-masking autism (∞) presentations</li>
+                <li>Limited availability of clinicians trained in adult and high-masking autism  presentations</li>
                 <li>Fewer assessment instruments normed specifically for diverse adult populations</li>
                 <li>Insurance coverage gaps and out-of-pocket evaluation costs for adults</li>
-                <li>Outdated misconceptions that autism (∞) only affects children</li>
+                <li>Outdated misconceptions that autism  only affects children</li>
                 <li>Extended clinical waitlists that can stretch across many months or years</li>
               </ul>
             </div>
@@ -260,10 +260,10 @@ export function AcrossLifespan({ setCurrentArticle }: AcrossLifespanProps) {
                 Common Pathways to Recognition
               </h3>
               <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 text-left w-full leading-relaxed">
-                <li>Parents recognizing shared traits while navigating their child&rsquo;s autism (∞) evaluation</li>
+                <li>Parents recognizing shared traits while navigating their child&rsquo;s autism  evaluation</li>
                 <li>Autistic burnout following years of sustained masking in school, work, or relationships</li>
                 <li>Therapy for anxiety or depression uncovering underlying sensory and neurodevelopmental patterns</li>
-                <li>Encountering autistic (∞) adults&rsquo; lived accounts and recognizing one&rsquo;s own internal experience</li>
+                <li>Encountering autistic  adults&rsquo; lived accounts and recognizing one&rsquo;s own internal experience</li>
               </ul>
             </div>
 
@@ -275,7 +275,7 @@ export function AcrossLifespan({ setCurrentArticle }: AcrossLifespanProps) {
                 Affirming Impact of Late Identification
               </h3>
               <p className="text-xs text-slate-700 leading-relaxed text-left">
-                Adult identification frequently brings deep clarity and relief—validating lifelong sensory and social experiences, unlocking workplace or academic accommodations, connecting individuals with autistic (∞) community, and reframing earlier life chapters through self-compassion rather than self-blame.
+                Adult identification frequently brings deep clarity and relief—validating lifelong sensory and social experiences, unlocking workplace or academic accommodations, connecting individuals with autistic  community, and reframing earlier life chapters through self-compassion rather than self-blame.
               </p>
             </div>
           </div>
@@ -285,7 +285,7 @@ export function AcrossLifespan({ setCurrentArticle }: AcrossLifespanProps) {
       {/* BOTTOM CALLOUT */}
       <div className="bg-[#ffd166]/30 border-2 border-[#ffd166] rounded-xl p-5 shadow-sm">
         <p className="text-sm text-slate-700 leading-relaxed">
-          <strong className="text-[#0c264d]">It&rsquo;s Never Too Late:</strong> Many autistic (∞) adults describe receiving clarity in their 30s, 40s, 50s, or beyond as transformative. Understanding how your brain works empowers you to honor your sensory boundaries, advocate for meaningful accommodations, connect with community, and practice genuine self-compassion at every age.
+          <strong className="text-[#0c264d]">It&rsquo;s Never Too Late:</strong> Many autistic  adults describe receiving clarity in their 30s, 40s, 50s, or beyond as transformative. Understanding how your brain works empowers you to honor your sensory boundaries, advocate for meaningful accommodations, connect with community, and practice genuine self-compassion at every age.
         </p>
       </div>
 

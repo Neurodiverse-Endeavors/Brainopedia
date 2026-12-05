@@ -18,31 +18,26 @@ interface EducationalContentProps {
 
 const placementOptions = [
   {
-    num: '1',
     label: 'General Education with Supports',
     desc: 'Full inclusion in general education classroom with accommodations, modifications, and support services. Student participates in all typical classroom activities with appropriate supports.',
     inverted: false,
   },
   {
-    num: '2',
     label: 'Resource Room',
     desc: 'Part-time specialized instruction in a resource room for specific subjects or skills, with the rest of the day spent in general education. Often used for reading, math, or academic support.',
     inverted: true,
   },
   {
-    num: '3',
     label: 'Special Education Classroom',
     desc: 'Self-contained classroom with smaller class size, specialized curriculum, and intensive support. May include opportunities for inclusion in general education for certain subjects or activities.',
     inverted: false,
   },
   {
-    num: '4',
     label: 'Specialized School',
     desc: 'School specifically designed for students with disabilities, with specialized staff, programs, and therapeutic services on-site. May be public or private.',
     inverted: true,
   },
   {
-    num: '5',
     label: 'Homeschooling',
     desc: 'Some families choose to homeschool with support from online programs, co-ops, therapists, and educational consultants. May still access some school services depending on state laws.',
     inverted: false,
@@ -55,7 +50,7 @@ export function EducationalContent({ setCurrentArticle }: EducationalContentProp
       {/* ==========================================
           SECTION 1: EDUCATIONAL SUPPORT & SPECIAL EDUCATION SERVICES (Gold)
       ========================================== */}
-      <div className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
+      <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Educational Support
         </h2>
@@ -88,13 +83,13 @@ export function EducationalContent({ setCurrentArticle }: EducationalContentProp
           Special Education Services
         </h3>
 
-        {/* 2-Column Feature Cards — Big Double-Ring Circle Badges + 2-Color Diamonds */}
+        {/* 2-Column Feature Cards — Smaller Double-Ring Circle Badges + 2-Color Diamonds */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
-          {/* Standard Badge (Slate + Gold) */}
+          {/* Standard Badge (Dark Cyan + Gold) */}
           <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
-            <div className="w-12 h-12 rounded-full bg-[#576d8e] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166]">
-              <FileText className="w-6 h-6" />
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+            <div className="w-10 h-10 rounded-full bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+              <FileText className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
             </div>
             <div className="pr-2 flex-1">
               <h4 className="text-[#0c264d] font-bold text-sm mb-1">
@@ -105,7 +100,7 @@ export function EducationalContent({ setCurrentArticle }: EducationalContentProp
               </p>
               <div className="space-y-2">
                 <div className="flex items-start gap-2.5">
-                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1 shrink-0"></div>
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1 shrink-0"></div>
                   <span className="text-xs text-slate-700 leading-relaxed">Annual goals and progress monitoring</span>
                 </div>
                 <div className="flex items-start gap-2.5">
@@ -113,7 +108,7 @@ export function EducationalContent({ setCurrentArticle }: EducationalContentProp
                   <span className="text-xs text-slate-700 leading-relaxed">Specialized instruction and services</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1 shrink-0"></div>
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1 shrink-0"></div>
                   <span className="text-xs text-slate-700 leading-relaxed">Accommodations and modifications</span>
                 </div>
                 <div className="flex items-start gap-2.5">
@@ -124,16 +119,16 @@ export function EducationalContent({ setCurrentArticle }: EducationalContentProp
             </div>
           </div>
 
-          {/* Inverted Twin Badge (Gold + Slate) */}
+          {/* Inverted Twin Badge (Gold + Dark Cyan) */}
           <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
             <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-            <div className="w-12 h-12 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#576d8e]">
-              <ShieldCheck className="w-6 h-6" />
+            <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0A9DC4] mt-0.5">
+              <ShieldCheck className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
             </div>
             <div className="pr-2 flex-1">
               <h4 className="text-[#0c264d] font-bold text-sm mb-1">504 Plan</h4>
               <p className="text-xs text-slate-700 leading-relaxed mb-3">
-                Accommodations for students who don't need specialized instruction.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
+                Accommodations for students who don&apos;t need specialized instruction.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
               </p>
               <div className="space-y-2">
                 <div className="flex items-start gap-2.5">
@@ -141,7 +136,7 @@ export function EducationalContent({ setCurrentArticle }: EducationalContentProp
                   <span className="text-xs text-slate-700 leading-relaxed">Covers K-12 and college</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1 shrink-0"></div>
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1 shrink-0"></div>
                   <span className="text-xs text-slate-700 leading-relaxed">Focuses on access and barriers</span>
                 </div>
                 <div className="flex items-start gap-2.5">
@@ -149,18 +144,18 @@ export function EducationalContent({ setCurrentArticle }: EducationalContentProp
                   <span className="text-xs text-slate-700 leading-relaxed">Less intensive than IEP</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1 shrink-0"></div>
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1 shrink-0"></div>
                   <span className="text-xs text-slate-700 leading-relaxed">Covers broader disabilities</span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Inverted Twin Badge (Gold + Slate) */}
+          {/* Inverted Twin Badge (Gold + Dark Cyan) */}
           <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
             <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-            <div className="w-12 h-12 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#576d8e]">
-              <Users className="w-6 h-6" />
+            <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0A9DC4] mt-0.5">
+              <Users className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
             </div>
             <div className="pr-2 flex-1">
               <h4 className="text-[#0c264d] font-bold text-sm mb-1">
@@ -172,11 +167,11 @@ export function EducationalContent({ setCurrentArticle }: EducationalContentProp
             </div>
           </div>
 
-          {/* Standard Badge (Slate + Gold) */}
+          {/* Standard Badge (Dark Cyan + Gold) */}
           <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
-            <div className="w-12 h-12 rounded-full bg-[#576d8e] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166]">
-              <HeartHandshake className="w-6 h-6" />
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+            <div className="w-10 h-10 rounded-full bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+              <HeartHandshake className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
             </div>
             <div className="pr-2 flex-1">
               <h4 className="text-[#0c264d] font-bold text-sm mb-1">Related Services</h4>
@@ -185,7 +180,7 @@ export function EducationalContent({ setCurrentArticle }: EducationalContentProp
               </p>
               <div className="space-y-2">
                 <div className="flex items-start gap-2.5">
-                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1 shrink-0"></div>
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1 shrink-0"></div>
                   <span className="text-xs text-slate-700 leading-relaxed">Speech-language therapy</span>
                 </div>
                 <div className="flex items-start gap-2.5">
@@ -193,7 +188,7 @@ export function EducationalContent({ setCurrentArticle }: EducationalContentProp
                   <span className="text-xs text-slate-700 leading-relaxed">Occupational therapy</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1 shrink-0"></div>
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1 shrink-0"></div>
                   <span className="text-xs text-slate-700 leading-relaxed">Counseling services</span>
                 </div>
                 <div className="flex items-start gap-2.5">
@@ -201,7 +196,7 @@ export function EducationalContent({ setCurrentArticle }: EducationalContentProp
                   <span className="text-xs text-slate-700 leading-relaxed">Transportation</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1 shrink-0"></div>
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1 shrink-0"></div>
                   <span className="text-xs text-slate-700 leading-relaxed">Assistive technology</span>
                 </div>
               </div>
@@ -209,25 +204,25 @@ export function EducationalContent({ setCurrentArticle }: EducationalContentProp
           </div>
         </div>
 
-        {/* Wide Full-Width Card — Big Rounded Square Badge */}
-        <div className="mt-5 max-w-5xl mx-auto flex flex-col sm:flex-row items-start gap-5 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-          <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
-          <div className="w-14 h-14 rounded-lg bg-[#576d8e] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166]">
-            <Compass className="w-7 h-7" />
+        {/* Wide Full-Width Card — Clean Rounded Square Badge */}
+        <div className="mt-4 max-w-5xl mx-auto flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+          <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+          <div className="w-10 h-10 rounded-lg bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+            <Compass className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
           </div>
           <div className="flex-1 pr-2">
             <h4 className="text-[#0c264d] font-bold text-base mb-1">Transition Planning</h4>
-            <p className="text-xs text-slate-700 leading-relaxed">
+            <p className="text-sm text-slate-700 leading-relaxed">
               Beginning at age 14-16, IEPs must include transition planning for post-secondary education, employment, and independent living.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup>
             </p>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* ==========================================
-          SECTION 2: EDUCATIONAL ACCOMMODATIONS (Canva Slate)
+          SECTION 2: EDUCATIONAL ACCOMMODATIONS (Dark Cyan)
       ========================================== */}
-      <div className="bg-[#576d8e]/20 border-2 border-[#576d8e] rounded-xl p-6 shadow-sm flow-root">
+      <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Educational Accommodations
         </h2>
@@ -236,7 +231,7 @@ export function EducationalContent({ setCurrentArticle }: EducationalContentProp
         <div className="mx-auto w-96 max-w-full mb-6">
           <video
             poster="/images/autism/autism-support-EduSuptab-Accommodations.webp"
-            className="w-full h-auto rounded-lg shadow-sm border border-[#576d8e]"
+            className="w-full h-auto rounded-lg shadow-sm border border-[#0A9DC4]"
             autoPlay
             loop
             muted
@@ -250,7 +245,7 @@ export function EducationalContent({ setCurrentArticle }: EducationalContentProp
             <ImageWithFallback
               src="/images/autism/autism-support-EduSuptab-Accommodations.webp"
               alt="Animation displaying educational accommodations and supports"
-              className="block mx-auto w-96 max-w-full h-auto rounded-lg shadow-sm border border-[#576d8e]"
+              className="block mx-auto w-96 max-w-full h-auto rounded-lg shadow-sm border border-[#0A9DC4]"
             />
           </video>
         </div>
@@ -259,187 +254,196 @@ export function EducationalContent({ setCurrentArticle }: EducationalContentProp
           Common helpful accommodations that can support autistic students in accessing the curriculum:<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup>
         </p>
 
-        {/* 3-Column Short Cards — Small Rounded Square Badges + 2-Color CSS Dots */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
-          {/* Standard Small Square Badge (Slate + Gold) */}
-          <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex flex-col">
-            <div className="flex items-center gap-3 mb-4 pb-3 border-b border-gray-100">
-              <div className="w-10 h-10 rounded-lg bg-[#576d8e] text-[#ffd166] flex items-center justify-center shrink-0 shadow-sm">
-                <SlidersHorizontal className="w-5 h-5" />
-              </div>
-              <h3 className="text-[#0c264d] font-bold text-sm">Environmental</h3>
+        {/* Wide Horizontal Feature Blocks — Clean Rounded Square Badges + 2-Color CSS Dots */}
+        <div className="max-w-5xl mx-auto space-y-4">
+          {/* Standard Rounded Square Badge (Dark Cyan) */}
+          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+            <div className="w-10 h-10 rounded-lg bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+              <SlidersHorizontal className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
             </div>
-            <div className="space-y-2.5">
-              <div className="flex items-start gap-2.5">
-                <div className="w-2 h-2 rounded-full bg-[#576d8e] mt-1.5 shrink-0"></div>
-                <span className="text-xs text-slate-700 leading-relaxed">Quiet workspace</span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
-                <span className="text-xs text-slate-700 leading-relaxed">Noise-canceling headphones</span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <div className="w-2 h-2 rounded-full bg-[#576d8e] mt-1.5 shrink-0"></div>
-                <span className="text-xs text-slate-700 leading-relaxed">Sensory-friendly lighting</span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
-                <span className="text-xs text-slate-700 leading-relaxed">Movement breaks</span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <div className="w-2 h-2 rounded-full bg-[#576d8e] mt-1.5 shrink-0"></div>
-                <span className="text-xs text-slate-700 leading-relaxed">Fidget tools allowed</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Inverted Small Square Badge (Gold + Navy) */}
-          <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex flex-col">
-            <div className="flex items-center gap-3 mb-4 pb-3 border-b border-gray-100">
-              <div className="w-10 h-10 rounded-lg bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-sm">
-                <BookOpen className="w-5 h-5" />
-              </div>
-              <h3 className="text-[#0c264d] font-bold text-sm">Instructional</h3>
-            </div>
-            <div className="space-y-2.5">
-              <div className="flex items-start gap-2.5">
-                <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
-                <span className="text-xs text-slate-700 leading-relaxed">Visual schedules</span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <div className="w-2 h-2 rounded-full bg-[#576d8e] mt-1.5 shrink-0"></div>
-                <span className="text-xs text-slate-700 leading-relaxed">Written instructions</span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
-                <span className="text-xs text-slate-700 leading-relaxed">Advance notice of changes</span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <div className="w-2 h-2 rounded-full bg-[#576d8e] mt-1.5 shrink-0"></div>
-                <span className="text-xs text-slate-700 leading-relaxed">Reduced homework</span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
-                <span className="text-xs text-slate-700 leading-relaxed">Modified assignments</span>
+            <div className="flex-1 pr-2">
+              <h3 className="text-[#0c264d] font-bold text-base mb-3 pb-2 border-b border-gray-100">
+                Environmental
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2 h-2 rounded-full bg-[#0A9DC4] mt-1.5 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Quiet workspace</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Noise-canceling headphones</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2 h-2 rounded-full bg-[#0A9DC4] mt-1.5 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Sensory-friendly lighting</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Movement breaks</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2 h-2 rounded-full bg-[#0A9DC4] mt-1.5 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Fidget tools allowed</span>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Standard Small Square Badge (Slate + Gold) */}
-          <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex flex-col">
-            <div className="flex items-center gap-3 mb-4 pb-3 border-b border-gray-100">
-              <div className="w-10 h-10 rounded-lg bg-[#576d8e] text-[#ffd166] flex items-center justify-center shrink-0 shadow-sm">
-                <ClipboardCheck className="w-5 h-5" />
-              </div>
-              <h3 className="text-[#0c264d] font-bold text-sm">Assessment</h3>
+          {/* Inverted Rounded Square Badge (Gold + Crisp Navy Border) */}
+          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+            <div className="w-10 h-10 rounded-lg bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+              <BookOpen className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
             </div>
-            <div className="space-y-2.5">
-              <div className="flex items-start gap-2.5">
-                <div className="w-2 h-2 rounded-full bg-[#576d8e] mt-1.5 shrink-0"></div>
-                <span className="text-xs text-slate-700 leading-relaxed">Extended time on tests</span>
+            <div className="flex-1 pr-2">
+              <h3 className="text-[#0c264d] font-bold text-base mb-3 pb-2 border-b border-gray-100">
+                Instructional
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Visual schedules</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2 h-2 rounded-full bg-[#0A9DC4] mt-1.5 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Written instructions</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Advance notice of changes</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2 h-2 rounded-full bg-[#0A9DC4] mt-1.5 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Reduced homework</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Modified assignments</span>
+                </div>
               </div>
-              <div className="flex items-start gap-2.5">
-                <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
-                <span className="text-xs text-slate-700 leading-relaxed">Alternative formats</span>
+            </div>
+          </div>
+
+          {/* Standard Rounded Square Badge (Dark Cyan) */}
+          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+            <div className="w-10 h-10 rounded-lg bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+              <ClipboardCheck className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
+            </div>
+            <div className="flex-1 pr-2">
+              <h3 className="text-[#0c264d] font-bold text-base mb-3 pb-2 border-b border-gray-100">
+                Assessment
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2 h-2 rounded-full bg-[#0A9DC4] mt-1.5 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Extended time on tests</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Alternative formats</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2 h-2 rounded-full bg-[#0A9DC4] mt-1.5 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Quiet testing room</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Oral responses allowed</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2 h-2 rounded-full bg-[#0A9DC4] mt-1.5 shrink-0"></div>
+                  <span className="text-xs text-slate-700 leading-relaxed">Calculator/computer use</span>
+                </div>
               </div>
-              <div className="flex items-start gap-2.5">
-                <div className="w-2 h-2 rounded-full bg-[#576d8e] mt-1.5 shrink-0"></div>
-                <span className="text-xs text-slate-700 leading-relaxed">Quiet testing room</span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
-                <span className="text-xs text-slate-700 leading-relaxed">Oral responses allowed</span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <div className="w-2 h-2 rounded-full bg-[#576d8e] mt-1.5 shrink-0"></div>
-                <span className="text-xs text-slate-700 leading-relaxed">Calculator/computer use</span>
+            </div>
+          </div>
+
+          {/* Wide Full-Width Card — Bare Open High-Contrast Icon + Left Stripe */}
+          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+            <div className="pl-2 flex flex-col sm:flex-row items-start gap-4 flex-1">
+              <MessageCircle
+                className="w-6 h-6 text-[#0A9DC4] shrink-0 mt-0.5"
+                color="#0A9DC4"
+                strokeWidth={2.25}
+              />
+              <div>
+                <h3 className="text-[#0c264d] font-bold text-base mb-1">Social Skills Support</h3>
+                <p className="text-sm text-slate-700 leading-relaxed">
+                  Social skills groups, lunch bunches, peer buddy systems, and structured recess support can help autistic students navigate social situations at school.
+                </p>
               </div>
             </div>
           </div>
         </div>
-
-        {/* Wide Full-Width Card — Naked Bare Icon (No Shape) */}
-        <div className="mt-5 max-w-5xl mx-auto flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-          <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-          <MessageCircle className="w-7 h-7 text-[#576d8e] shrink-0 mt-0.5" />
-          <div className="pr-2">
-            <h3 className="text-[#0c264d] font-bold text-sm mb-1">Social Skills Support</h3>
-            <p className="text-xs text-slate-700 leading-relaxed">
-              Social skills groups, lunch bunches, peer buddy systems, and structured recess support can help autistic students navigate social situations at school.
-            </p>
-          </div>
-        </div>
-      </div>
+      </section>
 
       {/* ==========================================
-          SECTION 3: EDUCATIONAL PLACEMENT OPTIONS (Gold)
+          SECTION 3: EDUCATIONAL PLACEMENT OPTIONS (Gold — Split-Rail Dossier)
       ========================================== */}
-      <div className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
+      <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-4 text-2xl text-center">
           Educational Placement Options
         </h2>
 
         <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
-          Placement should be determined by the student's individual needs, following the principle of least restrictive environment:
+          Placement should be determined by the student&apos;s individual needs, following the principle of least restrictive environment:
         </p>
 
-        {/* 5 Wide Stacked Cards — Alternating Slate & Gold Double-Ring Numbered Circles */}
-        <div className="space-y-4 max-w-4xl mx-auto">
+        {/* Split-Rail Dossier (Icon-Free 4/8 Layout — No Misleading Step Numbers) */}
+        <div className="space-y-4 max-w-5xl mx-auto">
           {placementOptions.map((item) => (
             <div
-              key={item.num}
-              className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden"
+              key={item.label}
+              className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200"
             >
               <div
-                className={`absolute right-0 top-0 bottom-0 w-1.5 ${
-                  item.inverted ? 'bg-[#ffd166]' : 'bg-[#576d8e]'
+                className={`absolute left-0 top-0 bottom-0 w-1.5 ${
+                  item.inverted ? 'bg-[#ffd166]' : 'bg-[#0A9DC4]'
                 }`}
               ></div>
-              <div
-                className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 font-bold text-sm shadow-md ring-2 ring-offset-2 ${
-                  item.inverted
-                    ? 'bg-[#ffd166] text-[#0c264d] ring-[#576d8e]'
-                    : 'bg-[#576d8e] text-[#ffd166] ring-[#ffd166]'
-                }`}
-              >
-                {item.num}
+              <div className="lg:col-span-4 bg-[#f4f4f4]/70 p-5 pl-6 flex items-center">
+                <h3 className="text-[#0c264d] font-bold text-sm">{item.label}</h3>
               </div>
-              <div className="pr-2 flex-1">
-                <h3 className="text-[#0c264d] font-bold text-sm mb-1">{item.label}</h3>
-                <p className="text-xs text-slate-700 leading-relaxed">{item.desc}</p>
+              <div className="lg:col-span-8 p-5 flex items-center">
+                <p className="text-sm text-slate-700 leading-relaxed">{item.desc}</p>
               </div>
             </div>
           ))}
         </div>
-      </div>
+      </section>
 
       {/* ==========================================
-          SECTION 4: PARENT RIGHTS & ADVOCACY (Canva Slate)
+          SECTION 4: PARENT RIGHTS & ADVOCACY (Dark Cyan)
       ========================================== */}
-      <div className="bg-[#576d8e]/20 border-2 border-[#576d8e] rounded-xl p-6 shadow-sm flow-root">
+      <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">Remember</h2>
 
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
           <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-          <div className="w-12 h-12 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#576d8e]">
-            <Scale className="w-6 h-6" />
+          <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0A9DC4] mt-0.5">
+            <Scale className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
           </div>
           <div className="pr-2 flex-1">
-            <h3 className="text-[#0c264d] font-bold text-sm mb-1">
+            <h3 className="text-[#0c264d] font-bold text-base mb-1">
               Equal Partners on the IEP Team
             </h3>
-            <p className="text-xs text-slate-700 leading-relaxed">
-              Parents are equal members of the IEP team. You have the right to participate fully in educational decisions, request evaluations, bring advocates, and if needed, pursue dispute resolution. Don't hesitate to ask questions and advocate for your child's needs.
+            <p className="text-sm text-slate-700 leading-relaxed">
+              Parents are equal members of the IEP team. You have the right to participate fully in educational decisions, request evaluations, bring advocates, and if needed, pursue dispute resolution. Don&apos;t hesitate to ask questions and advocate for your child&apos;s needs.
             </p>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* BOTTOM BACK BUTTON */}
       <div className="mt-8 mb-12 flex justify-end w-full clear-both">
         <button
+          type="button"
           onClick={() => setCurrentArticle?.('autism')}
-          className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm"
+          className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm text-sm"
         >
           <span className="text-xl">←</span>
           All About Autism
@@ -453,7 +457,7 @@ export function EducationalContent({ setCurrentArticle }: EducationalContentProp
         {/* CITED STUDIES: GREEN */}
         <div className="mb-6">
           <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
-            Cited Studies & Statistics
+            Cited Studies &amp; Statistics
           </h4>
           <div className="text-xs space-y-3 text-slate-600 leading-relaxed" style={{ textIndent: 0 }}>
             <p>1. U.S. Department of Education. (2023). Sec. 300.101 Free appropriate public education (FAPE). <i>Individuals with Disabilities Education Act (IDEA)</i>.</p>
@@ -471,8 +475,8 @@ export function EducationalContent({ setCurrentArticle }: EducationalContentProp
             Background Sources
           </h4>
           <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
-            <li>Organization for Autism Research (OAR). Navigating the Special Education System.</li>
-            <li>Wrightslaw. Special Education Law and Advocacy for Parents.</li>
+            <li>Organization for Autism Research (OAR). <i>Navigating the Special Education System</i>.</li>
+            <li>Wrightslaw. <i>Special Education Law and Advocacy for Parents</i>.</li>
           </ul>
         </div>
       </div>

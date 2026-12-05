@@ -213,7 +213,7 @@ export function IDDiagnosis({ setCurrentArticle, initialTab }: IDDiagnosisProps)
                 <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
                 <div className="pl-2">
                   <h3 className="text-[#0c264d] font-bold text-sm mb-1 border-b border-gray-100 pb-1">
-                    Co-occurring Autism (∞) & Testing Nuance
+                    Co-occurring Autism  & Testing Nuance
                   </h3>
                   <p className="text-xs text-slate-700 leading-relaxed">
                     While surveillance estimates suggest roughly 30–40% of autistic individuals meet criteria for ID (39.6% in U.S. CDC data; ~30–33% globally), these figures remain debated.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 2</sup> Because traditional IQ tests rely heavily on spoken language and timed responses, evaluators increasingly use nonverbal tools—such as Raven's Progressive Matrices—so communication style is not mistaken for cognitive limitation.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>

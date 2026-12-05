@@ -77,7 +77,7 @@ export function ArticleVisualProcessing({ setCurrentArticle }: ArticleVisualProc
               { label: 'Characteristics', value: 'Differences in interpreting and organizing visual information' },
               { label: 'Key distinction', value: 'Not an eyesight problem, but a brain processing difference' },
               { label: 'Affects', value: 'Reading fluency, spatial skills, visual-motor coordination' },
-              { label: 'Related to', value: 'Often co-occurs with dyslexia, ADHD, autism (∞)' },
+              { label: 'Related to', value: 'Often co-occurs with dyslexia, ADHD, autism ' },
             ]}
           />
         </div>
@@ -101,7 +101,7 @@ export function ArticleVisualProcessing({ setCurrentArticle }: ArticleVisualProc
           />
           <h2 className="text-[#0c264d] font-bold mb-4 text-2xl">Overview</h2>
           <p className="mb-4 text-sm text-slate-700 leading-relaxed">
-            Visual processing disorder (VPD) occurs when the brain's visual pathways interpret and organize visual input differently, shaping reading, spatial navigation, and everyday visual tasks despite clear eyesight. Although it frequently co-occurs with neurodivergent profiles such as dyslexia, ADHD, or autism (∞), VPD represents a distinct visual neurotype encompassing skills like visual discrimination, sequencing, and spatial processing.
+            Visual processing disorder (VPD) occurs when the brain's visual pathways interpret and organize visual input differently, shaping reading, spatial navigation, and everyday visual tasks despite clear eyesight. Although it frequently co-occurs with neurodivergent profiles such as dyslexia, ADHD, or autism , VPD represents a distinct visual neurotype encompassing skills like visual discrimination, sequencing, and spatial processing.
           </p>
           <button
             onClick={(e) => {

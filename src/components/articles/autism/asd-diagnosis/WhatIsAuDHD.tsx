@@ -20,7 +20,7 @@ export function WhatIsAuDHD({ setCurrentArticle }: WhatIsAuDHDProps) {
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-center max-w-3xl mx-auto">
-          &ldquo;AuDHD&rdquo; is a community-created term used widely across neurodivergent spaces to describe individuals who are both autistic (∞) and have ADHD. Although it is not listed as a single combined diagnosis in the DSM-5-TR, this dual neurotype is increasingly recognized by clinicians and researchers as a common, distinct profile with its own interplay of strengths, rhythms, and support needs.
+          &ldquo;AuDHD&rdquo; is a community-created term used widely across neurodivergent spaces to describe individuals who are both autistic  and have ADHD. Although it is not listed as a single combined diagnosis in the DSM-5-TR, this dual neurotype is increasingly recognized by clinicians and researchers as a common, distinct profile with its own interplay of strengths, rhythms, and support needs.
         </p>
       </div>
 
@@ -31,7 +31,7 @@ export function WhatIsAuDHD({ setCurrentArticle }: WhatIsAuDHDProps) {
         </h2>
 
         <p className="text-sm text-slate-700 leading-relaxed mb-6 text-center max-w-3xl mx-auto">
-          Research consistently demonstrates that autism (∞) and ADHD co-occur at remarkably high rates:
+          Research consistently demonstrates that autism and ADHD co-occur at remarkably high rates:
         </p>
 
         <div className="bg-white p-6 rounded-xl shadow-sm border border-[#ffd166]/60 max-w-4xl mx-auto mb-6">
@@ -39,14 +39,14 @@ export function WhatIsAuDHD({ setCurrentArticle }: WhatIsAuDHDProps) {
             <div className="flex items-start gap-3">
               <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
               <p className="text-sm text-slate-700 leading-relaxed">
-                <strong className="text-[#0c264d]">50–70%</strong> of autistic (∞) individuals also meet diagnostic criteria for ADHD.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
+                <strong className="text-[#0c264d]">50–70%</strong> of autistic  individuals also meet diagnostic criteria for ADHD.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
               </p>
             </div>
 
             <div className="flex items-start gap-3">
               <div className="w-2.5 h-2.5 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
               <p className="text-sm text-slate-700 leading-relaxed">
-                <strong className="text-[#0c264d]">30–50%</strong> of individuals with ADHD also meet diagnostic criteria for autism (∞).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
+                <strong className="text-[#0c264d]">30–50%</strong> of individuals with ADHD also meet diagnostic criteria for autism .<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
               </p>
             </div>
 
@@ -68,7 +68,7 @@ export function WhatIsAuDHD({ setCurrentArticle }: WhatIsAuDHDProps) {
 
         <div className="bg-white border-l-4 border-[#0c264d] p-4 rounded-lg max-w-4xl mx-auto shadow-sm">
           <p className="text-sm text-slate-700 leading-relaxed">
-            <strong className="text-[#0c264d]">Historical Context:</strong> Prior to 2013, diagnostic manuals prevented clinicians from formally diagnosing autism (∞) and ADHD in the same person. Removing that exclusionary rule in the DSM-5 acknowledged that both neurotypes frequently co-occur and deserve coordinated recognition and support.
+            <strong className="text-[#0c264d]">Historical Context:</strong> Prior to 2013, diagnostic manuals prevented clinicians from formally diagnosing autism  and ADHD in the same person. Removing that exclusionary rule in the DSM-5 acknowledged that both neurotypes frequently co-occur and deserve coordinated recognition and support.
           </p>
         </div>
       </div>
@@ -76,11 +76,11 @@ export function WhatIsAuDHD({ setCurrentArticle }: WhatIsAuDHDProps) {
       {/* SECTION 3: HOW THEY INTERACT (Navy Card + 3D Accent Border Mini-Cards, No Icons/Bullets) */}
       <div className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm">
         <h2 className="text-[#0c264d] font-bold mb-4 text-2xl text-center">
-          How Autism (∞) and ADHD Interact
+          How Autism  and ADHD Interact
         </h2>
 
         <p className="text-sm text-slate-700 leading-relaxed mb-6 text-center max-w-3xl mx-auto">
-          When autism (∞) and ADHD co-occur, they do not simply sit side by side—they interact dynamically to shape a distinct neurodevelopmental experience:
+          When autism  and ADHD co-occur, they do not simply sit side by side—they interact dynamically to shape a distinct neurodevelopmental experience:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto mb-6">
@@ -135,7 +135,7 @@ export function WhatIsAuDHD({ setCurrentArticle }: WhatIsAuDHDProps) {
 
         <div className="bg-white border-l-4 border-[#0c264d] p-4 rounded-lg mb-6 max-w-4xl mx-auto shadow-sm">
           <p className="text-sm text-slate-700 leading-relaxed text-center">
-            <strong className="text-[#0c264d]">Important:</strong> Individuals with AuDHD experience traits from <strong className="text-[#0c264d]">all three columns</strong>—ADHD-specific traits, autism-specific (∞) traits, <em>and</em> the shared traits in the middle. Because the DSM-5-TR does not list a single combined AuDHD diagnosis, clinicians evaluate each profile using its own criteria; when both apply, many individuals embrace &ldquo;AuDHD&rdquo; to describe their lived experience.
+            <strong className="text-[#0c264d]">Important:</strong> Individuals with AuDHD experience traits from <strong className="text-[#0c264d]">all three columns</strong>—ADHD-specific traits, autism-specific  traits, <em>and</em> the shared traits in the middle. Because the DSM-5-TR does not list a single combined AuDHD diagnosis, clinicians evaluate each profile using its own criteria; when both apply, many individuals embrace &ldquo;AuDHD&rdquo; to describe their lived experience.
           </p>
         </div>
 
@@ -221,7 +221,7 @@ export function WhatIsAuDHD({ setCurrentArticle }: WhatIsAuDHDProps) {
           {/* Column 3: Autism Only (Cyan) */}
           <div className="bg-white rounded-xl border-2 border-[#2abcd4] shadow-sm overflow-hidden flex flex-col">
             <div className="bg-[#2abcd4] px-4 py-3 text-center">
-              <h3 className="text-[#0c264d] font-bold text-lg">Autism (∞) Only</h3>
+              <h3 className="text-[#0c264d] font-bold text-lg">Autism  Only</h3>
             </div>
             <div className="p-5 space-y-2.5 flex-1">
               <div className="flex items-start gap-2.5">
@@ -264,7 +264,7 @@ export function WhatIsAuDHD({ setCurrentArticle }: WhatIsAuDHDProps) {
         </h2>
 
         <p className="text-sm text-slate-700 leading-relaxed mb-6 text-center max-w-3xl mx-auto">
-          Identifying both autism (∞) and ADHD in the same person takes careful, nuanced clinical assessment:
+          Identifying both autism  and ADHD in the same person takes careful, nuanced clinical assessment:
         </p>
 
         <div className="bg-white p-6 rounded-xl shadow-sm border border-[#ffd166]/60 max-w-4xl mx-auto mb-6">
@@ -288,7 +288,7 @@ export function WhatIsAuDHD({ setCurrentArticle }: WhatIsAuDHDProps) {
               <div>
                 <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">Mutual Masking Effects</h4>
                 <p className="text-xs text-slate-700 leading-relaxed">
-                  Traits of one neurotype can camouflage the other—for example, ADHD spontaneity and conversational warmth can obscure autistic (∞) social effort, while autistic (∞) structure can partially mask ADHD disorganization.
+                  Traits of one neurotype can camouflage the other—for example, ADHD spontaneity and conversational warmth can obscure autistic  social effort, while autistic  structure can partially mask ADHD disorganization.
                 </p>
               </div>
             </div>
@@ -298,7 +298,7 @@ export function WhatIsAuDHD({ setCurrentArticle }: WhatIsAuDHDProps) {
               <div>
                 <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">Sequential Recognition</h4>
                 <p className="text-xs text-slate-700 leading-relaxed">
-                  Often one profile is identified first (frequently ADHD in childhood), with autism (∞) recognized later once ADHD supports alone leave sensory or social needs unaddressed.
+                  Often one profile is identified first (frequently ADHD in childhood), with autism  recognized later once ADHD supports alone leave sensory or social needs unaddressed.
                 </p>
               </div>
             </div>
@@ -308,7 +308,7 @@ export function WhatIsAuDHD({ setCurrentArticle }: WhatIsAuDHDProps) {
               <div>
                 <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">Diagnostic Overshadowing</h4>
                 <p className="text-xs text-slate-700 leading-relaxed">
-                  Clinicians may mistakenly attribute attention or executive-function differences solely to autism (∞) rather than screening for co-occurring ADHD.
+                  Clinicians may mistakenly attribute attention or executive-function differences solely to autism  rather than screening for co-occurring ADHD.
                 </p>
               </div>
             </div>
@@ -317,7 +317,7 @@ export function WhatIsAuDHD({ setCurrentArticle }: WhatIsAuDHDProps) {
 
         <div className="bg-white border-l-4 border-[#0c264d] p-4 rounded-lg max-w-4xl mx-auto shadow-sm">
           <p className="text-sm text-slate-700 leading-relaxed">
-            <strong className="text-[#0c264d]">Best Practice:</strong> Comprehensive evaluations should routinely consider both profiles, especially when support plans tailored to a single diagnosis leave meaningful needs unmet. Clinical reviews show that many autistic (∞) individuals benefit significantly from ADHD-specific supports once co-occurring ADHD is accurately recognized.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
+            <strong className="text-[#0c264d]">Best Practice:</strong> Comprehensive evaluations should routinely consider both profiles, especially when support plans tailored to a single diagnosis leave meaningful needs unmet. Clinical reviews show that many autistic  individuals benefit significantly from ADHD-specific supports once co-occurring ADHD is accurately recognized.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
           </p>
         </div>
       </div>
@@ -329,7 +329,7 @@ export function WhatIsAuDHD({ setCurrentArticle }: WhatIsAuDHDProps) {
         </h2>
 
         <p className="text-sm text-slate-700 leading-relaxed mb-6 text-center max-w-3xl mx-auto">
-          Accurately identifying both autism (∞) and ADHD unlocks whole-person understanding and far more effective everyday support:
+          Accurately identifying both autism  and ADHD unlocks whole-person understanding and far more effective everyday support:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
@@ -352,7 +352,7 @@ export function WhatIsAuDHD({ setCurrentArticle }: WhatIsAuDHDProps) {
                 Medication Considerations
               </h3>
               <p className="text-xs text-slate-700 leading-relaxed">
-                ADHD medications can meaningfully support focus and energy regulation for autistic (∞) individuals, though starting slowly and monitoring sensory sensitivity is often helpful.
+                ADHD medications can meaningfully support focus and energy regulation for autistic  individuals, though starting slowly and monitoring sensory sensitivity is often helpful.
               </p>
             </div>
           </div>
@@ -414,7 +414,7 @@ export function WhatIsAuDHD({ setCurrentArticle }: WhatIsAuDHDProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           <div className="bg-white p-5 rounded-xl shadow-sm border-t-4 border-[#2abcd4]">
             <h3 className="text-[#0c264d] font-bold text-base mb-4 border-b border-gray-100 pb-2">
-              From Autism (∞) Support
+              From Autism  Support
             </h3>
             <div className="space-y-2.5">
               <div className="flex items-start gap-2.5">
@@ -489,14 +489,14 @@ export function WhatIsAuDHD({ setCurrentArticle }: WhatIsAuDHDProps) {
             <div className="flex items-start gap-3">
               <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
               <p className="text-sm text-slate-700 leading-relaxed">
-                It honors the distinct lived experience of navigating autism (∞) and ADHD simultaneously rather than treating them as unrelated checklists.
+                It honors the distinct lived experience of navigating autism  and ADHD simultaneously rather than treating them as unrelated checklists.
               </p>
             </div>
 
             <div className="flex items-start gap-3">
               <div className="w-2.5 h-2.5 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
               <p className="text-sm text-slate-700 leading-relaxed">
-                It offers shared identity and belonging for people who never felt fully reflected in solely autistic (∞) or solely ADHD spaces.
+                It offers shared identity and belonging for people who never felt fully reflected in solely autistic  or solely ADHD spaces.
               </p>
             </div>
 

@@ -318,7 +318,7 @@ export function ProjectStandards({ setCurrentArticle }: ProjectStandardsProps) {
         <div className="grid md:grid-cols-2 gap-6">
           <div className="bg-white border-2 border-[#2abcd4] p-5 rounded-xl shadow-sm">
             <h3 className="font-bold text-[#0c264d] mb-2 uppercase text-xs">Autism Representation:</h3>
-            <p className="text-sm text-slate-700"><strong>ALWAYS:</strong> Gold infinity symbol (∞)</p>
+            <p className="text-sm text-slate-700"><strong>ALWAYS:</strong> Gold infinity symbol </p>
             <p className="text-sm text-[#be185d] font-bold mt-1">NEVER: Puzzle piece symbols</p>
           </div>
           
