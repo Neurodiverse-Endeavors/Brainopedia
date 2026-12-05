@@ -1,256 +1,313 @@
+import {
+  Activity,
+  CloudRain,
+  Zap,
+  RefreshCw,
+  Moon,
+  HeartHandshake,
+  Sparkles,
+  Users,
+} from 'lucide-react';
 import { ASDComorbidities } from '../../../infographics/ASDComorbidities';
+import { ImageWithFallback } from '../../../figma/ImageWithFallback';
 
-interface MentalHealthProps {
+interface MentalHealthContentProps {
   setCurrentArticle?: (article: string) => void;
 }
 
-export function MentalHealth({ setCurrentArticle }: MentalHealthProps) {
+export function MentalHealthContent({ setCurrentArticle }: MentalHealthContentProps) {
   return (
-    <article className="space-y-6 text-[#0c264d] font-spartan max-w-full w-full [&_sup]:text-[#10b981] [&_sup]:font-bold [&_sup]:ml-[2px] [&_sup]:text-[10px] animate-fadeIn">
-      
-      {/* Header with Back Button */}
-      <div className="pb-2 border-b-2 border-[#0c264d] mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <h1 className="text-[#0c264d] text-3xl font-bold">Mental Health Support & Counseling</h1>
-        
-        <button 
-          onClick={() => setCurrentArticle?.('autism-support-therapies')}
-          className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 shrink-0"
+    <article className="space-y-8 text-[#0c264d] font-spartan max-w-full w-full min-w-0">
+      {/* ==========================================
+          SECTION 1: CO-OCCURRING CONDITIONS (Dark Cyan #0A9DC4 Outer Card)
+      ========================================== */}
+      <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
+        <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
+          Wellbeing &amp; Whole-Person Health
+        </p>
+        <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+          Co-Occurring Health, Neurodevelopmental &amp; Sleep Conditions
+        </h2>
+
+        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+          Autistic individuals frequently experience co-occurring conditions that span neurodevelopmental overlap (such as ADHD), physiological and circadian differences (such as sleep disorders), and mental health conditions like anxiety, depression, and OCD. While shared neurobiology plays a role in some overlaps, emotional distress is often amplified by the chronic stress of navigating environments not built for neurodivergent needs.
+        </p>
+
+        {/* Infographic Container (Preserved max-w-xl Oversized Diagram Rule) */}
+        <div className="w-full max-w-xl mx-auto min-w-0 mb-8 bg-white p-5 sm:p-6 rounded-xl shadow-sm border border-[#0A9DC4]/30">
+          <ASDComorbidities />
+        </div>
+
+        {/* 4 Compact Horizontal Cards (Smaller Double-Ring Badges) + 1 Full-Width Card (Clean Rounded-Square Badge) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
+          {/* Standard Double-Ring Badge (Dark Cyan + Gold) */}
+          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+            <div className="w-10 h-10 rounded-full bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+              <Activity className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
+            </div>
+            <div className="pr-2 flex-1">
+              <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                Anxiety (20–42% prevalence)
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Often tied to sensory overload, unannounced transitions, and social unpredictability.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 2</sup>
+              </p>
+            </div>
+          </div>
+
+          {/* Inverted Twin Double-Ring Badge (Gold + Dark Cyan) */}
+          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+            <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0A9DC4] mt-0.5">
+              <CloudRain className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
+            </div>
+            <div className="pr-2 flex-1">
+              <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                Depression (11–37% prevalence)
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Frequently linked to social isolation, chronic invalidation, and the exhaustion of masking.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 3</sup>
+              </p>
+            </div>
+          </div>
+
+          {/* Inverted Twin Double-Ring Badge (Gold + Dark Cyan) */}
+          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+            <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0A9DC4] mt-0.5">
+              <Zap className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
+            </div>
+            <div className="pr-2 flex-1">
+              <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                ADHD (28–40% prevalence)
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                A co-occurring neurodevelopmental profile sharing executive function, attention, and sensory traits.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 5</sup>
+              </p>
+            </div>
+          </div>
+
+          {/* Standard Double-Ring Badge (Dark Cyan + Gold) */}
+          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+            <div className="w-10 h-10 rounded-full bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+              <RefreshCw className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
+            </div>
+            <div className="pr-2 flex-1">
+              <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                OCD (9–24% prevalence)
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Driven by intrusive, distressing thoughts—distinct from comforting autistic routines or stimming.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 6</sup>
+              </p>
+            </div>
+          </div>
+
+          {/* Wide Full-Width Card — Clean Gold Rounded-Square Badge (Explicit Navy Icon + Border) */}
+          <div className="md:col-span-2 flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+            <div className="w-10 h-10 rounded-lg bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+              <Moon className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
+            </div>
+            <div className="pr-2 flex-1">
+              <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                Sleep Disorders (40–80% prevalence)
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Physiological and circadian sleep differences—including delayed melatonin onset and sensory arousal—directly shape daytime energy, focus, and emotional regulation.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ==========================================
+          SECTION 2: THREATS TO WELLBEING (Gold #ffd166 Outer Card — Wide Icon-Free 3D Accent Blocks)
+      ========================================== */}
+      <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
+        <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+          Threats to Wellbeing
+        </h2>
+
+        <ImageWithFallback
+          src="/images/autism/autism-living-MHandWtab-head-sideview.webp"
+          alt="Side profile of a head representing threats to autistic wellbeing"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
+        />
+
+        {/* Wide Horizontal Feature Blocks (Replaces Skinny 3-Column Cards per V5 Anti-Clutter Rule) */}
+        <div className="max-w-5xl mx-auto space-y-4">
+          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+            <div className="pl-2">
+              <h3 className="text-[#0c264d] font-bold text-base mb-1 border-b border-gray-100 pb-1">
+                Masking &amp; Camouflaging
+              </h3>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                Consciously or unconsciously suppressing natural stims, sensory needs, and communication styles to appear neurotypical—a major driver of chronic exhaustion and autistic burnout.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+            <div className="pl-2">
+              <h3 className="text-[#0c264d] font-bold text-base mb-1 border-b border-gray-100 pb-1">
+                Chronic Invalidation
+              </h3>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                Repeatedly being told that painful sensory overload, executive exhaustion, or social fatigue &ldquo;aren&apos;t real,&rdquo; which can erode self-trust over time.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+            <div className="pl-2">
+              <h3 className="text-[#0c264d] font-bold text-base mb-1 border-b border-gray-100 pb-1">
+                Lack of Autonomy
+              </h3>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                Having limited say over daily schedules, sensory environments, body boundaries, or support goals at school, work, or in clinical settings.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ==========================================
+          SECTION 3: PROTECTIVE FACTORS (Dark Cyan #0A9DC4 Outer Card — Rounded-Square Badges + Bare Icon)
+      ========================================== */}
+      <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
+        <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+          Protective Factors
+        </h2>
+
+        {/* Centered Looping MP4/WebP Video (Preserved Verbatim Asset Path) */}
+        <div className="mx-auto w-96 max-w-full mb-6">
+          <video
+            poster="/images/autism/autism-living-MHandWtab-female-motion.webp"
+            className="w-full h-auto rounded-lg shadow-sm border border-[#0A9DC4]"
+            autoPlay
+            loop
+            muted
+            playsInline
+            aria-label="Abstract figure in motion representing protective factors"
+          >
+            <source src="/images/autism/autism-living-MHandWtab-female-motion.mp4" type="video/mp4" />
+            <ImageWithFallback
+              src="/images/autism/autism-living-MHandWtab-female-motion.webp"
+              alt="Abstract figure in motion representing protective factors"
+              className="block mx-auto w-96 max-w-full h-auto rounded-lg shadow-sm border border-[#0A9DC4]"
+            />
+          </video>
+        </div>
+
+        {/* 2 Compact Cards (Clean Rounded-Square Badges) + 1 Full-Width Card (Bare High-Contrast Icon) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
+          {/* Standard Rounded-Square Badge (Dark Cyan) */}
+          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+            <div className="w-10 h-10 rounded-lg bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+              <HeartHandshake className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
+            </div>
+            <div className="pr-2 flex-1">
+              <div className="flex items-center gap-2 mb-1">
+                <div className="w-2 h-2 rounded-full bg-[#0A9DC4] shrink-0"></div>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Neuro-Affirming Support
+                </h3>
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Healthcare, accommodations, and relationships that respect autistic communication and sensory needs without demanding conformity.
+              </p>
+            </div>
+          </div>
+
+          {/* Inverted Twin Rounded-Square Badge (Gold + Explicit Navy Icon) */}
+          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+            <div className="w-10 h-10 rounded-lg bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+              <Sparkles className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
+            </div>
+            <div className="pr-2 flex-1">
+              <div className="flex items-center gap-2 mb-1">
+                <div className="w-2 h-2 rounded-full bg-[#ffd166] border border-[#0c264d]/25 shrink-0"></div>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Special Interests &amp; Flow
+                </h3>
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Making unhurried space for deep passions, hobbies, and sensory joy that naturally restore nervous-system energy.
+              </p>
+            </div>
+          </div>
+
+          {/* Wide Full-Width Card — Bare High-Contrast Icon + 2-Color Diamond */}
+          <div className="md:col-span-2 flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+            <Users
+              className="w-6 h-6 text-[#0A9DC4] shrink-0 mt-0.5 ml-2"
+              color="#0A9DC4"
+              strokeWidth={2.25}
+            />
+            <div className="pr-2 flex-1">
+              <div className="flex items-center gap-2.5 mb-1">
+                <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] border border-[#0c264d]/25 shrink-0"></div>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Autistic &amp; Neurodivergent Community
+                </h3>
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Connecting with fellow autistic peers where natural body language, direct communication, and shared experiences are immediately understood.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* BOTTOM BACK BUTTON */}
+      <div className="mt-8 mb-12 flex justify-end w-full clear-both">
+        <button
+          type="button"
+          onClick={() => setCurrentArticle?.('autism')}
+          className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm text-sm"
         >
           <span className="text-xl">←</span>
-          Back to Therapies
-        </button>
-      </div>
-
-{/* ===== MENTAL HEALTH & THE NERVOUS SYSTEM ===== */}
-      <div className="bg-[#f0f9ff] p-6 md:p-8 rounded-lg shadow-sm border border-[#0A9DC4]/20 mb-8">
-        <h2 className="font-bold text-[#0c264d] mb-4 text-xl uppercase tracking-wider border-b border-[#0A9DC4]/20 pb-2">
-          The Intersection of Mental Health & The Nervous System
-        </h2>
-        
-        <p className="text-sm text-gray-700 leading-relaxed mb-6">
-          Navigating mental health support for autistic individuals requires a nuanced approach that looks beyond traditional psychiatric labels. These challenges rarely exist in a vacuum—they are deeply intertwined with the individual's autonomic nervous system.
-        </p>
-
-        <div className="grid md:grid-cols-2 gap-4 mb-4">
-          
-          {/* Box 1: The Psychiatric Reality (Navy 3D) */}
-          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="pl-2">
-              <h3 className="text-[#0c264d] font-bold text-sm mb-2 border-b border-gray-100 pb-1">
-                Traditional Co-Morbidities
-              </h3>
-              <p className="text-xs text-slate-700 leading-relaxed mb-3">
-                The autistic community experiences significantly high rates of co-occurring mental health conditions. However, treating these strictly as psychiatric flaws misses the root cause.
-              </p>
-              <ul className="space-y-2">
-                <li className="flex items-start gap-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#0c264d] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700">Anxiety & Depression</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#0c264d] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700">Obsessive-Compulsive Disorder (OCD)</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#0c264d] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700">Complex Trauma</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Box 2: The Physiological Reality (Cyan 3D) */}
-          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
-            <div className="pl-2">
-              <h3 className="text-[#0c264d] font-bold text-sm mb-2 border-b border-gray-100 pb-1">
-                Physiological Dysregulation
-              </h3>
-              <p className="text-xs text-slate-700 leading-relaxed mb-3">
-                Frequently, a severe psychiatric crisis is actually a nervous system trapped in a fight-or-flight response, driven by a compounding cycle of stress:
-              </p>
-              <ul className="space-y-2">
-                <li className="flex items-start gap-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#2abcd4] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700">Chronic sensory overload</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#2abcd4] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700">The exhaustion of long-term masking</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#2abcd4] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700">Unmet communication needs & medical pain</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-        </div>
-
-        {/* Box 3: The Affirming Conclusion (Slate 3D) */}
-        <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden mb-4">
-          <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
-          <div className="pl-2">
-            <p className="text-sm text-gray-700 leading-relaxed">
-              True neurodiversity-affirming mental health care requires us to address both the psychological experience and this underlying nervous system distress, recognizing that <strong className="text-[#0c264d]">sustainable emotional well-being cannot happen without physical and sensory safety.</strong>
-            </p>
-          </div>
-        </div>
-
-        {/* Box 4: Volume 5 Cross-Reference (Yellow 3D) */}
-        <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
-          <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-          <div className="pl-2">
-            <h3 className="text-[#0c264d] font-bold text-sm mb-1 border-b border-gray-100 pb-1">
-              Explore Volume 5: Mental Health Crossovers
-            </h3>
-            <p className="text-sm text-gray-700 leading-relaxed">
-              For a deeper clinical breakdown of how neurodivergence specifically intersects with psychiatric conditions, please refer to <strong>Volume 5</strong>, which comprehensively outlines the four primary areas of mental health crossovers.
-            </p>
-          </div>
-        </div>
-
-      </div>
-
-      {/* Infographic stays here because it's vital evidence */}
-      <div className="flex justify-center my-10 bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-        <ASDComorbidities />
-      </div>
-
- {/* ===== NEURO-AFFIRMING THERAPY MODALITIES ===== */}
-      <div className="mb-10">
-        <h2 className="font-bold text-[#0c264d] mb-4 text-xl uppercase tracking-wider border-b-2 border-[#0c264d] pb-2">
-          Neuro-Affirming Therapeutic Modalities
-        </h2>
-        <p className="text-sm text-gray-700 leading-relaxed mb-6">
-          Traditional psychotherapeutic approaches frequently fail autistic individuals because they are implicitly designed for neurotypical cognitive and sensory profiles. Neuro-affirming therapy is a paradigm shift: it does not seek to "cure" or mask autism, but rather adapts clinical methodologies to support the autistic nervous system authentically.
-        </p>
-
-        <div className="space-y-4">
-          
-          {/* Pillar 1: Modified CBT (Navy 3D) */}
-          <div className="bg-white p-5 md:p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="pl-3 md:pl-4">
-              <h3 className="text-[#0c264d] font-bold text-base mb-2 border-b border-gray-100 pb-2">
-                1. Modifying Cognitive Behavioral Therapy (CBT)
-              </h3>
-              <p className="text-sm text-slate-700 leading-relaxed mb-4">
-                Standard CBT often relies on identifying "cognitive distortions." For an autistic person, social anxiety is frequently not a distortion, but a highly logical trauma response to years of actual social rejection or bullying. Adapted CBT validates this lived experience while modifying the delivery format<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup>.
-              </p>
-              <ul className="space-y-3">
-                <li className="flex items-start gap-3">
-                  <div className="w-2 h-2 rounded-full bg-[#0c264d] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700 leading-relaxed"><strong className="text-[#0c264d]">Concrete Processing:</strong> Stripping away metaphors and utilizing highly concrete, literal language and visual worksheets.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <div className="w-2 h-2 rounded-full bg-[#0c264d] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700 leading-relaxed"><strong className="text-[#0c264d]">Accommodating Alexithymia:</strong> Recognizing that the individual may struggle to identify or articulate internal emotions (interoception), replacing "How does that make you feel?" with "Where do you feel tension in your body?"</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Pillar 2: Masking & Burnout (Cyan 3D) */}
-          <div className="bg-white p-5 md:p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
-            <div className="pl-3 md:pl-4">
-              <h3 className="text-[#0c264d] font-bold text-base mb-2 border-b border-gray-100 pb-2">
-                2. Addressing Autistic Camouflaging (Masking)
-              </h3>
-              <p className="text-sm text-slate-700 leading-relaxed mb-4">
-                Masking involves the conscious or subconscious suppression of autistic traits (like stimming) to manually "perform" neurotypicality. Research overwhelmingly links chronic camouflaging to severe autistic burnout, depression, and loss of identity<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup>.
-              </p>
-              <ul className="space-y-3">
-                <li className="flex items-start gap-3">
-                  <div className="w-2 h-2 rounded-full bg-[#2abcd4] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700 leading-relaxed"><strong className="text-[#0c264d]">Energy Accounting:</strong> Mapping out social interactions as energy expenditures, and scheduling proactive periods of absolute sensory rest.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <div className="w-2 h-2 rounded-full bg-[#2abcd4] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700 leading-relaxed"><strong className="text-[#0c264d]">Identity Reclamation:</strong> Guiding the individual through "unmasking"—learning to safely uncouple their self-worth from neurotypical behavioral expectations.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Pillar 3: Trauma-Informed Care (Yellow 3D) */}
-          <div className="bg-white p-5 md:p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-            <div className="pl-3 md:pl-4">
-              <h3 className="text-[#0c264d] font-bold text-base mb-2 border-b border-gray-100 pb-2">
-                3. Expanding Trauma-Informed Care
-              </h3>
-              <p className="text-sm text-slate-700 leading-relaxed mb-4">
-                The autistic community experiences disproportionately high rates of Post-Traumatic Stress Disorder (PTSD). However, autistic trauma is frequently "complex" (C-PTSD), stemming not just from single catastrophic events, but from chronic sensory assault and compliance-based interventions that stripped away their bodily autonomy<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup>.
-              </p>
-              <ul className="space-y-3">
-                <li className="flex items-start gap-3">
-                  <div className="w-2 h-2 rounded-full bg-[#d97706] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700 leading-relaxed"><strong className="text-[#0c264d]">Validating Sensory Trauma:</strong> Acknowledging that forced exposure to painful auditory or tactile stimuli creates legitimate neurological trauma responses.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <div className="w-2 h-2 rounded-full bg-[#d97706] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700 leading-relaxed"><strong className="text-[#0c264d]">Somatic Integration:</strong> Utilizing body-based trauma modalities (like adapted EMDR or somatic experiencing) to help the nervous system process trauma that cannot be easily verbalized.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-        </div>
-      </div>
- 
-{/* CROSS-REFERENCE TO DYSREGULATION */}
-      <div className="bg-[#f4f4f4] p-6 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden mb-8 mt-4">
-        <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-        <div className="pl-2">
-          <h3 className="text-[#0c264d] font-bold text-lg mb-2">
-            Looking for help with Meltdowns or Reactive Aggression?
-          </h3>
-          <p className="text-sm text-slate-700 leading-relaxed mb-4">
-            While dysregulation can severely impact mental health (often leading to anxiety or burnout), the root causes are usually physiological—such as sensory overload, communication barriers, or hidden medical pain. We have a dedicated, comprehensive guide on understanding and supporting the nervous system during crisis.
-          </p>
-          <button 
-            onClick={() => setCurrentArticle?.('autism-dysregulation')}
-            className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white font-normal text-sm py-2 px-5 rounded-lg transition-colors duration-200 font-bold"
-          >
-            Read the Dysregulation Guide →
-          </button>
-        </div>
-      </div>
-
-     {/* --- BOTTOM BACK BUTTON --- */}
-      <div className="flex justify-end mt-8 mb-6 clear-both">
-        <button 
-          onClick={() => setCurrentArticle?.('autism-support-therapies')}
-          className="bg-[#ffd166] text-[#0c264d] px-5 py-2.5 rounded-lg font-normal text-sm shadow-sm hover:bg-[#0c264d] hover:text-white transition-all flex items-center gap-2 font-spartan whitespace-nowrap shrink-0"
-        >
-          <span className="text-lg">←</span>Back to Therapies
+          All About Autism
         </button>
       </div>
 
       {/* ===== REFERENCES SECTION ===== */}
       <div className="clear-both mt-16 font-spartan">
         <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
-        
-        {/* CITED STUDIES: GREEN */}
+
+        {/* CITED STUDIES: GREEN (Chronological Order) */}
         <div className="mb-6">
-          <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-4 border-b-2 border-[#10b981] pb-2">
-            Cited Studies & Statistics
+          <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
+            Cited Studies &amp; Statistics
           </h4>
-          <div className="text-xs space-y-4 text-slate-700 leading-relaxed" style={{ textIndent: 0 }}>
-            <p>1. Lugo-Marín, J., et al. (2019). Prevalence of psychiatric disorders in adults with autism spectrum disorder: A systematic review and meta-analysis. <i>Research in Autism Spectrum Disorders</i>.</p>
-            <p>2. Cassidy, S., et al. (2018). Risk markers for suicidality in autistic adults. <i>Molecular Autism</i>.</p>
-            <p>3. Cage, E., et al. (2018). Experiences of Autism Acceptance and Mental Health in Autistic Adults. <i>Journal of Autism and Developmental Disorders</i>.</p>
-            <p>4. Weston, L., et al. (2016). "Effectiveness of cognitive behavioural therapy with individuals who have autism spectrum disorders: A systematic review." <i>Clinical Psychology Review</i>.</p>
-            <p>5. Raymaker, D. M., et al. (2020). "Having All of Your Internal Resources Exhausted Beyond Measure and Being Left with No Clean-Up Crew: Defining Autistic Burnout." <i>Autism in Adulthood</i>.</p> 
-            <p>6. Rumball, F., et al. (2020). "Experience of Trauma and PTSD Symptoms in Autistic Adults: Risk of PTSD Development Following DSM-5 and Non-DSM-5 Traumatic Life Events." <i>Autism Research</i>.</p>
-          
-          
-          
+          <div className="text-xs space-y-3 text-slate-600 leading-relaxed" style={{ textIndent: 0 }}>
+            <p>1. Lai, M.-C., et al. (2019). Prevalence of co-occurring mental health diagnoses in the autism population: a systematic review and meta-analysis. <i>The Lancet Psychiatry</i>, 6(10), 819–829.</p>
+            <p>2. Hollocks, M. J., et al. (2019). Anxiety and depression in adults with autism spectrum disorder: a systematic review and meta-analysis. <i>Psychological Medicine</i>, 49(4), 559–572.</p>
+            <p>3. Hudson, C. C., Hall, L., &amp; Harkness, K. L. (2019). Prevalence of depressive disorders in individuals with autism spectrum disorder: a meta-analysis. <i>Journal of Abnormal Child Psychology</i>, 47(1), 165–175.</p>
+            <p>4. Carmassi, C., et al. (2019). Systematic review of sleep disturbances and circadian sleep desynchronization in autism spectrum disorder: Toward an integrative and comprehensive model. <i>Frontiers in Psychiatry</i>, 10, 366.</p>
+            <p>5. Rong, Y., Yang, C.-J., Jin, Y., &amp; Wang, Y. (2021). Prevalence of attention-deficit/hyperactivity disorder in individuals with autism spectrum disorder: A meta-analysis. <i>Research in Autism Spectrum Disorders</i>, 83, 101759.</p>
+            <p>6. Mutluer, T., et al. (2022). Population-based psychiatric comorbidity in children and adolescents with autism spectrum disorder: A meta-analysis. <i>Frontiers in Psychiatry</i>, 13, 856208.</p>
           </div>
+        </div>
+
+        {/* BACKGROUND SOURCES: CYAN */}
+        <div>
+          <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
+            Background Sources
+          </h4>
+          <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
+            <li>Academic Autism Spectrum Partnership in Research and Education (AASPIRE). Healthcare Toolkit for Autistic Adults and Primary Care Providers.</li>
+            <li>Autistic Women &amp; Nonbinary Network (AWN). Mental Health and Wellbeing Resources.</li>
+            <li>Raymaker, D. M., et al. (2020). Defining Autistic Burnout. Autism in Adulthood.</li>
+          </ul>
         </div>
       </div>
     </article>

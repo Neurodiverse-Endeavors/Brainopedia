@@ -44,7 +44,7 @@ export function BrainDevelopment({ setCurrentArticle }: BrainDevelopmentProps) {
         <ImageWithFallback
           src="/images/autism/autism-causes-Braintab-brain-structure.webp"
           alt="Structural brain differences and neural architecture in autism"
-          className="block mx-auto w-full max-w-xl h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d] bg-white"
+          className="block mx-auto w-96 max-w-xl h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d] bg-white"
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-center max-w-3xl mx-auto mb-6">
@@ -111,7 +111,7 @@ export function BrainDevelopment({ setCurrentArticle }: BrainDevelopmentProps) {
         <ImageWithFallback
           src="/images/autism/autism-causes-Braintab-fxn-structure.webp"
           alt="Functional brain networks and regional synchronization in autism"
-          className="block mx-auto w-full max-w-xl h-auto mb-6 rounded-lg shadow-smborder border-[#ffd166] bg-white"
+          className="block mx-auto w-96 max-w-xl h-auto mb-6 rounded-lg shadow-smborder border-[#ffd166] bg-white"
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-center max-w-3xl mx-auto mb-8">
@@ -204,7 +204,7 @@ export function BrainDevelopment({ setCurrentArticle }: BrainDevelopmentProps) {
         <ImageWithFallback
           src="/images/autism/autism-causes-Braintab-synapse.webp"
           alt="Synaptic connections"
-          className="block mx-auto w-full max-w-xl h-auto mb-6 rounded-lg shadow-sm object-contain bg-white border border-[#0c264d]"
+          className="block mx-auto w-96 max-w-xl h-auto mb-6 rounded-lg shadow-sm object-contain bg-white border border-[#0c264d]"
         />
 
         <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden max-w-5xl mx-auto">

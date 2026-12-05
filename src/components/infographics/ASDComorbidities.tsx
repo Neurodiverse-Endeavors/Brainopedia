@@ -53,32 +53,38 @@ export function ASDComorbidities() {
           Autism Spectrum Disorder
         </h3>
         <p className="text-xs sm:text-sm font-normal text-slate-600 mt-0.5">
-          Co-occurring Mental Health Conditions
+          Co-Occurring Neurodevelopmental, Mental Health &amp; Sleep Conditions
         </p>
       </div>
 
-      {/* Main Soft Chart Panel */}
-      <div className="bg-[#f4f4f4]/60 border border-[#2abcd4]/35 rounded-xl p-4 sm:p-5">
+      {/* Main Chart Panel */}
+      <div className="bg-[#f4f4f4]/70 border border-[#0A9DC4]/35 rounded-xl p-4 sm:p-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
-          <p className="text-xs uppercase tracking-wider font-medium text-[#0c264d]/80">
-            Common Co-occurring Conditions
+          <p className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
+            Reported Prevalence Ranges
           </p>
 
-          {/* Soft Legend */}
-          <div className="flex flex-wrap items-center gap-3 text-[11px] font-normal text-slate-600">
+          {/* Legend (Gold Lower Estimate + Dark Cyan Reported Range) */}
+          <div className="flex flex-wrap items-center gap-3 text-xs font-normal text-slate-700">
             <span className="flex items-center gap-1.5">
-              <span className="inline-block w-3 h-2 rounded-sm bg-[#0c264d]/15"></span>
+              <span
+                className="inline-block w-3.5 h-2.5 rounded-sm bg-[#ffd166] border border-[#0c264d]/25"
+                style={{ backgroundColor: '#ffd166' }}
+              ></span>
               Lower Estimate
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="inline-block w-3 h-2 rounded-sm bg-[#2abcd4]/70"></span>
+              <span
+                className="inline-block w-3.5 h-2.5 rounded-sm bg-[#0A9DC4]"
+                style={{ backgroundColor: '#0A9DC4' }}
+              ></span>
               Reported Range
             </span>
           </div>
         </div>
 
-        {/* Scale Markers */}
-        <div className="hidden sm:flex justify-between text-[10px] font-normal text-slate-400 px-1 mb-2">
+        {/* Scale Markers (Compact Chart Exception) */}
+        <div className="hidden sm:flex justify-between text-[10px] font-normal text-slate-500 px-1 mb-2">
           <span>0%</span>
           <span>25%</span>
           <span>50%</span>
@@ -91,32 +97,38 @@ export function ASDComorbidities() {
           {comorbidityData.map((item) => (
             <div
               key={item.name}
-              className="bg-white border border-slate-200/80 rounded-lg p-3.5 shadow-sm"
+              className="bg-white border border-gray-200 rounded-lg p-3.5 shadow-sm"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span className="font-medium text-sm text-[#0c264d]">
+                <span className="font-bold text-sm text-[#0c264d]">
                   {item.name}
                 </span>
-                <span className="bg-[#2abcd4]/15 text-[#0c264d] font-medium text-xs px-2.5 py-0.5 rounded-full shrink-0">
+                <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/20 font-bold text-xs px-2.5 py-0.5 rounded shrink-0 whitespace-nowrap">
                   {item.rangeLabel}
                 </span>
               </div>
 
-              {/* Soft Proportional 0-100% Range Bar */}
+              {/* Proportional 0-100% Range Bar */}
               <div
-                className="w-full h-2.5 bg-[#f4f4f4] rounded-full relative overflow-hidden mb-2"
+                className="w-full h-3 bg-[#f4f4f4] border border-gray-200 rounded-full relative overflow-hidden mb-2"
                 role="img"
                 aria-label={`${item.name}: ${item.rangeLabel} prevalence`}
               >
+                {/* Lower Estimate Segment in Crisp Gold */}
                 <div
-                  className="absolute left-0 top-0 bottom-0 bg-[#0c264d]/15"
-                  style={{ width: `${item.min}%` }}
+                  className="absolute left-0 top-0 bottom-0 bg-[#ffd166] border-r border-[#0c264d]/20"
+                  style={{
+                    width: `${item.min}%`,
+                    backgroundColor: '#ffd166',
+                  }}
                 ></div>
+                {/* Reported Range Span in Dark Cyan */}
                 <div
-                  className="absolute top-0 bottom-0 bg-[#2abcd4]/70 rounded-r-full"
+                  className="absolute top-0 bottom-0 bg-[#0A9DC4] rounded-r-full"
                   style={{
                     left: `${item.min}%`,
                     width: `${item.max - item.min}%`,
+                    backgroundColor: '#0A9DC4',
                   }}
                 ></div>
               </div>
@@ -129,22 +141,22 @@ export function ASDComorbidities() {
         </div>
       </div>
 
-      {/* Soft Bottom Takeaway Box */}
-      <div className="mt-4 bg-[#2abcd4]/10 border border-[#2abcd4]/40 rounded-xl p-4 text-center">
-        <p className="text-xs sm:text-sm font-medium text-[#0c264d] leading-relaxed">
-          Autistic individuals experience mental health conditions at significantly higher rates than the general population.
+      {/* Bottom Takeaway Box */}
+      <div className="mt-4 bg-[#ffd166]/20 border border-[#ffd166] rounded-xl p-4 text-center">
+        <p className="text-xs sm:text-sm font-bold text-[#0c264d] leading-relaxed">
+          Autistic individuals experience co-occurring neurodevelopmental, mental health, and sleep conditions at higher rates than the general population.
         </p>
-        <p className="text-[11px] font-normal italic text-slate-600 mt-1">
-          Comprehensive mental health assessment is essential for wellbeing.
+        <p className="text-xs font-normal text-slate-700 mt-1">
+          Whole-person assessment across sensory, sleep, executive, and emotional needs supports lasting wellbeing.
         </p>
       </div>
 
       {/* Footer & Branding */}
       <div className="mt-3 text-center space-y-0.5">
         <p className="text-[11px] font-normal italic text-slate-500">
-          Sources cited are representative meta-analyses and reviews; rates vary across clinical vs. lifetime criteria.
+          Sources cited are representative meta-analyses and reviews; rates vary across clinical vs. community samples.
         </p>
-        <p className="text-[11px] font-bold text-[#0c264d] tracking-wide">
+        <p className="text-xs font-bold text-[#0c264d] tracking-wide">
           brainopedia.org
         </p>
       </div>
