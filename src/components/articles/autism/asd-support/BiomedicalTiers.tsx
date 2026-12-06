@@ -1,5 +1,12 @@
 import { ImageWithFallback } from '../../../figma/ImageWithFallback';
-import { Moon, Activity, Stethoscope, ShieldAlert } from 'lucide-react';
+import {
+  Moon,
+  Activity,
+  Stethoscope,
+  AlertTriangle,
+  Ban,
+  ShieldAlert,
+} from 'lucide-react';
 
 interface BiomedicalTiersProps {
   setCurrentArticle?: (article: string) => void;
@@ -10,7 +17,7 @@ const tier2Interventions = [
     name: 'Leucovorin (Folinic Acid)',
     tag: 'Prescription · Emerging',
     subtitle: 'Cerebral Folate Transport & Language Research',
-    citation: '18, 19, 20',
+    citation: '21, 22, 23',
     stripe: 'bg-[#0c264d]',
     tagClass: 'bg-[#0c264d] text-[#ffd166]',
     summary:
@@ -20,7 +27,7 @@ const tier2Interventions = [
     name: 'Microbiota Transfer Therapy (MTT / FMT)',
     tag: 'Investigational',
     subtitle: 'Donor Microbiota Transplantation Studies',
-    citation: '12',
+    citation: '15',
     stripe: 'bg-[#ffd166]',
     tagClass: 'bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25',
     summary:
@@ -30,7 +37,7 @@ const tier2Interventions = [
     name: 'Methyl-B12 Injections',
     tag: 'Subgroup Signal',
     subtitle: 'Methylation & Oxidative Stress Support',
-    citation: '7',
+    citation: '8',
     stripe: 'bg-[#0c264d]',
     tagClass: 'bg-[#0c264d] text-[#ffd166]',
     summary:
@@ -40,7 +47,7 @@ const tier2Interventions = [
     name: 'Hyperbaric Oxygen Therapy (HBOT)',
     tag: 'Mixed Evidence',
     subtitle: 'Pressurized Oxygen Delivery Chambers',
-    citation: '9',
+    citation: '10',
     stripe: 'bg-[#ffd166]',
     tagClass: 'bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25',
     summary:
@@ -50,7 +57,7 @@ const tier2Interventions = [
     name: 'Botanical Antimicrobials',
     tag: 'Limited Data',
     subtitle: 'Oil of Oregano, Berberine & Herbal Extracts',
-    citation: '6',
+    citation: '7',
     stripe: 'bg-[#0c264d]',
     tagClass: 'bg-[#0c264d] text-[#ffd166]',
     summary:
@@ -69,21 +76,21 @@ const supplementTableRows = [
   {
     name: 'N-Acetylcysteine (NAC)',
     sublabel: 'Glutathione Precursor',
-    citation: '8',
+    citation: '9',
     pros: 'Supports glutathione synthesis and showed modest reductions in irritability in small pilot trials; larger neuroimaging trials targeting repetitive behaviors are ongoing.',
     cons: 'Larger studies have not shown clear gains in social communication; common side effects include GI upset, constipation, fatigue, or nervousness, and it can interact with certain blood-pressure or nitrate medications.',
   },
   {
     name: 'Herbal Formulations',
     sublabel: 'Bacopa, Curcumin, Ginkgo',
-    citation: '10, 17',
+    citation: '11, 20',
     pros: 'Early narrative and clinical reviews suggest mild potential support for anxiety, hyperactivity, or inflammation when paired with standard behavioral and supportive therapies.',
     cons: 'Lack of pre-market FDA oversight raises risks of heavy metal contamination, liver strain, unstandardized pediatric dosing, and prescription drug interactions.',
   },
   {
     name: 'Calming Herbs',
     sublabel: 'Passionflower, Valerian, Ashwagandha',
-    citation: '17',
+    citation: '20',
     pros: 'Interact with calming neurotransmitter pathways (such as GABA receptors) and may help ease situational anxiety or difficulty settling for sleep in some individuals.',
     cons: 'Can trigger daytime drowsiness, paradoxical agitation (worsening hyperactivity or irritability), or rare liver toxicity with concentrated extracts.',
   },
@@ -161,7 +168,7 @@ export function BiomedicalTiers({ setCurrentArticle }: BiomedicalTiersProps) {
         <ImageWithFallback
           src="/images/autism/autism-support-biomed-tiers-traffic-light.webp"
           alt="Traffic-light guide illustrating Tier 1 Green standard medical care, Tier 2 Gold emerging integrative options, and Tier 3 Maroon dangerous or disproven practices"
-          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
+          className="block mx-auto w-full max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
         />
 
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-8">
@@ -182,7 +189,7 @@ export function BiomedicalTiers({ setCurrentArticle }: BiomedicalTiersProps) {
                 Tier 1 (Green) — Standard &amp; Targeted Care
               </h3>
               <p className="text-sm text-slate-700 leading-relaxed">
-                Evidence-backed medical care backed by broad clinical consensus for verified co-occurring conditions such as sleep disorders, lab-confirmed nutrient deficiencies, constipation, and acid reflux.
+                Evidence-backed medical care supported by broad clinical consensus for verified co-occurring conditions such as sleep disorders, lab-confirmed nutrient deficiencies, constipation, and acid reflux.
               </p>
             </div>
           </div>
@@ -206,7 +213,7 @@ export function BiomedicalTiers({ setCurrentArticle }: BiomedicalTiersProps) {
                 Tier 3 (Maroon) — Dangerous &amp; Disproven Practices
               </h3>
               <p className="text-sm text-slate-700 leading-relaxed">
-                Unproven or debunked &ldquo;miracle cure&rdquo; regimens (including MMS/chlorine dioxide, unregulated stem cells, industrial clay binders, chelation, Lupron, and secretin) that carry serious physical risks or lack clinical benefit. Consult a licensed physician before starting, stopping, or combining any medical treatment or supplement.
+                Unproven or debunked &ldquo;miracle cure&rdquo; regimens (including MMS/chlorine dioxide bleaching agents, unregulated stem cells, industrial clay binders, chelation, Lupron, and secretin) that carry severe physical risks or lack clinical benefit. Consult a licensed physician before starting, stopping, or combining any medical treatment or supplement.
               </p>
             </div>
           </div>
@@ -214,11 +221,11 @@ export function BiomedicalTiers({ setCurrentArticle }: BiomedicalTiersProps) {
       </section>
 
       {/* ==========================================
-          SECTION 2: TIER 1 — STANDARD & TARGETED (Citation Green #10b981 Outer Card — Wide Horizontal Blocks)
+          SECTION 2: TIER 1 — STANDARD & TARGETED (Green #10b981 Traffic-Light Override — Wide Horizontal Blocks)
       ========================================== */}
       <section className="bg-[#10b981]/15 border-2 border-[#10b981] rounded-xl p-6 shadow-sm flow-root">
         <div className="text-center mb-2">
-          <span className="inline-block bg-[#10b981] text-white text-xs uppercase tracking-wider font-bold px-3 py-1 rounded whitespace-nowrap shrink-0">
+          <span className="inline-block bg-[#10b981] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
             Tier 1 · Evidence-Backed
           </span>
         </div>
@@ -243,7 +250,7 @@ export function BiomedicalTiers({ setCurrentArticle }: BiomedicalTiersProps) {
                 Melatonin &amp; Sleep Protocols
               </h3>
               <p className="text-sm text-slate-700 leading-relaxed">
-                Meta-analyses indicate that melatonin consistently improves sleep onset and total sleep duration for the circadian rhythm disruption common in autism, especially when paired with sensory-friendly bedtime routines.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">11</sup>
+                Meta-analyses indicate that melatonin consistently improves sleep onset and total sleep duration for the circadian rhythm disruption common in autism, especially when paired with sensory-friendly bedtime routines.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">12</sup>
               </p>
             </div>
           </div>
@@ -287,7 +294,7 @@ export function BiomedicalTiers({ setCurrentArticle }: BiomedicalTiersProps) {
       ========================================== */}
       <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-4 sm:p-6 shadow-sm flow-root w-full max-w-full min-w-0 overflow-hidden">
         <div className="text-center mb-2">
-          <span className="inline-block bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-3 py-1 rounded whitespace-nowrap shrink-0">
+          <span className="inline-block bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
             Tier 2 · Caution &amp; Oversight
           </span>
         </div>
@@ -331,14 +338,14 @@ export function BiomedicalTiers({ setCurrentArticle }: BiomedicalTiersProps) {
         {/* TIER 2 SUPPLEMENT & HERBAL QUICK-REFERENCE PLATE (Locked Full-Width — Zero Blowout) */}
         <div className="max-w-5xl mx-auto w-full min-w-0">
           <div className="text-center mb-4 space-y-2">
-            <span className="inline-block text-xs uppercase tracking-wider font-bold px-4 py-1.5 rounded-full bg-[#0c264d] text-[#ffd166] whitespace-nowrap shrink-0">
+            <span className="inline-block text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded bg-[#0c264d] text-[#ffd166] whitespace-nowrap shrink-0">
               Side-by-Side Reference
             </span>
             <h3 className="text-[#0c264d] font-bold text-xl">
               Tier 2 Supplement &amp; Herbal Quick-Reference Guide
             </h3>
             <p className="text-xs text-slate-700 max-w-3xl mx-auto leading-relaxed">
-              Systematic reviews note that over-the-counter supplements typically help most when correcting a verified deficiency, whereas herbal products carry distinct safety risks due to limited pre-market FDA regulation.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">16</sup>
+              Systematic reviews note that over-the-counter supplements typically help most when correcting a verified deficiency, whereas herbal products carry distinct safety risks due to limited pre-market FDA regulation.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">19</sup>
             </p>
           </div>
 
@@ -391,11 +398,11 @@ export function BiomedicalTiers({ setCurrentArticle }: BiomedicalTiersProps) {
       </section>
 
       {/* ==========================================
-          SECTION 4: TIER 3 — DANGEROUS & DISPROVEN (Maroon #be185d Outer Card — Broadsheet Monograph)
+          SECTION 4: TIER 3 — DANGEROUS & DISPROVEN (Maroon #be185d Traffic-Light Override — Clean Borderless Debunking + Broadsheet Monograph)
       ========================================== */}
       <section className="bg-[#fdf2f8] border-2 border-[#be185d] rounded-xl p-6 shadow-sm flow-root">
         <div className="text-center mb-2">
-          <span className="inline-block bg-[#be185d] text-white text-xs uppercase tracking-wider font-bold px-3 py-1 rounded whitespace-nowrap shrink-0">
+          <span className="inline-block bg-[#be185d] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
             Tier 3 · Stop &amp; Avoid
           </span>
         </div>
@@ -404,29 +411,121 @@ export function BiomedicalTiers({ setCurrentArticle }: BiomedicalTiersProps) {
         </h2>
 
         <p className="text-sm text-[#831843] font-bold leading-relaxed text-center mb-8 max-w-3xl mx-auto">
-          Federal health agencies and global medical organizations warn directly against these practices. They lack proven clinical benefit for autism and carry severe—and in several cases life-threatening—physical risks.
+          Medical toxicologists, international health regulators, and major autism organizations warn directly against these practices. They offer no proven clinical benefit for autism and carry severe—and in several cases life-threatening—physical harms.
         </p>
 
-        {/* Broadsheet Monograph 2-Column Hairline Ledger: Active Online Trends vs. Historical Harms */}
-        <div className="max-w-5xl mx-auto space-y-4">
+        <div className="max-w-5xl mx-auto space-y-5">
+          {/* DEDICATED BLEACHING AGENT DEBUNKING — Open Clean Layout with Small Size-3 Circle-Slash Icons (No Nested Borders) */}
+          <div className="bg-white rounded-xl border border-[#be185d]/30 shadow-sm overflow-hidden">
+            <div className="bg-[#831843] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <AlertTriangle
+                  className="w-5 h-5 text-[#ffd166] shrink-0"
+                  color="#ffd166"
+                  strokeWidth={2.25}
+                />
+                <h3 className="font-bold text-base text-white">
+                  Debunking Bleaching Agents: MMS, &ldquo;CD Protocols&rdquo; &amp; &ldquo;Parasite Cleanses&rdquo;
+                </h3>
+              </div>
+              <span className="bg-[#be185d] border border-white/30 text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                Toxic Bleach
+              </span>
+            </div>
+
+            <div className="p-5 sm:p-6 space-y-5">
+              <p className="text-sm text-slate-700 leading-relaxed">
+                Sold online as &ldquo;Miracle Mineral Solution&rdquo; (MMS), &ldquo;Master Mineral Solution,&rdquo; &ldquo;Chlorine Dioxide (CD) Protocol,&rdquo; or disguised as &ldquo;water purification drops&rdquo; and &ldquo;parasite cleanses,&rdquo; these regimens involve giving children or adults an industrial bleaching chemical by mouth or by enema. Because online sellers rely on deceptive chemistry claims to reassure hesitant parents, understanding each myth is critical:
+              </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 pt-1">
+                {/* Item 1 */}
+                <div className="flex items-start gap-2.5">
+                  <Ban
+                    className="w-3 h-3 text-[#be185d] shrink-0 mt-1"
+                    color="#be185d"
+                    strokeWidth={2.75}
+                  />
+                  <div className="space-y-1 min-w-0">
+                    <h4 className="text-[#831843] font-bold text-sm leading-snug">
+                      The &ldquo;28% Sodium Chlorite / Water Purifier&rdquo; Rebrand
+                    </h4>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      Sellers often avoid the word &ldquo;bleach&rdquo; and market 28% sodium chlorite drops as a mineral supplement or water purifier. When mixed (&ldquo;activated&rdquo;) with an acid such as citric acid or lemon juice as instructed, the chemical reaction produces <strong>chlorine dioxide</strong>—an industrial textile and paper-pulp bleaching agent—at concentrations dramatically exceeding the U.S. EPA safe drinking-water limit of 0.8 mg/L.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">13, 14, 17</sup>
+                    </p>
+                  </div>
+                </div>
+
+                {/* Item 2 */}
+                <div className="flex items-start gap-2.5">
+                  <Ban
+                    className="w-3 h-3 text-[#be185d] shrink-0 mt-1"
+                    color="#be185d"
+                    strokeWidth={2.75}
+                  />
+                  <div className="space-y-1 min-w-0">
+                    <h4 className="text-[#831843] font-bold text-sm leading-snug">
+                      The &ldquo;Rope Worm&rdquo; &amp; &ldquo;Parasite Cleanse&rdquo; Illusion
+                    </h4>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      Online protocols frequently point to stringy, mucous-like strands passed after chlorine dioxide enemas as proof that &ldquo;autism parasites&rdquo; are leaving the body. Laboratory analyses and clinicians—including the Autism Research Institute—confirm these strands are <strong>not parasites</strong>; they are shed intestinal mucus and chemically injured gut lining sloughing off from severe oxidative stress.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup>
+                    </p>
+                  </div>
+                </div>
+
+                {/* Item 3 */}
+                <div className="flex items-start gap-2.5">
+                  <Ban
+                    className="w-3 h-3 text-[#be185d] shrink-0 mt-1"
+                    color="#be185d"
+                    strokeWidth={2.75}
+                  />
+                  <div className="space-y-1 min-w-0">
+                    <h4 className="text-[#831843] font-bold text-sm leading-snug">
+                      The &ldquo;Detox Means It&apos;s Working&rdquo; Manipulation
+                    </h4>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      Promoters routinely warn parents to keep dosing secret from pediatricians and reframe vomiting, stomach cramps, diarrhea, or sudden lethargy as signs of &ldquo;healing detox.&rdquo; Poison-control data make clear these reactions are symptoms of acute corrosive chemical toxicity, not recovery.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">14</sup>
+                    </p>
+                  </div>
+                </div>
+
+                {/* Item 4 */}
+                <div className="flex items-start gap-2.5">
+                  <Ban
+                    className="w-3 h-3 text-[#be185d] shrink-0 mt-1"
+                    color="#be185d"
+                    strokeWidth={2.75}
+                  />
+                  <div className="space-y-1 min-w-0">
+                    <h4 className="text-[#831843] font-bold text-sm leading-snug">
+                      Documented Medical Harms &amp; Global Warnings
+                    </h4>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      Clinical toxicology reports and pediatric poison-control summaries document esophageal and intestinal burns, intestinal perforation, severe vomiting and dehydration, red blood cell destruction (methemoglobinemia and hemolysis), life-threatening low blood pressure, and acute kidney or liver failure.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">13, 14, 17</sup> Although the U.S. FDA removed its 2019 consumer autism webpage during a late-2025 site cleanup, chlorine dioxide remains unapproved for medical use and is strictly warned against by international regulators (including Health Canada, the UK Food Standards Agency, and Australia&apos;s TGA) and major autism organizations.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5, 13</sup>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Broadsheet Monograph 2-Column Hairline Ledger: Other Dangerous Scams vs. Historical Harms */}
           <div className="bg-white rounded-xl border border-[#be185d]/30 shadow-sm overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#be185d]/20">
-              {/* Left Column: Current Online Trends */}
+              {/* Left Column: Other Current Scams */}
               <div className="p-6 border-t-2 border-[#be185d] min-w-0">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-gray-100">
                   <h3 className="text-[#831843] font-bold text-base">
-                    Current Concerning Trends
+                    Other Dangerous Online Scams
                   </h3>
                   <span className="bg-[#be185d] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
-                    Active Online
+                    Do Not Use
                   </span>
                 </div>
                 <ul className="list-disc ml-5 text-xs text-slate-700 space-y-3 leading-relaxed">
                   <li>
-                    <strong className="text-[#831843]">MMS / &ldquo;CD Protocols&rdquo; &amp; &ldquo;Parasite Cleanses&rdquo;:</strong> Administering Miracle Mineral Solution (chlorine dioxide, an industrial bleaching agent) orally or via enema—often marketed online as a parasite cleanse. The FDA warns it can damage the intestinal lining and cause life-threatening low blood pressure and acute liver failure.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">13</sup>
-                  </li>
-                  <li>
-                    <strong className="text-[#831843]">Unregulated Stem Cell Infusions:</strong> Offshore or unapproved clinics charge tens of thousands of dollars for intravenous or spinal stem cell injections. The FDA warns these unapproved products have no proven benefit for autism and have been linked to serious harms including blindness, tumors, and fatal infections.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">15</sup>
+                    <strong className="text-[#831843]">Unregulated Stem Cell Infusions:</strong> Offshore or unapproved clinics charge tens of thousands of dollars for intravenous or spinal stem cell injections. The FDA warns these unapproved products have no proven benefit for autism and have been linked to serious harms including blindness, tumors, and fatal infections.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">18</sup>
                   </li>
                   <li>
                     <strong className="text-[#831843]">Industrial &ldquo;Detox&rdquo; Binders (Zeolite &amp; Bentonite Clay):</strong> Marketed on social media to pull supposed heavy metals from the body. Unregulated clay products frequently contain elevated lead and aluminum themselves and can cause severe bowel blockages or impair nutrient absorption.
@@ -446,10 +545,10 @@ export function BiomedicalTiers({ setCurrentArticle }: BiomedicalTiersProps) {
                 </div>
                 <ul className="list-disc ml-5 text-xs text-slate-700 space-y-3 leading-relaxed">
                   <li>
-                    <strong className="text-[#831843]">Heavy Metal Chelation:</strong> Administering chelating drugs to remove supposed heavy metals. Cochrane systematic reviews conclude chelation does not improve autism symptoms, strips essential minerals, and carries risks of severe kidney injury and fatal hypocalcemia.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup>
+                    <strong className="text-[#831843]">Heavy Metal Chelation:</strong> Administering chelating drugs to remove supposed heavy metals. Cochrane systematic reviews conclude chelation does not improve autism symptoms, strips essential minerals, and carries risks of severe kidney injury and fatal hypocalcemia.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup>
                   </li>
                   <li>
-                    <strong className="text-[#831843]">The Lupron Protocol:</strong> Off-label injections of puberty-suppressing drugs promoted under a debunked theory linking testosterone to mercury. Pediatric clinical guidelines advise strongly against it due to lasting hormonal and bone-density risks.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">14</sup>
+                    <strong className="text-[#831843]">The Lupron Protocol:</strong> Off-label injections of puberty-suppressing drugs promoted under a debunked theory linking testosterone to mercury. Pediatric clinical guidelines advise strongly against it due to lasting hormonal and bone-density risks.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">16</sup>
                   </li>
                   <li>
                     <strong className="text-[#831843]">Secretin Injections:</strong> Widely promoted in the 1990s as a breakthrough treatment; multiple well-controlled double-blind clinical trials reviewed by Cochrane subsequently found no meaningful improvement over placebo.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
@@ -469,7 +568,7 @@ export function BiomedicalTiers({ setCurrentArticle }: BiomedicalTiersProps) {
                 strokeWidth={2.25}
               />
               <p className="text-xs text-slate-700 leading-relaxed min-w-0">
-                <strong className="text-[#831843]">Red Flag for Online Claims:</strong> Any clinic, social-media group, or product promising to &ldquo;recover,&rdquo; &ldquo;detox,&rdquo; or &ldquo;cure&rdquo; autism—especially when paired with cash-only fees, secret ingredients, or pressure to hide treatments from a child&apos;s pediatrician—belongs in Tier 3.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">13</sup>
+                <strong className="text-[#831843]">Red Flags &amp; Emergency Safety:</strong> Any product, private social-media group, or clinic promising to &ldquo;recover,&rdquo; &ldquo;detox,&rdquo; or &ldquo;cure&rdquo; autism—especially when urging secrecy from pediatricians or dismissing vomiting and diarrhea as &ldquo;detox&rdquo;—belongs in Tier 3.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5, 13</sup> If anyone has ingested chlorine dioxide or another bleaching solution, contact Poison Control (1-800-222-1222 in the U.S.) or emergency medical services immediately.
               </p>
             </div>
           </div>
@@ -540,22 +639,25 @@ export function BiomedicalTiers({ setCurrentArticle }: BiomedicalTiersProps) {
             <p>2. Adams, J. B., et al. (2011). Nutritional and metabolic status of children with autism vs. neurotypical children, and the association with autism severity. <i>Nutrition &amp; Metabolism</i>, 8(1), 34.</p>
             <p>3. Williams, K., et al. (2012). Intravenous secretin for autism spectrum disorder (ASD). <i>Cochrane Database of Systematic Reviews</i>, (4).</p>
             <p>4. Singh, K., et al. (2014). Sulforaphane treatment of autism spectrum disorder (ASD). <i>Proceedings of the National Academy of Sciences (PNAS)</i>, 111(43), 15550–15555.</p>
-            <p>5. James, S., et al. (2015). Chelation for autism spectrum disorder (ASD). <i>Cochrane Database of Systematic Reviews</i>, (5).</p>
-            <p>6. Levy, S. E., &amp; Hyman, S. L. (2015). Complementary and Alternative Medicine Treatments for Children with Autism Spectrum Disorders. <i>Child and Adolescent Psychiatric Clinics of North America</i>, 24(1), 117–143.</p>
-            <p>7. Hendren, R. L., et al. (2016). Randomized, Placebo-Controlled Trial of Methyl B12 for Children with Autism. <i>Journal of Child and Adolescent Psychopharmacology</i>, 26(9), 774–783.</p>
-            <p>8. Wink, L. K., et al. (2016). A randomized placebo-controlled pilot study of N-acetylcysteine in youth with autism spectrum disorder. <i>Molecular Autism</i>, 7(1), 26.</p>
-            <p>9. Xiong, T., et al. (2016). Hyperbaric oxygen therapy for people with autism spectrum disorder (ASD). <i>Cochrane Database of Systematic Reviews</i>, (10).</p>
-            <p>10. Bang, M., et al. (2017). Herbal Medicine Treatment for Children with Autism Spectrum Disorder: A Systematic Review. <i>Evidence-Based Complementary and Alternative Medicine</i>.</p>
-            <p>11. Cuomo, B. M., et al. (2017). Effectiveness of melatonin for sleep problems in children with autism spectrum disorder: a meta-analysis. <i>Journal of Autism and Developmental Disorders</i>, 47(10), 3233–3246.</p>
-            <p>12. Kang, D. W., et al. (2019). Long-term benefit of Microbiota Transfer Therapy on autism symptoms and gut microbiota. <i>Scientific Reports</i>, 9(1), 5821.</p>
-            <p>13. U.S. Food and Drug Administration (FDA). (2019). <i>Be Aware of Potentially Dangerous Products and Therapies that Claim to Treat Autism</i>. Consumer Updates.</p>
-            <p>14. Hyman, S. L., et al. (2020). Identification, Evaluation, and Management of Children With Autism Spectrum Disorder. <i>Pediatrics</i>, 145(1).</p>
-            <p>15. U.S. Food and Drug Administration (FDA). (2021). <i>Consumer Alert on Regenerative Medicine Products Including Stem Cells and Exosomes</i>.</p>
-            <p>16. Höfer, J., et al. (2024). Complementary and Alternative Medicine for Autism Spectrum Disorder: A Systematic Review. <i>Journal of Autism and Developmental Disorders</i>.</p>
-            <p>17. Al-Harbi, M., et al. (2025). Herbal Medicines in Autism Spectrum Disorder: A Narrative Review of Mechanisms and Clinical Evidence. <i>Journal of Integrative and Complementary Medicine</i>.</p>
-            <p>18. American Academy of Pediatrics (AAP). (2026). <i>Use of Leucovorin in Autistic Pediatric Patients: Frequently Asked Questions for Pediatricians and Other Prescribing Pediatric Clinicians</i>.</p>
-            <p>19. Retraction Notice for Largest Leucovorin Autism Randomized Clinical Trial (February 2026). Retracted due to data inconsistencies and statistical flaws. <i>European Journal of Pediatrics</i>.</p>
-            <p>20. U.S. Food and Drug Administration (FDA). (2026). <i>FDA Approves First Treatment for Patients with Cerebral Folate Transport Deficiency</i>. FDA Press Announcements.</p>
+            <p>5. Autism Research Institute (ARI). (2015). <i>Warning Against Chlorine Dioxide Use (Miracle Mineral Solution)</i>.</p>
+            <p>6. James, S., et al. (2015). Chelation for autism spectrum disorder (ASD). <i>Cochrane Database of Systematic Reviews</i>, (5).</p>
+            <p>7. Levy, S. E., &amp; Hyman, S. L. (2015). Complementary and Alternative Medicine Treatments for Children with Autism Spectrum Disorders. <i>Child and Adolescent Psychiatric Clinics of North America</i>, 24(1), 117–143.</p>
+            <p>8. Hendren, R. L., et al. (2016). Randomized, Placebo-Controlled Trial of Methyl B12 for Children with Autism. <i>Journal of Child and Adolescent Psychopharmacology</i>, 26(9), 774–783.</p>
+            <p>9. Wink, L. K., et al. (2016). A randomized placebo-controlled pilot study of N-acetylcysteine in youth with autism spectrum disorder. <i>Molecular Autism</i>, 7(1), 26.</p>
+            <p>10. Xiong, T., et al. (2016). Hyperbaric oxygen therapy for people with autism spectrum disorder (ASD). <i>Cochrane Database of Systematic Reviews</i>, (10).</p>
+            <p>11. Bang, M., et al. (2017). Herbal Medicine Treatment for Children with Autism Spectrum Disorder: A Systematic Review. <i>Evidence-Based Complementary and Alternative Medicine</i>.</p>
+            <p>12. Cuomo, B. M., et al. (2017). Effectiveness of melatonin for sleep problems in children with autism spectrum disorder: a meta-analysis. <i>Journal of Autism and Developmental Disorders</i>, 47(10), 3233–3246.</p>
+            <p>13. Health Canada. (2018). <i>Health Canada Reminds Canadians of Dangers of Miracle Mineral Solution (Sodium Chlorite)</i>. Information Update RA-68516.</p>
+            <p>14. Children&apos;s Hospital of Philadelphia (CHOP) Poison Control Center. (2019). <i>Bleach Toxicity, With a Focus on Miracle Mineral Solution (MMS)</i>.</p>
+            <p>15. Kang, D. W., et al. (2019). Long-term benefit of Microbiota Transfer Therapy on autism symptoms and gut microbiota. <i>Scientific Reports</i>, 9(1), 5821.</p>
+            <p>16. Hyman, S. L., et al. (2020). Identification, Evaluation, and Management of Children With Autism Spectrum Disorder. <i>Pediatrics</i>, 145(1).</p>
+            <p>17. Arellano-Gutiérrez, G., Aldana-Zaragoza, E. H., &amp; Pérez-Fabián, A. (2021). Intestinal perforation associated with chlorine dioxide ingestion: an adult chronic consumer during COVID-19 pandemic. <i>Clinical Journal of Gastroenterology</i>, 14(6), 1655–1660.</p>
+            <p>18. U.S. Food and Drug Administration (FDA). (2021). <i>Consumer Alert on Regenerative Medicine Products Including Stem Cells and Exosomes</i>.</p>
+            <p>19. Höfer, J., et al. (2024). Complementary and Alternative Medicine for Autism Spectrum Disorder: A Systematic Review. <i>Journal of Autism and Developmental Disorders</i>.</p>
+            <p>20. Al-Harbi, M., et al. (2025). Herbal Medicines in Autism Spectrum Disorder: A Narrative Review of Mechanisms and Clinical Evidence. <i>Journal of Integrative and Complementary Medicine</i>.</p>
+            <p>21. American Academy of Pediatrics (AAP). (2026). <i>Use of Leucovorin in Autistic Pediatric Patients: Frequently Asked Questions for Pediatricians and Other Prescribing Pediatric Clinicians</i>.</p>
+            <p>22. Retraction Notice for Largest Leucovorin Autism Randomized Clinical Trial (February 2026). Retracted due to data inconsistencies and statistical flaws. <i>European Journal of Pediatrics</i>.</p>
+            <p>23. U.S. Food and Drug Administration (FDA). (2026). <i>FDA Approves First Treatment for Patients with Cerebral Folate Transport Deficiency</i>. FDA Press Announcements.</p>
           </div>
         </div>
 
@@ -565,9 +667,11 @@ export function BiomedicalTiers({ setCurrentArticle }: BiomedicalTiersProps) {
             Background Sources
           </h4>
           <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
+            <li>Association for Science in Autism Treatment (ASAT). <i>A Treatment Summary of Bleach Therapy</i>.</li>
             <li>Autistic Self Advocacy Network (ASAN). <i>Navigating Healthcare and Therapy Options</i>.</li>
             <li>ClinicalTrials.gov Active Investigational Protocols: FOLIN-A Folinic Acid Trial (NCT07630506), Stanford NAC MRI/EEG Trials (NCT05664789; NCT04278898), and Phase II FMT/MTT Studies (NCT06290258; NCT06503978; NCT07105267).</li>
             <li>National Center for Complementary and Integrative Health (NCCIH). <i>Dietary and Herbal Supplements: What You Need to Know</i>.</li>
+            <li>UK Food Standards Agency (FSA) &amp; Therapeutic Goods Administration (TGA, Australia). <i>Public Safety Advisories on Miracle Mineral Solution (MMS) and Sodium Chlorite Products</i>.</li>
           </ul>
         </div>
       </div>
