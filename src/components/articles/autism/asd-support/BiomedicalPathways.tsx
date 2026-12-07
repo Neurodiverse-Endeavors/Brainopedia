@@ -606,7 +606,7 @@ export function BiomedicalPathways({
       <div className="clear-both mt-16 font-spartan">
         <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
 
-        {/* CITED STUDIES: GREEN (Chronological Order) */}
+{/* CITED STUDIES: GREEN (Chronological Order) */}
         <div className="mb-6">
           <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
             Cited Studies &amp; Statistics
@@ -634,7 +634,7 @@ export function BiomedicalPathways({
             Background Sources
           </h4>
           <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
-            <li>ClinicalTrials.gov Active 2025–2026 Pathway Trials: Stanford NAC MRI/EEG RRB Trials (NCT05664789; NCT04278898), FOLIN-A Folinic Acid Trial (NCT07630506), University of Reading Adult P5P Sensory Hyperreactivity Trial (NCT06234501), and Omega-3 HRV &amp; Inflammatory Biomarker Trial (NCT07365553).</li>
+            <li>ClinicalTrials.gov Active 2025–2026 Pathway Trials: Stanford NAC MRI/EEG RRB Trials, FOLIN-A Folinic Acid Trial, University of Reading Adult P5P Sensory Hyperreactivity Trial, and Omega-3 HRV &amp; Inflammatory Biomarker Trial.</li>
             <li>Raising Children Network. <i>Vitamin B6 and Magnesium: Autism Therapies Guide &amp; Safety Guidance</i>.</li>
             <li>Rossignol, D. A., &amp; Frye, R. E. (2012). A review of research trends in physiological abnormalities in autism spectrum disorders.</li>
             <li>Stahl, S. M. <i>Stahl&apos;s Essential Psychopharmacology: Neuroscientific Basis and Practical Applications</i>. Cambridge University Press.</li>

@@ -795,45 +795,44 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
       {/* ===== REFERENCES SECTION ===== */}
       <div className="clear-both mt-16 font-spartan">
         <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
-
-        {/* CITED STUDIES: GREEN (Chronological Order) */}
+{/* CITED STUDIES: GREEN (Chronological Order) */}
         <div className="mb-6">
           <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
             Cited Studies &amp; Statistics
           </h4>
           <div className="text-xs space-y-3 text-slate-600 leading-relaxed" style={{ textIndent: 0 }}>
-            <p>1. Buie, T., Campbell, D. B., Fuchs, G. J., et al. (2010). Evaluation, diagnosis, and treatment of gastrointestinal disorders in individuals with ASDs: a consensus report. <i>Pediatrics</i>, 125(Suppl 1), S1–S18.</p>
-            <p>2. Mayer, E. A. (2011). Gut feelings: the emerging biology of gut-brain communication. <i>Nature Reviews Neuroscience</i>, 12(8), 453–466.</p>
+            <p>1. Buie, T., Campbell, D. B., Fuchs, G. J., et al. (2010). Evaluation, diagnosis, and treatment of gastrointestinal disorders in individuals with ASDs: a consensus report. <i>Pediatrics</i>.</p>
+            <p>2. Mayer, E. A. (2011). Gut feelings: the emerging biology of gut-brain communication. <i>Nature Reviews Neuroscience</i>.</p>
             <p>3. Porges, S. W. (2011). <i>The Polyvagal Theory: Neurophysiological Foundations of Emotions, Attachment, Communication, and Self-regulation</i>. W. W. Norton &amp; Company.</p>
-            <p>4. Fasano, A. (2012). Zonulin, regulation of tight junctions, and autoimmune diseases. <i>Annals of the New York Academy of Sciences</i>, 1258(1), 25–33.</p>
-            <p>5. MacFabe, D. F. (2012). Short-chain fatty acid fermentation products of the gut microbiome: implications in autism spectrum disorders. <i>Microbial Ecology in Health and Disease</i>, 23, 19260.</p>
-            <p>6. Hsiao, E. Y., McBride, S. W., Hsien, S., et al. (2013). Microbiota modulate behavioral and physiological abnormalities associated with neurodevelopmental disorders. <i>Cell</i>, 155(7), 1451–1463.</p>
-            <p>7. Scheffler, L., Crane, A., Heyne, H., et al. (2018). Widely Used Commercial ELISA Does Not Detect Precursor of Haptoglobin2, but Recognizes Properdin as a Potential Second Member of the Zonulin Family. <i>Frontiers in Endocrinology</i>, 9, 22.</p>
-            <p>8. Kang, D.-W., Adams, J. B., Coleman, D. M., et al. (2019). Long-term benefit of Microbiota Transfer Therapy on autism symptoms and gut microbiota. <i>Scientific Reports</i>, 9(1), 5821.</p>
-            <p>9. Keller, A., Rimestad, M. L., Friis Rohde, J., et al. (2021). The Effect of a Combined Gluten- and Casein-Free Diet on Children and Adolescents with Autism Spectrum Disorders: A Systematic Review and Meta-Analysis. <i>Nutrients</i>, 13(2), 470.</p>
-            <p>10. Yap, C. X., Henders, A. K., Alvares, G. A., et al. (2021). Autism-related dietary preferences mediate autism-gut microbiome associations. <i>Cell</i>, 184(24), 5916–5931.e17.</p>
-            <p>11. Quan, L., Xu, X., Cui, Y., et al. (2022). A systematic review and meta-analysis of the benefits of a gluten-free diet and/or casein-free diet for children with autism spectrum disorder. <i>Nutrition Reviews</i>, 80(5), 1237–1246.</p>
-            <p>12. Song, W., Zhang, M., Teng, L., Wang, Y., &amp; Zhu, L. (2022). Prebiotics and probiotics for autism spectrum disorder: a systematic review and meta-analysis of controlled clinical trials. <i>Journal of Medical Microbiology</i>, 71(4).</p>
-            <p>13. Wang, J., Ma, B., Wang, J., Zhang, Z., &amp; Chen, O. (2022). Global prevalence of autism spectrum disorder and its gastrointestinal symptoms: A systematic review and meta-analysis. <i>Frontiers in Psychiatry</i>, 13, 963102.</p>
-            <p>14. Morton, J. T., Jin, D. M., Mills, R. H., et al. (2023). Multi-level analysis of the gut–brain axis shows autism spectrum disorder-associated molecular and microbial profiles. <i>Nature Neuroscience</i>, 26(7), 1208–1217.</p>
-            <p>15. Su, Q., Wong, O. W. H., Lu, W., et al. (2024). Multikingdom and functional gut microbiota markers for autism spectrum disorder. <i>Nature Microbiology</i>, 9(9), 2344–2355.</p>
-            <p>16. Randomized Placebo-Controlled Probiotic Trial in Children With ASD (March 2025). Behavioral severity (SRS-2) outcomes in 180 children. <i>BMJ Paediatrics Open</i>, 9(1), e003045.</p>
+            <p>4. Fasano, A. (2012). Zonulin, regulation of tight junctions, and autoimmune diseases. <i>Annals of the New York Academy of Sciences</i>.</p>
+            <p>5. MacFabe, D. F. (2012). Short-chain fatty acid fermentation products of the gut microbiome: implications in autism spectrum disorders. <i>Microbial Ecology in Health and Disease</i>.</p>
+            <p>6. Hsiao, E. Y., McBride, S. W., Hsien, S., et al. (2013). Microbiota modulate behavioral and physiological abnormalities associated with neurodevelopmental disorders. <i>Cell</i>.</p>
+            <p>7. Scheffler, L., Crane, A., Heyne, H., et al. (2018). Widely Used Commercial ELISA Does Not Detect Precursor of Haptoglobin2, but Recognizes Properdin as a Potential Second Member of the Zonulin Family. <i>Frontiers in Endocrinology</i>.</p>
+            <p>8. Kang, D.-W., Adams, J. B., Coleman, D. M., et al. (2019). Long-term benefit of Microbiota Transfer Therapy on autism symptoms and gut microbiota. <i>Scientific Reports</i>.</p>
+            <p>9. Keller, A., Rimestad, M. L., Friis Rohde, J., et al. (2021). The Effect of a Combined Gluten- and Casein-Free Diet on Children and Adolescents with Autism Spectrum Disorders: A Systematic Review and Meta-Analysis. <i>Nutrients</i>.</p>
+            <p>10. Yap, C. X., Henders, A. K., Alvares, G. A., et al. (2021). Autism-related dietary preferences mediate autism-gut microbiome associations. <i>Cell</i>.</p>
+            <p>11. Quan, L., Xu, X., Cui, Y., et al. (2022). A systematic review and meta-analysis of the benefits of a gluten-free diet and/or casein-free diet for children with autism spectrum disorder. <i>Nutrition Reviews</i>.</p>
+            <p>12. Song, W., Zhang, M., Teng, L., Wang, Y., &amp; Zhu, L. (2022). Prebiotics and probiotics for autism spectrum disorder: a systematic review and meta-analysis of controlled clinical trials. <i>Journal of Medical Microbiology</i>.</p>
+            <p>13. Wang, J., Ma, B., Wang, J., Zhang, Z., &amp; Chen, O. (2022). Global prevalence of autism spectrum disorder and its gastrointestinal symptoms: A systematic review and meta-analysis. <i>Frontiers in Psychiatry</i>.</p>
+            <p>14. Morton, J. T., Jin, D. M., Mills, R. H., et al. (2023). Multi-level analysis of the gut–brain axis shows autism spectrum disorder-associated molecular and microbial profiles. <i>Nature Neuroscience</i>.</p>
+            <p>15. Su, Q., Wong, O. W. H., Lu, W., et al. (2024). Multikingdom and functional gut microbiota markers for autism spectrum disorder. <i>Nature Microbiology</i>.</p>
+            <p>16. Randomized Placebo-Controlled Probiotic Trial in Children With ASD (March 2025). Behavioral severity (SRS-2) outcomes in 180 children. <i>BMJ Paediatrics Open</i>.</p>
             <p>17. UCLA Health &amp; USC Collaborative Study (June 2025). Gut microbiome-derived tryptophan/kynurenine metabolites, task-based brain activity, and symptom severity in youth with ASD. <i>Nature Communications</i>.</p>
-            <p>18. Viral Metagenomics Case-Control Study (October 2025). Fecal viral diversity and bacteriophage (<i>Podoviridae</i> / <i>Microviridae</i>) shifts in children with ASD. <i>Frontiers in Cellular and Infection Microbiology</i>, 15, 1660970.</p>
+            <p>18. Viral Metagenomics Case-Control Study (October 2025). Fecal viral diversity and bacteriophage (<i>Podoviridae</i> / <i>Microviridae</i>) shifts in children with ASD. <i>Frontiers in Cellular and Infection Microbiology</i>.</p>
             <p>19. Methodological Critique of Gut Microbiome–Autism Research (November 2025). Critical evaluation of sample sizes, replication, and preclinical models (covered in <i>Science</i>). <i>Neuron</i>.</p>
             <p>20. Observational Family Diet &amp; Microbiome Study (November 2025). Family gut microbial diversity vs. selective dietary patterns in children with ASD. <i>Nutrients</i>.</p>
-            <p>21. Diet–Microbiome Metagenomics Cohort (December 2025). Diet quality, selective eating, and emulsifier sensitivity across 818 children with and without ASD. <i>Nature Communications</i> (s41467-025-67711-7; PMID 41476057).</p>
-            <p>22. Fecal Microbiota Transplantation Safety &amp; Protocol Review (2025). Donor screening, adverse events, and investigational status of FMT/MTT in ASD. <i>Gut Microbes</i>, 17(1), 2499580.</p>
-            <p>23. Comprehensive Nutritional &amp; Elimination Diet Review (2025). Fiber intake, <i>Bifidobacterium</i> depletion, and constipation caveats in GF/CF and low-FODMAP diets. <i>PubMed Central</i> (PMC12289859).</p>
-            <p>24. Gut Microbiota, Bulgarian Cohort &amp; Family Transmission Reviews (January–2026). Bulgarian 302-youth cohort (PMC12813034), 19-family sibling study, and 2026 Mexican family study. <i>Frontiers in Neuroscience</i> (1873864).</p>
-            <p>25. Gut Fungi (Mycobiome) Systematic Review &amp; Di Benedetto et al. (2025–2026). <i>Candida</i> signals across 254 ASD cases vs. 161 controls and family fungal diversity. <i>Frontiers in Microbiology</i> (fmicb.2026.1915848).</p>
-            <p>26. Antibiotic-Sparing Hydrogen-Nanobubble FMT Study (March 2026). Gentler microbiota transfer preparation in children with ASD. <i>Frontiers in Pediatrics</i> (PMC13013415).</p>
+            <p>21. Diet–Microbiome Metagenomics Cohort (December 2025). Diet quality, selective eating, and emulsifier sensitivity across 818 children with and without ASD. <i>Nature Communications</i>.</p>
+            <p>22. Fecal Microbiota Transplantation Safety &amp; Protocol Review (2025). Donor screening, adverse events, and investigational status of FMT/MTT in ASD. <i>Gut Microbes</i>.</p>
+            <p>23. Comprehensive Nutritional &amp; Elimination Diet Review (2025). Fiber intake, <i>Bifidobacterium</i> depletion, and constipation caveats in GF/CF and low-FODMAP diets. <i>PubMed Central</i>.</p>
+            <p>24. Gut Microbiota, Bulgarian Cohort &amp; Family Transmission Reviews (January–2026). Bulgarian 302-youth cohort, 19-family sibling study, and 2026 Mexican family study. <i>Frontiers in Neuroscience</i>.</p>
+            <p>25. Gut Fungi (Mycobiome) Systematic Review &amp; Di Benedetto et al. (2025–2026). <i>Candida</i> signals across 254 ASD cases vs. 161 controls and family fungal diversity. <i>Frontiers in Microbiology</i>.</p>
+            <p>26. Antibiotic-Sparing Hydrogen-Nanobubble FMT Study (March 2026). Gentler microbiota transfer preparation in children with ASD. <i>Frontiers in Pediatrics</i>.</p>
             <p>27. AGA–NASPGHAN &amp; Rome V Pediatric GI Guidelines (April 2026). Pediatric Functional Constipation Clinical Care Pathway (<i>Clinical Gastroenterology and Hepatology</i>) &amp; Rome V Pediatric Upper GI Criteria (<i>Gastroenterology</i>).</p>
-            <p>28. GEMMA Longitudinal Birth Cohort Final Conference Report (April 2026). Genome, Environment, Microbiome, and Metabolome in Autism (~300 at-risk sibling families; MassGeneral Brigham / EU CORDIS; NCT04271774).</p>
-            <p>29. Arizona State University &amp; Harvard Medical School (May 2026). Microbially-Derived Metabolite (MDM) 17-metabolite urine screening system in 99 children. <i>Molecular Psychiatry</i> (s41380-026-03620-5).</p>
-            <p>30. Prebiotics &amp; Probiotics Systematic Review (September 2026). Safety, GOS/FOS fiber effects, and GI vs. behavioral outcomes across 15 trials (1,015 participants; PMID 42682264).</p>
-            <p>31. Mendelian Randomization &amp; Gut Microbiota Causality Study (2026). Genetic instrumental variable analysis separating diet and host factors. <i>Cell Reports Medicine</i> (S2666-3791(26)00072-8).</p>
-            <p>32. Short-Chain Fatty Acids Systematic Review &amp; Meta-Analysis (2026). Pooled SCFA profiles (valeric, hexanoic, and isobutyric acids) across ASD cohorts. <i>PubMed Central</i> (PMC12925314).</p>
+            <p>28. GEMMA Longitudinal Birth Cohort Final Conference Report (April 2026). Genome, Environment, Microbiome, and Metabolome in Autism (~300 at-risk sibling families; MassGeneral Brigham / EU CORDIS).</p>
+            <p>29. Arizona State University &amp; Harvard Medical School (May 2026). Microbially-Derived Metabolite (MDM) 17-metabolite urine screening system in 99 children. <i>Molecular Psychiatry</i>.</p>
+            <p>30. Prebiotics &amp; Probiotics Systematic Review (September 2026). Safety, GOS/FOS fiber effects, and GI vs. behavioral outcomes across 15 trials (1,015 participants).</p>
+            <p>31. Mendelian Randomization &amp; Gut Microbiota Causality Study (2026). Genetic instrumental variable analysis separating diet and host factors. <i>Cell Reports Medicine</i>.</p>
+            <p>32. Short-Chain Fatty Acids Systematic Review &amp; Meta-Analysis (2026). Pooled SCFA profiles (valeric, hexanoic, and isobutyric acids) across ASD cohorts. <i>PubMed Central</i>.</p>
             <p>33. Large-Scale Metagenomic Pathway Analysis (November 2026). <i>Lachnospiraceae</i> AM48_27BH, GABA synthesis, and putrescine degradation pathways in 720 children with ASD and 151 controls. <i>Global Microbiome Congress</i>.</p>
           </div>
         </div>
@@ -843,13 +842,13 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
           <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
             Background Sources
           </h4>
-          <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
+<ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
             <li>American Academy of Pediatrics (AAP). (2020). Identification, Evaluation, and Management of Children With Autism Spectrum Disorder. <i>Pediatrics</i>.</li>
             <li>Autism Research Institute (ARI). <i>Autism Health and Nutrition: Selective Eating, Fiber, and GI Support</i>.</li>
             <li>Autistic Self Advocacy Network (ASAN). <i>Navigating Healthcare and Therapy Options</i>.</li>
-            <li>ClinicalTrials.gov Active 2025–2026 Microbiome Protocols: <i>L. reuteri</i> (NCT07845253), LGG PASD (NCT07345585), Bio-K+ PROBI-O-TISM (NCT06906068), PROBAUT 8-Strain (NCT06448767), and Phase II FMT/MTT (EU CT 2025-520539-17-00; NCT06290258; NCT06503978; NCT07105267).</li>
+            <li>ClinicalTrials.gov Active 2025–2026 Microbiome Protocols: <i>L. reuteri</i>, LGG PASD, Bio-K+ PROBI-O-TISM, PROBAUT 8-Strain, and Phase II FMT/MTT Studies.</li>
             <li>Navarro, F., et al. (2016). Research review: the role of diets in the treatment of autism spectrum disorder. <i>Child and Adolescent Psychiatric Clinics of North America</i>.</li>
-            <li>2026 Gut-Brain Metabolite Pathway Reviews: Tryptophan/Kynurenine &amp; HPA-Axis Scoping Review (PMID 42859514), GABA &amp; Excitatory/Inhibitory Signaling Review (PMID 42458949), and SCFAs/Microglia Neuroinflammation Review (<i>Translational Psychiatry</i>, s41398-026-04158-4).</li>
+            <li>2026 Gut-Brain Metabolite Pathway Reviews: Tryptophan/Kynurenine &amp; HPA-Axis Scoping Review, GABA &amp; Excitatory/Inhibitory Signaling Review, and SCFAs/Microglia Neuroinflammation Review (<i>Translational Psychiatry</i>).</li>
           </ul>
         </div>
       </div>
