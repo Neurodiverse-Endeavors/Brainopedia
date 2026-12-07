@@ -297,7 +297,7 @@ export function ASDOverview({ setCurrentArticle, initialTab }: ASDOverviewProps)
           </section>
 
           {/* SECTION 4: SUPPORT LEVELS (Navy Card + Strictly Icon-Free 3D Accent Borders) */}
-          <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
+          <section className="bg-[#ffd166]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
             <h2 className="text-[#0c264d] font-bold mb-4 text-2xl text-center">
               DSM-5-TR Support Levels
             </h2>
