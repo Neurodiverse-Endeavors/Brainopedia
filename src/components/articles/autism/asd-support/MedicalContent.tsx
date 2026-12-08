@@ -1058,8 +1058,7 @@ export function MedicalContent({ setCurrentArticle }: MedicalContentProps) {
       {/* ===== REFERENCES SECTION ===== */}
       <div className="clear-both mt-16 font-spartan">
         <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
-
-        {/* CITED STUDIES: GREEN (Chronological Order) */}
+{/* CITED STUDIES: GREEN (Chronological Order) */}
         <div className="mb-6">
           <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
             Cited Studies &amp; Statistics
@@ -1072,7 +1071,7 @@ export function MedicalContent({ setCurrentArticle }: MedicalContentProps) {
             <p>5. Williams, K., et al. (2013). Selective serotonin reuptake inhibitors (SSRIs) for autism spectrum disorders (ASD). <i>Cochrane Database of Systematic Reviews</i>.</p>
             <p>6. McElhanon, B. O., et al. (2014). Gastrointestinal symptoms in autism spectrum disorder: a meta-analysis. <i>Pediatrics</i>.</p>
             <p>7. Nicolaidis, C., et al. (2014). Healthcare experiences of autistic adults. <i>Journal of General Internal Medicine</i>.</p>
-            <p>8. Tabbers, M. M., DiLorenzo, C., Berger, M. Y., et al. (2014). Evaluation and treatment of functional constipation in infants and children: evidence-based recommendations from ESPGHAN and NASPGHAN. <i>Journal of Pediatric Gastroenterology and Nutrition</i>, 58(2), 258–274.</p>
+            <p>8. Tabbers, M. M., DiLorenzo, C., Berger, M. Y., et al. (2014). Evaluation and treatment of functional constipation in infants and children: evidence-based recommendations from ESPGHAN and NASPGHAN. <i>Journal of Pediatric Gastroenterology and Nutrition</i>.</p>
             <p>9. Volkmar, F., et al. (2014). Practice parameter for the assessment and treatment of children and adolescents with autism spectrum disorder. <i>Journal of the American Academy of Child &amp; Adolescent Psychiatry</i>.</p>
             <p>10. Cheak-Zamora, N. C., et al. (2015). Health care transition in youth with autism spectrum disorder. <i>Pediatrics</i>.</p>
             <p>11. Devnani, P. A., &amp; Hegde, A. U. (2015). Autism and sleep disorders. <i>Journal of Pediatric Neurosciences</i>.</p>
@@ -1081,7 +1080,7 @@ export function MedicalContent({ setCurrentArticle }: MedicalContentProps) {
             <p>14. Hughes, H. K., et al. (2018). Immune dysfunction and autoimmunity as pathological mechanisms in autism spectrum disorders. <i>Frontiers in Cellular Neuroscience</i>.</p>
             <p>15. Lai, M. C., et al. (2019). Evidence-based support for autistic people across the lifespan. <i>The Lancet</i>.</p>
             <p>16. Cortese, S., et al. (2020). Pharmacological treatment of attention deficit hyperactivity disorder in children and adolescents with autism spectrum disorder: A systematic review. <i>Autism</i>.</p>
-            <p>17. Gearry, R., Fukudo, S., Barbara, G., et al. (2023). Consumption of 2 Green Kiwifruits Daily Improves Constipation and Abdominal Comfort—Results of an International Multicenter Randomized Controlled Trial. <i>The American Journal of Gastroenterology</i>, 118(6), 1058–1068.</p>
+            <p>17. Gearry, R., Fukudo, S., Barbara, G., et al. (2023). Consumption of 2 Green Kiwifruits Daily Improves Constipation and Abdominal Comfort—Results of an International Multicenter Randomized Controlled Trial. <i>The American Journal of Gastroenterology</i>.</p>
           </div>
         </div>
 
