@@ -1,4 +1,12 @@
-import { lazy, Suspense, useState, useEffect } from 'react';
+import {
+  Component,
+  lazy,
+  Suspense,
+  useState,
+  useEffect,
+  type ErrorInfo,
+  type ReactNode,
+} from 'react';
 import { Helmet } from 'react-helmet-async';
 
 // 1. Import from the articles/routes folder
@@ -13,6 +21,106 @@ import { acquiredNeurodivergenceRoutes } from './articles/routes/acquiredNeurodi
 
 // IMPORT THE HIDDEN BOARD PAGE
 import { BoardOfDirectors } from './articles/BoardOfDirectors';
+
+// STANDALONE LAZY IMPORT FOR SEARCH (accepts search props beyond ArticleProps)
+const SearchResults = lazy(() =>
+  import('./SearchResults').then((m) => ({ default: m.SearchResults }))
+);
+
+// --- CHUNK-ERROR AUTO-RECOVERY HELPERS ---
+const CHUNK_RELOAD_KEY = 'brainopedia_last_chunk_reload';
+
+function isChunkLoadError(error: Error): boolean {
+  const message = error.message || '';
+  return (
+    error.name === 'ChunkLoadError' ||
+    message.includes('Failed to fetch dynamically imported module') ||
+    message.includes('Importing a module script failed') ||
+    message.includes('error loading dynamically imported module') ||
+    message.includes('Loading chunk')
+  );
+}
+
+interface ArticleErrorBoundaryProps {
+  children: ReactNode;
+  setCurrentArticle?: (article: string) => void;
+}
+
+interface ArticleErrorBoundaryState {
+  hasError: boolean;
+  isChunkError: boolean;
+}
+
+class ArticleErrorBoundary extends Component<
+  ArticleErrorBoundaryProps,
+  ArticleErrorBoundaryState
+> {
+  state: ArticleErrorBoundaryState = {
+    hasError: false,
+    isChunkError: false,
+  };
+
+  static getDerivedStateFromError(error: Error): ArticleErrorBoundaryState {
+    return {
+      hasError: true,
+      isChunkError: isChunkLoadError(error),
+    };
+  }
+
+  componentDidCatch(error: Error, _errorInfo: ErrorInfo) {
+    if (isChunkLoadError(error)) {
+      try {
+        const lastReload = Number(sessionStorage.getItem(CHUNK_RELOAD_KEY) || '0');
+        const now = Date.now();
+        // Auto-reload once if a fresh deploy invalidated an older lazy chunk
+        if (now - lastReload > 15000) {
+          sessionStorage.setItem(CHUNK_RELOAD_KEY, String(now));
+          window.location.reload();
+        }
+      } catch {
+        // Fallback UI handles manual reload if sessionStorage is unavailable
+      }
+    }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="bg-[#0c264d]/10 rounded-xl shadow-sm border-2 border-[#0c264d] p-8 text-center font-spartan">
+          <h2 className="text-[#0c264d] font-bold text-2xl mb-3">
+            {this.state.isChunkError
+              ? 'This Page Was Recently Updated'
+              : 'Unable to Display This Article'}
+          </h2>
+          <p className="text-sm text-slate-700 leading-relaxed max-w-xl mx-auto mb-6">
+            {this.state.isChunkError
+              ? 'A newer version of this Brainopedia page is available. Reload the page to fetch the latest update.'
+              : 'Something interrupted this page from loading. Try reloading or returning to the home page.'}
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="bg-[#0c264d] hover:bg-[#0A9DC4] text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 whitespace-nowrap shadow-sm text-sm"
+            >
+              Reload Page
+            </button>
+            <button
+              type="button"
+              onClick={() => this.props.setCurrentArticle?.('home')}
+              className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shadow-sm text-sm"
+            >
+              <span className="text-xl">←</span>
+              Back to Home
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
 
 // --- THE SEO MASTER DICTIONARY ---
 const seoMap: Record<string, { title: string; description: string; noindex?: boolean }> = {
@@ -202,6 +310,10 @@ const seoMap: Record<string, { title: string; description: string; noindex?: boo
     title: 'Neuromodulation & Emerging Supports for Autism | Brainopedia',
     description: 'Explore investigational neurotechnology, including rTMS, tDCS, vagus nerve stimulation, and median nerve research for autonomic and sensory regulation in autism.',
   },
+  'biomedical-pathways': {
+    title: 'Biological Pathways & OTC Support | Brainopedia',
+    description: 'Explore cellular mechanisms, 2025–2026 clinical trial updates, formulation differences, and pharmacological safety boundaries for targeted over-the-counter supports in neurodivergence.',
+  },
 };
 
 // --- THE DELAYED LOADER ---
@@ -223,7 +335,7 @@ const DelayedFallback = () => {
   );
 };
 
-// 2. The Master Map
+// 2. The Master Map (Standard ArticleProps routes)
 const articleMap: RouteMap = {
   ...coreNeurodevelopmentalRoutes,
   ...learningDifferencesRoutes,
@@ -234,7 +346,6 @@ const articleMap: RouteMap = {
   ...acquiredNeurodivergenceRoutes,
 
   'home': lazy(() => import('./articles/Home').then((m) => ({ default: m.Home }))),
-  'search': lazy(() => import('./SearchResults').then((m) => ({ default: m.SearchResults }))),
   'symptom-wheel-demo': lazy(() => import('./SymptomWheelDemo').then((m) => ({ default: m.SymptomWheelDemo }))),
   'project-standards': lazy(() => import('./articles/ProjectStandards').then((m) => ({ default: m.ProjectStandards }))),
   'about': lazy(() => import('./articles/ArticleAbout').then((m) => ({ default: m.ArticleAbout }))),
@@ -265,7 +376,8 @@ export function ArticleContent({
   setSearchQuery,
   onSelectResult,
 }: ArticleContentProps) {
-  const SelectedComponent = articleMap[articleId];
+  const isSearchPage = articleId === 'search';
+  const SelectedComponent = isSearchPage ? undefined : articleMap[articleId];
 
   const seoData = seoMap[articleId] || {
     title: 'Brainopedia | The Neurodivergence Encyclopedia',
@@ -273,24 +385,24 @@ export function ArticleContent({
   };
 
   // IF THE LINK IS BROKEN OR MISSING
-  if (!SelectedComponent) {
+  if (!isSearchPage && !SelectedComponent) {
     return (
-      <div className="bg-[#fdf2f8] rounded-xl shadow-sm border-2 border-[#be185d] p-8 text-center font-spartan">
-        <h2 className="text-[#831843] font-bold text-2xl mb-4">Link Error (Developer Debug)</h2>
-        <p className="text-sm text-[#831843] mb-2">
+      <div className="bg-[#0c264d]/10 rounded-xl shadow-sm border-2 border-[#0c264d] p-8 text-center font-spartan">
+        <h2 className="text-[#0c264d] font-bold text-2xl mb-4">Link Error (Developer Debug)</h2>
+        <p className="text-sm text-slate-700 mb-2">
           A button just tried to load the article ID:{' '}
-          <strong className="bg-white px-2 py-1 rounded text-[#831843] border border-[#be185d]">
+          <strong className="bg-white px-2 py-1 rounded text-[#0c264d] border border-[#0c264d]">
             &ldquo;{articleId}&rdquo;
           </strong>
         </p>
-        <p className="text-sm text-[#831843] mb-6">
+        <p className="text-sm text-slate-700 mb-6">
           However, that exact ID does not exist in your <code>articleMap</code>. Check your subgroup routing files to make sure it was added.
         </p>
         <div className="flex justify-center">
           <button
             type="button"
             onClick={() => setCurrentArticle?.('home')}
-            className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shadow-sm"
+            className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shadow-sm text-sm"
           >
             <span className="text-xl">←</span>
             Back to Home
@@ -310,18 +422,20 @@ export function ArticleContent({
       </Helmet>
 
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 min-h-[70vh] transition-all duration-150">
-        <Suspense fallback={<DelayedFallback />}>
-          {articleId === 'search' ? (
-            <SelectedComponent
-              searchQuery={searchQuery || ''}
-              setSearchQuery={setSearchQuery || (() => {})}
-              setCurrentArticle={setCurrentArticle}
-              onSelectResult={onSelectResult || ((id) => setCurrentArticle?.(id))}
-            />
-          ) : (
-            <SelectedComponent setCurrentArticle={setCurrentArticle} />
-          )}
-        </Suspense>
+        <ArticleErrorBoundary key={articleId} setCurrentArticle={setCurrentArticle}>
+          <Suspense fallback={<DelayedFallback />}>
+            {isSearchPage ? (
+              <SearchResults
+                searchQuery={searchQuery || ''}
+                setSearchQuery={setSearchQuery || (() => {})}
+                setCurrentArticle={setCurrentArticle}
+                onSelectResult={onSelectResult || ((id) => setCurrentArticle?.(id))}
+              />
+            ) : (
+              SelectedComponent && <SelectedComponent setCurrentArticle={setCurrentArticle} />
+            )}
+          </Suspense>
+        </ArticleErrorBoundary>
       </div>
     </>
   );

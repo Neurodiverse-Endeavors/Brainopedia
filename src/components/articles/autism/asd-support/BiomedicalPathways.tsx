@@ -5,7 +5,6 @@ import {
   Layers,
   ShieldCheck,
   Sparkles,
-  FlaskConical,
   Pill,
   Droplets,
   PackageCheck,
