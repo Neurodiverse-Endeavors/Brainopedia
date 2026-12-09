@@ -93,7 +93,7 @@ export function HyperlexiaLiving({ setCurrentArticle, initialTab }: HyperlexiaLi
             />
             
             <p className="text-sm text-slate-700 leading-relaxed mb-6">
-              Living with hyperlexia involves a unique balancing act: navigating the daily challenges of auditory processing and language comprehension while relying on an extraordinary, lifelong gift for visual decoding.
+             Navigating life with hyperlexia means balancing everyday hurdles in spoken language and listening comprehension with an enduring, remarkable strength in reading and visual pattern recognition.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 clear-both">
