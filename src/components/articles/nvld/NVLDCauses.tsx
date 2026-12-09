@@ -1,6 +1,7 @@
+import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ImageWithFallback } from '../../figma/ImageWithFallback';
-import { Brain, Activity, Network, Stethoscope, Dna, Baby, ShieldAlert, XCircle, Microscope, Search } from 'lucide-react';
+import { Brain, Network, Activity, Microscope, Search, Layers } from 'lucide-react';
 
 interface NVLDCausesProps {
   setCurrentArticle?: (article: string) => void;
@@ -15,356 +16,602 @@ export function NVLDCauses({ setCurrentArticle, initialTab }: NVLDCausesProps) {
     setSearchParams({ tab: newTab });
   };
 
+  useEffect(() => {
+    if (initialTab) {
+      handleTabChange(initialTab);
+    }
+  }, [initialTab]);
+
+  const tabs = [
+    { id: 'biology', label: 'Biology & Brain' },
+    { id: 'development', label: 'Development & Overlap' },
+    { id: 'myths', label: 'Myths & Research' },
+  ];
+
+  const BackButton = () => (
+    <button
+      type="button"
+      onClick={() => setCurrentArticle?.('nvld')}
+      className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm self-start text-sm"
+    >
+      <span className="text-xl">←</span>
+      Back to NVLD
+    </button>
+  );
+
   return (
-    <article className="max-w-6xl mx-auto font-spartan animate-in fade-in duration-300 w-full min-w-0">
-      
-      {/* HEADER & DESKTOP BACK BUTTON */}
-      <div className="pb-2 border-b-2 border-[#0c264d] mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <h1 className="text-3xl text-[#0c264d] font-normal">
-          NVLD: Causes & Origins
+    <article className="max-w-6xl mx-auto font-spartan text-[#0c264d] animate-in fade-in duration-300 w-full min-w-0">
+      {/* HEADER & SINGLE RESPONSIVE BACK BUTTON */}
+      <div className="pb-6 border-b-4 border-[#0c264d] mb-10 mt-6 flex flex-col md:flex-row md:items-start justify-between gap-6">
+        <h1 className="text-3xl font-normal text-[#0c264d]">
+          NVLD: Causes &amp; Origins
         </h1>
-
-        <button 
-          onClick={() => setCurrentArticle?.('nvld')}
-          className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white font-normal py-2.5 px-5 rounded-lg transition-all duration-200 flex items-center gap-2 shadow-sm shrink-0 md:block hidden"
-        >
-          <span className="text-xl">←</span>
-          All About NVLD
-        </button>
+        <BackButton />
       </div>
-
-      {/* MOBILE BACK BUTTON */}
-      <button 
-        onClick={() => setCurrentArticle?.('nvld')}
-        className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white font-normal py-2.5 px-5 rounded-lg transition-all duration-200 flex items-center gap-2 shadow-sm shrink-0 md:hidden mb-6"
-      >
-        <span className="text-xl">←</span>
-        All About NVLD
-      </button>
 
       {/* TAB NAVIGATION */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 clear-both">
-        <button
-          onClick={() => handleTabChange('biology')}
-          className={`px-6 py-3 rounded-md transition-colors font-normal text-sm shadow-sm ${
-            activeTab === 'biology'
-              ? 'bg-[#0A9DC4] text-white'
-              : 'bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white'
-          }`}
-        >
-          Biology & Brain
-        </button>
-        <button
-          onClick={() => handleTabChange('development')}
-          className={`px-6 py-3 rounded-md transition-colors font-normal text-sm shadow-sm ${
-            activeTab === 'development'
-              ? 'bg-[#0A9DC4] text-white'
-              : 'bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white'
-          }`}
-        >
-          Development & Overlap
-        </button>
-        <button
-          onClick={() => handleTabChange('myths')}
-          className={`px-6 py-3 rounded-md transition-colors font-normal text-sm shadow-sm ${
-            activeTab === 'myths'
-              ? 'bg-[#0A9DC4] text-white'
-              : 'bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white'
-          }`}
-        >
-          Myths & Research
-        </button>
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => handleTabChange(tab.id)}
+            className={`px-6 py-3 rounded-md text-sm transition-colors font-normal shadow-sm ${
+              activeTab === tab.id
+                ? 'bg-[#0A9DC4] text-white'
+                : 'bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
 
-      {/* ==========================================
-          TAB 1: BIOLOGY & BRAIN
-      ========================================== */}
+      {/* ============================================================ */}
+      {/* TAB 1: BIOLOGY & BRAIN (2-Color: Cyan + Navy)                */}
+      {/* ============================================================ */}
       {activeTab === 'biology' && (
-        <div className="space-y-8 animate-fadeIn">
+        <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-500">
+          {/* SECTION 1: NEUROLOGICAL BASIS (Cyan Card + Centered w-96 Graphic + Wide Horizontal Rounded-Square Badges) */}
+          <section className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
+            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+              Neurological Basis
+            </h2>
 
-          {/* Neurological Basis Card (Cyan) - Uses Float Image */}
-          <div className="bg-cyan-50 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm clear-both">
-            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">Neurological Basis</h2>
-            
-            <ImageWithFallback 
+            <ImageWithFallback
               src="/images/nvld/nvld-causes-neurology.webp"
-              alt="Brain scan showing right hemisphere and white matter"
-              className="w-64 h-auto rounded-md border border-[#2abcd4] float-right ml-6 mb-4 shadow-sm hidden sm:block"
+              alt="Diagram highlighting spatial brain networks, white-matter tracts, and cerebellar connectivity"
+              className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
             />
-            
-            <p className="text-sm text-slate-700 leading-relaxed mb-4">
-              Unlike some learning challenges that are heavily influenced by environment or instruction, Nonverbal Learning Disability has strong, distinct neurobiological underpinnings. The causes are not yet fully understood, but decades of research point directly to neurological differences in how specific areas of the brain develop and communicate.<sup className="text-[#10b981] font-bold ml-0.5">1</sup>
+
+            <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+              Nonverbal Learning Disability—reconceptualized in recent clinical proposals as Developmental Visual-Spatial Disorder (DVSD)—has distinct neurobiological underpinnings. Rather than reflecting instruction or effort, decades of neuropsychology and modern brain imaging point to differences in how spatial, hippocampal, and cerebellar networks develop and communicate across the brain.
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 clear-both mt-6">
-              <div className="bg-white p-4 rounded-xl shadow-sm border border-[#2abcd4] border-opacity-30 flex items-start gap-4">
-                <div className="bg-[#f0f9ff] p-2 rounded-lg border border-[#2abcd4] border-opacity-30 shrink-0">
-                  <Brain className="text-[#0A9DC4] w-5 h-5" />
+            {/* Wide Horizontal Feature Blocks (Standard Navy + Inverted Twin Cyan Rounded-Square Badges) */}
+            <div className="max-w-5xl mx-auto space-y-4">
+              <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+                <div className="w-10 h-10 rounded-lg bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+                  <Brain className="w-5 h-5 text-[#2abcd4]" color="#2abcd4" strokeWidth={2.25} />
                 </div>
-                <div>
-                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">Right Hemisphere Dysfunction</h3>
-                  <p className="text-xs text-slate-700 leading-relaxed">The right hemisphere of the brain specializes in visual-spatial processing and nonverbal perception. NVLD strongly aligns with early deficits or dysfunction specifically within this right hemisphere, while the left (verbal) hemisphere remains highly preserved.<sup className="text-[#10b981] font-bold ml-0.5">2</sup></p>
-                </div>
-              </div>
-
-              <div className="bg-white p-4 rounded-xl shadow-sm border border-[#2abcd4] border-opacity-30 flex items-start gap-4">
-                <div className="bg-[#f0f9ff] p-2 rounded-lg border border-[#2abcd4] border-opacity-30 shrink-0">
-                  <Network className="text-[#0A9DC4] w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">White Matter Hypothesis</h3>
-                  <p className="text-xs text-slate-700 leading-relaxed">Cerebral white matter acts as the brain's "cabling," connecting different regions. Rourke’s model suggests NVLD stems from damage or dysfunction in these white matter pathways, making it difficult for the brain to integrate complex visual information.<sup className="text-[#10b981] font-bold ml-0.5">3</sup></p>
+                <div className="pr-2 flex-1 min-w-0">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                    Right Hemisphere &amp; Dedicated Spatial Networks
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Early clinical models focused on right-hemisphere visual-spatial specialization alongside preserved left-hemisphere language circuits. Modern resting-state fMRI research examining 75 children extended this view, identifying altered functional connectivity within a dedicated 12-region spatial processing network—including reduced connectivity between the left posterior cingulate cortex and right retrosplenial cortex—that tracked with both spatial reasoning and socioemotional functioning.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
+                  </p>
                 </div>
               </div>
 
-              <div className="bg-white p-4 rounded-xl shadow-sm border border-[#2abcd4] border-opacity-30 flex items-start gap-4 md:col-span-2">
-                <div className="bg-[#f0f9ff] p-2 rounded-lg border border-[#2abcd4] border-opacity-30 shrink-0">
-                  <Activity className="text-[#0A9DC4] w-5 h-5" />
+              <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+                <div className="w-10 h-10 rounded-lg bg-[#2abcd4] text-[#0c264d] flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+                  <Network className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
                 </div>
-                <div>
-                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">Brain Imaging Findings</h3>
-                  <p className="text-xs text-slate-700 leading-relaxed">Modern neuroimaging studies consistently show abnormalities in white matter volume and differences in the corpus callosum (the structure connecting the two hemispheres) in individuals exhibiting the NVLD profile.<sup className="text-[#10b981] font-bold ml-0.5">4</sup></p>
+                <div className="pr-2 flex-1 min-w-0">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                    White Matter Pathways &amp; Cerebellar Circuitry
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Rourke&rsquo;s foundational white-matter hypothesis proposed that NVLD arises from differences in cerebral white-matter tracts—the long-range cabling linking brain regions—making rapid visual-spatial integration more effortful.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> Supporting a circuit-level account, diffusion tensor imaging (DTI) research later identified distinct microstructural differences in the inferior cerebellar peduncles that mediated social cognition challenges in youth with NVLD.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup>
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+                <div className="w-10 h-10 rounded-lg bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+                  <Activity className="w-5 h-5 text-[#2abcd4]" color="#2abcd4" strokeWidth={2.25} />
+                </div>
+                <div className="pr-2 flex-1 min-w-0">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                    Hippocampal &amp; Inter-Hemispheric Connectivity
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Structural and functional MRI studies also point to differences in white-matter volume, corpus callosum connections bridging both hemispheres, and hippocampal structure and connectivity—circuits associated with spatial navigation, mathematical problem-solving, and social context processing in children with NVLD.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
+                  </p>
                 </div>
               </div>
             </div>
-          </div>
+          </section>
 
-          {/* Genetics & Medical Factors Card (Yellow) - Uses Hero Image */}
-          <div className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm">
-            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">Genetics & Medical Risk Factors</h2>
-            
-            <ImageWithFallback 
-              src="/images/nvld/nvld-causes-genetics-hero.webp"
-              alt="Medical and genetic imagery"
-              className="block mx-auto w-full max-w-2xl mb-8 rounded-lg shadow-sm border border-yellow-200"
+          {/* SECTION 2: GENETICS & MEDICAL RISK FACTORS (Navy Card + Preserved Oversized Graphic + Icon-Free 3D Accent Cards) */}
+          <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
+            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+              Genetics &amp; Medical Risk Factors
+            </h2>
+
+            <ImageWithFallback
+              src="/images/nvld/nvld-causes-genetics.webp"
+              alt="Diagram illustrating genetic predispositions, acquired neurological factors, and perinatal risk factors"
+              className="block mx-auto w-full max-w-2xl h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
             />
-            
+
             <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
-              While NVLD is often idiopathic (arising spontaneously without a known cause), it frequently presents secondary to early medical events or genetic predispositions that impact the brain's early structural development.
+              While many individuals with NVLD have no single identifiable medical cause, research indicates that visual-spatial processing differences can emerge from inherited neurodevelopmental patterns, specific genetic syndromes, or early medical events affecting developing white-matter circuits.
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              <div className="bg-white p-4 rounded-xl shadow-sm border border-[#ffd166] flex flex-col items-center text-center">
-                <div className="bg-[#fffbeb] p-3 rounded-full border border-[#ffd166] border-opacity-50 mb-3">
-                  <Dna className="text-[#ffd166] w-6 h-6" />
+            {/* Wide Horizontal Icon-Free 3D Accent Cards (Strict Navy Outer Card Rule — Zero Inner Icons/Dots) */}
+            <div className="max-w-5xl mx-auto space-y-4">
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+                <div className="pl-2">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-2 border-b border-gray-100 pb-1">
+                    Familial Patterns &amp; Syndromic Links
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    NVLD often clusters within families alongside other learning or neurodevelopmental differences, suggesting heritable polygenic influences that are still being mapped. Altered activity in the same spatial brain network has also been documented in well-characterized genetic conditions associated with visual-spatial challenges, including 22q11.2 deletion syndrome, Turner syndrome, and neurofibromatosis type 1.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
+                  </p>
                 </div>
-                <h3 className="text-[#0c264d] font-bold text-sm mb-2">Familial Patterns</h3>
-                <p className="text-xs text-slate-700 leading-relaxed">NVLD appears to run in families. While specific genetic markers are still being researched, a family history of learning disabilities or autism spectrum traits significantly increases the likelihood of an NVLD profile.</p>
               </div>
 
-              <div className="bg-white p-4 rounded-xl shadow-sm border border-[#ffd166] flex flex-col items-center text-center">
-                <div className="bg-[#fffbeb] p-3 rounded-full border border-[#ffd166] border-opacity-50 mb-3">
-                  <Stethoscope className="text-[#ffd166] w-6 h-6" />
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+                <div className="pl-2">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-2 border-b border-gray-100 pb-1">
+                    Acquired Neurological Conditions
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    NVLD-like visual-spatial profiles can appear secondarily following medical conditions that affect cerebral white matter or early right-hemisphere pathways—such as hydrocephalus, pediatric brain tumors, cranial radiation, or early traumatic brain injury.
+                  </p>
                 </div>
-                <h3 className="text-[#0c264d] font-bold text-sm mb-2">Acquired Conditions</h3>
-                <p className="text-xs text-slate-700 leading-relaxed">NVLD-like symptoms frequently emerge following medical conditions that impact white matter, such as hydrocephalus, brain tumors, multiple sclerosis, or early traumatic brain injury to the right hemisphere.<sup className="text-[#10b981] font-bold ml-0.5">5</sup></p>
               </div>
 
-              <div className="bg-white p-4 rounded-xl shadow-sm border border-[#ffd166] flex flex-col items-center text-center sm:col-span-2 lg:col-span-1">
-                <div className="bg-[#fffbeb] p-3 rounded-full border border-[#ffd166] border-opacity-50 mb-3">
-                  <Baby className="text-[#ffd166] w-6 h-6" />
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+                <div className="pl-2">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-2 border-b border-gray-100 pb-1">
+                    Perinatal &amp; Early Developmental Vulnerability
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Very preterm birth, extremely low birth weight, complex congenital heart conditions, and early oxygen-flow disruptions carry elevated risk for visual-spatial and mathematical learning challenges because developing white-matter tracts are particularly sensitive during the perinatal window.
+                  </p>
                 </div>
-                <h3 className="text-[#0c264d] font-bold text-sm mb-2">Perinatal Complications</h3>
-                <p className="text-xs text-slate-700 leading-relaxed">Premature birth and very low birth weight are significant risk factors, as the brain's white matter tracts are incredibly vulnerable to damage or oxygen deprivation during early development.<sup className="text-[#10b981] font-bold ml-0.5">1</sup></p>
               </div>
+            </div>
+          </section>
+
+          {/* BOTTOM BACK BUTTON */}
+          <div className="mt-8 mb-12 flex justify-end w-full clear-both">
+            <BackButton />
+          </div>
+
+          {/* ===== TAB 1 REFERENCES SECTION ===== */}
+          <div className="clear-both mt-16 font-spartan">
+            <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
+
+            {/* CITED STUDIES: GREEN (Chronological Order — No Volume, Issue, Article ID, or Page Numbers) */}
+            <div className="mb-6">
+              <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
+                Cited Studies &amp; Statistics
+              </h4>
+              <div className="text-xs space-y-3 text-slate-600 leading-relaxed" style={{ textIndent: 0 }}>
+                <p>1. Rourke, B. P. (1987). Syndrome of nonverbal learning disabilities: The final common pathway of white-matter disease/dysfunction? <i>The Clinical Neuropsychologist</i>.</p>
+                <p>2. Banker, S. M., Ramphal, B., Pagliaccio, D., Thomas, L., Rosen, E., Sigel, A. N., Zeffiro, T., Marsh, R., &amp; Margolis, A. E. (2020). Spatial network connectivity and spatial reasoning ability in children with nonverbal learning disability. <i>Scientific Reports</i>.</p>
+                <p>3. Banker, S. M., Pagliaccio, D., Ramphal, B., Thomas, L., Dranovsky, A., &amp; Margolis, A. E. (2021). Altered structure and functional connectivity of the hippocampus are associated with social and mathematical difficulties in nonverbal learning disability. <i>Hippocampus</i>.</p>
+                <p>4. Ramphal, B., Pagliaccio, D., Thomas, L. V., He, X., &amp; Margolis, A. E. (2021). Contributions of cerebellar white matter microstructure to social difficulty in nonverbal learning disability. <i>The Cerebellum</i>.</p>
+              </div>
+            </div>
+
+            {/* BACKGROUND SOURCES: CYAN (No Volume, Issue, Article ID, or Page Numbers) */}
+            <div>
+              <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
+                Background Sources
+              </h4>
+              <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
+                <li>Child Mind Institute. (2026). <i>A new take on nonverbal learning disorder (NVLD)</i>.</li>
+                <li>Fine, J. G., Semrud-Clikeman, M., Bledsoe, J. C., &amp; Musielak, K. A. (2013). A critical review of the literature on NLD as a developmental disorder. <i>Child Neuropsychology</i>.</li>
+                <li>Rourke, B. P. (1989). <i>Nonverbal learning disabilities: The syndrome and the model</i>. Guilford Press.</li>
+                <li>Semrud-Clikeman, M., &amp; Hynd, G. W. (1990). Right hemispheric dysfunction in nonverbal learning disabilities: Social, academic, and adaptive functioning in adults and children. <i>Psychological Bulletin</i>.</li>
+              </ul>
             </div>
           </div>
         </div>
       )}
 
-      {/* ==========================================
-          TAB 2: DEVELOPMENT & OVERLAP
-      ========================================== */}
+      {/* ============================================================ */}
+      {/* TAB 2: DEVELOPMENT & OVERLAP (2-Color: Navy + Gold)          */}
+      {/* ============================================================ */}
       {activeTab === 'development' && (
-        <div className="space-y-8 animate-fadeIn">
+        <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-500">
+          {/* SECTION 1: DEVELOPMENTAL TRAJECTORY (Navy Card + Centered w-96 Graphic + Icon-Free Broadsheet Monograph Ledger) */}
+          <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
+            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+              Developmental Trajectory
+            </h2>
 
-          {/* Developmental Trajectory Card (Slate) - Uses Float Image */}
-          <div className="bg-slate-50 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm clear-both">
-            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">Developmental Trajectory</h2>
-            
-            <ImageWithFallback 
+            <ImageWithFallback
               src="/images/nvld/nvld-causes-development.webp"
-              alt="Brain development timeline"
-              className="w-56 h-auto rounded-md border border-gray-300 float-right ml-6 mb-4 shadow-sm hidden sm:block"
+              alt="Conceptual timeline showing how early verbal strengths can mask visual-spatial differences until later grades"
+              className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
             />
-            
-            <p className="text-sm text-slate-700 leading-relaxed mb-6">
-              NVLD is neurodevelopmental, meaning it is present from birth, but the symptoms often remain hidden during early childhood. Because the right hemisphere of the brain develops at a different pace than the left hemisphere, the deficits in spatial and social processing only become obvious as academic and social demands mature.
-            </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 clear-both">
-              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200">
-                <h3 className="text-[#0c264d] font-bold mb-3 text-sm border-b border-gray-200 pb-2">The Masking Effect</h3>
-                <p className="text-xs text-slate-700 leading-relaxed">In early childhood, education is heavily focused on language acquisition and reading—areas where the NVLD brain excels. These early verbal strengths frequently mask underlying spatial deficits until upper elementary school.</p>
-              </div>
-
-              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200">
-                <h3 className="text-[#0c264d] font-bold mb-3 text-sm border-b border-gray-200 pb-2">Increasing Demands</h3>
-                <p className="text-xs text-slate-700 leading-relaxed">As a student enters middle school, math becomes abstract and visual, and social interactions rely heavily on unspoken nuances. It is the environment's increasing demand for right-hemisphere processing that finally exposes the condition.</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Overlap Card (Cyan) - Uses Hero Image */}
-          <div className="bg-cyan-50 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm">
-            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">Relationship to Other Conditions</h2>
-            
-            <ImageWithFallback 
-              src="/images/nvld/nvld-causes-overlap-hero.webp"
-              alt="Network connections showing condition overlap"
-              className="block mx-auto w-full max-w-2xl mb-8 rounded-lg shadow-sm border border-cyan-100"
-            />
-            
             <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
-              Because neurodevelopmental pathways are deeply interconnected, NVLD shares significant biological etiology with other learning and developmental profiles, frequently leading to co-occurring conditions or diagnostic confusion.
+              NVLD is neurodevelopmental—present from early life—with North American population analyses estimating that roughly 3% to 4% of children and adolescents (an estimated 2.2 to 2.9 million youth in the United States) meet criteria for the profile.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup> Yet many students go unrecognized until upper elementary or middle school because everyday visual-spatial expectations intensify sharply with age.
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="bg-white p-5 rounded-xl shadow-sm border border-[#2abcd4] border-opacity-30">
-                <h3 className="text-[#0c264d] font-bold mb-3 text-sm border-b border-[#2abcd4] border-opacity-20 pb-2">Autism Spectrum Disorder</h3>
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2">
-                  <li>Significant overlap exists between NVLD and ASD, as they share profound social and nonverbal communication difficulties.</li>
-                  <li>Many researchers believe they share common neurological underpinnings, with some arguing NVLD belongs on the broader autism spectrum.</li>
-                  <li>The primary biological distinction is based on the presence of restricted interests and repetitive behaviors (core to ASD, but not NVLD).</li>
-                </ul>
+            {/* Icon-Free Broadsheet Monograph Ledger (Strict Navy Outer Card Rule — Zero Inner Icons/Dots) */}
+            <div className="max-w-5xl mx-auto bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+              <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+                <div className="p-6 border-t-2 border-[#0c264d] min-w-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-gray-100">
+                    <h3 className="text-[#0c264d] font-bold text-base">
+                      The Early Masking Effect
+                    </h3>
+                    <span className="bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                      Early Childhood
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Early schooling emphasizes phonics, vocabulary, rote facts, and spoken participation—domains where many children with NVLD shine. Strong verbal fluency often masks quieter difficulties with puzzles, block construction, analog clocks, or physical navigation during preschool and early elementary years.
+                  </p>
+                </div>
+
+                <div className="p-6 border-t-2 border-[#ffd166] min-w-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-gray-100">
+                    <h3 className="text-[#0c264d] font-bold text-base">
+                      Rising Spatial &amp; Social Demands
+                    </h3>
+                    <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                      Grades 3 &amp; Up
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    As coursework transitions toward geometry, coordinate graphs, uncaptioned science diagrams, multi-class locker transitions, and subtle peer group norms, environmental demands outpace verbal compensation—bringing long-standing visual-spatial processing differences into sharper focus.
+                  </p>
+                </div>
               </div>
 
-              <div className="bg-white p-5 rounded-xl shadow-sm border border-[#2abcd4] border-opacity-30">
-                <h3 className="text-[#0c264d] font-bold mb-3 text-sm border-b border-[#2abcd4] border-opacity-20 pb-2">Developmental Coordination</h3>
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2">
-                  <li>Both NVLD and Developmental Coordination Disorder (Dyspraxia) involve significant motor coordination difficulties and clumsiness.</li>
-                  <li>However, NVLD includes a much broader cognitive profile of visual-spatial deficits and social challenges not inherently present in motor disorders alone.</li>
-                </ul>
+              <div className="p-5 bg-[#f4f4f4]/70 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">
+                    Why Timing Matters
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    When visual-spatial needs surface later than reading or speech delays, students can mistakenly be viewed as suddenly losing motivation—even though the underlying brain difference was present all along.
+                  </p>
+                </div>
+                <span className="bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start sm:self-center">
+                  Lifespan Context
+                </span>
               </div>
+            </div>
+          </section>
+
+          {/* SECTION 2: RELATIONSHIP TO OTHER CONDITIONS (Gold Card + Preserved Oversized Graphic + Architectural Bento) */}
+          <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
+            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+              Relationship to Other Conditions
+            </h2>
+
+            <ImageWithFallback
+              src="/images/nvld/nvld-causes-overlap.webp"
+              alt="Diagram mapping shared traits and distinct clinical markers across NVLD/DVSD, ASD, DCD, and ADHD"
+              className="block mx-auto w-full max-w-2xl h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
+            />
+
+            <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+              Because neurodevelopmental circuits interact closely during brain growth, NVLD shares surface traits with several recognized conditions. Recent neuroimaging and clinical consensus work helps clarify where profiles overlap, where they diverge, and when two conditions genuinely co-occur.
+            </p>
+
+            {/* Architectural Bento (Even Top Row + Full-Width Base Tile — Zero Orphan Tiles) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl mx-auto">
+              {/* Tile 1: Autism Spectrum Disorder */}
+              <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+                <div className="bg-[#f4f4f4] px-5 py-3.5 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-[#0c264d] font-bold text-base">Autism Spectrum Disorder (ASD)</h3>
+                  <span className="bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                    Distinct Circuits
+                  </span>
+                </div>
+                <div className="p-5 flex-1">
+                  <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed">
+                    <li>Both profiles can involve difficulty interpreting subtle nonverbal cues, which historically led to frequent diagnostic confusion.</li>
+                    <li>Functional MRI research comparing youth with NVLD and ASD found disorder-specific patterns of salience-network connectivity tied to social processing, pointing to distinct neurobiological pathways.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup></li>
+                    <li>Under 2025 DVSD consensus criteria, social challenges in DVSD reflect visual-spatial cue processing without core autistic restricted interests or repetitive behaviors—though both conditions can co-occur.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup></li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Tile 2: Developmental Coordination Disorder */}
+              <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+                <div className="bg-[#f4f4f4] px-5 py-3.5 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-[#0c264d] font-bold text-base">Developmental Coordination Disorder (DCD)</h3>
+                  <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                    Motor vs. Spatial
+                  </span>
+                </div>
+                <div className="p-5 flex-1">
+                  <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed">
+                    <li>Both NVLD/DVSD and DCD (dyspraxia) frequently involve fine-motor, handwriting, and coordination friction, leading some researchers to examine how closely the two overlap.</li>
+                    <li>Cross-condition studies in 2024 and 2025 found meaningful differentiation: balance and aiming/catching impairments discriminated more strongly toward DCD, while mental rotation, spatial perspective-taking, and visual-spatial working memory stood out as core hallmarks of NVLD/DVSD.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3, 4</sup></li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Tile 3: Full-Width Foundation Tile (ADHD, Learning Disorders & Co-Occurrence) */}
+              <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col md:col-span-2">
+                <div className="bg-[#f4f4f4] px-5 py-3.5 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-[#0c264d] font-bold text-base">ADHD, Learning Disorders &amp; Co-Occurring Profiles</h3>
+                  <span className="bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                    Co-Occurrence
+                  </span>
+                </div>
+                <div className="p-5 flex-1">
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Earlier definitions often treated NVLD as mutually exclusive from reading disabilities or attention disorders. Both the 2025 DVSD consensus criteria<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup> and a 2025 <i>JAMA Network Open</i> clustering analysis<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup> emphasize that visual-spatial processing differences frequently co-occur with ADHD, specific learning disorders in math or reading, and anxiety—making individualized profiling essential for accurate support.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* BOTTOM BACK BUTTON */}
+          <div className="mt-8 mb-12 flex justify-end w-full clear-both">
+            <BackButton />
+          </div>
+
+          {/* ===== TAB 2 REFERENCES SECTION ===== */}
+          <div className="clear-both mt-16 font-spartan">
+            <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
+
+            {/* CITED STUDIES: GREEN (Chronological Order — No Volume, Issue, Article ID, or Page Numbers) */}
+            <div className="mb-6">
+              <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
+                Cited Studies &amp; Statistics
+              </h4>
+              <div className="text-xs space-y-3 text-slate-600 leading-relaxed" style={{ textIndent: 0 }}>
+                <p>1. Margolis, A. E., Pagliaccio, D., Thomas, L., Banker, S., &amp; Marsh, R. (2019). Salience network connectivity and social processing in children with nonverbal learning disability or autism spectrum disorder. <i>Neuropsychology</i>.</p>
+                <p>2. Margolis, A. E., Broitman, J., Davis, J. M., Alexander, L., Hamilton, A., Liao, Z., et al. (2020). Estimated prevalence of nonverbal learning disability among North American children and adolescents. <i>JAMA Network Open</i>.</p>
+                <p>3. Orefice, C., Cardillo, R., Lonciari, I., Zoccante, L., &amp; Mammarella, I. C. (2024). &ldquo;Picture this from there&rdquo;: Spatial perspective-taking in developmental visuospatial disorder and developmental coordination disorder. <i>Frontiers in Psychology</i>.</p>
+                <p>4. Cardillo, R., Orefice, C., Leanza, N., &amp; Mammarella, I. C. (2025). Motor and visuospatial processing profile in a cross-conditions study: A comparison between developmental coordination disorder and nonverbal learning disability. <i>Research in Developmental Disabilities</i>.</p>
+                <p>5. Fisher, P. W., Litwin, H. D., Riddle, M. A., &amp; Margolis, A. E. (2025). Report of a Work Group on Nonverbal Learning Disability: Consensus criteria for Developmental Visual-Spatial Disorder: Reconceptualizing Nonverbal Learning Disability for DSM consideration. <i>Journal of the American Academy of Child &amp; Adolescent Psychiatry</i>.</p>
+                <p>6. Margolis, A. E., DeRosa, J., Kang, M., Fisher, P. W., Thomas, L., Southwick, C., Broitman, J., Davis, J. M., Nikolaidis, A., &amp; Milham, M. P. (2025). Profiles in nonverbal learning disability, academic skills, and psychiatric diagnoses in children. <i>JAMA Network Open</i>.</p>
+              </div>
+            </div>
+
+            {/* BACKGROUND SOURCES: CYAN (No Volume, Issue, Article ID, or Page Numbers) */}
+            <div>
+              <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
+                Background Sources
+              </h4>
+              <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
+                <li>Child Mind Institute. (2026). <i>A new take on nonverbal learning disorder (NVLD)</i>.</li>
+                <li>Klin, A., Volkmar, F. R., Sparrow, S. S., Cicchetti, D. V., &amp; Rourke, B. P. (1995). Validity and neuropsychological characterization of Asperger syndrome: Convergence with nonverbal learning disabilities syndrome. <i>Journal of Child Psychology and Psychiatry</i>.</li>
+                <li>Mammarella, I. C., &amp; Cornoldi, C. (2014). An analysis of the criteria used to diagnose children with nonverbal learning disability (NLD). <i>Child Neuropsychology</i>.</li>
+                <li>Thompson, S. (1997). <i>The source for nonverbal learning disorders</i>. LinguiSystems.</li>
+              </ul>
             </div>
           </div>
         </div>
       )}
 
-      {/* ==========================================
-          TAB 3: MYTHS & RESEARCH
-      ========================================== */}
+      {/* ============================================================ */}
+      {/* TAB 3: MYTHS & RESEARCH (2-Color: Gold + Canva Slate)        */}
+      {/* ============================================================ */}
       {activeTab === 'myths' && (
-        <div className="space-y-8 animate-fadeIn">
+        <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-500">
+          {/* SECTION 1: WHAT NVLD IS NOT CAUSED BY (Gold Card + Centered w-96 Graphic + High-Contrast Slate/Gold Myth Bands) */}
+          <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
+            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+              What NVLD Is NOT Caused By
+            </h2>
 
-          {/* Myths Card (Yellow) - Uses Float Image */}
-          <div className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm clear-both">
-            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">What NVLD Is NOT Caused By</h2>
-            
-            <ImageWithFallback 
+            <ImageWithFallback
               src="/images/nvld/nvld-causes-myths.webp"
-              alt="Shattering misconceptions"
-              className="w-56 h-auto rounded-md border border-[#ffd166] float-right ml-6 mb-4 shadow-sm hidden sm:block"
+              alt="Conceptual illustration separating neurodevelopmental reality from common misconceptions about NVLD"
+              className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
             />
-            
-            <p className="text-sm text-slate-700 leading-relaxed mb-6">
-              Because children with NVLD are highly verbal and intelligent, their severe struggles with spatial reasoning, math, and social integration are frequently misunderstood by teachers and parents as behavioral choices. It is critical to understand that NVLD is a structural, neurological difference.
+
+            <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+              Because many individuals with NVLD speak articulately and read early, sudden struggles with spatial math, organization, or unspoken social norms are frequently misread as behavioral choices. Recognizing NVLD as a neurodevelopmental difference helps replace blame with targeted support.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 clear-both">
-              <div className="bg-white p-3 rounded-lg shadow-sm border border-red-200 flex items-center gap-3">
-                <XCircle className="text-red-500 w-5 h-5 shrink-0" />
-                <p className="text-xs text-slate-700 font-bold">NOT caused by poor parenting or a bad home environment.</p>
-              </div>
-              
-              <div className="bg-white p-3 rounded-lg shadow-sm border border-red-200 flex items-center gap-3">
-                <XCircle className="text-red-500 w-5 h-5 shrink-0" />
-                <p className="text-xs text-slate-700 font-bold">NOT a result of laziness, lack of effort, or defiance.</p>
+            {/* High-Contrast Split-Rail Myth vs. Reality Bands (Strict Gold + Canva Slate — Zero Red/Pink) */}
+            <div className="max-w-5xl mx-auto space-y-4">
+              <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <div className="lg:col-span-5 bg-[#576d8e] text-white p-5 flex flex-col justify-center gap-2 min-w-0">
+                  <span className="bg-[#ffd166] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start">
+                    Not a Cause
+                  </span>
+                  <h3 className="font-bold text-sm leading-snug">
+                    Poor Parenting or Home Environment
+                  </h3>
+                </div>
+                <div className="lg:col-span-7 p-5 flex flex-col justify-center gap-1.5 min-w-0">
+                  <span className="bg-[#576d8e]/15 text-[#0c264d] border border-[#576d8e]/30 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start">
+                    Evidence-Based Reality
+                  </span>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    NVLD originates in brain network development—not parenting style, discipline, or family structure—though supportive routines and explicit verbal communication make daily life much easier.
+                  </p>
+                </div>
               </div>
 
-              <div className="bg-white p-3 rounded-lg shadow-sm border border-red-200 flex items-center gap-3">
-                <XCircle className="text-red-500 w-5 h-5 shrink-0" />
-                <p className="text-xs text-slate-700 font-bold">NOT caused by low intelligence (verbal IQ is often gifted).</p>
+              <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <div className="lg:col-span-5 bg-[#576d8e] text-white p-5 flex flex-col justify-center gap-2 min-w-0">
+                  <span className="bg-[#ffd166] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start">
+                    Not a Cause
+                  </span>
+                  <h3 className="font-bold text-sm leading-snug">
+                    Laziness, Defiance, or Lack of Effort
+                  </h3>
+                </div>
+                <div className="lg:col-span-7 p-5 flex flex-col justify-center gap-1.5 min-w-0">
+                  <span className="bg-[#576d8e]/15 text-[#0c264d] border border-[#576d8e]/30 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start">
+                    Evidence-Based Reality
+                  </span>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Avoidance of messy worksheets, diagrams, or crowded social spaces typically reflects genuine visual-spatial overload and fatigue rather than unwillingness to try.
+                  </p>
+                </div>
               </div>
 
-              <div className="bg-white p-3 rounded-lg shadow-sm border border-red-200 flex items-center gap-3">
-                <XCircle className="text-red-500 w-5 h-5 shrink-0" />
-                <p className="text-xs text-slate-700 font-bold">NOT the result of inadequate education or bad teachers.</p>
+              <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <div className="lg:col-span-5 bg-[#576d8e] text-white p-5 flex flex-col justify-center gap-2 min-w-0">
+                  <span className="bg-[#ffd166] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start">
+                    Not a Cause
+                  </span>
+                  <h3 className="font-bold text-sm leading-snug">
+                    Low Overall Intelligence
+                  </h3>
+                </div>
+                <div className="lg:col-span-7 p-5 flex flex-col justify-center gap-1.5 min-w-0">
+                  <span className="bg-[#576d8e]/15 text-[#0c264d] border border-[#576d8e]/30 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start">
+                    Evidence-Based Reality
+                  </span>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    NVLD reflects an uneven cognitive profile—specifically in visual-spatial processing—and frequently occurs alongside average, high, or gifted verbal comprehension and reasoning.
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <div className="lg:col-span-5 bg-[#576d8e] text-white p-5 flex flex-col justify-center gap-2 min-w-0">
+                  <span className="bg-[#ffd166] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start">
+                    Not a Cause
+                  </span>
+                  <h3 className="font-bold text-sm leading-snug">
+                    Inadequate Schooling or Bad Teaching
+                  </h3>
+                </div>
+                <div className="lg:col-span-7 p-5 flex flex-col justify-center gap-1.5 min-w-0">
+                  <span className="bg-[#576d8e]/15 text-[#0c264d] border border-[#576d8e]/30 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start">
+                    Evidence-Based Reality
+                  </span>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Even in well-resourced classrooms, instruction that leans heavily on silent visual modeling or uncaptioned graphics creates barriers until educators add clear verbal steps and spatial scaffolds.
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
+          </section>
 
-          {/* Research Card (Slate) - Uses Hero Image */}
-          <div className="bg-slate-50 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm">
-            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">Current Research & Future Directions</h2>
-            
-            <ImageWithFallback 
-              src="/images/nvld/nvld-causes-research-hero.webp"
-              alt="Scientific research and data analysis"
-              className="block mx-auto w-full max-w-2xl mb-8 rounded-lg shadow-sm border border-gray-200"
+          {/* SECTION 2: CURRENT RESEARCH & FUTURE DIRECTIONS (Canva Slate Card + Preserved Oversized Graphic + Smaller Double-Ring Feature Blocks) */}
+          <section className="bg-[#576d8e]/15 border-2 border-[#576d8e] rounded-xl p-6 shadow-sm flow-root">
+            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+              Current Research &amp; Future Directions
+            </h2>
+
+            <ImageWithFallback
+              src="/images/nvld/nvld-causes-research.webp"
+              alt="Diagram illustrating 2025-2026 DVSD diagnostic field trials, profile clustering, and brain-network research"
+              className="block mx-auto w-full max-w-2xl h-auto mb-6 rounded-lg shadow-sm border border-[#576d8e]"
             />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
-              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col items-center text-center">
-                <div className="bg-blue-50 p-3 rounded-full border border-[#0c264d] border-opacity-20 mb-3">
-                  <Microscope className="text-[#0c264d] w-6 h-6" />
+            <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+              NVLD research has accelerated rapidly in recent years, shifting from decades of competing definitions toward unified diagnostic criteria, brain-network biomarkers, and data-driven subtyping designed to unlock consistent school and clinical support.
+            </p>
+
+            {/* Wide Horizontal Feature Blocks (Alternating Slate + Gold Smaller Double-Ring Badges) */}
+            <div className="max-w-5xl mx-auto space-y-4">
+              <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+                <div className="w-10 h-10 rounded-full bg-[#576d8e] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+                  <Search className="w-5 h-5 text-[#ffd166]" color="#ffd166" strokeWidth={2.25} />
                 </div>
-                <h3 className="text-[#0c264d] font-bold text-sm mb-2">Ongoing Studies</h3>
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 text-left">
-                  <li>Advanced fMRI neuroimaging research mapping the exact structural brain differences in the right hemisphere.</li>
-                  <li>Longitudinal studies tracking how the NVLD profile develops and changes from early childhood into adulthood.</li>
-                  <li>Genetic sequencing studies exploring the hereditary overlap with the autism spectrum.</li>
-                </ul>
+                <div className="pr-2 flex-1 min-w-0">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                    DSM Field Trials &amp; DVSD Consensus Criteria
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    In 2025, an international work group published consensus criteria reconceptualizing NVLD as Developmental Visual-Spatial Disorder (DVSD) for DSM consideration—anchoring diagnosis in persistent deficits across at least four of eight visual-spatial domains without requiring unusually high verbal scores.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup> Ongoing clinical field trials are testing real-world reliability and clinician usability to support formal inclusion and broader access to accommodations.
+                  </p>
+                </div>
               </div>
 
-              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col items-center text-center">
-                <div className="bg-blue-50 p-3 rounded-full border border-[#0c264d] border-opacity-20 mb-3">
-                  <Search className="text-[#0c264d] w-6 h-6" />
+              <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+                <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#576d8e] mt-0.5">
+                  <Layers className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
                 </div>
-                <h3 className="text-[#0c264d] font-bold text-sm mb-2">Future Goals</h3>
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 text-left">
-                  <li>Establishing universally accepted diagnostic criteria to advocate for official inclusion in the DSM.</li>
-                  <li>Identifying early biological biomarkers to allow for intervention before academic failure occurs.</li>
-                  <li>Developing targeted, evidence-based academic interventions specific to visual-spatial learners.</li>
-                </ul>
+                <div className="pr-2 flex-1 min-w-0">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                    Parsing Clinical Heterogeneity &amp; Dimensional Profiles
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    A 2025 community-detection study in <i>JAMA Network Open</i> parsed NVLD into three distinct visual-spatial profiles linked to different math, reading, and anxiety outcomes,<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup> while a 2026 retrospective analysis of 366 referred children (135 meeting NVLD criteria) reinforced a dimensional view of uneven verbal–nonverbal neurodevelopment.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup> Together, these studies are refining how clinicians tailor interventions instead of applying a one-size-fits-all label.
+                  </p>
+                </div>
               </div>
+
+              <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+                <div className="w-10 h-10 rounded-full bg-[#576d8e] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+                  <Microscope className="w-5 h-5 text-[#ffd166]" color="#ffd166" strokeWidth={2.25} />
+                </div>
+                <div className="pr-2 flex-1 min-w-0">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                    Brain-Network Biomarkers &amp; Targeted Interventions
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Neuroimaging findings across spatial processing networks<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> and cerebellar white-matter pathways<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup> are laying the foundation for earlier identification and evidence-based interventions—including verbally scaffolded spatial-reasoning training and adapted anxiety therapies designed specifically for visual-spatial learners.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* BOTTOM BACK BUTTON */}
+          <div className="mt-8 mb-12 flex justify-end w-full clear-both">
+            <BackButton />
+          </div>
+
+          {/* ===== TAB 3 REFERENCES SECTION ===== */}
+          <div className="clear-both mt-16 font-spartan">
+            <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
+
+            {/* CITED STUDIES: GREEN (Chronological Order — No Volume, Issue, Article ID, or Page Numbers) */}
+            <div className="mb-6">
+              <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
+                Cited Studies &amp; Statistics
+              </h4>
+              <div className="text-xs space-y-3 text-slate-600 leading-relaxed" style={{ textIndent: 0 }}>
+                <p>1. Banker, S. M., Ramphal, B., Pagliaccio, D., Thomas, L., Rosen, E., Sigel, A. N., Zeffiro, T., Marsh, R., &amp; Margolis, A. E. (2020). Spatial network connectivity and spatial reasoning ability in children with nonverbal learning disability. <i>Scientific Reports</i>.</p>
+                <p>2. Ramphal, B., Pagliaccio, D., Thomas, L. V., He, X., &amp; Margolis, A. E. (2021). Contributions of cerebellar white matter microstructure to social difficulty in nonverbal learning disability. <i>The Cerebellum</i>.</p>
+                <p>3. Fisher, P. W., Litwin, H. D., Riddle, M. A., &amp; Margolis, A. E. (2025). Report of a Work Group on Nonverbal Learning Disability: Consensus criteria for Developmental Visual-Spatial Disorder: Reconceptualizing Nonverbal Learning Disability for DSM consideration. <i>Journal of the American Academy of Child &amp; Adolescent Psychiatry</i>.</p>
+                <p>4. Margolis, A. E., DeRosa, J., Kang, M., Fisher, P. W., Thomas, L., Southwick, C., Broitman, J., Davis, J. M., Nikolaidis, A., &amp; Milham, M. P. (2025). Profiles in nonverbal learning disability, academic skills, and psychiatric diagnoses in children. <i>JAMA Network Open</i>.</p>
+                <p>5. Joffroy-Frixons, A., et al. (2026). Revisiting nonverbal learning disability (NVLD): Classical criteria, verbal–nonverbal discrepancy, and multidomain nonverbal vulnerabilities. <i>Applied Neuropsychology: Child</i>.</p>
+              </div>
+            </div>
+
+            {/* BACKGROUND SOURCES: CYAN (No Volume, Issue, Article ID, or Page Numbers) */}
+            <div>
+              <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
+                Background Sources
+              </h4>
+              <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
+                <li>Child Mind Institute. (2026). <i>A new take on nonverbal learning disorder (NVLD)</i>.</li>
+                <li>Mammarella, I. C., &amp; Cornoldi, C. (2014). An analysis of the criteria used to diagnose children with nonverbal learning disability (NLD). <i>Child Neuropsychology</i>.</li>
+                <li>Rourke, B. P. (1989). <i>Nonverbal learning disabilities: The syndrome and the model</i>. Guilford Press.</li>
+                <li>Thompson, S. (1997). <i>The source for nonverbal learning disorders</i>. LinguiSystems.</li>
+              </ul>
             </div>
           </div>
         </div>
       )}
-
-      {/* FOOTER BUTTON */}
-      <div className="flex justify-end my-8 w-full clear-both">
-        <button 
-          onClick={() => setCurrentArticle?.('nvld')}
-          className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 shadow-md whitespace-nowrap"
-        >
-          <span className="text-xl">←</span>
-          All About NVLD
-        </button>
-      </div>
-
-      {/* ===== REFERENCES SECTION ===== */}
-      <div className="clear-both mt-16 font-spartan">
-        <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
-        
-        {/* CITED STUDIES: GREEN */}
-        <div className="mb-6">
-          <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
-            Cited Studies & Statistics
-          </h4>
-          <div className="text-xs space-y-3 text-slate-600 leading-relaxed break-words" style={{ textIndent: 0 }}>
-            <p>1. Rourke, B. P. (1989). <i>Nonverbal learning disabilities: The syndrome and the model</i>. Guilford Press.</p>
-            <p>2. Semrud-Clikeman, M., & Hynd, G. W. (1990). Right hemispheric dysfunction in nonverbal learning disabilities: Social, academic, and adaptive functioning in adults and children. <i>Psychological Bulletin</i>.</p>
-            <p>3. Rourke, B. P. (1987). Syndrome of nonverbal learning disabilities: The final common pathway of white-matter disease/dysfunction? <i>The Clinical Neuropsychologist</i>.</p>
-            <p>4. Fine, J. G., Semrud-Clikeman, M., Bledsoe, J. C., & Musielak, K. A. (2013). A critical review of the literature on NLD as a developmental disorder. <i>Child Neuropsychology</i>.</p>
-            <p>5. Bellinger, D. C., Wypij, D., duPlessis, A. J., Rappaport, L. A., Jonas, R. A., Wernovsky, G., & Newburger, J. W. (2003). Neurodevelopmental status at eight years in children with dextro-transposition of the great arteries. <i>The Journal of Thoracic and Cardiovascular Surgery</i>.</p>
-          </div>
-        </div>
-
-        {/* BACKGROUND SOURCES: CYAN */}
-        <div>
-          <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
-            Background Sources
-          </h4>
-          <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0 break-words" style={{ textIndent: 0 }}>
-            <li>Klin, A., Volkmar, F. R., Sparrow, S. S., Cicchetti, D. V., & Rourke, B. P. (1995). Validity and neuropsychological characterization of Asperger syndrome: Convergence with nonverbal learning disabilities syndrome. <i>Journal of Child Psychology and Psychiatry</i>.</li>
-            <li>Mammarella, I. C., & Cornoldi, C. (2014). An analysis of the criteria used to diagnose children with nonverbal learning disability (NLD). <i>Child Neuropsychology</i>.</li>
-            <li>Thompson, S. (1997). <i>The source for nonverbal learning disorders</i>. LinguiSystems.</li>
-          </ul>
-        </div>
-      </div>
-
     </article>
   );
 }

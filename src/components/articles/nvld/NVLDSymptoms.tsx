@@ -1,6 +1,7 @@
+import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ImageWithFallback } from '../../figma/ImageWithFallback';
-import { Ear, MessageSquare, BookOpen, Search, Focus, BrainCircuit } from 'lucide-react';
+import { Ear, MessageSquare, BookOpen, BrainCircuit } from 'lucide-react';
 
 interface NVLDSymptomsProps {
   setCurrentArticle?: (article: string) => void;
@@ -15,403 +16,645 @@ export function NVLDSymptoms({ setCurrentArticle, initialTab }: NVLDSymptomsProp
     setSearchParams({ tab: newTab });
   };
 
+  useEffect(() => {
+    if (initialTab) {
+      handleTabChange(initialTab);
+    }
+  }, [initialTab]);
+
+  const tabs = [
+    { id: 'spatial', label: 'Visual-Spatial & Motor' },
+    { id: 'social', label: 'Social & Academic' },
+    { id: 'progression', label: 'Progression & Strengths' },
+  ];
+
+  const BackButton = () => (
+    <button
+      type="button"
+      onClick={() => setCurrentArticle?.('nvld')}
+      className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm self-start text-sm"
+    >
+      <span className="text-xl">←</span>
+      Back to NVLD
+    </button>
+  );
+
   return (
-    <article className="max-w-6xl mx-auto font-spartan animate-in fade-in duration-300 w-full min-w-0">
-      
-      {/* HEADER & DESKTOP BACK BUTTON */}
-      <div className="pb-2 border-b-2 border-[#0c264d] mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <h1 className="text-3xl text-[#0c264d] font-normal">
-          NVLD: Symptoms & Characteristics
+    <article className="max-w-6xl mx-auto font-spartan text-[#0c264d] animate-in fade-in duration-300 w-full min-w-0">
+      {/* HEADER & SINGLE RESPONSIVE BACK BUTTON */}
+      <div className="pb-6 border-b-4 border-[#0c264d] mb-10 mt-6 flex flex-col md:flex-row md:items-start justify-between gap-6">
+        <h1 className="text-3xl font-normal text-[#0c264d]">
+          NVLD: Symptoms &amp; Characteristics
         </h1>
-
-        <button 
-          onClick={() => setCurrentArticle?.('nvld')}
-          className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white font-normal py-2.5 px-5 rounded-lg transition-all duration-200 flex items-center gap-2 shadow-sm shrink-0 md:block hidden"
-        >
-          <span className="text-xl">←</span>
-          All About NVLD
-        </button>
+        <BackButton />
       </div>
-
-      {/* MOBILE BACK BUTTON */}
-      <button 
-        onClick={() => setCurrentArticle?.('nvld')}
-        className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white font-normal py-2.5 px-5 rounded-lg transition-all duration-200 flex items-center gap-2 shadow-sm shrink-0 md:hidden mb-6"
-      >
-        <span className="text-xl">←</span>
-        All About NVLD
-      </button>
 
       {/* TAB NAVIGATION */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 clear-both">
-        <button
-          onClick={() => handleTabChange('spatial')}
-          className={`px-6 py-3 rounded-md transition-colors font-normal text-sm shadow-sm ${
-            activeTab === 'spatial'
-              ? 'bg-[#0A9DC4] text-white'
-              : 'bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white'
-          }`}
-        >
-          Visual-Spatial & Motor
-        </button>
-        <button
-          onClick={() => handleTabChange('social')}
-          className={`px-6 py-3 rounded-md transition-colors font-normal text-sm shadow-sm ${
-            activeTab === 'social'
-              ? 'bg-[#0A9DC4] text-white'
-              : 'bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white'
-          }`}
-        >
-          Social & Academic
-        </button>
-        <button
-          onClick={() => handleTabChange('progression')}
-          className={`px-6 py-3 rounded-md transition-colors font-normal text-sm shadow-sm ${
-            activeTab === 'progression'
-              ? 'bg-[#0A9DC4] text-white'
-              : 'bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white'
-          }`}
-        >
-          Progression & Strengths
-        </button>
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => handleTabChange(tab.id)}
+            className={`px-6 py-3 rounded-md text-sm transition-colors font-normal shadow-sm ${
+              activeTab === tab.id
+                ? 'bg-[#0A9DC4] text-white'
+                : 'bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
 
-      {/* ==========================================
-          TAB 1: VISUAL-SPATIAL & MOTOR
-      ========================================== */}
+      {/* ============================================================ */}
+      {/* TAB 1: VISUAL-SPATIAL & MOTOR (2-Color: Cyan + Navy)         */}
+      {/* ============================================================ */}
       {activeTab === 'spatial' && (
-        <div className="space-y-8 animate-fadeIn">
+        <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-500">
+          {/* SECTION 1: VISUAL-SPATIAL PROCESSING (Cyan Card + Centered w-96 Graphic + 2-Color CSS Dots) */}
+          <section className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
+            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+              Visual-Spatial Processing Differences
+            </h2>
 
-          {/* Spatial Card (Cyan) - Uses Float Image */}
-          <div className="bg-cyan-50 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm clear-both">
-            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">Visual-Spatial Deficits</h2>
-            
-            <ImageWithFallback 
+            <ImageWithFallback
               src="/images/nvld/nvld-symptoms-spatial.webp"
-              alt="Representation of spatial alignment and visual processing challenges"
-              className="w-64 h-auto rounded-md border border-[#2abcd4] float-right ml-6 mb-4 shadow-sm hidden sm:block"
+              alt="Representation of spatial alignment and visual-spatial processing differences"
+              className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
             />
-            
-            <p className="text-sm text-slate-700 leading-relaxed mb-6">
-              The foundational symptom of Nonverbal Learning Disability is a profound difficulty understanding and organizing visual and spatial information. While their verbal language skills excel, individuals with NVLD struggle to perceive the physical world accurately, making tasks that require geometric reasoning or spatial awareness incredibly exhausting.<sup className="text-[#10b981] font-bold ml-0.5">1</sup>
+
+            <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+              A core feature of Nonverbal Learning Disability—proposed in 2025 consensus criteria for DSM consideration as Developmental Visual-Spatial Disorder (DVSD)—is persistent difficulty interpreting, mentally rotating, and organizing visual-spatial information across at least four of eight core domains.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup> Even when spoken reasoning is remarkably strong, mapping physical space and geometric relationships requires deliberate cognitive effort.
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 clear-both">
-              <div className="bg-white p-5 rounded-xl shadow-sm border border-[#2abcd4] border-opacity-30">
-                <h3 className="text-[#0c264d] font-bold mb-3 text-sm border-b border-[#2abcd4] border-opacity-20 pb-2">Spatial Perception</h3>
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2">
-                  <li><strong>Poor awareness:</strong> Difficulty judging distances, speeds, and spatial relationships between objects.<sup className="text-[#10b981] font-bold ml-0.5">2</sup></li>
-                  <li><strong>Navigation:</strong> Getting lost easily and possessing a notably poor sense of direction.</li>
-                  <li><strong>The Big Picture:</strong> Hyper-focusing on small visual details while completely missing how parts fit into the whole.</li>
-                </ul>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+              <div className="bg-white p-6 rounded-xl border-t-4 border-[#0c264d] shadow-sm">
+                <h3 className="text-[#0c264d] font-bold mb-4 text-base border-b border-gray-100 pb-2">
+                  Spatial Perception &amp; Navigation
+                </h3>
+                <div className="space-y-3">
+                  <div className="flex items-start gap-3">
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#0c264d] mt-1.5 shrink-0"></div>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      <strong className="text-[#0c264d]">Mental rotation &amp; perspective-taking:</strong> Mentally rotating shapes and picturing how layouts look from another physical viewpoint are documented bottlenecks in DVSD—with mental rotation and visuospatial working memory standing out even relative to peers with Developmental Coordination Disorder (DCD).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#2abcd4] mt-1.5 shrink-0"></div>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      <strong className="text-[#0c264d]">Self-orientation &amp; wayfinding:</strong> Losing bearings in unfamiliar schools, stores, or neighborhoods and relying on memorized verbal landmarks rather than internal mental maps.
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#0c264d] mt-1.5 shrink-0"></div>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      <strong className="text-[#0c264d]">Distance &amp; visual detail noticing:</strong> Misjudging oncoming speeds or physical clearances, or overlooking subtle visual details such as a crooked picture, mismatched items, or part-to-whole spatial patterns.
+                    </p>
+                  </div>
+                </div>
               </div>
 
-              <div className="bg-white p-5 rounded-xl shadow-sm border border-[#2abcd4] border-opacity-30">
-                <h3 className="text-[#0c264d] font-bold mb-3 text-sm border-b border-[#2abcd4] border-opacity-20 pb-2">Visual-Motor & Organization</h3>
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2">
-                  <li><strong>Integration:</strong> Severe difficulty copying shapes, designs, or building with blocks/LEGOs.</li>
-                  <li><strong>Layout:</strong> Trouble organizing visual information on a page, causing messy, overlapping written work.</li>
-                  <li><strong>Scanning:</strong> Challenges tracking text visually or interpreting graphs, charts, and maps.</li>
-                </ul>
+              <div className="bg-white p-6 rounded-xl border-t-4 border-[#2abcd4] shadow-sm">
+                <h3 className="text-[#0c264d] font-bold mb-4 text-base border-b border-gray-100 pb-2">
+                  Visual-Motor &amp; Pictorial Organization
+                </h3>
+                <div className="space-y-3">
+                  <div className="flex items-start gap-3">
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#2abcd4] mt-1.5 shrink-0"></div>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      <strong className="text-[#0c264d]">3D construction &amp; mental imagery:</strong> Marked difficulty copying geometric designs, building from wordless assembly diagrams, making a bed neatly, or picturing physical scenes described in text.
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#0c264d] mt-1.5 shrink-0"></div>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      <strong className="text-[#0c264d]">Spatial page &amp; clock layout:</strong> Trouble estimating space on worksheets, aligning multi-digit math columns, or reading time from an analog clock face.
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#2abcd4] mt-1.5 shrink-0"></div>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      <strong className="text-[#0c264d]">Visual scanning &amp; pictorial charts:</strong> High cognitive load tracking dense blocks of text, searching crowded pages, or extracting meaning from uncaptioned maps, graphs, and diagrams.
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
+          </section>
 
-          {/* Motor Card (Yellow) - Uses Hero Image */}
-          <div className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm">
-            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">Motor Coordination Difficulties</h2>
-            
-            <ImageWithFallback 
-              src="/images/nvld/nvld-symptoms-motor-hero.webp"
-              alt="Graphic illustrating fine and gross motor challenges"
-              className="block mx-auto w-full max-w-2xl mb-8 rounded-lg shadow-sm border border-yellow-200"
+          {/* SECTION 2: MOTOR COORDINATION (Navy Card + Preserved Oversized Graphic + Icon-Free 3D Accent Cards) */}
+          <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
+            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+              Motor Coordination Challenges
+            </h2>
+
+            <ImageWithFallback
+              src="/images/nvld/nvld-symptoms-motor.webp"
+              alt="Diagram illustrating gross motor, fine motor, and graphomotor coordination challenges"
+              className="block mx-auto w-full max-w-2xl h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
             />
-            
+
             <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
-              Because the brain struggles to map the physical environment, individuals with NVLD typically experience significant delays and ongoing challenges with both gross and fine motor coordination, often presenting as general physical "clumsiness."
+              Because smooth movement relies on continuous spatial feedback between the eyes, brain, and body, individuals with NVLD frequently experience motor coordination friction across gross motor, fine motor, and handwriting tasks. Comparative research examining DVSD alongside Developmental Coordination Disorder (DCD) found that while both groups experience fine-motor and manual dexterity differences relative to typically developing peers, DCD shows more pronounced balance and aiming/catching challenges whereas DVSD shows steeper visual-spatial working memory and mental-rotation differences.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-white p-5 rounded-xl shadow-sm border border-[#ffd166]">
-                <h3 className="text-[#0c264d] font-bold mb-3 text-sm border-b border-[#ffd166] pb-2">Gross Motor</h3>
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2">
-                  <li>Frequent tripping, bumping into doorframes, or dropping items.<sup className="text-[#10b981] font-bold ml-0.5">3</sup></li>
-                  <li>Difficulty with activities requiring balance or bilateral coordination (using both sides of the body).</li>
-                  <li>Severe struggles with physical education and team sports.</li>
-                </ul>
+            {/* Wide Horizontal Icon-Free 3D Accent Cards (Strict Navy Outer Card Rule — Zero Inner Icons/Dots) */}
+            <div className="max-w-5xl mx-auto space-y-4">
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+                <div className="pl-2">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-2 border-b border-gray-100 pb-1">
+                    Gross Motor &amp; Body Awareness
+                  </h3>
+                  <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                    <li>
+                      Frequent tripping, bumping into doorframes or furniture edges, and misjudging physical clearance in busy spaces.
+                    </li>
+                    <li>
+                      Challenges with balance and bilateral coordination, such as riding a bicycle, swimming strokes, or catching a moving ball.
+                    </li>
+                    <li>
+                      High frustration during fast-moving physical education games and team sports that require tracking players and trajectories simultaneously.
+                    </li>
+                  </ul>
+                </div>
               </div>
 
-              <div className="bg-white p-5 rounded-xl shadow-sm border border-[#ffd166]">
-                <h3 className="text-[#0c264d] font-bold mb-3 text-sm border-b border-[#ffd166] pb-2">Fine Motor</h3>
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2">
-                  <li>Trouble with daily living skills like buttoning shirts, zipping jackets, or tying shoes.</li>
-                  <li>Challenges using scissors or coloring within the lines.</li>
-                  <li>Difficulty manipulating small objects quickly or accurately.</li>
-                </ul>
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+                <div className="pl-2">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-2 border-b border-gray-100 pb-1">
+                    Fine Motor Dexterity
+                  </h3>
+                  <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                    <li>Extra time and effort needed for everyday fasteners such as shirt buttons, zippers, clasps, and shoelaces.</li>
+                    <li>Difficulty cutting smoothly along lines with scissors, coloring within boundaries, folding paper precisely, or managing utensils cleanly.</li>
+                    <li>Slower tactile speed and visual-motor precision when manipulating small tools, craft pieces, or laboratory instruments.</li>
+                  </ul>
+                </div>
               </div>
 
-              <div className="bg-white p-5 rounded-xl shadow-sm border border-[#ffd166]">
-                <h3 className="text-[#0c264d] font-bold mb-3 text-sm border-b border-[#ffd166] pb-2">Graphomotor (Writing)</h3>
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2">
-                  <li>Inconsistent, illegible letter formation despite ample instruction.<sup className="text-[#10b981] font-bold ml-0.5">1</sup></li>
-                  <li>Difficulty staying on the lines or sizing letters appropriately.</li>
-                  <li>A highly effortful, slow, and labored writing process that causes physical fatigue.</li>
-                </ul>
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+                <div className="pl-2">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-2 border-b border-gray-100 pb-1">
+                    Graphomotor Mechanics (Handwriting)
+                  </h3>
+                  <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                    <li>
+                      Uneven letter formation and inconsistent word spacing despite strong spelling and expressive vocabulary.
+                    </li>
+                    <li>Difficulty anchoring letters steadily on ruled lines, scaling character sizes, or copying accurately from a distant classroom board.</li>
+                    <li>Slow, physically tiring handwriting that makes keyboarding, speech-to-text, or audio notes valuable tools for sharing complex ideas.</li>
+                  </ul>
+                </div>
               </div>
+            </div>
+          </section>
+
+          {/* BOTTOM BACK BUTTON */}
+          <div className="mt-8 mb-12 flex justify-end w-full clear-both">
+            <BackButton />
+          </div>
+
+          {/* ===== TAB 1 REFERENCES SECTION ===== */}
+          <div className="clear-both mt-16 font-spartan">
+            <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
+
+            {/* CITED STUDIES: GREEN (Chronological Order — No Volume, Issue, Article ID, or Page Numbers) */}
+            <div className="mb-6">
+              <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
+                Cited Studies &amp; Statistics
+              </h4>
+              <div className="text-xs space-y-3 text-slate-600 leading-relaxed" style={{ textIndent: 0 }}>
+                <p>1. Orefice, C., Cardillo, R., Lonciari, I., Zoccante, L., &amp; Mammarella, I. C. (2024). &ldquo;Picture this from there&rdquo;: Spatial perspective-taking in developmental visuospatial disorder and developmental coordination disorder. <i>Frontiers in Psychology</i>.</p>
+                <p>2. Fisher, P. W., Litwin, H. D., Riddle, M. A., &amp; Margolis, A. E. (2025). Report of a Work Group on Nonverbal Learning Disability: Consensus criteria for Developmental Visual-Spatial Disorder: Reconceptualizing Nonverbal Learning Disability for DSM consideration. <i>Journal of the American Academy of Child &amp; Adolescent Psychiatry</i>.</p>
+              </div>
+            </div>
+
+            {/* BACKGROUND SOURCES: CYAN (No Volume, Issue, Article ID, or Page Numbers) */}
+            <div>
+              <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
+                Background Sources
+              </h4>
+              <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
+                <li>Child Mind Institute. (2026). <i>A new take on nonverbal learning disorder (NVLD)</i>.</li>
+                <li>Drummond, C. R., Ahmad, S. A., &amp; Rourke, B. P. (2005). Rules for the classification of younger children with nonverbal learning disabilities. <i>Archives of Clinical Neuropsychology</i>.</li>
+                <li>Rourke, B. P. (1989). <i>Nonverbal learning disabilities: The syndrome and the model</i>. Guilford Press.</li>
+                <li>Thompson, S. (1997). <i>The source for nonverbal learning disorders</i>. LinguiSystems.</li>
+              </ul>
             </div>
           </div>
         </div>
       )}
 
-      {/* ==========================================
-          TAB 2: SOCIAL & ACADEMIC
-      ========================================== */}
+      {/* ============================================================ */}
+      {/* TAB 2: SOCIAL & ACADEMIC (2-Color: Navy + Gold)              */}
+      {/* ============================================================ */}
       {activeTab === 'social' && (
-        <div className="space-y-8 animate-fadeIn">
+        <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-500">
+          {/* SECTION 1: SOCIAL & EMOTIONAL CHARACTERISTICS (Navy Card + Centered w-96 Graphic + Icon-Free Broadsheet Monograph Ledger) */}
+          <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
+            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+              Social &amp; Emotional Characteristics
+            </h2>
 
-          {/* Social Card (Slate) - Uses Float Image */}
-          <div className="bg-slate-50 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm clear-both">
-            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">Social & Emotional Symptoms</h2>
-            
-            <ImageWithFallback 
+            <ImageWithFallback
               src="/images/nvld/nvld-symptoms-social.webp"
-              alt="Conceptual graphic showing missed nonverbal social cues"
-              className="w-56 h-auto rounded-md border border-gray-300 float-right ml-6 mb-4 shadow-sm hidden sm:block"
+              alt="Conceptual graphic showing reliance on spoken words alongside subtle nonverbal social cues"
+              className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
             />
-            
-            <p className="text-sm text-slate-700 leading-relaxed mb-6">
-              Up to 65% of human communication is nonverbal. Because NVLD impairs the brain's ability to read visual data, these individuals operate in a social world where they are essentially "blind" to body language, facial expressions, and unspoken social context.<sup className="text-[#10b981] font-bold ml-0.5">4</sup>
+
+            <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+              Face-to-face communication relies heavily on fleeting visual cues—a raised eyebrow, posture shifts, eye gaze, and personal space. Under the 2025 Developmental Visual-Spatial Disorder (DVSD) consensus framework, these social-perceptual differences stem from visual-spatial processing rather than core autistic social-communication traits, though the two conditions can also co-occur.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 clear-both">
-              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200">
-                <h3 className="text-[#0c264d] font-bold mb-3 text-sm border-b border-gray-200 pb-2">Communication & Interaction</h3>
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2">
-                  <li><strong>Reading faces:</strong> Complete inability to interpret subtle emotional expressions or eye contact.</li>
-                  <li><strong>Literal thinking:</strong> Missing sarcasm, idioms, and implied meanings, relying entirely on exactly what is said.</li>
-                  <li><strong>Social timing:</strong> Talking "too much," dominating conversations, or missing the cues for turn-taking.</li>
-                  <li><strong>Space:</strong> Frequently violating personal space bubbles without realizing it.</li>
-                </ul>
-              </div>
+            {/* Icon-Free Broadsheet Monograph 2-Column Hairline Ledger (Strict Navy Outer Card Rule — Zero Inner Icons/Dots) */}
+            <div className="max-w-5xl mx-auto bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+              <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+                <div className="p-6 border-t-2 border-[#0c264d] min-w-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-gray-100">
+                    <h3 className="text-[#0c264d] font-bold text-base">
+                      Communication &amp; Interaction
+                    </h3>
+                    <span className="bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                      Social Cueing
+                    </span>
+                  </div>
+                  <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed">
+                    <li>
+                      <strong className="text-[#0c264d]">Reading subtle visual cues:</strong> Difficulty catching brief facial expressions, body language, or &ldquo;read-the-room&rdquo; group signals in real time.
+                    </li>
+                    <li>
+                      <strong className="text-[#0c264d]">Direct verbal reliance:</strong> Focusing closely on spoken words and valuing clear, explicit communication over sarcasm, indirect hints, or unspoken norms.
+                    </li>
+                    <li>
+                      <strong className="text-[#0c264d]">Conversational pacing:</strong> Talking at length to maintain connection or missing visual turn-taking signals when a listener wants to chime in.
+                    </li>
+                    <li>
+                      <strong className="text-[#0c264d]">Personal space calibration:</strong> Standing closer or farther than peers expect because of underlying spatial-distance judgment differences.
+                    </li>
+                  </ul>
+                </div>
 
-              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200">
-                <h3 className="text-[#0c264d] font-bold mb-3 text-sm border-b border-gray-200 pb-2">Emotional Regulation</h3>
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2">
-                  <li><strong>Anxiety:</strong> High levels of chronic anxiety, specifically triggered by novel or unstructured social situations.<sup className="text-[#10b981] font-bold ml-0.5">5</sup></li>
-                  <li><strong>Rigidity:</strong> Difficulty coping with sudden changes or transitions in daily routines.</li>
-                  <li><strong>Isolation:</strong> A heightened risk for depression in adolescence as peer relationships become incredibly complex.</li>
-                </ul>
+                <div className="p-6 border-t-2 border-[#ffd166] min-w-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-gray-100">
+                    <h3 className="text-[#0c264d] font-bold text-base">
+                      Emotional Regulation &amp; Wellbeing
+                    </h3>
+                    <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                      Emotional Load
+                    </span>
+                  </div>
+                  <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed">
+                    <li>
+                      <strong className="text-[#0c264d]">Elevated anxiety risk:</strong> A 2025 <i>JAMA Network Open</i> study of 180 youth meeting NVLD research criteria found that children with isolated visual-spatial index deficits had more than double the odds of a co-occurring anxiety disorder (odds ratio 2.19).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
+                    </li>
+                    <li>
+                      <strong className="text-[#0c264d]">Transition &amp; novelty stress:</strong> Heightened worry during unstructured periods (such as lunch or hallway transitions) or abrupt routine changes without verbal preview.
+                    </li>
+                    <li>
+                      <strong className="text-[#0c264d]">Adapted emotional support:</strong> Because several standard anxiety interventions rely on mental visualization exercises, verbally structured coping tools and affirming peer spaces make a meaningful difference.
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
-          </div>
+          </section>
 
-          {/* Academic Card (Cyan) - Uses Hero Image */}
-          <div className="bg-cyan-50 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm">
-            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">Academic & Executive Challenges</h2>
-            
-            <ImageWithFallback 
-              src="/images/nvld/nvld-symptoms-academic-hero.webp"
-              alt="Visual representation of academic challenges in math and organization"
-              className="block mx-auto w-full max-w-2xl mb-8 rounded-lg shadow-sm border border-cyan-100"
+          {/* SECTION 2: ACADEMIC & EXECUTIVE CHALLENGES (Gold Card + Preserved Oversized Graphic + 2x2 Architectural Bento) */}
+          <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
+            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+              Academic &amp; Executive Challenges
+            </h2>
+
+            <ImageWithFallback
+              src="/images/nvld/nvld-symptoms-academic.webp"
+              alt="Diagram illustrating academic and executive functioning demands across math, reading, science, and organization"
+              className="block mx-auto w-full max-w-2xl h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
             />
-            
+
             <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
-              While early academic years (which focus heavily on reading and rote memorization) may be highly successful, students with NVLD typically "hit a wall" in later elementary school as subjects shift toward abstract reasoning, visual data, and complex executive function.
+              Early elementary grades—which reward phonics, vocabulary, and verbal recall—often go smoothly before visual-spatial demands rise in upper elementary and middle school. Research in 2025 identified three distinct NVLD visual-spatial profiles with markedly different academic patterns—meaning a student&rsquo;s math, reading comprehension, and attention support needs should be tailored rather than assumed.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-white p-4 rounded-xl shadow-sm border border-[#2abcd4] border-opacity-30">
-                <h3 className="text-[#0c264d] font-bold mb-2 text-sm border-b border-[#2abcd4] border-opacity-20 pb-2">Mathematics</h3>
-                <ul className="list-disc ml-4 text-xs text-slate-700 space-y-2">
-                  <li>Severe struggles with geometry, graphing, and fractions.</li>
-                  <li>Misaligning numbers in multi-step equations.</li>
-                  <li>Inability to visualize math word problems.</li>
-                </ul>
+            {/* Architectural Bento (Even 2x2 Grid with #f4f4f4 Top Header Drawers & 12px+ Pills) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl mx-auto">
+              {/* Tile 1: Mathematics */}
+              <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+                <div className="bg-[#f4f4f4] px-5 py-3.5 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-[#0c264d] font-bold text-base">Mathematics</h3>
+                  <span className="bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                    Spatial Math
+                  </span>
+                </div>
+                <div className="p-5 flex-1">
+                  <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed">
+                    <li>Difficulty with geometry, coordinate graphing, spatial fraction models, and visual estimation.</li>
+                    <li>Drifting place-value columns or misreading operational signs during multi-step written calculations without grid paper.</li>
+                    <li>Greater success when spatial word problems are translated into explicit verbal rules and sequenced algebraic steps.</li>
+                  </ul>
+                </div>
               </div>
 
-              <div className="bg-white p-4 rounded-xl shadow-sm border border-[#2abcd4] border-opacity-30">
-                <h3 className="text-[#0c264d] font-bold mb-2 text-sm border-b border-[#2abcd4] border-opacity-20 pb-2">Reading & Writing</h3>
-                <ul className="list-disc ml-4 text-xs text-slate-700 space-y-2">
-                  <li>Can read perfectly, but struggles to infer the "main idea."</li>
-                  <li>Writing is highly verbose but lacks structure or organization.</li>
-                  <li>Difficulty reading between the lines.</li>
-                </ul>
+              {/* Tile 2: Reading & Written Expression */}
+              <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+                <div className="bg-[#f4f4f4] px-5 py-3.5 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-[#0c264d] font-bold text-base">Reading &amp; Writing</h3>
+                  <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                    Synthesis
+                  </span>
+                </div>
+                <div className="p-5 flex-1">
+                  <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed">
+                    <li>Accurate word decoding paired with variable reading comprehension, especially when stories rely on unstated visual context or implied motives.</li>
+                    <li>Strong spoken vocabulary and detailed ideas that benefit from explicit paragraph outlines to organize written essays.</li>
+                    <li>Preference for direct, structured nonfiction over subtle figurative subtext or dense graphic layouts.</li>
+                  </ul>
+                </div>
               </div>
 
-              <div className="bg-white p-4 rounded-xl shadow-sm border border-[#2abcd4] border-opacity-30">
-                <h3 className="text-[#0c264d] font-bold mb-2 text-sm border-b border-[#2abcd4] border-opacity-20 pb-2">Sciences</h3>
-                <ul className="list-disc ml-4 text-xs text-slate-700 space-y-2">
-                  <li>Inability to interpret textbook charts, maps, or diagrams.</li>
-                  <li>Physical clumsiness during hands-on lab experiments.</li>
-                </ul>
+              {/* Tile 3: Sciences */}
+              <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+                <div className="bg-[#f4f4f4] px-5 py-3.5 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-[#0c264d] font-bold text-base">Visual &amp; Lab Sciences</h3>
+                  <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                    Diagrams &amp; Labs
+                  </span>
+                </div>
+                <div className="p-5 flex-1">
+                  <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed">
+                    <li>High cognitive load interpreting cross-sections, molecular models, maps, and multi-axis graphs without clear verbal captions.</li>
+                    <li>Fine-motor and spatial-setup friction during hands-on lab measurements, sequencing apparatus, and recording visual observations.</li>
+                  </ul>
+                </div>
               </div>
 
-              <div className="bg-white p-4 rounded-xl shadow-sm border border-[#2abcd4] border-opacity-30">
-                <h3 className="text-[#0c264d] font-bold mb-2 text-sm border-b border-[#2abcd4] border-opacity-20 pb-2">Executive Function</h3>
-                <ul className="list-disc ml-4 text-xs text-slate-700 space-y-2">
-                  <li>Chronically disorganized lockers, desks, and backpacks.</li>
-                  <li>Poor time management and inability to plan multi-step projects.</li>
-                </ul>
+              {/* Tile 4: Executive Function */}
+              <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+                <div className="bg-[#f4f4f4] px-5 py-3.5 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-[#0c264d] font-bold text-base">Executive Function</h3>
+                  <span className="bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                    Organization
+                  </span>
+                </div>
+                <div className="p-5 flex-1">
+                  <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed">
+                    <li>Cluttered backpacks, lockers, rooms, and binders because organizing physical materials depends on visual-spatial memory and categorization.</li>
+                    <li>Challenges initiating open-ended projects, estimating time needed for multi-step tasks, and tracking materials across multiple classrooms.</li>
+                  </ul>
+                </div>
               </div>
+            </div>
+          </section>
+
+          {/* BOTTOM BACK BUTTON */}
+          <div className="mt-8 mb-12 flex justify-end w-full clear-both">
+            <BackButton />
+          </div>
+
+          {/* ===== TAB 2 REFERENCES SECTION ===== */}
+          <div className="clear-both mt-16 font-spartan">
+            <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
+
+            {/* CITED STUDIES: GREEN (Chronological Order — No Volume, Issue, Article ID, or Page Numbers) */}
+            <div className="mb-6">
+              <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
+                Cited Studies &amp; Statistics
+              </h4>
+              <div className="text-xs space-y-3 text-slate-600 leading-relaxed" style={{ textIndent: 0 }}>
+                <p>1. Fisher, P. W., Litwin, H. D., Riddle, M. A., &amp; Margolis, A. E. (2025). Report of a Work Group on Nonverbal Learning Disability: Consensus criteria for Developmental Visual-Spatial Disorder: Reconceptualizing Nonverbal Learning Disability for DSM consideration. <i>Journal of the American Academy of Child &amp; Adolescent Psychiatry</i>.</p>
+                <p>2. Margolis, A. E., DeRosa, J., Kang, M., Fisher, P. W., Thomas, L., Southwick, C., Broitman, J., Davis, J. M., Nikolaidis, A., &amp; Milham, M. P. (2025). Profiles in nonverbal learning disability, academic skills, and psychiatric diagnoses in children. <i>JAMA Network Open</i>.</p>
+              </div>
+            </div>
+
+            {/* BACKGROUND SOURCES: CYAN (No Volume, Issue, Article ID, or Page Numbers) */}
+            <div>
+              <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
+                Background Sources
+              </h4>
+              <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
+                <li>Child Mind Institute. (2026). <i>Signs of NVLD at different ages</i>.</li>
+                <li>Rourke, B. P. (1989). <i>Nonverbal learning disabilities: The syndrome and the model</i>. Guilford Press.</li>
+                <li>Semrud-Clikeman, M. (2007). <i>Social competence in children</i>. Springer.</li>
+                <li>Thompson, S. (1997). <i>The source for nonverbal learning disorders</i>. LinguiSystems.</li>
+              </ul>
             </div>
           </div>
         </div>
       )}
 
-      {/* ==========================================
-          TAB 3: PROGRESSION & STRENGTHS
-      ========================================== */}
+      {/* ============================================================ */}
+      {/* TAB 3: PROGRESSION & STRENGTHS (2-Color: Gold + Canva Slate) */}
+      {/* ============================================================ */}
       {activeTab === 'progression' && (
-        <div className="space-y-8 animate-fadeIn">
+        <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-500">
+          {/* SECTION 1: DEVELOPMENTAL PROGRESSION (Gold Card + Centered w-96 Graphic + Split-Rail Dossier 4 / 8 Layout) */}
+          <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
+            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+              Developmental Progression
+            </h2>
 
-          {/* Progression Card (Yellow) - Uses Float Image */}
-          <div className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm clear-both">
-            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">Developmental Progression</h2>
-            
-            <ImageWithFallback 
+            <ImageWithFallback
               src="/images/nvld/nvld-symptoms-progression.webp"
-              alt="Timeline of symptom evolution from childhood to adulthood"
-              className="w-56 h-auto rounded-md border border-[#ffd166] float-right ml-6 mb-4 shadow-sm hidden sm:block"
+              alt="Visual timeline showing how NVLD characteristics shift from early childhood through adulthood"
+              className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
             />
-            
-            <p className="text-sm text-slate-700 leading-relaxed mb-6">
-              The presentation of NVLD evolves dramatically as a child grows. Because they are highly articulate and often learn to read early, their profound struggles with spatial reasoning and social dynamics are frequently dismissed early on as mere quirkiness, behavioral issues, or simple anxiety.
+
+            <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+              NVLD is a lifelong neurodevelopmental profile whose everyday impact shifts as academic, physical, and social environments grow more spatially complex. Because many young children speak articulately and decode words early, spatial and motor friction is often misread at first as shyness, clumsiness, or oppositionality rather than a visual-spatial processing difference.
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 clear-both">
-              <div className="bg-white p-4 rounded-xl shadow-sm border border-[#ffd166] border-opacity-50">
-                <h3 className="text-[#0c264d] font-bold mb-2 text-sm border-b border-[#ffd166] pb-2">Early Childhood</h3>
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2">
-                  <li>Advanced verbal skills mask underlying developmental gaps.</li>
-                  <li>Noticeable avoidance of physical activities, playgrounds, or fine-motor toys like coloring and puzzles.</li>
-                </ul>
+            {/* Split-Rail Dossier (4 / 8 Layout — No Orphan Tiles) */}
+            <div className="max-w-5xl mx-auto space-y-4">
+              {/* Stage 1: Early Childhood */}
+              <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+                <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
+                  <span className="bg-[#576d8e] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start">
+                    Early Years
+                  </span>
+                  <h3 className="text-[#0c264d] font-bold text-base">
+                    Early Childhood
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Verbal Fluency Masking Motor &amp; Spatial Gaps
+                  </p>
+                </div>
+                <div className="lg:col-span-8 min-w-0 p-5 flex items-center">
+                  <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                    <li>Early vocabulary, storytelling, and conversational curiosity frequently mask underlying motor or visual-spatial delays.</li>
+                    <li>Strong preference for adult conversation and audiobooks over puzzles, building blocks, climbing structures, or learning to tell time on analog clocks.</li>
+                  </ul>
+                </div>
               </div>
 
-              <div className="bg-white p-4 rounded-xl shadow-sm border border-[#ffd166] border-opacity-50">
-                <h3 className="text-[#0c264d] font-bold mb-2 text-sm border-b border-[#ffd166] pb-2">Upper Elementary</h3>
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2">
-                  <li>Visual-spatial math difficulties (geometry, long division) suddenly become severe obstacles.</li>
-                  <li>Social challenges erupt as peer interactions shift from structured play to complex, unspoken social rules.</li>
-                </ul>
+              {/* Stage 2: Upper Elementary & Middle School */}
+              <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+                <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
+                  <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start">
+                    Grades 3–8
+                  </span>
+                  <h3 className="text-[#0c264d] font-bold text-base">
+                    Upper Elementary &amp; Middle School
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Rising Spatial Coursework &amp; Unspoken Peer Norms
+                  </p>
+                </div>
+                <div className="lg:col-span-8 min-w-0 p-5 flex items-center">
+                  <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                    <li>Fractions, geometry, multi-step lab procedures, textbook graphs, and multi-class locker transitions create sudden academic bottlenecks.</li>
+                    <li>Social fatigue grows as peer dynamics shift toward sarcasm, subtle group signals, and unstructured social spaces such as lunchrooms and hallways.</li>
+                  </ul>
+                </div>
               </div>
 
-              <div className="bg-white p-4 rounded-xl shadow-sm border border-[#ffd166] border-opacity-50">
-                <h3 className="text-[#0c264d] font-bold mb-2 text-sm border-b border-[#ffd166] pb-2">Adolescence & Beyond</h3>
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2">
-                  <li>Massive struggles with independent life skills that require spatial mapping (like learning to drive).</li>
-                  <li>High risk for social isolation and secondary depression without explicit social intervention.</li>
-                </ul>
+              {/* Stage 3: Adolescence & Adulthood */}
+              <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+                <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
+                  <span className="bg-[#576d8e] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start">
+                    Teens &amp; Adults
+                  </span>
+                  <h3 className="text-[#0c264d] font-bold text-base">
+                    Adolescence &amp; Adulthood
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Spatial Life Skills &amp; Verbal Self-Advocacy
+                  </p>
+                </div>
+                <div className="lg:col-span-8 min-w-0 p-5 flex items-center">
+                  <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                    <li>Real-world spatial tasks—such as learning to drive, parallel parking, merging in traffic, or navigating unfamiliar campuses—often require extra practice and GPS/audio tools.</li>
+                    <li>Language-rich academic or career paths, clear workplace expectations, and affirming mental-health support help adults thrive with lasting independence.</li>
+                  </ul>
+                </div>
               </div>
             </div>
-          </div>
+          </section>
 
-          {/* Strengths & Indicators Card (Slate) - Uses Hero Image */}
-          <div className="bg-slate-50 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm">
-            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">Strengths & Key Indicators</h2>
-            
-            <ImageWithFallback 
-              src="/images/nvld/nvld-symptoms-strengths-hero.webp"
-              alt="Iconic representation of verbal strengths and diagnostic markers"
-              className="block mx-auto w-full max-w-2xl mb-8 rounded-lg shadow-sm border border-gray-200"
+          {/* SECTION 2: STRENGTHS & KEY INDICATORS (Canva Slate Card + Preserved Oversized Graphic + Inverted Slate/Gold Double-Ring Badges) */}
+          <section className="bg-[#576d8e]/15 border-2 border-[#576d8e] rounded-xl p-6 shadow-sm flow-root">
+            <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+              Strengths &amp; Key Indicators
+            </h2>
+
+            <ImageWithFallback
+              src="/images/nvld/nvld-symptoms-strengths.webp"
+              alt="Diagram highlighting verbal strengths alongside updated visual-spatial diagnostic indicators"
+              className="block mx-auto w-full max-w-2xl h-auto mb-6 rounded-lg shadow-sm border border-[#576d8e]"
             />
-            
+
             <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
-              A formal diagnostic evaluation will look for a highly specific cluster of traits. The most definitive marker is the stark contrast between the individual's remarkable verbal assets and their visual-spatial deficits.
+              Many individuals with NVLD bring standout auditory, verbal, and factual-recall strengths to classrooms and careers. At the same time, modern clinical consensus is moving beyond rigid IQ-gap formulas to focus directly on real-world visual-spatial processing and individualized neurodevelopmental profiles:<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 3</sup>
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
-              
-              {/* Icon Mini-Card 1 */}
-              <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 flex items-start gap-4">
-                <div className="bg-[#f0f9ff] p-2 rounded-lg border border-[#2abcd4] border-opacity-30 shrink-0">
-                  <MessageSquare className="text-[#0A9DC4] w-5 h-5" />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
+              {/* Card 1: Standard Slate Double-Ring Badge */}
+              <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+                <div className="w-10 h-10 rounded-full bg-[#576d8e] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+                  <MessageSquare className="w-5 h-5 text-[#ffd166]" color="#ffd166" strokeWidth={2.25} />
                 </div>
-                <div>
-                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">Advanced Language</h3>
-                  <p className="text-xs text-slate-700 leading-relaxed">Possesses an incredibly rich vocabulary, though they may speak in a manner that sounds overly formal, pedantic, or "adult-like."</p>
-                </div>
-              </div>
-
-              {/* Icon Mini-Card 2 */}
-              <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 flex items-start gap-4">
-                <div className="bg-[#fffbeb] p-2 rounded-lg border border-[#ffd166] border-opacity-30 shrink-0">
-                  <Ear className="text-[#ffd166] w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">Rote Verbal Memory</h3>
-                  <p className="text-xs text-slate-700 leading-relaxed">Demonstrates a phenomenal ability to memorize, retain, and effortlessly recite extensive verbal facts, lists, and auditory information.</p>
+                <div className="pr-2 flex-1 min-w-0">
+                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">
+                    Advanced Verbal Expression
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Rich, precise vocabulary and articulate spoken reasoning—often excelling in debate, writing, interviewing, and verbally structured professions.
+                  </p>
                 </div>
               </div>
 
-              {/* Icon Mini-Card 3 */}
-              <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 flex items-start gap-4">
-                <div className="bg-blue-50 p-2 rounded-lg border border-[#0c264d] border-opacity-20 shrink-0">
-                  <BookOpen className="text-[#0c264d] w-5 h-5" />
+              {/* Card 2: Inverted Twin Gold Double-Ring Badge (Explicit Navy Icon) */}
+              <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+                <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#576d8e] mt-0.5">
+                  <Ear className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
                 </div>
-                <div>
-                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">Early Decoding</h3>
-                  <p className="text-xs text-slate-700 leading-relaxed">Frequently learns to read and decode complex words well ahead of neurotypical milestones, utilizing immense auditory strength.</p>
-                </div>
-              </div>
-
-              {/* Icon Mini-Card 4 */}
-              <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 flex items-start gap-4">
-                <div className="bg-[#f0f9ff] p-2 rounded-lg border border-green-500 border-opacity-30 shrink-0">
-                  <BrainCircuit className="text-green-600 w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">The VIQ-PIQ Gap</h3>
-                  <p className="text-xs text-slate-700 leading-relaxed">The ultimate diagnostic indicator: A standardized IQ test revealing a massive point gap between Verbal IQ and Performance (spatial) IQ.<sup className="text-[#10b981] font-bold ml-0.5">1</sup></p>
+                <div className="pr-2 flex-1 min-w-0">
+                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">
+                    Auditory &amp; Rote Memory
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Strong capacity to absorb, retain, and recall spoken lectures, factual details, verbal sequences, and scripted step-by-step instructions.
+                  </p>
                 </div>
               </div>
 
+              {/* Card 3: Inverted Twin Gold Double-Ring Badge (Explicit Navy Icon) */}
+              <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+                <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#576d8e] mt-0.5">
+                  <BookOpen className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
+                </div>
+                <div className="pr-2 flex-1 min-w-0">
+                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">
+                    Early Word Decoding
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Frequently decoding and pronouncing complex printed words ahead of grade-level expectations through strong phonological awareness and spelling recall.
+                  </p>
+                </div>
+              </div>
+
+              {/* Card 4: Standard Slate Double-Ring Badge */}
+              <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+                <div className="w-10 h-10 rounded-full bg-[#576d8e] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+                  <BrainCircuit className="w-5 h-5 text-[#ffd166]" color="#ffd166" strokeWidth={2.25} />
+                </div>
+                <div className="pr-2 flex-1 min-w-0">
+                  <h3 className="text-[#0c264d] font-bold text-sm mb-1">
+                    Evolving Diagnostic Indicators
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Historically identified by a large verbal–spatial IQ discrepancy,<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> the proposed 2025 DVSD criteria no longer require exceptional verbal scores—focusing instead on persistent functional visual-spatial differences that can co-occur with ADHD, reading disorders, or anxiety.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 3</sup>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* BOTTOM BACK BUTTON */}
+          <div className="mt-8 mb-12 flex justify-end w-full clear-both">
+            <BackButton />
+          </div>
+
+          {/* ===== TAB 3 REFERENCES SECTION ===== */}
+          <div className="clear-both mt-16 font-spartan">
+            <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
+
+            {/* CITED STUDIES: GREEN (Chronological Order — No Volume, Issue, Article ID, or Page Numbers) */}
+            <div className="mb-6">
+              <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
+                Cited Studies &amp; Statistics
+              </h4>
+              <div className="text-xs space-y-3 text-slate-600 leading-relaxed" style={{ textIndent: 0 }}>
+                <p>1. Mammarella, I. C., &amp; Cornoldi, C. (2014). An analysis of the criteria used to diagnose children with nonverbal learning disability (NLD). <i>Child Neuropsychology</i>.</p>
+                <p>2. Fisher, P. W., Litwin, H. D., Riddle, M. A., &amp; Margolis, A. E. (2025). Report of a Work Group on Nonverbal Learning Disability: Consensus criteria for Developmental Visual-Spatial Disorder: Reconceptualizing Nonverbal Learning Disability for DSM consideration. <i>Journal of the American Academy of Child &amp; Adolescent Psychiatry</i>.</p>
+                <p>3. Margolis, A. E., DeRosa, J., Kang, M., Fisher, P. W., Thomas, L., Southwick, C., Broitman, J., Davis, J. M., Nikolaidis, A., &amp; Milham, M. P. (2025). Profiles in nonverbal learning disability, academic skills, and psychiatric diagnoses in children. <i>JAMA Network Open</i>.</p>
+              </div>
+            </div>
+
+            {/* BACKGROUND SOURCES: CYAN (No Volume, Issue, Article ID, or Page Numbers) */}
+            <div>
+              <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
+                Background Sources
+              </h4>
+              <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
+                <li>Child Mind Institute. (2026). <i>A new take on nonverbal learning disorder (NVLD)</i>.</li>
+                <li>Child Mind Institute. (2026). <i>Signs of NVLD at different ages</i>.</li>
+                <li>Rourke, B. P. (1989). <i>Nonverbal learning disabilities: The syndrome and the model</i>. Guilford Press.</li>
+                <li>Thompson, S. (1997). <i>The source for nonverbal learning disorders</i>. LinguiSystems.</li>
+              </ul>
             </div>
           </div>
         </div>
       )}
-
-      {/* FOOTER BUTTON */}
-      <div className="flex justify-end my-8 w-full clear-both">
-        <button 
-          onClick={() => setCurrentArticle?.('nvld')}
-          className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 shadow-md whitespace-nowrap"
-        >
-          <span className="text-xl">←</span>
-          All About NVLD
-        </button>
-      </div>
-
-      {/* ===== REFERENCES SECTION ===== */}
-      <div className="clear-both mt-16 font-spartan">
-        <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
-        
-        {/* CITED STUDIES: GREEN */}
-        <div className="mb-6">
-          <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
-            Cited Studies & Statistics
-          </h4>
-          <div className="text-xs space-y-3 text-slate-600 leading-relaxed break-words" style={{ textIndent: 0 }}>
-            <p>1. Rourke, B. P. (1995). Syndrome of nonverbal learning disabilities: Neurodevelopmental manifestations. <i>Clinical Child and Family Psychology Review</i>.</p>
-            <p>2. Drummond, C. R., Ahmad, S. A., & Rourke, B. P. (2005). Rules for the classification of younger children with nonverbal learning disabilities. <i>Archives of Clinical Neuropsychology</i>.</p>
-            <p>3. Semrud-Clikeman, M., & Hynd, G. W. (1990). Right hemispheric dysfunction in nonverbal learning disabilities: Social, academic, and adaptive functioning in adults and children. <i>Psychological Bulletin</i>.</p>
-            <p>4. Klin, A., Volkmar, F. R., Sparrow, S. S., Cicchetti, D. V., & Rourke, B. P. (1995). Validity and neuropsychological characterization of Asperger syndrome: Convergence with nonverbal learning disabilities syndrome. <i>Journal of Child Psychology and Psychiatry</i>.</p>
-            <p>5. Rourke, B. P., Young, G. C., & Leenaars, A. A. (1989). A childhood learning disability that predisposes those afflicted to adolescent and adult depression and suicide risk. <i>Journal of Learning Disabilities</i>.</p>
-          </div>
-        </div>
-
-        {/* BACKGROUND SOURCES: CYAN */}
-        <div>
-          <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
-            Background Sources
-          </h4>
-          <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0 break-words" style={{ textIndent: 0 }}>
-            <li>Rourke, B. P. (1989). <i>Nonverbal learning disabilities: The syndrome and the model</i>. Guilford Press.</li>
-            <li>Semrud-Clikeman, M. (2007). <i>Social competence in children</i>. Springer.</li>
-            <li>Thompson, S. (1997). <i>The source for nonverbal learning disorders</i>. LinguiSystems.</li>
-          </ul>
-        </div>
-      </div>
-
     </article>
   );
 }
