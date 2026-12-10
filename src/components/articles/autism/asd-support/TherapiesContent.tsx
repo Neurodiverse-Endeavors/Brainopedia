@@ -297,23 +297,23 @@ export function TherapiesContent({ setCurrentArticle }: TherapiesContentProps) {
             </div>
           </div>
 
-          {/* 10. EXPRESSIVE ARTS & ANIMAL-ASSISTED THERAPIES (Gold Stripe) */}
+          {/* 10. EXPRESSIVE ARTS THERAPIES (Gold Stripe) */}
           <div className="bg-white rounded-xl border border-gray-200 py-4 pl-6 pr-3 shadow-sm relative overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
             <div className="flex flex-col sm:flex-row-reverse gap-4 items-center">
               <div className="w-52 max-w-full shrink-0">
                 <ImageWithFallback
                   src="/images/autism/autism-support-tttab-expressive-arts.webp"
-                  alt="Expressive Arts and Animal-Assisted Therapies graphic"
+                  alt="Expressive Arts Therapies graphic"
                   className="w-full max-w-full h-auto rounded-lg shadow-sm border border-[#0c264d]/20"
                 />
               </div>
               <div className="flex-1 min-w-0">
                 <h3 className="text-[#0c264d] font-bold mb-2.5 text-lg border-b border-gray-100 pb-1">
-                  Expressive Arts &amp; Animal-Assisted Therapies
+                  Expressive Arts Therapies
                 </h3>
                 <p className="mb-3 text-sm leading-relaxed text-slate-700">
-                  Music therapy, art therapy, drama therapy, and animal-assisted interventions such as equine therapy (hippotherapy) offer non-verbal pathways for emotional expression, motor regulation, and joyful connection.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">8</sup> These modalities are often especially supportive for minimally speaking or nonspeaking individuals, or anyone who processes feelings more comfortably through rhythm, movement, creativity, or interaction with animals than through talk-heavy sessions.
+                  Music therapy, art therapy, and drama or dance/movement therapy offer non-verbal pathways for emotional expression, sensory regulation, and joyful connection.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">8</sup> These creative modalities are often especially supportive for minimally speaking or nonspeaking individuals, or anyone who processes feelings more comfortably through rhythm, visual media, and movement than through talk-heavy sessions.
                 </p>
                 <button
                   type="button"
@@ -326,9 +326,38 @@ export function TherapiesContent({ setCurrentArticle }: TherapiesContentProps) {
             </div>
           </div>
 
-          {/* 11. COACHING & LIFESPAN SUPPORTS (Navy Stripe) */}
+          {/* 11. ANIMAL-ASSISTED THERAPIES & SERVICE ANIMALS (Navy Stripe) */}
           <div className="bg-white rounded-xl border border-gray-200 py-4 pl-6 pr-3 shadow-sm relative overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+            <div className="flex flex-col sm:flex-row-reverse gap-4 items-center">
+              <div className="w-52 max-w-full shrink-0">
+                <ImageWithFallback
+                  src="/images/autism/autism-support-tttab-animal-support.webp"
+                  alt="Animal-Assisted Therapies and Service Animals graphic"
+                  className="w-full max-w-full h-auto rounded-lg shadow-sm border border-[#0c264d]/20"
+                />
+              </div>
+              <div className="flex-1 min-w-0">
+                <h3 className="text-[#0c264d] font-bold mb-2.5 text-lg border-b border-gray-100 pb-1">
+                  Animal-Assisted Therapies &amp; Service Animals
+                </h3>
+                <p className="mb-3 text-sm leading-relaxed text-slate-700">
+                  Task-trained autism service dogs, equine-assisted interventions (hippotherapy and therapeutic horseback riding), and certified therapy animals support wandering safety, deep pressure calming, motor regulation, and calmer community outings.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">9</sup> Because legal access, training standards, and family responsibilities differ widely between service dogs, therapy animals, and emotional support animals, understanding each role helps families choose the right fit.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setCurrentArticle?.('autism-animal-support')}
+                  className="mt-1 px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded-lg hover:bg-[#0c264d] hover:text-white transition-colors font-bold text-sm inline-block shadow-sm"
+                >
+                  Read more →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* 12. COACHING & LIFESPAN SUPPORTS (Gold Stripe) */}
+          <div className="bg-white rounded-xl border border-gray-200 py-4 pl-6 pr-3 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
             <div className="flex flex-col sm:flex-row-reverse gap-4 items-center">
               <div className="w-52 max-w-full shrink-0">
                 <ImageWithFallback
@@ -355,9 +384,9 @@ export function TherapiesContent({ setCurrentArticle }: TherapiesContentProps) {
             </div>
           </div>
 
-          {/* 12. MEDICATION & CO-OCCURRING MEDICAL MANAGEMENT (Gold Stripe — Routes to Standalone AutismMedicalManagement.tsx) */}
+          {/* 13. MEDICATION & CO-OCCURRING MEDICAL MANAGEMENT (Navy Stripe) */}
           <div className="bg-white rounded-xl border border-gray-200 py-4 pl-6 pr-3 shadow-sm relative overflow-hidden">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
             <div className="flex flex-col sm:flex-row-reverse gap-4 items-center">
               <div className="w-52 max-w-full shrink-0">
                 <ImageWithFallback
@@ -384,9 +413,9 @@ export function TherapiesContent({ setCurrentArticle }: TherapiesContentProps) {
             </div>
           </div>
 
-          {/* 13. EMERGING NEUROMODULATION (Navy Stripe) */}
+          {/* 14. EMERGING NEUROMODULATION (Gold Stripe) */}
           <div className="bg-white rounded-xl border border-gray-200 py-4 pl-6 pr-3 shadow-sm relative overflow-hidden">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
             <div className="flex flex-col sm:flex-row-reverse gap-4 items-center">
               <div className="w-52 max-w-full shrink-0">
                 <ImageWithFallback
@@ -680,7 +709,8 @@ export function TherapiesContent({ setCurrentArticle }: TherapiesContentProps) {
             <p>5. Pickles, A., et al. (2016). Parent-mediated social communication therapy for young children with autism (PACT): long-term follow-up of a randomised controlled trial. <i>The Lancet</i>.</p>
             <p>6. Kupferstein, H. (2018). Evidence of increased PTSD symptoms in autistics exposed to applied behavior analysis. <i>Advances in Autism</i>.</p>
             <p>7. Sandbank, M., et al. (2020). Project AIM: Autism intervention meta-analysis for studies of young children. <i>Psychological Bulletin</i>.</p>
-            <p>8. Geretsegger, M., Fusar-Poli, L., Elefant, C., et al. (2022). Music therapy for autistic people. <i>Cochrane Database of Systematic Reviews</i>, 5, CD004381.</p>
+            <p>8. Geretsegger, M., Fusar-Poli, L., Elefant, C., et al. (2022). Music therapy for autistic people. <i>Cochrane Database of Systematic Reviews</i>.</p>
+            <p>9. Mixed-Methods Systematic Review of Assistance Dogs for Autism. (2025). Quantitative and qualitative synthesis of assistance dog outcomes across 27 studies. <i>Neuroscience &amp; Biobehavioral Reviews</i>.</p>
           </div>
         </div>
 
@@ -690,10 +720,10 @@ export function TherapiesContent({ setCurrentArticle }: TherapiesContentProps) {
             Background Sources
           </h4>
           <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
-            <li>American Speech-Language-Hearing Association (ASHA). Augmentative and Alternative Communication (AAC) Practice Portal.</li>
-            <li>Autistic Self Advocacy Network (ASAN). Navigating Healthcare and Therapy Options.</li>
-            <li>Kapp, S. K. (Ed.). (2020). Autistic Community and the Neurodiversity Movement: Stories from the Frontline. Palgrave Macmillan.</li>
-            <li>Pellicano, E., &amp; den Houting, J. (2022). Annual research review: Shifting from &apos;normal science&apos; to neurodiversity in autism science. Journal of Child Psychology and Psychiatry.</li>
+            <li>American Speech-Language-Hearing Association (ASHA). <i>Augmentative and Alternative Communication (AAC) Practice Portal</i>.</li>
+            <li>Autistic Self Advocacy Network (ASAN). <i>Navigating Healthcare and Therapy Options</i>.</li>
+            <li>Kapp, S. K. (Ed.). (2020). <i>Autistic Community and the Neurodiversity Movement: Stories from the Frontline</i>. Palgrave Macmillan.</li>
+            <li>Pellicano, E., &amp; den Houting, J. (2022). Annual research review: Shifting from &apos;normal science&apos; to neurodiversity in autism science. <i>Journal of Child Psychology and Psychiatry</i>.</li>
           </ul>
         </div>
       </div>

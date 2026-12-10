@@ -62,10 +62,11 @@ export const coreNeurodevelopmentalRoutes: RouteMap = {
   'autism-developmental-therapies': lazy(() => import('../autism/asd-support/AutismDevelopmentalTherapies').then(m => ({ default: m.AutismDevelopmentalTherapies }))),
   'autism-parent-mediated': lazy(() => import('../autism/asd-support/AutismParentMediated').then(m => ({ default: m.AutismParentMediated }))),
   'autism-social-skills': lazy(() => import('../autism/asd-support/SocialSkills').then(m => ({ default: m.SocialSkills }))),
-  'autism-mental-health': lazy(() => import('../autism/asd-support/MentalHealth').then(m => ({ default: m.MentalHealth }))),
+'autism-mental-health': lazy(() => import('../autism/asd-support/MentalHealth').then(m => ({ default: m.MentalHealthContent }))),
   'autism-physical-therapy': lazy(() => import('../autism/asd-support/PhysicalTherapy').then(m => ({ default: m.PhysicalTherapy }))),
   'autism-feeding-therapy': lazy(() => import('../autism/asd-support/AutismFeedingTherapy').then(m => ({ default: m.AutismFeedingTherapy }))),
   'autism-expressive-arts': lazy(() => import('../autism/asd-support/AutismExpressiveArts').then(m => ({ default: m.AutismExpressiveArts }))),
+  'autism-animal-support': lazy(() => import('../autism/asd-support/AutismAnimalSupport.tsx').then(m => ({ default: m.AutismAnimalSupport }))),
   'autism-lifespan-coaching': lazy(() => import('../autism/asd-support/AutismLifespanCoaching').then(m => ({ default: m.AutismLifespanCoaching }))),
   'autism-medical-management': lazy(() => import('../autism/asd-support/AutismMedicalManagement').then(m => ({ default: m.AutismMedicalManagement }))),
 

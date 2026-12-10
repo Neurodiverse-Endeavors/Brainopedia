@@ -17,7 +17,7 @@ const expressiveModalities = [
     name: 'Music Therapy',
     tag: 'Rhythm-Led',
     subtitle: 'Board-Certified Improvisational & Relational Music Support',
-    citation: '1',
+    citation: '2',
     stripe: 'bg-[#0A9DC4]',
     tagClass: 'bg-[#0A9DC4] text-white',
     summary:
@@ -32,7 +32,7 @@ const expressiveModalities = [
     name: 'Art Therapy',
     tag: 'Visual-Tactile',
     subtitle: 'Credentialed Visual Expression & Sensory Exploration',
-    citation: '2',
+    citation: '1',
     stripe: 'bg-[#ffd166]',
     tagClass: 'bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25',
     summary:
@@ -50,26 +50,11 @@ const expressiveModalities = [
     stripe: 'bg-[#0A9DC4]',
     tagClass: 'bg-[#0A9DC4] text-white',
     summary:
-      'Registered drama therapists (RDT) and dance/movement therapists use storytelling, puppetry, improv, and expressive movement to explore emotions, personal boundaries, and perspective-taking in a low-stakes creative space. Rather than rehearsing rigid neurotypical scripts, affirming sessions build body confidence, self-advocacy, and joyful shared imagination.',
+      'Registered drama therapists (RDT) and dance/movement therapists (R-DMT / BC-DMT) use storytelling, puppetry, improv, and expressive movement to explore emotions, personal boundaries, and perspective-taking in a low-stakes creative space. Rather than rehearsing rigid neurotypical scripts, affirming sessions build body confidence, self-advocacy, and joyful shared imagination.',
     highlights: [
       'Supports proprioceptive and vestibular regulation through purposeful movement and rhythm',
       'Uses character play and story metaphors to explore tricky real-world situations safely',
       'Validates scripting, echolalia, and dramatic re-enactment as natural creative strengths',
-    ],
-  },
-  {
-    name: 'Equine & Animal-Assisted Therapy',
-    tag: 'Co-Regulation',
-    subtitle: 'Hippotherapy, Therapeutic Riding & Therapy Animals',
-    citation: '3',
-    stripe: 'bg-[#ffd166]',
-    tagClass: 'bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25',
-    summary:
-      'Equine-assisted services span clinical hippotherapy—where licensed PTs, OTs, or SLPs use the three-dimensional rhythmic movement of a horse to support core strength, balance, and regulation—and therapeutic horseback riding (THR) led by certified instructors. A large randomized controlled trial of THR in autistic youth reported meaningful gains in self-regulation, social communication, and vocabulary compared to barn-activity controls; trained therapy dogs can also provide calm, non-judgmental co-regulation.',
-    highlights: [
-      'Delivers steady, rhythmic vestibular and proprioceptive input that many nervous systems find grounding',
-      'Builds clear, honest nonverbal communication since animals respond directly to calm body language',
-      'Encourages executive planning, grooming routines, and gentle confidence in outdoor settings',
     ],
   },
 ];
@@ -82,7 +67,7 @@ export function AutismExpressiveArts({
       {/* ===== PAGE HEADER ===== */}
       <div className="pb-6 border-b-4 border-[#0c264d] mb-10 mt-6 flex flex-col md:flex-row md:items-start justify-between gap-6">
         <h1 className="text-3xl font-normal text-[#0c264d]">
-          Expressive Arts &amp; Animal-Assisted Therapies
+          Expressive Arts Therapies
         </h1>
         <button
           type="button"
@@ -99,17 +84,17 @@ export function AutismExpressiveArts({
       ========================================== */}
       <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-          What Are Expressive Arts &amp; Animal-Assisted Therapies?
+          What Are Expressive Arts Therapies?
         </h2>
 
         <ImageWithFallback
           src="/images/autism/autism-support-expressive-arts-overview.webp"
-          alt="Warm editorial illustration representing music, visual art, movement, and calm animal connection"
-          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0A9DC4]"
+          alt="Warm editorial illustration representing music, visual art, and expressive movement"
+          className="block mx-auto w-full max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0A9DC4]"
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
-          Music therapy, art therapy, drama therapy, and animal-assisted interventions such as equine therapy (hippotherapy) offer non-verbal pathways for emotional expression, motor regulation, and joyful connection.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 3</sup> These modalities are often especially supportive for minimally speaking or nonspeaking individuals, or anyone who processes feelings more comfortably through rhythm, movement, creativity, or interaction with animals than through talk-heavy sessions.
+          Music therapy, art therapy, and drama or dance/movement therapy offer non-verbal pathways for emotional expression, motor regulation, and joyful connection.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 2</sup> These modalities are often especially supportive for minimally speaking or nonspeaking individuals, or anyone who processes feelings more comfortably through rhythm, visual imagery, movement, and creativity than through talk-heavy sessions.
         </p>
 
         {/* Wide Horizontal Feature Blocks — Alternating Dark Cyan & Gold Smaller Double-Ring Badges */}
@@ -125,7 +110,7 @@ export function AutismExpressiveArts({
                 Non-Verbal Expression Without Talk-Therapy Fatigue
               </h3>
               <p className="text-sm text-slate-700 leading-relaxed">
-                Putting intense emotions into real-time spoken words can feel exhausting or inaccessible—especially during stress or alexithymia. Creative and animal-assisted modalities bypass heavy verbal demands so individuals can communicate through sound, color, posture, and shared rhythm.
+                Putting intense emotions into real-time spoken words can feel exhausting or inaccessible—especially during stress or alexithymia. Creative modalities bypass heavy verbal demands so individuals can communicate through sound, color, posture, and shared rhythm.
               </p>
             </div>
           </div>
@@ -141,7 +126,7 @@ export function AutismExpressiveArts({
                 Sensory &amp; Motor Nervous-System Regulation
               </h3>
               <p className="text-sm text-slate-700 leading-relaxed">
-                Drumming, brushing clay, moving to a steady beat, or feeling the rhythmic walk of a horse offers rich proprioceptive, tactile, and vestibular input. Used thoughtfully, these sensory channels help settle autonomic arousal and improve motor coordination naturally.
+                Drumming, shaping clay, sketching rhythmic patterns, or moving to a steady beat offers rich proprioceptive, tactile, and vestibular input. Used thoughtfully, these sensory channels help settle autonomic arousal and improve motor coordination naturally.
               </p>
             </div>
           </div>
@@ -157,7 +142,7 @@ export function AutismExpressiveArts({
                 Low-Pressure Relational Safety
               </h3>
               <p className="text-sm text-slate-700 leading-relaxed">
-                Focusing together on an instrument, a canvas, or an animal takes the social spotlight off direct face-to-face performance. This side-by-side connection lowers masking pressure and creates space for genuine trust and co-regulation.
+                Focusing together on an instrument, a canvas, or a story scene takes the social spotlight off direct face-to-face performance. This side-by-side connection lowers masking pressure and creates space for genuine trust and co-regulation.
               </p>
             </div>
           </div>
@@ -173,7 +158,7 @@ export function AutismExpressiveArts({
                 Centering Joy, Agency &amp; Identity
               </h3>
               <p className="text-sm text-slate-700 leading-relaxed">
-                Many autistic children and adults spend years in deficit-focused appointments. Expressive arts and animal partnerships honor curiosity, special interests, and personal agency—reminding individuals that support can feel genuinely restorative and fun.
+                Many autistic children and adults spend years in deficit-focused appointments. Expressive arts honor curiosity, special interests, and personal agency—reminding individuals that support can feel genuinely restorative and fun.
               </p>
             </div>
           </div>
@@ -185,17 +170,17 @@ export function AutismExpressiveArts({
       ========================================== */}
       <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-          Core Expressive &amp; Animal-Assisted Modalities
+          Core Expressive Arts Modalities
         </h2>
 
         <ImageWithFallback
           src="/images/autism/autism-support-expressive-arts-modalities.webp"
-          alt="Illustration showing four expressive modalities: music, art, movement, and equine-assisted therapy"
+          alt="Illustration showing core expressive arts modalities: music, visual art, and drama or movement therapy"
           className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
-          Each modality engages different sensory systems and creative strengths. Individuals do not need prior artistic skill, musical training, or horse experience to benefit—sessions are shaped around comfort, curiosity, and personal goals.
+          Each modality engages different sensory systems and creative strengths. Individuals do not need prior artistic skill, musical training, or performance experience to benefit—sessions are shaped around comfort, curiosity, and personal goals.
         </p>
 
         {/* Icon-Free Split-Rail Dossier (4 / 8 Layout — Concise Non-Overflowing Pills) */}
@@ -245,7 +230,7 @@ export function AutismExpressiveArts({
 
         <ImageWithFallback
           src="/images/autism/autism-support-expressive-arts-regulation.webp"
-          alt="Balanced comparison graphic contrasting clinical expressive therapy with adaptive community recreation"
+          alt="Balanced comparison graphic contrasting clinical expressive arts therapy with adaptive community creative programs"
           className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0A9DC4]"
         />
 
@@ -256,7 +241,7 @@ export function AutismExpressiveArts({
         {/* Broadsheet Monograph 2-Column Comparison Ledger */}
         <div className="max-w-5xl mx-auto bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden mb-5">
           <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200">
-            {/* Left Column: Clinical Expressive & Animal-Assisted Therapy */}
+            {/* Left Column: Clinical Expressive Therapy */}
             <div className="p-6 border-t-4 border-[#0A9DC4] min-w-0">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-gray-100">
                 <h3 className="text-[#0c264d] font-bold text-base">
@@ -268,16 +253,16 @@ export function AutismExpressiveArts({
               </div>
               <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2.5 leading-relaxed">
                 <li>
-                  <strong className="text-[#0c264d]">Who Leads:</strong> Board-certified or licensed clinicians—such as MT-BC music therapists, ATR-BC art therapists, RDT drama therapists, or licensed OTs, PTs, and SLPs trained in hippotherapy.
+                  <strong className="text-[#0c264d]">Who Leads:</strong> Board-certified or licensed clinicians—such as MT-BC music therapists, ATR / ATR-BC art therapists, RDT drama therapists, or R-DMT / BC-DMT dance/movement therapists.
                 </li>
                 <li>
                   <strong className="text-[#0c264d]">Primary Focus:</strong> Individualized therapeutic goals—such as emotional co-regulation, sensory integration, motor planning, trauma processing, or multimodal communication.
                 </li>
                 <li>
-                  <strong className="text-[#0c264d]">Outcome:</strong> Focuses on the internal process and relationship rather than producing a polished painting, concert recital, or riding trophy.
+                  <strong className="text-[#0c264d]">Outcome:</strong> Focuses on the internal process and relationship rather than producing a polished painting, concert recital, or stage performance.
                 </li>
                 <li>
-                  <strong className="text-[#0c264d]">Funding &amp; Access:</strong> Depending on region and plan, may qualify under mental health benefits, OT/PT/SLP billing (for hippotherapy), Medicaid waivers, or IEP related services.
+                  <strong className="text-[#0c264d]">Funding &amp; Access:</strong> Depending on region and plan, may qualify under mental health benefits, Medicaid waivers, or IEP related services.
                 </li>
               </ul>
             </div>
@@ -294,16 +279,16 @@ export function AutismExpressiveArts({
               </div>
               <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2.5 leading-relaxed">
                 <li>
-                  <strong className="text-[#0c264d]">Who Leads:</strong> Adaptive music or art educators, community studio mentors, and PATH Intl. certified therapeutic riding instructors.
+                  <strong className="text-[#0c264d]">Who Leads:</strong> Adaptive music or art educators, inclusive theater directors, and community studio mentors.
                 </li>
                 <li>
-                  <strong className="text-[#0c264d]">Primary Focus:</strong> Skill enjoyment, horsemanship, creative hobbies, peer belonging, and recreational confidence in welcoming community spaces.
+                  <strong className="text-[#0c264d]">Primary Focus:</strong> Skill enjoyment, creative hobbies, peer belonging, and expressive confidence in welcoming community spaces.
                 </li>
                 <li>
                   <strong className="text-[#0c264d]">Outcome:</strong> Builds lifelong passions, identity, and joyful leisure—without turning every enjoyable activity into a clinical treatment goal.
                 </li>
                 <li>
-                  <strong className="text-[#0c264d]">Funding &amp; Access:</strong> Typically paid privately, via community scholarships, nonprofit riding centers, or state developmental disability recreation funds.
+                  <strong className="text-[#0c264d]">Funding &amp; Access:</strong> Typically paid privately, via community arts scholarships, nonprofit studios, or state developmental disability recreation funds.
                 </li>
               </ul>
             </div>
@@ -324,7 +309,7 @@ export function AutismExpressiveArts({
                 Supporting Nonspeaking &amp; High-Support-Needs Individuals
               </h3>
               <p className="text-sm text-slate-700 leading-relaxed">
-                Expressive arts and equine therapies are uniquely inclusive across support levels because participation never hinges on spoken language or sitting still at a table. Affirming practitioners welcome AAC devices right into the music room, studio, or barn, build clear visual transitions for safety around animals, and tailor sensory volume, lighting, and physical assistance so individuals with Level 2 or Level 3 support needs can engage with dignity.
+                Expressive arts therapies are uniquely inclusive across support levels because participation never hinges on spoken language or sitting still at a table. Affirming practitioners welcome AAC devices right into the music room, studio, or movement space, build clear visual transitions, and tailor sensory volume, lighting, and adaptive tools so individuals with Level 2 or Level 3 support needs can engage with dignity.
               </p>
             </div>
           </div>
@@ -341,19 +326,19 @@ export function AutismExpressiveArts({
 
         <ImageWithFallback
           src="/images/autism/autism-support-expressive-arts-provider.webp"
-          alt="Illustration of a welcoming creative studio and calm sensory-friendly check-in with a practitioner"
+          alt="Illustration of a welcoming creative studio and calm sensory-friendly check-in with an expressive arts practitioner"
           className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-center mb-6 max-w-3xl mx-auto">
-          Because creative and animal-assisted services vary widely in training and sensory environment, checking credentials, safety standards, and neurodiversity alignment upfront helps ensure a genuinely restorative fit.
+          Because creative services vary widely in training and sensory environment, checking credentials, studio accommodations, and neurodiversity alignment upfront helps ensure a genuinely restorative fit.
         </p>
 
         <div className="max-w-5xl mx-auto space-y-4">
           {/* High-Contrast Dark Cyan Spotlight Band */}
           <div className="bg-[#0A9DC4] text-white rounded-xl px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
             <h3 className="font-bold text-base text-white">
-              Vetting Expressive &amp; Animal-Assisted Programs
+              Vetting Expressive Arts Programs
             </h3>
             <span className="bg-[#ffd166] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
               Family Checklist
@@ -377,9 +362,9 @@ export function AutismExpressiveArts({
                   Training &amp; Licensing to Look For
                 </h3>
                 <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed">
-                  <li><strong className="text-[#0c264d]">Music &amp; Art:</strong> MT-BC (Board-Certified Music Therapist), ATR / ATR-BC (Art Therapist), or RDT (Registered Drama Therapist)</li>
-                  <li><strong className="text-[#0c264d]">Equine Programs:</strong> Licensed PT, OT, or SLP with hippotherapy training for clinical care, or PATH Intl. accredited centers for therapeutic riding</li>
-                  <li><strong className="text-[#0c264d]">Therapy Dogs:</strong> Certified handler-animal teams screened for calm temperament, hygiene, and animal-welfare rest breaks</li>
+                  <li><strong className="text-[#0c264d]">Music Therapy:</strong> MT-BC (Board-Certified Music Therapist) credentialed through the Certification Board for Music Therapists</li>
+                  <li><strong className="text-[#0c264d]">Art Therapy:</strong> ATR or ATR-BC (Registered / Board-Certified Art Therapist), often alongside state mental health licensure</li>
+                  <li><strong className="text-[#0c264d]">Drama &amp; Movement:</strong> RDT (Registered Drama Therapist) or R-DMT / BC-DMT (Dance/Movement Therapist)</li>
                 </ul>
               </div>
             </div>
@@ -396,12 +381,12 @@ export function AutismExpressiveArts({
               </div>
               <div className="p-5 flex-1">
                 <h3 className="text-[#0c264d] font-bold text-base mb-2">
-                  Sensory &amp; Physical Precautions
+                  Sensory &amp; Studio Precautions
                 </h3>
                 <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed">
-                  <li>Check allergies, dust, hay odors, loud instruments, or strong art-supply scents before committing to a space</li>
-                  <li>Confirm availability of quiet retreat corners, ear protection, and dry or brush-based art alternatives if wet textures cause distress</li>
-                  <li>For mounted equine work, verify ASTM/SEI helmet standards, trained sidewalkers, and medical clearance when joint hypermobility or seizures are present</li>
+                  <li>Check room acoustics, sudden loud instruments, bright overhead lighting, or strong art-supply scents before committing to a space</li>
+                  <li>Confirm availability of quiet retreat corners, ear protection, and dry, digital, or brush-based art alternatives if wet or messy textures cause distress</li>
+                  <li>Ask whether movement spaces offer clear floor boundaries, non-slip surfaces, and sensory-friendly seating options</li>
                 </ul>
               </div>
             </div>
@@ -421,8 +406,8 @@ export function AutismExpressiveArts({
                   Questions to Ask a Practitioner
                 </h3>
                 <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed">
-                  <li>How do you adapt sessions if my child—or I—feel overwhelmed by a sound, texture, or animal interaction?</li>
-                  <li>Can we tour the studio or barn quietly before the first session to make the space predictable?</li>
+                  <li>How do you adapt sessions if my child—or I—feel overwhelmed by a sound, texture, or group prompt?</li>
+                  <li>Can we tour the studio quietly before the first session to make the space predictable?</li>
                   <li>How do you incorporate AAC devices, special interests, and personal boundaries into creative goals?</li>
                 </ul>
               </div>
@@ -443,9 +428,9 @@ export function AutismExpressiveArts({
                   Warning Signs to Avoid
                 </h3>
                 <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed">
-                  <li>Forcing a fearful person to touch an animal, handle aversive textures, or perform on cue to earn breaks</li>
-                  <li>Marketing unproven &ldquo;sound cures&rdquo; or miracle animal therapies claiming to recover or cure autism</li>
-                  <li>Over-interpreting repetitive art motifs or music preferences as pathology rather than meaningful expression</li>
+                  <li>Forcing a person to handle aversive textures, endure painful noise levels, or perform on cue to earn breaks</li>
+                  <li>Marketing unproven &ldquo;sound cures&rdquo; or miracle creative protocols claiming to recover or cure autism</li>
+                  <li>Over-interpreting repetitive art motifs, scripting, or music preferences as pathology rather than meaningful expression</li>
                 </ul>
               </div>
             </div>
@@ -459,10 +444,10 @@ export function AutismExpressiveArts({
             </div>
             <div className="pr-2 flex-1">
               <h3 className="text-[#0c264d] font-bold text-base mb-1">
-                Creative &amp; Animal Supports Across the Lifespan
+                Creative Supports Across the Lifespan
               </h3>
               <p className="text-sm text-slate-700 leading-relaxed">
-                Expressive modalities are not just for young children. Autistic teens and adults frequently turn to music therapy, art therapy, or equine-assisted mental health support to decompress from workplace masking, reconnect with body cues after autistic burnout, and explore identity in spaces where creativity is valued for its own sake.
+                Expressive modalities are not just for young children. Autistic teens and adults frequently turn to music therapy, art therapy, or somatic movement support to decompress from workplace masking, reconnect with body cues after autistic burnout, and explore identity in spaces where creativity is valued for its own sake.
               </p>
             </div>
           </div>
@@ -491,9 +476,8 @@ export function AutismExpressiveArts({
             Cited Studies &amp; Statistics
           </h4>
           <div className="text-xs space-y-3 text-slate-600 leading-relaxed" style={{ textIndent: 0 }}>
-            <p>1. Geretsegger, M., Fusar-Poli, L., Elefant, C., et al. (2022). Music therapy for autistic people. <i>Cochrane Database of Systematic Reviews</i>, 5, CD004381.</p>
-            <p>2. Schweizer, C., Knorth, E. J., &amp; Spreen, M. (2014). Art therapy with children with Autism Spectrum Disorders: A review of clinical case descriptions on &apos;what works&apos;. <i>The Arts in Psychotherapy</i>, 41, 577–593.</p>
-            <p>3. Gabriels, R. L., et al. (2015). Randomized Controlled Trial of Therapeutic Horseback Riding in Children and Adolescents With Autism Spectrum Disorder. <i>Journal of the American Academy of Child &amp; Adolescent Psychiatry</i>, 54(7), 541–549.</p>
+            <p>1. Schweizer, C., Knorth, E. J., &amp; Spreen, M. (2014). Art therapy with children with Autism Spectrum Disorders: A review of clinical case descriptions on &apos;what works&apos;. <i>The Arts in Psychotherapy</i>.</p>
+            <p>2. Geretsegger, M., Fusar-Poli, L., Elefant, C., et al. (2022). Music therapy for autistic people. <i>Cochrane Database of Systematic Reviews</i>.</p>
           </div>
         </div>
 
@@ -505,7 +489,7 @@ export function AutismExpressiveArts({
           <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
             <li>American Music Therapy Association (AMTA). <i>Music Therapy and Autism Spectrum Disorder Fact Sheet</i>.</li>
             <li>American Art Therapy Association (AATA). <i>Art Therapy Practice and Credentialing Overview</i>.</li>
-            <li>Professional Association of Therapeutic Horsemanship International (PATH Intl.). <i>Equine-Assisted Services Terminology and Standards</i>.</li>
+            <li>North American Drama Therapy Association (NADTA). <i>What Is Drama Therapy?</i></li>
             <li>Autistic Self Advocacy Network (ASAN). <i>Navigating Healthcare and Therapy Options</i>.</li>
           </ul>
         </div>
