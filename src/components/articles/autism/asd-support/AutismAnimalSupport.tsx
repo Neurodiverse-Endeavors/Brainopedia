@@ -139,28 +139,28 @@ export function AutismAnimalSupport({
         <ImageWithFallback
           src="/images/autism/autism-support-animal-service-dogs-research.webp"
           alt="Editorial infographic illustrating autism service dog research on sleep quality, morning cortisol, and family outings"
-          className="block mx-auto w-full max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
           Research on autism service dogs is still an emerging field, with studies showing promising benefits for sleep, stress hormones, and family safety alongside mixed results on broader behavioral measures. Because placements are expensive and complex, most published research consists of smaller observational studies, controlled waitlist comparisons, and qualitative family interviews rather than large-scale clinical trials.
         </p>
 
-        {/* Icon-Free Split-Rail Dossier (4 / 8 Layout) — Key Peer-Reviewed Studies */}
+        {/* Icon-Free Split-Rail Dossier (4 / 8 Layout — Concise Non-Overflowing Pills) */}
         <div className="max-w-5xl mx-auto space-y-4 mb-6">
           {/* Study 1: Improved Sleep Habits (2024) */}
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
             <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
-              <span className="bg-[#576d8e] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start">
-                2024 · Controlled Study
+              <span className="inline-block max-w-full bg-[#576d8e] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
+                2024 Study
               </span>
               <h3 className="text-[#0c264d] font-bold text-base">
                 Improved Sleep Habits
                 <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup>
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Frontiers in Psychiatry · 39 placed vs. 36 waitlist families
+                Controlled Study · Frontiers in Psychiatry · 39 placed vs. 36 waitlist families
               </p>
             </div>
             <div className="lg:col-span-8 min-w-0 p-5 flex items-center">
@@ -174,15 +174,15 @@ export function AutismAnimalSupport({
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
             <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
-              <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start">
-                2010 · Longitudinal Study
+              <span className="inline-block max-w-full bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
+                2010 Study
               </span>
               <h3 className="text-[#0c264d] font-bold text-base">
                 Lower Morning Stress Hormones
                 <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Psychoneuroendocrinology · 42 autistic children
+                Longitudinal Study · Psychoneuroendocrinology · 42 autistic children
               </p>
             </div>
             <div className="lg:col-span-8 min-w-0 p-5 flex items-center">
@@ -196,15 +196,15 @@ export function AutismAnimalSupport({
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
             <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
-              <span className="bg-[#576d8e] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start">
-                2023–2024 · Family Studies
+              <span className="inline-block max-w-full bg-[#576d8e] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
+                2023–24 Studies
               </span>
               <h3 className="text-[#0c264d] font-bold text-base">
                 Family Dynamics and Community Outings
                 <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Purdue University, University of Arizona &amp; PLOS ONE
+                Qualitative &amp; Longitudinal · Purdue University, University of Arizona &amp; PLOS ONE
               </p>
             </div>
             <div className="lg:col-span-8 min-w-0 p-5 flex items-center">
@@ -218,15 +218,15 @@ export function AutismAnimalSupport({
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
             <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
-              <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start">
-                2025 · Systematic Review
+              <span className="inline-block max-w-full bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
+                2025 Review
               </span>
               <h3 className="text-[#0c264d] font-bold text-base">
                 Systematic Review Takeaway
                 <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup>
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Neuroscience &amp; Biobehavioral Reviews · 27 studies reviewed
+                Systematic Review · Neuroscience &amp; Biobehavioral Reviews · 27 studies reviewed
               </p>
             </div>
             <div className="lg:col-span-8 min-w-0 p-5 flex items-center">
@@ -251,7 +251,7 @@ export function AutismAnimalSupport({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Tile 1 */}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
+              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
                   Daily Independence
                 </span>
@@ -271,7 +271,7 @@ export function AutismAnimalSupport({
 
             {/* Tile 2 */}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
+              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
                   Pediatric Nuance
                 </span>
@@ -303,7 +303,7 @@ export function AutismAnimalSupport({
         <ImageWithFallback
           src="/images/autism/autism-support-animal-assisted-therapies.webp"
           alt="Warm editorial illustration showing therapeutic horseback riding and calm interaction with a therapy dog"
-          className="block mx-auto w-full max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#576d8e]"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#576d8e]"
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
@@ -386,7 +386,7 @@ export function AutismAnimalSupport({
         <ImageWithFallback
           src="/images/autism/autism-support-animal-roles-comparison.webp"
           alt="Balanced comparison illustration contrasting daily autism service dogs, clinical therapy animals, and home emotional support animals"
-          className="block mx-auto w-full max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
@@ -504,7 +504,7 @@ export function AutismAnimalSupport({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Tile 1: Credentials & Accreditation */}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
+              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
                   Accreditation
                 </span>
@@ -532,7 +532,7 @@ export function AutismAnimalSupport({
 
             {/* Tile 2: Sensory & Physical Precautions */}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
+              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
                   Sensory Fit
                 </span>
@@ -554,7 +554,7 @@ export function AutismAnimalSupport({
 
             {/* Tile 3: Questions to Ask */}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
+              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
                   Ask First
                 </span>
@@ -576,7 +576,7 @@ export function AutismAnimalSupport({
 
             {/* Tile 4: Red Flags & Animal Welfare */}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
+              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
                   Watch Carefully
                 </span>

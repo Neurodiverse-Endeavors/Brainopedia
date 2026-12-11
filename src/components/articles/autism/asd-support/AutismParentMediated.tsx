@@ -63,15 +63,30 @@ const coachingPrograms = [
     name: 'Project ImPACT',
     tag: 'Flexible Blend',
     subtitle: 'Improving Parents As Communication Teachers',
-    citation: '4',
+    citation: '4, 5',
     stripe: 'bg-[#ffd166]',
     tagClass: 'bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25',
     summary:
       'Project ImPACT trains parents in a flexible blend of developmental relationship-building and naturalistic communication strategies tailored to everyday family priorities. Coaches partner with caregivers to select realistic daily routines—such as getting dressed, snack time, or outdoor play—so support fits naturally into family life without turning parents into rigid drill instructors.',
     highlights: [
-      'Available in individual, group, and telehealth coaching formats for broader access',
+      'A 2024 randomized controlled trial found live telehealth coaching improved parent strategy use far more than self-directed online lessons alone, indirectly boosting child intentional communication and expressive language',
       'Centers on family-chosen goals across social engagement, communication, and daily play',
       'Frequently delivered by SLPs, OTs, early interventionists, and family specialists',
+    ],
+  },
+  {
+    name: 'WHO Caregiver Skills Training (CST)',
+    tag: 'Global Access',
+    subtitle: 'Open-Access, Community-Adapted Caregiver Program',
+    citation: '7',
+    stripe: 'bg-[#0c264d]',
+    tagClass: 'bg-[#0c264d] text-[#ffd166]',
+    summary:
+      'Developed by the World Health Organization for families of children with autism or developmental delays, CST combines group sessions with individualized home visits focused on shared engagement, everyday routines, communication, and caregiver self-care. Designed to be delivered by trained local facilitators—even without a formal diagnosis—it has been adapted in more than 40 countries.',
+    highlights: [
+      'Built for low-resource and multilingual communities where specialist waitlists are long',
+      'Pairs practical play and routine strategies with dedicated caregiver coping and peer support',
+      'A 2026 scoping review underscores the value of cultural adaptation, plain language, and telehealth or community-based flexibility',
     ],
   },
 ];
@@ -111,7 +126,7 @@ export function AutismParentMediated({
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
-          Structured caregiver-coaching programs—including PACT (Preschool Autism Communication Trial), JASPER, and Hanen&apos;s More Than Words—equip parents and family members to recognize subtle communication cues and weave co-regulation into everyday routines. Rather than relying solely on clinic hours, these approaches empower caregivers to build responsive, low-pressure environments at home.
+          Structured caregiver-coaching programs—including PACT (Preschool Autism Communication Trial), JASPER, Hanen&apos;s More Than Words, Project ImPACT, and the WHO Caregiver Skills Training program—equip parents and family members to recognize subtle communication cues and weave co-regulation into everyday routines. Rather than relying solely on clinic hours, these approaches empower caregivers to build responsive, low-pressure environments at home.
         </p>
 
         {/* Wide Horizontal Feature Blocks — Alternating Navy & Gold Smaller Double-Ring Badges */}
@@ -197,7 +212,7 @@ export function AutismParentMediated({
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
-          Parent-mediated interventions span several well-studied frameworks. While each differs in format—from video-guided reflection to group workshops—all position caregivers as trusted communication partners rather than bystanders in the waiting room.
+          Parent-mediated interventions span several well-studied frameworks. While each differs in format—from video-guided reflection to community workshops—all position caregivers as trusted communication partners rather than bystanders in the waiting room.
         </p>
 
         {/* Icon-Free Split-Rail Dossier (4 / 8 Layout inside Navy Outer Card — Zero Icons or Dots) */}
@@ -210,7 +225,7 @@ export function AutismParentMediated({
               <div className={`absolute left-0 top-0 bottom-0 w-1.5 ${program.stripe}`}></div>
               <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
                 <span
-                  className={`${program.tagClass} text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start`}
+                  className={`${program.tagClass} inline-block max-w-full text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start`}
                 >
                   {program.tag}
                 </span>
@@ -329,9 +344,97 @@ export function AutismParentMediated({
       </section>
 
       {/* ==========================================
-          SECTION 4: EVALUATING FIT & CAREGIVER SUSTAINABILITY (Navy Outer Card — Icon-Free Architectural Bento)
+          SECTION 4: WHAT RECENT RESEARCH HIGHLIGHTS (Navy Outer Card — Icon-Free 3D Accent Cards)
       ========================================== */}
       <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
+        <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+          What Recent Research Highlights (2024–2026)
+        </h2>
+
+        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+          Recent clinical trials and reviews have expanded caregiver coaching beyond traditional clinic walls—highlighting how live telehealth guidance, pre-diagnostic infant support, caregiver mental health care, and cultural adaptation shape real-world outcomes.
+        </p>
+
+        {/* 4 Icon-Free 3D Accent Cards (Strict V5.26 Navy Outer Card Rule — Zero Inner Icons or Dots) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
+          {/* Card 1: Navy Stripe */}
+          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+            <div className="pl-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2 pb-1.5 border-b border-gray-100">
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Active Telehealth Coaching Matters
+                </h3>
+                <span className="bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                  2024 RCT
+                </span>
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                In a randomized trial of 64 young autistic children and caregivers using telehealth Project ImPACT, parents who received live therapist coaching applied strategies significantly more effectively than families given self-directed online lessons alone—creating a cascade that supported stronger child intentional communication and follow-up expressive language.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup>
+              </p>
+            </div>
+          </div>
+
+          {/* Card 2: Gold Stripe */}
+          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+            <div className="pl-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2 pb-1.5 border-b border-gray-100">
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Supporting Caregiver Wellbeing With ACT
+                </h3>
+                <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                  2026 RCT
+                </span>
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                A 2026 randomized clinical trial of 154 caregivers of autistic children (aged 3–9) found that integrating Acceptance and Commitment Therapy (ACT) into an 8-week group parenting program reduced parenting stress and child emotional and behavioral distress at 6-month follow-up while improving psychological flexibility and confidence.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup>
+              </p>
+            </div>
+          </div>
+
+          {/* Card 3: Gold Stripe */}
+          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+            <div className="pl-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2 pb-1.5 border-b border-gray-100">
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Pre-Diagnostic Infant &amp; Toddler Coaching
+                </h3>
+                <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                  2026 Review
+                </span>
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                A 2026 systematic review of randomized trials enrolling infants and toddlers (mean age 18 months or younger) at elevated likelihood for autism found that early video-feedback and responsiveness coaching can strengthen parent-infant interaction quality, social attention, and receptive language—though results vary across trials and developmental measures.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">8</sup>
+              </p>
+            </div>
+          </div>
+
+          {/* Card 4: Navy Stripe */}
+          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+            <div className="pl-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2 pb-1.5 border-b border-gray-100">
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Cultural Adaptation &amp; Real-World Access
+                </h3>
+                <span className="bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                  2026 Review
+                </span>
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                A 2026 global scoping review of WHO Caregiver Skills Training across more than 40 countries showed that equitable participation depends on plain everyday language, community-partnered cultural adaptations, local facilitators, and practical scheduling or telehealth options that respect work and childcare realities.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7</sup>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ==========================================
+          SECTION 5: EVALUATING FIT & CAREGIVER SUSTAINABILITY (Gold Outer Card — Architectural Bento)
+      ========================================== */}
+      <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Choosing Affirming Coaching &amp; Protecting Family Bandwidth
         </h2>
@@ -339,7 +442,7 @@ export function AutismParentMediated({
         <ImageWithFallback
           src="/images/autism/autism-support-parent-mediated-fit.webp"
           alt="Balanced illustration showing caregiver wellbeing, supportive coaching, and family partnership"
-          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-center mb-6 max-w-3xl mx-auto">
@@ -357,12 +460,12 @@ export function AutismParentMediated({
             </span>
           </div>
 
-          {/* Icon-Free Architectural Bento 2-Column Tiles with w-1.5 Left Accent Borders */}
+          {/* Architectural Bento 2-Column Tiles with w-1.5 Left Accent Borders */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Tile 1: Navy Stripe */}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
               <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-              <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
+              <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
                   Green Flags
                 </span>
@@ -385,7 +488,7 @@ export function AutismParentMediated({
             {/* Tile 2: Gold Stripe */}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
               <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-              <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
+              <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
                   Watch Carefully
                 </span>
@@ -408,7 +511,7 @@ export function AutismParentMediated({
             {/* Tile 3: Gold Stripe */}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
               <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-              <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
+              <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
                   Ask First
                 </span>
@@ -431,7 +534,7 @@ export function AutismParentMediated({
             {/* Tile 4: Navy Stripe */}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
               <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-              <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
+              <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
                   Practical Access
                 </span>
@@ -452,7 +555,7 @@ export function AutismParentMediated({
             </div>
           </div>
 
-          {/* Full-Width Foundation Tile — Icon-Free 3D Accent Card (Strict Navy Outer Card Rule) */}
+          {/* Full-Width Foundation Tile */}
           <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
             <div className="pl-2">
@@ -493,6 +596,10 @@ export function AutismParentMediated({
             <p>2. Sussman, F. (2012). <i>More Than Words: A Parent&apos;s Guide to Building Interaction and Language Skills for Children with Autism Spectrum Disorder or Social Communication Difficulties</i>. The Hanen Centre.</p>
             <p>3. Pickles, A., et al. (2016). Parent-mediated social communication therapy for young children with autism (PACT): long-term follow-up of a randomised controlled trial. <i>The Lancet</i>.</p>
             <p>4. Ingersoll, B., &amp; Dvortcsak, A. (2019). <i>Teaching Social Communication to Children with Autism and Other Developmental Delays: The Project ImPACT Guide to Coaching Parents</i>. Guilford Press.</p>
+            <p>5. Ingersoll, B., et al. (2024). Telehealth coaching in Project ImPACT indirectly affects children&apos;s expressive language ability through parent intervention strategy use and child intentional communication: An RCT. <i>Autism Research</i>.</p>
+            <p>6. Li, S. N., et al. (2026). Acceptance and Commitment Training for Parents of Children With Autism Spectrum Disorder: A Randomized Clinical Trial. <i>JAMA Network Open</i>.</p>
+            <p>7. Montiel-Nava, C., et al. (2026). Scoping review: Facilitators, barriers, and cultural adaptations in the caregiver skills training program for children with developmental concerns. <i>Autism</i>.</p>
+            <p>8. Conti, E., et al. (2026). Parent-mediated early intervention in infants and toddlers at elevated likelihood for autism: a systematic review of randomized controlled trials. <i>Frontiers in Psychiatry</i>.</p>
           </div>
         </div>
 

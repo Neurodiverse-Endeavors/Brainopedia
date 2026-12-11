@@ -56,7 +56,11 @@ export const coreNeurodevelopmentalRoutes: RouteMap = {
   // ==========================================
   // AUTISM THERAPIES & SUPPORT
   // ==========================================
+
   'autism-speech-therapy': lazy(() => import('../autism/asd-support/SpeechTherapy').then(m => ({ default: m.SpeechTherapy }))),
+  'autism-speech-therapy-adults': lazy(() => import('../autism/asd-support/SpeechTherapy').then(m => ({ default: (props: any) => <m.SpeechTherapy {...props} initialTab="adults" /> }))),
+  'autism-speech-adults-starting-later': lazy(() => import('../autism/asd-support/speech/SpeechAdultsStartingLater').then(m => ({ default: m.SpeechAdultsStartingLater }))),
+  
   'autism-occupational-therapy': lazy(() => import('../autism/asd-support/OccupationalTherapy').then(m => ({ default: m.OccupationalTherapy }))),
   'autism-aba-therapy': lazy(() => import('../autism/asd-support/ABATherapy').then(m => ({ default: m.ABATherapy }))),
   'autism-developmental-therapies': lazy(() => import('../autism/asd-support/AutismDevelopmentalTherapies').then(m => ({ default: m.AutismDevelopmentalTherapies }))),

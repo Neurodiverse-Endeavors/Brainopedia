@@ -5,7 +5,6 @@ import {
   Home,
   Users,
   BatteryCharging,
-  Sparkles,
 } from 'lucide-react';
 
 interface AutismLifespanCoachingProps {
@@ -17,8 +16,8 @@ const lifespanSupports = [
     name: 'Neurodiversity-Affirming & Executive Function Coaching',
     tag: 'Goal-Driven',
     subtitle: 'Collaborative Systems for Planning, Initiation & Pacing',
-    stripe: 'bg-[#576d8e]',
-    tagClass: 'bg-[#576d8e] text-[#ffd166]',
+    stripe: 'bg-[#0c264d]',
+    tagClass: 'bg-[#0c264d] text-[#ffd166]',
     summary:
       'Affirming coaches partner with autistic teens and adults as equals—not clinical evaluators—to build practical systems around task initiation, time awareness, transitions, and priority setting. Rather than forcing rigid neurotypical planners, coaching experiments with visual anchors, body doubling, low-friction reminders, and realistic weekly rhythms that fit how the person’s brain actually works.',
     highlights: [
@@ -46,9 +45,9 @@ const lifespanSupports = [
     name: 'Independent Living & Energy Pacing',
     tag: 'Daily Systems',
     subtitle: 'Home Routines, Budgeting & Energy Accounting',
-    citation: '2',
-    stripe: 'bg-[#576d8e]',
-    tagClass: 'bg-[#576d8e] text-[#ffd166]',
+    citation: '3',
+    stripe: 'bg-[#0c264d]',
+    tagClass: 'bg-[#0c264d] text-[#ffd166]',
     summary:
       'Living independently—or semi-independently with tailored supports—involves dozens of hidden executive and sensory demands, from grocery shopping and bill management to meal prep and home maintenance. Independent-living specialists and coaches use practical tools like Energy Accounting (co-created by autistic psychologist Maja Toudal with Tony Attwood) to map which daily activities drain energy and which genuinely restore it.',
     highlights: [
@@ -111,12 +110,12 @@ export function AutismLifespanCoaching({
           For autistic teens and adults navigating life beyond pediatric clinics, neurodiversity-affirming coaching, executive function coaching, vocational rehabilitation, and recreational therapy provide practical, goal-driven partnership. Support centers on sustainable routines, workplace accommodations, independent living systems, energy pacing, and community participation tailored to the individual&apos;s priorities.
         </p>
 
-        {/* Wide Horizontal Feature Blocks — Alternating Slate & Gold Smaller Double-Ring Badges */}
+        {/* Wide Horizontal Feature Blocks — Alternating Navy & Gold Smaller Double-Ring Badges */}
         <div className="max-w-5xl mx-auto space-y-4">
-          {/* Pillar 1: Standard Badge (Slate + Gold) */}
+          {/* Pillar 1: Standard Badge (Navy + Gold) */}
           <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#576d8e] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+            <div className="w-10 h-10 rounded-full bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
               <Compass className="w-5 h-5 text-[#ffd166]" color="#ffd166" strokeWidth={2.25} />
             </div>
             <div className="pr-2 flex-1">
@@ -129,10 +128,10 @@ export function AutismLifespanCoaching({
             </div>
           </div>
 
-          {/* Pillar 2: Inverted Twin Badge (Gold + Slate) */}
+          {/* Pillar 2: Inverted Twin Badge (Gold + Navy) */}
           <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
             <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#576d8e] mt-0.5">
+            <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d] mt-0.5">
               <Briefcase className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
             </div>
             <div className="pr-2 flex-1">
@@ -145,10 +144,10 @@ export function AutismLifespanCoaching({
             </div>
           </div>
 
-          {/* Pillar 3: Standard Badge (Slate + Gold) */}
+          {/* Pillar 3: Standard Badge (Navy + Gold) */}
           <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#576d8e] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+            <div className="w-10 h-10 rounded-full bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
               <Home className="w-5 h-5 text-[#ffd166]" color="#ffd166" strokeWidth={2.25} />
             </div>
             <div className="pr-2 flex-1">
@@ -161,10 +160,10 @@ export function AutismLifespanCoaching({
             </div>
           </div>
 
-          {/* Pillar 4: Inverted Twin Badge (Gold + Slate) */}
+          {/* Pillar 4: Inverted Twin Badge (Gold + Navy) */}
           <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
             <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#576d8e] mt-0.5">
+            <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d] mt-0.5">
               <Users className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
             </div>
             <div className="pr-2 flex-1">
@@ -180,9 +179,9 @@ export function AutismLifespanCoaching({
       </section>
 
       {/* ==========================================
-          SECTION 2: CORE LIFESPAN SUPPORT LANES (Canva Slate Outer Card — Icon-Free Split-Rail Dossier)
+          SECTION 2: CORE LIFESPAN SUPPORT LANES (Navy Outer Card — Icon-Free Split-Rail Dossier)
       ========================================== */}
-      <section className="bg-[#576d8e]/20 border-2 border-[#576d8e] rounded-xl p-6 shadow-sm flow-root">
+      <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Key Pillars of Lifespan &amp; Coaching Support
         </h2>
@@ -190,7 +189,7 @@ export function AutismLifespanCoaching({
         <ImageWithFallback
           src="/images/autism/autism-support-lifespan-coaching-pillars.webp"
           alt="Illustration depicting executive planning, career access, home routines, and community connection"
-          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#576d8e]"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
@@ -207,7 +206,7 @@ export function AutismLifespanCoaching({
               <div className={`absolute left-0 top-0 bottom-0 w-1.5 ${support.stripe}`}></div>
               <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
                 <span
-                  className={`${support.tagClass} text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start`}
+                  className={`${support.tagClass} inline-block max-w-full text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start`}
                 >
                   {support.tag}
                 </span>
@@ -256,12 +255,12 @@ export function AutismLifespanCoaching({
         <div className="max-w-5xl mx-auto bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden mb-5">
           <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200">
             {/* Left Column: Neurodiversity-Affirming Coaching */}
-            <div className="p-6 border-t-4 border-[#576d8e] min-w-0">
+            <div className="p-6 border-t-4 border-[#0c264d] min-w-0">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-gray-100">
                 <h3 className="text-[#0c264d] font-bold text-base">
                   Neurodiversity-Affirming Coaching
                 </h3>
-                <span className="bg-[#576d8e] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                <span className="bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
                   Action-Focused
                 </span>
               </div>
@@ -311,11 +310,11 @@ export function AutismLifespanCoaching({
 
         {/* Bare Open High-Contrast Icon Callout — Autistic Burnout & Pacing */}
         <div className="max-w-5xl mx-auto bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-          <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+          <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
           <div className="pl-2 flex flex-col sm:flex-row items-start gap-4">
             <BatteryCharging
-              className="w-6 h-6 text-[#576d8e] shrink-0 mt-0.5"
-              color="#576d8e"
+              className="w-6 h-6 text-[#0c264d] shrink-0 mt-0.5"
+              color="#0c264d"
               strokeWidth={2.25}
             />
             <div className="flex-1">
@@ -323,7 +322,7 @@ export function AutismLifespanCoaching({
                 Preventing &amp; Recovering From Autistic Burnout
               </h3>
               <p className="text-sm text-slate-700 leading-relaxed">
-                Community-partnered research defines autistic burnout as chronic, pervasive exhaustion accompanied by loss of skills and heightened sensory sensitivity—typically driven by prolonged masking and life demands that consistently outstrip available supports.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup> Affirming lifespan coaching prioritizes demand reduction, unmasking safety, and intentional sensory recovery rather than pushing productivity habits that deepen exhaustion.
+                Community-partnered research defines autistic burnout as chronic, pervasive exhaustion accompanied by loss of skills and heightened sensory sensitivity—typically driven by prolonged masking and life demands that consistently outstrip available supports.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup> Affirming lifespan coaching prioritizes demand reduction, unmasking safety, and intentional sensory recovery rather than pushing productivity habits that deepen exhaustion.
               </p>
             </div>
           </div>
@@ -331,9 +330,9 @@ export function AutismLifespanCoaching({
       </section>
 
       {/* ==========================================
-          SECTION 4: VETTING COACHES & ACCESS PATHWAYS (Canva Slate Outer Card — Architectural Bento)
+          SECTION 4: VETTING COACHES & ACCESS PATHWAYS (Navy Outer Card — Icon-Free Architectural Bento)
       ========================================== */}
-      <section className="bg-[#576d8e]/20 border-2 border-[#576d8e] rounded-xl p-6 shadow-sm flow-root">
+      <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Choosing an Affirming Coach &amp; Navigating Access
         </h2>
@@ -341,7 +340,7 @@ export function AutismLifespanCoaching({
         <ImageWithFallback
           src="/images/autism/autism-support-lifespan-coaching-provider.webp"
           alt="Illustration showing a supportive adult coaching check-in and accessible community funding resources"
-          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#576d8e]"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-center mb-6 max-w-3xl mx-auto">
@@ -349,8 +348,8 @@ export function AutismLifespanCoaching({
         </p>
 
         <div className="max-w-5xl mx-auto space-y-4">
-          {/* High-Contrast Slate Spotlight Band */}
-          <div className="bg-[#576d8e] text-white rounded-xl px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          {/* High-Contrast Navy Spotlight Band */}
+          <div className="bg-[#0c264d] text-white rounded-xl px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
             <h3 className="font-bold text-base text-white">
               Vetting Lifespan &amp; Coaching Supports
             </h3>
@@ -359,15 +358,15 @@ export function AutismLifespanCoaching({
             </span>
           </div>
 
-          {/* Architectural Bento 2-Column Tiles with #f4f4f4 Header Drawers */}
+          {/* Architectural Bento 2-Column Tiles with #f4f4f4 Header Drawers (Icon-Free Inside Navy Card) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Tile 1 */}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
+              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
                   Green Flags
                 </span>
-                <span className="bg-[#576d8e] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                <span className="bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
                   Affirming
                 </span>
               </div>
@@ -385,7 +384,7 @@ export function AutismLifespanCoaching({
 
             {/* Tile 2 */}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
+              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
                   Watch Carefully
                 </span>
@@ -407,7 +406,7 @@ export function AutismLifespanCoaching({
 
             {/* Tile 3 */}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
+              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
                   Ask First
                 </span>
@@ -429,11 +428,11 @@ export function AutismLifespanCoaching({
 
             {/* Tile 4 */}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
+              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
                   Funding &amp; Access
                 </span>
-                <span className="bg-[#576d8e] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                <span className="bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
                   Pathways
                 </span>
               </div>
@@ -450,14 +449,11 @@ export function AutismLifespanCoaching({
             </div>
           </div>
 
-          {/* Full-Width Foundation Tile — Clean Rounded-Square Gold Badge (Explicit Navy Icon + Framing) */}
-          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-            <div className="w-10 h-10 rounded-lg bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 flex items-center justify-center shrink-0 shadow-sm mt-0.5">
-              <Sparkles className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
-            </div>
-            <div className="pr-2 flex-1">
-              <h3 className="text-[#0c264d] font-bold text-base mb-1">
+          {/* Full-Width Foundation Tile — Icon-Free 3D Gold Accent Border (V5.26 Navy Outer Card Rule) */}
+          <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+            <div className="pl-2">
+              <h3 className="text-[#0c264d] font-bold text-base mb-1 border-b border-gray-100 pb-1">
                 Needing Support in Adulthood Is Not Failure
               </h3>
               <p className="text-sm text-slate-700 leading-relaxed">
@@ -490,9 +486,9 @@ export function AutismLifespanCoaching({
             Cited Studies &amp; Statistics
           </h4>
           <div className="text-xs space-y-3 text-slate-600 leading-relaxed" style={{ textIndent: 0 }}>
-            <p>1. Wehman, P., et al. (2020). Competitive Employment for Transition-Aged Youth with Significant Impact from Autism: A Multi-site Randomized Clinical Trial. <i>Journal of Autism and Developmental Disorders</i>, 50, 1882–1897.</p>
-            <p>2. Toudal, M. (2024). <i>Energy Accounting: Stress Management and Mental Health Monitoring</i>. Jessica Kingsley Publishers.</p>
-            <p>3. Raymaker, D. M., et al. (2020). &ldquo;Having All of Your Internal Resources Exhausted Beyond Measure and Being Left with No Clean-Up Crew&rdquo;: Defining Autistic Burnout. <i>Autism in Adulthood</i>.</p>
+            <p>1. Wehman, P., et al. (2020). Competitive Employment for Transition-Aged Youth with Significant Impact from Autism: A Multi-site Randomized Clinical Trial. <i>Journal of Autism and Developmental Disorders</i>.</p>
+            <p>2. Raymaker, D. M., et al. (2020). &ldquo;Having All of Your Internal Resources Exhausted Beyond Measure and Being Left with No Clean-Up Crew&rdquo;: Defining Autistic Burnout. <i>Autism in Adulthood</i>.</p>
+            <p>3. Toudal, M. (2024). <i>Energy Accounting: Stress Management and Mental Health Monitoring</i>. Jessica Kingsley Publishers.</p>
           </div>
         </div>
 
