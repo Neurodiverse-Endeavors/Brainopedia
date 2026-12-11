@@ -79,9 +79,9 @@ export function SpeechTeensTab({ setCurrentArticle }: SpeechTeensTabProps) {
         </p>
 
         <ImageWithFallback
-          src="/images/autism/autism-support-TTtab-speech-teens-young-adults-level3.webp"
+          src="/images/autism/autism-support-TTtab-speech-dysreg-partnership.webp"
           alt="Illustration representing attunement and dignified communication support for teens and young adults with profound autism"
-          className="block mx-auto w-full max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
+          className="block mx-auto w-full max-w-lg h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
 

@@ -269,16 +269,16 @@ export function SpeechFoundationsTab({
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Alexithymia, Interoception &amp; Core Self-Advocacy
         </h2>
+        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+          <strong className="text-[#0c264d]">Alexithymia</strong> (difficulty identifying and naming emotions) is closely tied to <strong className="text-[#0c264d]">interoception</strong>—the internal sense that registers body signals like heart rate, hunger, a full bladder, pain, or shortness of breath. A therapist cannot simply ask <em>&ldquo;How do you feel?&rdquo;</em> if internal signals go unnoticed; therapy bridges physical cues (such as a tight chest) to concrete vocabulary and self-advocacy tools.
+        </p>
 
         <ImageWithFallback
           src="/images/autism/autism-support-TTtab-speech-alex-intero.webp"
           alt="Illustration representing alexithymia, interoception, and internal body awareness"
-          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
+          className="block mx-auto w-full max-w-3xl h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
         />
 
-        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
-          <strong className="text-[#0c264d]">Alexithymia</strong> (difficulty identifying and naming emotions) is closely tied to <strong className="text-[#0c264d]">interoception</strong>—the internal sense that registers body signals like heart rate, hunger, a full bladder, pain, or shortness of breath. A therapist cannot simply ask <em>&ldquo;How do you feel?&rdquo;</em> if internal signals go unnoticed; therapy bridges physical cues (such as a tight chest) to concrete vocabulary and self-advocacy tools.
-        </p>
 
         {/* Icon-Free 3D Accent Cards Inside Navy Outer Card */}
         <div className="max-w-5xl mx-auto space-y-4">
