@@ -34,7 +34,7 @@ export function SpeechFoundationsTab({
         <ImageWithFallback
           src="/images/autism/autism-support-TTtab-speech-intro.webp"
           alt="Illustration representing autonomous, neurodiversity-affirming speech and language therapy"
-          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
+          className="block mx-auto w-64 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
         />
 
         {/* Wide Horizontal Feature Blocks — Alternating Standard Navy+Cyan & Inverted Cyan+Navy Double-Ring Badges */}
@@ -101,7 +101,7 @@ export function SpeechFoundationsTab({
         </div>
       </section>
 
-      {/* SECTION 2: GESTALT LANGUAGE PROCESSING, ECHOLALIA & SCRIPTING (Navy Outer Card — Strictly Icon-Free) */}
+      {/* SECTION 2: GESTALT LANGUAGE PROCESSING, ECHOLALIA & SCRIPTING (Navy Outer Card — Strictly Icon-Free Split-Rail + Paired Infographics) */}
       <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Gestalt Language Processing, Echolalia &amp; Scripting
@@ -111,86 +111,107 @@ export function SpeechFoundationsTab({
           While analytic language processors learn single words first and build sentences piece by piece, many autistic individuals are <strong className="text-[#0c264d]">Gestalt Language Processors (GLP)</strong>.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 2</sup> They acquire language &ldquo;top-down,&rdquo; storing rich, emotionally meaningful whole phrases or scripts first and gradually breaking them apart and recombining them into original language over time.
         </p>
 
-        <ImageWithFallback
-          src="/images/autism/autism-support-TTtab-speech-echolalia.webp"
-          alt="Illustration depicting echolalia and gestalt language processing"
-          className="block mx-auto w-full max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
-        />
+        {/* Paired Split-Rail Dossier + Matching Infographic (Icon-Free Inside Navy Outer Card) */}
+        <div className="max-w-5xl mx-auto space-y-8">
+          {/* Pair 1: Gestalt Language Processing */}
+          <div className="space-y-4">
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+              <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
+                <span className="inline-block max-w-full bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
+                  Top-Down Path
+                </span>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Gestalt Language Processing
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Whole phrases learned in rich emotional context
+                </p>
+              </div>
+              <div className="lg:col-span-8 min-w-0 p-5 space-y-3">
+                <p className="text-sm text-slate-700 leading-relaxed">
+                  Described in Natural Language Acquisition frameworks, gestalt processors remember language linked to melody, intonation, and lived moments—such as saying <em>&ldquo;I can do it myself!&rdquo;</em>, <em>&ldquo;What&apos;s that?&rdquo;</em>, or <em>&ldquo;Here you go!&rdquo;</em> as complete units before mixing and matching words later.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
+                </p>
+                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                  <li><strong className="text-[#0c264d]">Context is Key:</strong> Phrases carry the feeling of the original moment where they were heard, not always the literal dictionary meaning.</li>
+                  <li><strong className="text-[#0c264d]">Growth Over Time:</strong> With affirming modeling, whole scripts naturally break into smaller mix-and-match phrases and self-generated grammar.</li>
+                </ul>
+              </div>
+            </div>
 
-        {/* Split-Rail Dossier (Icon-Free Inside Navy Outer Card) */}
-        <div className="max-w-5xl mx-auto space-y-4">
-          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
-              <span className="inline-block max-w-full bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
-                Top-Down Path
-              </span>
-              <h3 className="text-[#0c264d] font-bold text-base">
-                Gestalt Language Processing
-                <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Whole phrases learned in rich emotional context
-              </p>
-            </div>
-            <div className="lg:col-span-8 min-w-0 p-5 space-y-3">
-              <p className="text-sm text-slate-700 leading-relaxed">
-                Described in Natural Language Acquisition frameworks, gestalt processors remember language linked to melody, intonation, and lived moments—such as saying <em>&ldquo;I can do it myself!&rdquo;</em>, <em>&ldquo;What&apos;s that?&rdquo;</em>, or <em>&ldquo;Here you go!&rdquo;</em> as complete units before mixing and matching words later.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
-              </p>
-              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
-                <li><strong className="text-[#0c264d]">Context is Key:</strong> Phrases carry the feeling of the original moment where they were heard, not always the literal dictionary meaning.</li>
-                <li><strong className="text-[#0c264d]">Growth Over Time:</strong> With affirming modeling, whole scripts naturally break into smaller mix-and-match phrases and self-generated grammar.</li>
-              </ul>
-            </div>
+            <ImageWithFallback
+              src="/images/autism/autism-support-TTtab-speech-gestalt.webp"
+              alt="Infographic showing the four stages of Gestalt Language Processing from whole phrases to original sentences"
+              className="block mx-auto w-full max-w-3xl h-auto rounded-lg shadow-sm border border-[#0c264d]"
+            />
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
-            <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
-              <span className="inline-block max-w-full bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
-                Real-Time Tool
-              </span>
-              <h3 className="text-[#0c264d] font-bold text-base">
-                Immediate &amp; Delayed Echolalia
-                <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 3</sup>
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Meaningful repetition for processing and connection
-              </p>
+          {/* Pair 2: Immediate & Delayed Echolalia */}
+          <div className="space-y-4">
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+              <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
+                <span className="inline-block max-w-full bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
+                  Real-Time Tool
+                </span>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Immediate &amp; Delayed Echolalia
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 3</sup>
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Meaningful repetition for processing and connection
+                </p>
+              </div>
+              <div className="lg:col-span-8 min-w-0 p-5 space-y-3">
+                <p className="text-sm text-slate-700 leading-relaxed">
+                  Research shows echolalia serves genuine communicative and self-regulatory purposes—moving through <strong className="text-[#0c264d]">hearing → processing → repeating → connecting</strong>.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 3</sup>
+                </p>
+                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                  <li><strong className="text-[#0c264d]">Immediate Echolalia:</strong> Repeating words right after hearing them (e.g., answering <em>&ldquo;Let&apos;s go outside?&rdquo;</em> with <em>&ldquo;Let&apos;s go outside&rdquo;</em> to say yes or buy processing time).</li>
+                  <li><strong className="text-[#0c264d]">Delayed Echolalia:</strong> Recalling lines from movies, songs, books, or past conversations hours, days, or months later to express a parallel feeling or need.</li>
+                </ul>
+              </div>
             </div>
-            <div className="lg:col-span-8 min-w-0 p-5 space-y-3">
-              <p className="text-sm text-slate-700 leading-relaxed">
-                Research shows echolalia serves genuine communicative and self-regulatory purposes—moving through <strong className="text-[#0c264d]">hearing → processing → repeating → connecting</strong>.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 3</sup>
-              </p>
-              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
-                <li><strong className="text-[#0c264d]">Immediate Echolalia:</strong> Repeating words right after hearing them (e.g., answering <em>&ldquo;Let&apos;s go outside?&rdquo;</em> with <em>&ldquo;Let&apos;s go outside&rdquo;</em> to say yes or buy processing time).</li>
-                <li><strong className="text-[#0c264d]">Delayed Echolalia:</strong> Recalling lines from movies, songs, books, or past conversations hours, days, or months later to express a parallel feeling or need.</li>
-              </ul>
-            </div>
+
+            <ImageWithFallback
+              src="/images/autism/autism-support-TTtab-speech-echolalia.webp"
+              alt="Infographic explaining how immediate and delayed echolalia work for processing, communicating, regulating, and learning"
+              className="block mx-auto w-full max-w-3xl h-auto rounded-lg shadow-sm border border-[#0c264d]"
+            />
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
-              <span className="inline-block max-w-full bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
-                Social Navigation
-              </span>
-              <h3 className="text-[#0c264d] font-bold text-base">
-                Purposeful Scripting
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Mental libraries of rehearsed phrases and exchanges
-              </p>
+          {/* Pair 3: Purposeful Scripting */}
+          <div className="space-y-4">
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+              <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
+                <span className="inline-block max-w-full bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
+                  Social Navigation
+                </span>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Purposeful Scripting
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Mental libraries of rehearsed phrases and exchanges
+                </p>
+              </div>
+              <div className="lg:col-span-8 min-w-0 p-5 space-y-3">
+                <p className="text-sm text-slate-700 leading-relaxed">
+                  Across all ages, autistic individuals may intentionally draw from memorized phrases or rehearsed conversations to participate safely without the heavy cognitive drain of generating real-time spontaneous speech.
+                </p>
+                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                  <li><strong className="text-[#0c264d]">Reduces Cognitive Load &amp; Anxiety:</strong> Predictable dialogue frees up mental bandwidth for sensory regulation.</li>
+                  <li><strong className="text-[#0c264d]">How to Support It:</strong> Validate scripts warmly, learn their emotional source, and expand gently (e.g., <em>&ldquo;To infinity and beyond!&rdquo;</em> → <em>&ldquo;Yes, to infinity! We are heading to the car.&rdquo;</em>).</li>
+                </ul>
+              </div>
             </div>
-            <div className="lg:col-span-8 min-w-0 p-5 space-y-3">
-              <p className="text-sm text-slate-700 leading-relaxed">
-                Across all ages, autistic individuals may intentionally draw from memorized phrases or rehearsed conversations to participate safely without the heavy cognitive drain of generating real-time spontaneous speech.
-              </p>
-              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
-                <li><strong className="text-[#0c264d]">Reduces Cognitive Load &amp; Anxiety:</strong> Predictable dialogue frees up mental bandwidth for sensory regulation.</li>
-                <li><strong className="text-[#0c264d]">How to Support It:</strong> Validate scripts warmly, learn their emotional source, and expand gently (e.g., <em>&ldquo;To infinity and beyond!&rdquo;</em> → <em>&ldquo;Yes, to infinity! We are heading to the car.&rdquo;</em>).</li>
-              </ul>
-            </div>
+
+            <ImageWithFallback
+              src="/images/autism/autism-support-TTtab-speech-scripting.webp"
+              alt="Infographic showing how scripting works by storing meaningful phrases, cueing them in real time, and mapping scripts to intended meaning"
+              className="block mx-auto w-full max-w-3xl h-auto rounded-lg shadow-sm border border-[#0c264d]"
+            />
           </div>
         </div>
       </section>
@@ -264,8 +285,90 @@ export function SpeechFoundationsTab({
         </div>
       </section>
 
-      {/* SECTION 4: ALEXITHYMIA, INTEROCEPTION & SELF-ADVOCACY (Navy Outer Card — Strictly Icon-Free) */}
+      {/* SECTION 4: 10 PRACTICAL WAYS TO SUPPORT COMMUNICATION (Navy Outer Card — Strictly Icon-Free 3D Accent Cards) */}
       <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
+        <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+          10 Practical Ways to Support Communication:
+          <br />
+          Speaking &amp; Nonspeaking
+        </h2>
+
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
+          Whether an autistic person speaks fluently, speaks inconsistently, or does not use mouth speech, the goal stays the same: making communication accessible, low-pressure, and genuinely autonomous. Use this side-by-side quick-reference guide to support spoken communication when it is accessible and honor alternative pathways when speech is unavailable or unreliable.
+        </p>
+
+        {/* Icon-Free 3D Accent Cards (2-Column Side-by-Side Inside Navy Outer Card — No Inner Icons or CSS Diamonds) */}
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Left Card: Supporting Spoken Communication */}
+          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+            <div className="pl-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2.5 border-b border-gray-100">
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Supporting Spoken Communication
+                </h3>
+                <span className="bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                  When Accessible
+                </span>
+              </div>
+
+              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-3 leading-relaxed">
+                <li>
+                  <strong className="text-[#0c264d]">Give Generous Wait Time (10–15 Seconds):</strong> Pause quietly after asking a question or sharing a comment without repeating or rephrasing right away, giving extra time to process words, filter noise, and organize a motor-speech response.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Use Declarative Comments Instead of Quizzes:</strong> Narrate naturally around what they are doing or noticing (<em>&ldquo;You&apos;re lining up the blue cars&rdquo;</em>) rather than firing rapid test demands (<em>&ldquo;What color is that? Say car!&rdquo;</em>).
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Follow Their Lead &amp; Special Interests:</strong> Join preferred play, daily routines, or favorite topics. Shared enjoyment and genuine curiosity typically spark far richer language than adult-directed drills.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Treat Echolalia &amp; Scripts as Real Language:</strong> Validate the emotional meaning behind repeated movie lines, songs, or gestalt phrases first, then gently model natural phrases they can expand over time.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Pair Speech With Visuals &amp; Check Motor-Speech Needs:</strong> Use picture schedules, gestures, or written cues to make spoken words concrete, and partner with an affirming SLP to rule out motor-planning challenges (like apraxia) or hearing differences.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Right Card: When Speech Isn't Available or Reliable */}
+          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+            <div className="pl-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2.5 border-b border-gray-100">
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  When Speech Isn&apos;t Available
+                </h3>
+                <span className="bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                  Or Unreliable
+                </span>
+              </div>
+
+              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-3 leading-relaxed">
+                <li>
+                  <strong className="text-[#0c264d]">Presume Competence &amp; Put Connection First:</strong> Assume the individual understands far more than they can voice out loud. Establish sensory safety first—dimming harsh lights or reducing noise—so their nervous system can process communication.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Introduce Robust AAC With No &ldquo;Prerequisites&rdquo;:</strong> Offer printed core boards, choice cards, symbol-based tablet apps, text-to-speech, or eye-gaze devices early—or at any age—with vocabulary for commenting, joking, and sharing opinions, not only requesting snacks.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Model AAC Naturally Without Forcing Compliance:</strong> Use the person&apos;s communication board or device yourself while talking (aided language input), tapping key words without grabbing their hand or demanding they copy you.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Honor All Multimodal &amp; Unconventional Cues:</strong> Respond consistently to gestures, hand-leading, pointing, typing, eye gaze, vocalizations, posture shifts, and behavior as legitimate communication so they learn their voice carries real weight.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Prioritize Autonomy &amp; Backup Communication Tools:</strong> Ensure low-effort ways to express <em>&ldquo;No,&rdquo; &ldquo;Stop,&rdquo; &ldquo;I need a break,&rdquo;</em> and <em>&ldquo;Something hurts.&rdquo;</em> Even speaking autistic people commonly rely on texting, phone-based AAC, or break cards during shutdowns, situational mutism, or burnout.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 5: ALEXITHYMIA, INTEROCEPTION & SELF-ADVOCACY (Cyan Outer Card) */}
+      <section className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Alexithymia, Interoception &amp; Core Self-Advocacy
         </h2>
@@ -277,10 +380,10 @@ export function SpeechFoundationsTab({
         <ImageWithFallback
           src="/images/autism/autism-support-TTtab-speech-alex-intero.webp"
           alt="Illustration representing alexithymia, interoception, and internal body awareness"
-          className="block mx-auto w-full max-w-3xl h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
+          className="block mx-auto w-full max-w-3xl h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
         />
 
-        {/* Icon-Free 3D Accent Cards Inside Navy Outer Card */}
+        {/* Clean 3D Accent Cards */}
         <div className="max-w-5xl mx-auto space-y-4">
           <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
@@ -330,172 +433,6 @@ export function SpeechFoundationsTab({
           >
             For more information on supporting dysregulation in autism, read more →
           </button>
-        </div>
-      </section>
-
-      {/* SECTION 5: 10 PRACTICAL WAYS TO SUPPORT COMMUNICATION (Cyan Outer Card — Broadsheet Monograph 2-Column Ledger) */}
-      <section className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
-        <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-          10 Practical Ways to Support Communication:
-          <br />
-          Speaking &amp; Nonspeaking
-        </h2>
-
-        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
-          Whether an autistic person speaks fluently, speaks inconsistently, or does not use mouth speech, the goal stays the same: making communication accessible, low-pressure, and genuinely autonomous. Use this side-by-side quick-reference guide to support spoken communication when it is accessible and honor alternative pathways when speech is unavailable or unreliable.
-        </p>
-
-        {/* Broadsheet Monograph 2-Column Ledger (Alternating Navy & Cyan CSS Diamonds — No Misleading Step Numbers) */}
-        <div className="max-w-5xl mx-auto bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200">
-            {/* Left Column: Supporting Spoken Communication */}
-            <div className="p-6 border-t-4 border-[#0c264d] min-w-0">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-5 pb-2.5 border-b border-gray-100">
-                <h3 className="text-[#0c264d] font-bold text-base">
-                  Supporting Spoken Communication
-                </h3>
-                <span className="bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
-                  When Accessible
-                </span>
-              </div>
-
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
-                  <div>
-                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
-                      Give Generous Wait Time (10–15 Seconds)
-                    </h4>
-                    <p className="text-xs text-slate-700 leading-relaxed">
-                      Pause quietly after asking a question or sharing a comment without repeating or rephrasing right away, giving extra time to process words, filter noise, and organize a motor-speech response.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-2.5 h-2.5 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
-                  <div>
-                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
-                      Use Declarative Comments Instead of Quizzes
-                    </h4>
-                    <p className="text-xs text-slate-700 leading-relaxed">
-                      Narrate naturally around what they are doing or noticing (<em>&ldquo;You&apos;re lining up the blue cars&rdquo;</em>) rather than firing rapid test demands (<em>&ldquo;What color is that? Say car!&rdquo;</em>).
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
-                  <div>
-                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
-                      Follow Their Lead &amp; Special Interests
-                    </h4>
-                    <p className="text-xs text-slate-700 leading-relaxed">
-                      Join preferred play, daily routines, or favorite topics. Shared enjoyment and genuine curiosity typically spark far richer language than adult-directed drills.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-2.5 h-2.5 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
-                  <div>
-                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
-                      Treat Echolalia &amp; Scripts as Real Language
-                    </h4>
-                    <p className="text-xs text-slate-700 leading-relaxed">
-                      Validate the emotional meaning behind repeated movie lines, songs, or gestalt phrases first, then gently model natural phrases they can expand over time.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
-                  <div>
-                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
-                      Pair Speech With Visuals &amp; Check Motor-Speech Needs
-                    </h4>
-                    <p className="text-xs text-slate-700 leading-relaxed">
-                      Use picture schedules, gestures, or written cues to make spoken words concrete, and partner with an affirming SLP to rule out motor-planning challenges (like apraxia) or hearing differences.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: When Speech Isn't Available or Reliable */}
-            <div className="p-6 border-t-4 border-[#2abcd4] min-w-0">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-5 pb-2.5 border-b border-gray-100">
-                <h3 className="text-[#0c264d] font-bold text-base">
-                  When Speech Isn&apos;t Available
-                </h3>
-                <span className="bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
-                  Or Unreliable
-                </span>
-              </div>
-
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <div className="w-2.5 h-2.5 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
-                  <div>
-                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
-                      Presume Competence &amp; Put Connection First
-                    </h4>
-                    <p className="text-xs text-slate-700 leading-relaxed">
-                      Assume the individual understands far more than they can voice out loud. Establish sensory safety first—dimming harsh lights or reducing noise—so their nervous system can process communication.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
-                  <div>
-                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
-                      Introduce Robust AAC With No &ldquo;Prerequisites&rdquo;
-                    </h4>
-                    <p className="text-xs text-slate-700 leading-relaxed">
-                      Offer printed core boards, choice cards, symbol-based tablet apps, text-to-speech, or eye-gaze devices early—or at any age—with vocabulary for commenting, joking, and sharing opinions, not only requesting snacks.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-2.5 h-2.5 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
-                  <div>
-                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
-                      Model AAC Naturally Without Forcing Compliance
-                    </h4>
-                    <p className="text-xs text-slate-700 leading-relaxed">
-                      Use the person&apos;s communication board or device yourself while talking (aided language input), tapping key words without grabbing their hand or demanding they copy you.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
-                  <div>
-                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
-                      Honor All Multimodal &amp; Unconventional Cues
-                    </h4>
-                    <p className="text-xs text-slate-700 leading-relaxed">
-                      Respond consistently to gestures, hand-leading, pointing, typing, eye gaze, vocalizations, posture shifts, and behavior as legitimate communication so they learn their voice carries real weight.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-2.5 h-2.5 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
-                  <div>
-                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
-                      Prioritize Autonomy &amp; Backup Communication Tools
-                    </h4>
-                    <p className="text-xs text-slate-700 leading-relaxed">
-                      Ensure low-effort ways to express <em>&ldquo;No,&rdquo; &ldquo;Stop,&rdquo; &ldquo;I need a break,&rdquo;</em> and <em>&ldquo;Something hurts.&rdquo;</em> Even speaking autistic people commonly rely on texting, phone-based AAC, or break cards during shutdowns, situational mutism, or burnout.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 

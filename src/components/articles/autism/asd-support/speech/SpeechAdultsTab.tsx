@@ -20,7 +20,7 @@ export function SpeechAdultsTab({ setCurrentArticle }: SpeechAdultsTabProps) {
         <ImageWithFallback
           src="/images/autism/autism-support-speech-adults-overview.webp"
           alt="Warm editorial illustration of an autistic adult using written agendas and calm communication strategies in daily life"
-          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
+          className="block mx-auto w-full max-w-lg h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
 

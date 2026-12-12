@@ -3,6 +3,7 @@ import {
   Compass,
   HeartHandshake,
   Home,
+  MessageSquare,
   Sparkles,
 } from 'lucide-react';
 import { ImageWithFallback } from '../../../../figma/ImageWithFallback';
@@ -162,7 +163,7 @@ export function SpeechEarlyChildhoodTab({
           className="block mx-auto w-full max-w-xl h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
-        {/* Wide Horizontal Blocks — Clean Rounded-Square Badges (Dark Cyan & Gold) */}
+        {/* Wide Horizontal Blocks — Clean Rounded-Square Badges (Dark Cyan → Gold → Dark Cyan) */}
         <div className="max-w-5xl mx-auto space-y-4">
           <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
             <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
@@ -193,7 +194,28 @@ export function SpeechEarlyChildhoodTab({
               </p>
             </div>
           </div>
+
+          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+            <div className="w-10 h-10 rounded-lg bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+              <MessageSquare className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
+            </div>
+            <div className="pr-2 flex-1">
+              <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                Honoring &amp; Expanding Early Scripting
+              </h3>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                When young children recite favorite movie dialogues, storybook lines, or recurring song lyrics during play or transitions, scripting often helps them share joy, soothe sensory stress, or bridge social connection.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 3</sup> Responding warmly—joining the script playfully rather than shushing it, then pairing visuals or a short flexible phrase—helps toddlers feel understood while building new language naturally.
+              </p>
+            </div>
+          </div>
         </div>
+
+        <ImageWithFallback
+          src="/images/autism/autism-support-speech-early-scripting.webp"
+          alt="Warm early childhood illustration showing a caregiver and young child connecting playfully through favorite storybooks, songs, and meaningful early scripts"
+          className="block mx-auto w-full max-w-xl h-auto mt-6 rounded-lg shadow-sm border border-[#ffd166]"
+        />
       </section>
 
       {/* BOTTOM BACK BUTTON */}
