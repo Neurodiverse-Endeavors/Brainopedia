@@ -23,19 +23,19 @@ export function SpeechFoundationsTab({
           Autonomous Communication &amp; The Communication Environment
         </h2>
 
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-4 max-w-3xl mx-auto">
+          Modern, neurodiversity-affirming speech therapy has shifted away from compliance-based models or trying to make autistic individuals sound &ldquo;indistinguishable from their peers.&rdquo; Instead, the focus is on fostering <strong className="text-[#0c264d]">autonomous communication</strong>—supporting a person to say what they want, to whom they want, when they want, using whatever tools fit them best.
+        </p>
+
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
+          Communication depends just as much on how partners interact and set up the sensory space as it does on the tools an individual uses.
+        </p>
+
         <ImageWithFallback
           src="/images/autism/autism-support-TTtab-speech-intro.webp"
           alt="Illustration representing autonomous, neurodiversity-affirming speech and language therapy"
           className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
         />
-
-        <p className="text-sm text-slate-700 leading-relaxed text-center mb-4 max-w-3xl mx-auto">
-          Modern, neurodiversity-affirming speech therapy has shifted away from compliance-based models or trying to make autistic individuals sound &ldquo;indistinguishable from their peers.&rdquo; Instead, the focus is on fostering <strong className="text-[#0c264d]">autonomous communication</strong>—supporting a person to say what they want, to whom they want, when they want, using whatever tools fit them best.
-        </p>
-
-        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
-          Communication depends just as much on how partners interact and set up the sensory space as it does on the tools an individual uses.
-        </p>
 
         {/* Wide Horizontal Feature Blocks — Alternating Standard Navy+Cyan & Inverted Cyan+Navy Double-Ring Badges */}
         <div className="max-w-5xl mx-auto space-y-4">
@@ -107,15 +107,15 @@ export function SpeechFoundationsTab({
           Gestalt Language Processing, Echolalia &amp; Scripting
         </h2>
 
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
+          While analytic language processors learn single words first and build sentences piece by piece, many autistic individuals are <strong className="text-[#0c264d]">Gestalt Language Processors (GLP)</strong>.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 2</sup> They acquire language &ldquo;top-down,&rdquo; storing rich, emotionally meaningful whole phrases or scripts first and gradually breaking them apart and recombining them into original language over time.
+        </p>
+
         <ImageWithFallback
           src="/images/autism/autism-support-TTtab-speech-echolalia.webp"
           alt="Illustration depicting echolalia and gestalt language processing"
           className="block mx-auto w-full max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
         />
-
-        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
-          While analytic language processors learn single words first and build sentences piece by piece, many autistic individuals are <strong className="text-[#0c264d]">Gestalt Language Processors (GLP)</strong>.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 2</sup> They acquire language &ldquo;top-down,&rdquo; storing rich, emotionally meaningful whole phrases or scripts first and gradually breaking them apart and recombining them into original language over time.
-        </p>
 
         {/* Split-Rail Dossier (Icon-Free Inside Navy Outer Card) */}
         <div className="max-w-5xl mx-auto space-y-4">
@@ -188,7 +188,7 @@ export function SpeechFoundationsTab({
               </p>
               <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
                 <li><strong className="text-[#0c264d]">Reduces Cognitive Load &amp; Anxiety:</strong> Predictable dialogue frees up mental bandwidth for sensory regulation.</li>
-                <li><strong className="text-[#0c264d]">How to Support It:</strong> Always validate scripts, learn their emotional source, and expand gently (e.g., <em>&ldquo;To infinity and beyond!&rdquo;</em> → <em>&ldquo;Yes, to infinity! We are heading to the car.&rdquo;</em>).</li>
+                <li><strong className="text-[#0c264d]">How to Support It:</strong> Validate scripts warmly, learn their emotional source, and expand gently (e.g., <em>&ldquo;To infinity and beyond!&rdquo;</em> → <em>&ldquo;Yes, to infinity! We are heading to the car.&rdquo;</em>).</li>
               </ul>
             </div>
           </div>
@@ -201,15 +201,15 @@ export function SpeechFoundationsTab({
           Common Speech Differences, Motor Speech &amp; AAC Basics
         </h2>
 
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
+          Autistic communication spans speaking, inconsistently speaking, and nonspeaking profiles. Recognizing natural speech characteristics alongside motor-speech and sensory factors ensures therapy supports comfort and clarity—never forced conformity.
+        </p>
+
         <ImageWithFallback
           src="/images/autism/autism-support-TTtab-speech-diff-charcteristics.webp"
           alt="Illustration showing diverse autistic speech differences and communication traits"
-          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
+          className="block mx-auto w-full max-w-3xl h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
         />
-
-        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
-          Autistic communication spans speaking, inconsistently speaking, and nonspeaking profiles. Recognizing natural speech characteristics alongside motor-speech and sensory factors ensures therapy supports comfort and clarity—never forced conformity.
-        </p>
 
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
@@ -269,7 +269,8 @@ export function SpeechFoundationsTab({
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Alexithymia, Interoception &amp; Core Self-Advocacy
         </h2>
-        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
           <strong className="text-[#0c264d]">Alexithymia</strong> (difficulty identifying and naming emotions) is closely tied to <strong className="text-[#0c264d]">interoception</strong>—the internal sense that registers body signals like heart rate, hunger, a full bladder, pain, or shortness of breath. A therapist cannot simply ask <em>&ldquo;How do you feel?&rdquo;</em> if internal signals go unnoticed; therapy bridges physical cues (such as a tight chest) to concrete vocabulary and self-advocacy tools.
         </p>
 
@@ -278,7 +279,6 @@ export function SpeechFoundationsTab({
           alt="Illustration representing alexithymia, interoception, and internal body awareness"
           className="block mx-auto w-full max-w-3xl h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
         />
-
 
         {/* Icon-Free 3D Accent Cards Inside Navy Outer Card */}
         <div className="max-w-5xl mx-auto space-y-4">
@@ -333,6 +333,172 @@ export function SpeechFoundationsTab({
         </div>
       </section>
 
+      {/* SECTION 5: 10 PRACTICAL WAYS TO SUPPORT COMMUNICATION (Cyan Outer Card — Broadsheet Monograph 2-Column Ledger) */}
+      <section className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
+        <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+          10 Practical Ways to Support Communication:
+          <br />
+          Speaking &amp; Nonspeaking
+        </h2>
+
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
+          Whether an autistic person speaks fluently, speaks inconsistently, or does not use mouth speech, the goal stays the same: making communication accessible, low-pressure, and genuinely autonomous. Use this side-by-side quick-reference guide to support spoken communication when it is accessible and honor alternative pathways when speech is unavailable or unreliable.
+        </p>
+
+        {/* Broadsheet Monograph 2-Column Ledger (Alternating Navy & Cyan CSS Diamonds — No Misleading Step Numbers) */}
+        <div className="max-w-5xl mx-auto bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+            {/* Left Column: Supporting Spoken Communication */}
+            <div className="p-6 border-t-4 border-[#0c264d] min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-5 pb-2.5 border-b border-gray-100">
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Supporting Spoken Communication
+                </h3>
+                <span className="bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                  When Accessible
+                </span>
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex items-start gap-3">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
+                  <div>
+                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
+                      Give Generous Wait Time (10–15 Seconds)
+                    </h4>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      Pause quietly after asking a question or sharing a comment without repeating or rephrasing right away, giving extra time to process words, filter noise, and organize a motor-speech response.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
+                  <div>
+                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
+                      Use Declarative Comments Instead of Quizzes
+                    </h4>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      Narrate naturally around what they are doing or noticing (<em>&ldquo;You&apos;re lining up the blue cars&rdquo;</em>) rather than firing rapid test demands (<em>&ldquo;What color is that? Say car!&rdquo;</em>).
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
+                  <div>
+                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
+                      Follow Their Lead &amp; Special Interests
+                    </h4>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      Join preferred play, daily routines, or favorite topics. Shared enjoyment and genuine curiosity typically spark far richer language than adult-directed drills.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
+                  <div>
+                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
+                      Treat Echolalia &amp; Scripts as Real Language
+                    </h4>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      Validate the emotional meaning behind repeated movie lines, songs, or gestalt phrases first, then gently model natural phrases they can expand over time.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
+                  <div>
+                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
+                      Pair Speech With Visuals &amp; Check Motor-Speech Needs
+                    </h4>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      Use picture schedules, gestures, or written cues to make spoken words concrete, and partner with an affirming SLP to rule out motor-planning challenges (like apraxia) or hearing differences.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: When Speech Isn't Available or Reliable */}
+            <div className="p-6 border-t-4 border-[#2abcd4] min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-5 pb-2.5 border-b border-gray-100">
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  When Speech Isn&apos;t Available
+                </h3>
+                <span className="bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                  Or Unreliable
+                </span>
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex items-start gap-3">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
+                  <div>
+                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
+                      Presume Competence &amp; Put Connection First
+                    </h4>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      Assume the individual understands far more than they can voice out loud. Establish sensory safety first—dimming harsh lights or reducing noise—so their nervous system can process communication.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
+                  <div>
+                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
+                      Introduce Robust AAC With No &ldquo;Prerequisites&rdquo;
+                    </h4>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      Offer printed core boards, choice cards, symbol-based tablet apps, text-to-speech, or eye-gaze devices early—or at any age—with vocabulary for commenting, joking, and sharing opinions, not only requesting snacks.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
+                  <div>
+                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
+                      Model AAC Naturally Without Forcing Compliance
+                    </h4>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      Use the person&apos;s communication board or device yourself while talking (aided language input), tapping key words without grabbing their hand or demanding they copy you.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0"></div>
+                  <div>
+                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
+                      Honor All Multimodal &amp; Unconventional Cues
+                    </h4>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      Respond consistently to gestures, hand-leading, pointing, typing, eye gaze, vocalizations, posture shifts, and behavior as legitimate communication so they learn their voice carries real weight.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#2abcd4] mt-1.5 shrink-0"></div>
+                  <div>
+                    <h4 className="text-[#0c264d] font-bold text-sm mb-0.5">
+                      Prioritize Autonomy &amp; Backup Communication Tools
+                    </h4>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      Ensure low-effort ways to express <em>&ldquo;No,&rdquo; &ldquo;Stop,&rdquo; &ldquo;I need a break,&rdquo;</em> and <em>&ldquo;Something hurts.&rdquo;</em> Even speaking autistic people commonly rely on texting, phone-based AAC, or break cards during shutdowns, situational mutism, or burnout.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* BOTTOM BACK BUTTON */}
       <div className="mt-8 mb-12 flex justify-end w-full clear-both">
         <button
@@ -366,6 +532,7 @@ export function SpeechFoundationsTab({
             <li>American Speech-Language-Hearing Association (ASHA). <i>Augmentative and Alternative Communication (AAC) Practice Portal</i>.</li>
             <li>Beukelman, D. R., &amp; Light, J. C. (2020). <i>Augmentative &amp; Alternative Communication: Supporting Children and Adults with Complex Communication Needs</i>. Brookes Publishing.</li>
             <li>Mahler, K. (2016). <i>Interoception: The Eighth Sensory System</i>. AAPC Publishing.</li>
+            <li>Zisk, A. H., &amp; Dalton, E. (2019). Augmentative and Alternative Communication for Speaking Autistic Adults: Overview and Recommendations. <i>Autism in Adulthood</i>.</li>
           </ul>
         </div>
       </div>

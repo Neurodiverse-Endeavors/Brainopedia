@@ -19,7 +19,7 @@ export function SpeechTeensTab({ setCurrentArticle }: SpeechTeensTabProps) {
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Teens (Ages 13–17): <br />Social Pragmatics &amp; The Double Empathy Problem
         </h2>
-        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
           Adolescence brings rapidly shifting group dynamics, unspoken social norms, texting, and peer pressure. Historically, &ldquo;social skills training&rdquo; pushed teens to mimic neurotypical habits—leading to exhausting masking. Modern affirming therapy centers the <strong className="text-[#0c264d]">Double Empathy Problem</strong>: recognizing that misunderstandings are bidirectional between equally valid autistic and neurotypical communication styles.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
         </p>
 
@@ -74,7 +74,7 @@ export function SpeechTeensTab({ setCurrentArticle }: SpeechTeensTabProps) {
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Supporting Profound Autism &amp; High Support Needs: Attunement
         </h2>
-        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
           When supporting teens and young adults with Level 3 or profound autism—especially those who script, use echolalia, communicate via AAC, or speak in gestalts—the foundational rule is to <strong className="text-[#0c264d]">presume competence</strong>. Traditional active listening (expecting eye contact or verbal paraphrasing) often misses the mark; instead, communication partners practice <strong className="text-[#0c264d]">Attunement</strong>.
         </p>
 

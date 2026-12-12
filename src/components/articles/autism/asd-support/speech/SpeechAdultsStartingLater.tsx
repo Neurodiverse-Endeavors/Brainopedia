@@ -16,8 +16,8 @@ const lateIdentifiedSupports = [
     tag: 'Client-Chosen',
     subtitle: 'Workplace, Healthcare & Intermittent AAC Systems',
     citation: '2, 3, 5',
-    stripe: 'bg-[#576d8e]',
-    tagClass: 'bg-[#576d8e] text-[#ffd166]',
+    stripe: 'bg-[#0A9DC4]',
+    tagClass: 'bg-[#0A9DC4] text-white',
     summary:
       'Focuses on self-chosen adult goals rather than deficit remediation—such as managing video meetings, email, and indirect workplace requests, building one-page Healthcare Communication Passports, setting up part-time AAC for burnout or situational mutism, or exploring optional voice and fluency comfort without neurotypical masking.',
     highlights: [
@@ -43,8 +43,8 @@ const lateIdentifiedSupports = [
     tag: 'Burnout Care',
     subtitle: 'Unpacking Masking, Grief & Outdated Therapy',
     citation: '4',
-    stripe: 'bg-[#576d8e]',
-    tagClass: 'bg-[#576d8e] text-[#ffd166]',
+    stripe: 'bg-[#0A9DC4]',
+    tagClass: 'bg-[#0A9DC4] text-white',
     summary:
       'Adults who went undiagnosed—or who were pushed through compliance-focused speech drills targeting eye contact, vocal tone, or stimming—often carry deep exhaustion and internalized shame. Autism-informed therapy helps process the mix of grief and relief after late discovery while treating co-occurring anxiety, depression, and burnout.',
     highlights: [
@@ -95,25 +95,27 @@ export function SpeechAdultsStartingLater({
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Nonspeaking or Minimally Speaking Adults Who Never Had AAC
         </h2>
+
         <p className="text-sm text-slate-700 leading-relaxed text-left mb-4 max-w-3xl mx-auto">
           Missing out on modern, neurodiversity-affirming therapies in childhood does not close the door on meaningful progress in adulthood. Many autistic adults grew up before robust Augmentative and Alternative Communication (AAC) was widely offered, or were told they lacked &ldquo;prerequisite skills&rdquo; to use a communication device.
         </p>
-
 
         <ImageWithFallback
           src="/images/autism/autism-support-speech-adults-starting-later.webp"
           alt="Warm editorial scene of an autistic adult exploring modern AAC communication options with a supportive SLP and peer"
           className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
+
         <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
           A 2026 systematic review of 69 autism AAC studies found that only 3 focused on adults—confirming that historical service gaps reflect research and system blind spots, not a limit on what autistic adults can learn and express when given the right tools.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7</sup>
         </p>
-        {/* Wide Horizontal Feature Blocks — Alternating Slate+Gold & Gold+Slate Double-Ring Badges */}
+
+        {/* Wide Horizontal Feature Blocks — Alternating Dark Cyan+Gold & Gold+Dark Cyan Double-Ring Badges */}
         <div className="max-w-5xl mx-auto space-y-4">
           <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#576d8e] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
-              <MonitorSmartphone className="w-5 h-5 text-[#ffd166]" color="#ffd166" strokeWidth={2.25} />
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+            <div className="w-10 h-10 rounded-full bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+              <MonitorSmartphone className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
             </div>
             <div className="pr-2 flex-1">
               <h3 className="text-[#0c264d] font-bold text-base mb-1">
@@ -127,7 +129,7 @@ export function SpeechAdultsStartingLater({
 
           <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
             <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#576d8e] mt-0.5">
+            <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0A9DC4] mt-0.5">
               <MessageSquare className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
             </div>
             <div className="pr-2 flex-1">
@@ -141,9 +143,9 @@ export function SpeechAdultsStartingLater({
           </div>
 
           <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#576d8e] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
-              <Users className="w-5 h-5 text-[#ffd166]" color="#ffd166" strokeWidth={2.25} />
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+            <div className="w-10 h-10 rounded-full bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+              <Users className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
             </div>
             <div className="pr-2 flex-1">
               <h3 className="text-[#0c264d] font-bold text-base mb-1">
@@ -158,24 +160,24 @@ export function SpeechAdultsStartingLater({
       </section>
 
       {/* ==========================================
-          SECTION 2: LATE-IDENTIFIED ADULTS & OUTDATED THERAPY SURVIVORS (Slate Outer Card — Split-Rail Dossier)
+          SECTION 2: LATE-IDENTIFIED ADULTS & OUTDATED THERAPY SURVIVORS (Dark Cyan Outer Card — Split-Rail Dossier)
       ========================================== */}
-      <section className="bg-[#576d8e]/15 border-2 border-[#576d8e] rounded-xl p-6 shadow-sm flow-root">
+      <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Late-Identified Adults &amp; Survivors of Outdated Therapy
         </h2>
+
         <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
           For adults who were diagnosed late after decades of masking—or who only experienced compliance-driven childhood therapy—modern adult support looks less like &ldquo;fixing deficits&rdquo; and more like rebuilding nervous-system energy, self-understanding, and practical accommodations.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 4</sup>
         </p>
+
         <ImageWithFallback
           src="/images/autism/autism-support-speech-later-pathways.webp"
           alt="Editorial illustration showing layered adult supports including speech communication, sensory adjustments, counseling, and peer community"
-          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#576d8e]"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0A9DC4]"
         />
 
-
-
-        {/* Icon-Free Split-Rail Dossier */}
+        {/* Icon-Free Split-Rail Dossier (Alternating Dark Cyan & Gold Stripes) */}
         <div className="max-w-5xl mx-auto space-y-4">
           {lateIdentifiedSupports.map((support) => (
             <div
@@ -219,20 +221,20 @@ export function SpeechAdultsStartingLater({
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Navigating Adult Access &amp; Funding Without School Services
         </h2>
+
         <p className="text-sm text-slate-700 leading-relaxed text-left mb-6 max-w-3xl mx-auto">
           Once school-based IEP services end, adults typically piece together support across healthcare, employment, and community channels. Eligibility and reimbursement vary by state, country, and insurance plan, so starting with the clearest fit helps conserve energy.
         </p>
+
         <ImageWithFallback
           src="/images/autism/autism-support-speech-later-funding.webp"
           alt="Balanced visual representing adult funding and access options including healthcare coverage, vocational rehabilitation, workplace adjustments, and community clinics"
-          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
+          className="block mx-auto w-full max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
-
-
         <div className="max-w-5xl mx-auto space-y-4">
-          {/* High-Contrast Slate Spotlight Band */}
-          <div className="bg-[#576d8e] text-white rounded-xl px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          {/* High-Contrast Dark Cyan Spotlight Band */}
+          <div className="bg-[#0A9DC4] text-white rounded-xl px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
             <h3 className="font-bold text-base text-white">
               Adult Funding &amp; Access Pathways
             </h3>
@@ -248,7 +250,7 @@ export function SpeechAdultsStartingLater({
                 <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
                   Healthcare Plans
                 </span>
-                <span className="bg-[#576d8e] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                <span className="bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
                   DME &amp; Therapy
                 </span>
               </div>
@@ -305,7 +307,7 @@ export function SpeechAdultsStartingLater({
                 <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
                   Budget Options
                 </span>
-                <span className="bg-[#576d8e] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                <span className="bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
                   Lower Cost
                 </span>
               </div>

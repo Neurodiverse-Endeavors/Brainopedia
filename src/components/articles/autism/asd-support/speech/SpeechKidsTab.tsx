@@ -165,7 +165,7 @@ export function SpeechKidsTab({ setCurrentArticle }: SpeechKidsTabProps) {
       {/* SECTION 3: SCHOOL SELF-ADVOCACY & AFFIRMING IEP GOALS (Gold Outer Card — Architectural Bento) */}
       <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-          School Self-Advocacy, Visual Scales &amp; Affirming IEP Goals
+          School-Day Support
         </h2>
 
         <div className="max-w-4xl mx-auto space-y-3 mb-8 text-sm text-slate-700 leading-relaxed">
@@ -177,7 +177,7 @@ export function SpeechKidsTab({ setCurrentArticle }: SpeechKidsTabProps) {
         <ImageWithFallback
           src="/images/autism/autism-support-TTtab-speech-self-advo.webp"
           alt="Illustration highlighting self-advocacy, requesting breaks, and bodily autonomy for kids"
-          className="block mx-auto w-full max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
+          className="block mx-auto w-full max-w-xl h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
 

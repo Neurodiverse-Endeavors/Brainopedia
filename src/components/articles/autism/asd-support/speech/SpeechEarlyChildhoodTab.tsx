@@ -24,7 +24,7 @@ export function SpeechEarlyChildhoodTab({
           Play, Connection &amp; The Communication Environment
         </h2>
 
-        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
           In infancy, toddlerhood, and the preschool years, speech-language therapy centers on joyful shared attention, sensory regulation, and caregiver coaching rather than tabletop drills.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup> Presuming competence from the start ensures toddlers have reliable ways to connect long before spoken words fully emerge.
         </p>
 

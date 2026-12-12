@@ -13,7 +13,7 @@ export function SpeechAdultsTab({ setCurrentArticle }: SpeechAdultsTabProps) {
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Adults (18+): <br /> Workplace, Healthcare &amp; Unmasked Communication
         </h2>
-        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
           Speech therapy is not only for children. Autistic adults—whether nonspeaking, intermittently speaking, or late-identified fluent speakers—often work with neurodiversity-affirming SLPs to build sustainable workplace communication, healthcare advocacy tools, and lower-effort daily systems.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 3</sup>
         </p>
 
@@ -78,7 +78,7 @@ export function SpeechAdultsTab({ setCurrentArticle }: SpeechAdultsTabProps) {
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Part-Time AAC, Text-to-Speech &amp; Voice Banking
         </h2>
-       <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+       <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
           AAC is not limited to people who never use mouth speech. Research highlights that many speaking autistic adults benefit from <strong className="text-[#0c264d]">part-time or intermittent AAC</strong> when speech becomes unreliable, painful, or exhausting during burnout, illness, or high-stakes conversations.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
         </p>
         <ImageWithFallback
@@ -146,7 +146,7 @@ export function SpeechAdultsTab({ setCurrentArticle }: SpeechAdultsTabProps) {
           Burnout Recovery, Unmasking &amp; Vetting an Adult SLP
         </h2>
 
-        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
           During autistic burnout, prolonged masking and sensory overload often reduce verbal fluency, word retrieval, and auditory processing speed.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup> Affirming adult support protects nervous-system energy rather than demanding constant verbal performance.
         </p>
 
