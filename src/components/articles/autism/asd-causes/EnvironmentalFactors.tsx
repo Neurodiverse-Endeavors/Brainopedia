@@ -101,7 +101,11 @@ export function EnvironmentalFactors({ setCurrentArticle }: EnvironmentalFactors
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Early-Life Biological Factors
         </h2>
-
+        <ImageWithFallback
+          src="/images/autism/autism-causes-Envirotab-early-life.webp"
+          alt="Pregnant woman representing environmental factors"
+          className="block mx-auto w-80 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4] bg-white"
+        />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
           {/* Prenatal Factors (Standard Navy/Cyan Badge) */}
           <div className="bg-white p-5 sm:p-6 rounded-xl shadow-sm border-t-4 border-[#0c264d]">
@@ -208,7 +212,11 @@ export function EnvironmentalFactors({ setCurrentArticle }: EnvironmentalFactors
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Antidepressants (SSRIs) &amp; Gene-Environment Interactions
         </h2>
-
+        <ImageWithFallback
+          src="/images/autism/autism-causes-Envirotab-SSRI.webp"
+          alt="Pregnant woman representing environmental factors"
+          className="block mx-auto w-80 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4] bg-white"
+        />
         <div className="space-y-4 max-w-5xl mx-auto">
           <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]" />
@@ -253,16 +261,16 @@ export function EnvironmentalFactors({ setCurrentArticle }: EnvironmentalFactors
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Vaccines, The Schedule &amp; The Immune System
         </h2>
-
+       <p className="mb-8 text-sm leading-relaxed text-slate-700 text-left max-w-3xl mx-auto">
+          It is a deeply understandable, protective instinct for parents to worry about the &ldquo;immunological load&rdquo; of the vaccine schedule on a tiny infant. Many wonder if spacing vaccines out might be safer, particularly for a genetically susceptible child. Extensive, global research has conclusively proven that vaccines do not cause autism.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6, 7</sup> To address parents&rsquo; specific concerns about the <i>schedule</i>, researchers have thoroughly studied these critical areas:
+        </p>
         <ImageWithFallback
           src="/images/autism/autism-causes-Envirotab-SmallShot.webp"
           alt="Toddler in nature representing early childhood immunity"
           className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4] bg-white"
         />
 
-        <p className="mb-8 text-sm leading-relaxed text-slate-700 text-center max-w-3xl mx-auto">
-          It is a deeply understandable, protective instinct for parents to worry about the &ldquo;immunological load&rdquo; of the vaccine schedule on a tiny infant. Many wonder if spacing vaccines out might be safer, particularly for a genetically susceptible child. Extensive, global research has conclusively proven that vaccines do not cause autism.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6, 7</sup> To address parents&rsquo; specific concerns about the <i>schedule</i>, researchers have thoroughly studied these critical areas:
-        </p>
+ 
 
         <div className="space-y-4 max-w-5xl mx-auto">
           {/* 1. Standard Navy/Cyan Badge */}
