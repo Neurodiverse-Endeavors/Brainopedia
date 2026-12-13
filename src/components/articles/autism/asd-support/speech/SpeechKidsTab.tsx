@@ -36,7 +36,7 @@ export function SpeechKidsTab({ setCurrentArticle }: SpeechKidsTabProps) {
         <ImageWithFallback
           src="/images/autism/autism-support-TTtab-speech-hi-tech-choices.webp"
           alt="High-tech AAC apps and dedicated speech-generating devices for school-age kids"
-          className="block mx-auto w-full max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
+          className="block mx-auto w-full max-w-xl h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
 

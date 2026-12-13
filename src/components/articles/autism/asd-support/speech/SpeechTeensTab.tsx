@@ -26,7 +26,7 @@ export function SpeechTeensTab({ setCurrentArticle }: SpeechTeensTabProps) {
         <ImageWithFallback
           src="/images/autism/autism-support-TTtab-speech-double-empath.webp"
           alt="Illustration contrasting masking-based social skills with Double Empathy social pragmatics"
-          className="block mx-auto w-full max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0A9DC4]"
+          className="block mx-auto  w-full max-w-xl h-auto mb-6 rounded-lg shadow-sm border border-[#0A9DC4]"
         />
 
 

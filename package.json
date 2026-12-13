@@ -38,6 +38,7 @@
     "@radix-ui/react-toggle-group": "^1.1.2",
     "@radix-ui/react-tooltip": "^1.1.6",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.0.4",
@@ -67,7 +68,6 @@
     "tailwindcss": "^4.0.0",
     "typescript": "^5.5.3",
     "vite": "^7.3.3",
-
     "vite-plugin-sitemap": "^0.8.2"
   }
 }

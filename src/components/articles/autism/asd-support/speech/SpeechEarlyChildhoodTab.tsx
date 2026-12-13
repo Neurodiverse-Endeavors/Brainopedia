@@ -32,7 +32,7 @@ export function SpeechEarlyChildhoodTab({
         <ImageWithFallback
           src="/images/autism/autism-support-TTtab-speech-comm-enviro.webp"
           alt="Warm early childhood communication environment showing a caregiver and toddler connecting through play and everyday routines"
-          className="block mx-auto w-full max-w-3xl h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
+          className="block mx-auto w-full max-w-xl h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
         {/* Wide Horizontal Feature Blocks — Alternating Dark Cyan+Gold & Gold+Dark Cyan Double-Ring Badges */}
@@ -97,7 +97,7 @@ export function SpeechEarlyChildhoodTab({
         <ImageWithFallback
           src="/images/autism/autism-support-TTtab-speech-visuals.webp"
           alt="Early childhood visual supports including picture schedules, first-then boards, and low-tech AAC choice and core boards"
-          className="block mx-auto w-full max-w-2xl h-auto mb-6 rounded-lg shadow-sm border border-[#0A9DC4]"
+          className="block mx-auto w-full max-w-xl h-auto mb-6 rounded-lg shadow-sm border border-[#0A9DC4]"
         />
 
         {/* Icon-Free Split-Rail Dossier (4 / 8 Layout — Alternating Dark Cyan & Gold Stripes) */}

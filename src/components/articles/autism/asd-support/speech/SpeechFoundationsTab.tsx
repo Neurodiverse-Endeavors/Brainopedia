@@ -1,4 +1,5 @@
 import {
+  Activity,
   Clock,
   MessageSquare,
   MonitorSmartphone,
@@ -34,7 +35,7 @@ export function SpeechFoundationsTab({
         <ImageWithFallback
           src="/images/autism/autism-support-TTtab-speech-intro.webp"
           alt="Illustration representing autonomous, neurodiversity-affirming speech and language therapy"
-          className="block mx-auto w-64 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
         />
 
         {/* Wide Horizontal Feature Blocks — Alternating Standard Navy+Cyan & Inverted Cyan+Navy Double-Ring Badges */}
@@ -216,14 +217,14 @@ export function SpeechFoundationsTab({
         </div>
       </section>
 
-      {/* SECTION 3: COMMON SPEECH DIFFERENCES & AAC FOUNDATIONS (Cyan Outer Card — Architectural Bento) */}
+      {/* SECTION 3: COMMON SPEECH DIFFERENCES, MOTOR SPEECH, VOCAL TICS & AAC BASICS (Cyan Outer Card — Architectural Bento) */}
       <section className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Common Speech Differences, Motor Speech &amp; AAC Basics
         </h2>
 
         <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
-          Autistic communication spans speaking, inconsistently speaking, and nonspeaking profiles. Recognizing natural speech characteristics alongside motor-speech and sensory factors ensures therapy supports comfort and clarity—never forced conformity.
+          Autistic communication spans speaking, inconsistently speaking, and nonspeaking profiles. Recognizing natural speech characteristics alongside motor-speech, vocal tic, and sensory factors ensures therapy supports comfort and clarity—never forced conformity.
         </p>
 
         <ImageWithFallback
@@ -233,6 +234,7 @@ export function SpeechFoundationsTab({
         />
 
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Bento Tile 1 */}
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
             <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
@@ -258,6 +260,7 @@ export function SpeechFoundationsTab({
             </div>
           </div>
 
+          {/* Bento Tile 2 */}
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
             <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
@@ -279,6 +282,73 @@ export function SpeechFoundationsTab({
                 <li><strong className="text-[#0c264d]">Situational Mutism &amp; Shutdowns:</strong> Temporary loss of reliable speech during intense anxiety, burnout, or sensory overload.</li>
                 <li><strong className="text-[#0c264d]">Auditory &amp; Receptive Processing:</strong> Needing visual cues or extra pause time to unpack fast multi-step spoken instructions.</li>
                 <li><strong className="text-[#0c264d]">AAC Does Not Hinder Speech:</strong> Research consistently shows Augmentative and Alternative Communication supports language growth and lowers frustration.</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Full-Width Bento Foundation Tile: Vocal Tics vs. Vocal Stims & Echolalia */}
+          <div className="md:col-span-2 bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+            <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
+                Voice &amp; Overlap
+              </span>
+              <span className="bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                Co-Occurring Tics
+              </span>
+            </div>
+            <div className="p-5 space-y-4">
+              <div className="flex items-start gap-3">
+                <Activity className="w-6 h-6 text-[#0c264d] shrink-0 mt-0.5" color="#0c264d" strokeWidth={2.25} />
+                <div>
+                  <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                    Vocal Tics vs. Vocal Stims &amp; Echolalia
+                  </h3>
+                  <p className="text-sm text-slate-700 leading-relaxed">
+                    Vocal tics are sudden, rapid, largely involuntary sounds—such as throat clearing, sniffing, grunting, coughing without illness, brief word bursts, or vocal blocking that interrupts speech flow. While tics are not a core trait of autism, co-occurring tic disorders and Tourette syndrome overlap with autism at notably higher rates than in the general population. Because tics typically follow an uncomfortable physical urge (a premonitory sensation in the throat or chest) and wax and wane with stress, fatigue, or sensory overload, distinguishing them from vocal stims and echolalia ensures support matches the true cause.
+                  </p>
+                </div>
+              </div>
+
+              {/* 3-Way Neutral Comparison Strip */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div className="bg-[#f4f4f4]/70 rounded-lg p-4 border-t-2 border-[#0c264d]">
+                  <h4 className="text-[#0c264d] font-bold text-sm mb-1">
+                    Vocal Tics
+                  </h4>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Sudden and largely involuntary; typically preceded by physical pressure or an urge that eases briefly upon release. Forcing suppression generally builds tension.
+                  </p>
+                </div>
+
+                <div className="bg-[#f4f4f4]/70 rounded-lg p-4 border-t-2 border-[#2abcd4]">
+                  <h4 className="text-[#0c264d] font-bold text-sm mb-1">
+                    Vocal Stimming
+                  </h4>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Rhythmic, voluntary or semi-voluntary sounds—such as humming, singing loops, or soothing vocal vibrations—used to regulate sensory load, support focus, or express joy.
+                  </p>
+                </div>
+
+                <div className="bg-[#f4f4f4]/70 rounded-lg p-4 border-t-2 border-[#0c264d]">
+                  <h4 className="text-[#0c264d] font-bold text-sm mb-1">
+                    Echolalia &amp; Scripting
+                  </h4>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    Immediate or delayed repetition of stored phrases that buys processing time, shares emotional meaning, or helps navigate routines and social connection.
+                  </p>
+                </div>
+              </div>
+
+              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed">
+                <li>
+                  <strong className="text-[#0c264d]">Skip Shaming &amp; Forced Suppression:</strong> Harmless vocal tics do not require elimination; calling negative attention to them typically increases stress and tic frequency.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Differentiate &amp; Collaborate:</strong> SLPs help distinguish vocal tics from vocal stims, echolalia, and stuttering, referring to pediatricians, neurologists, or CBIT-trained specialists when formal evaluation or tic-specific behavioral care is helpful.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Protect Vocal Comfort &amp; Access:</strong> Affirming speech support centers on gentle vocal hygiene when tics cause throat strain, pacing tools for vocal blocking, stigma-free sensory breaks, and backup AAC options during intense tic flares.
+                </li>
               </ul>
             </div>
           </div>
@@ -468,7 +538,9 @@ export function SpeechFoundationsTab({
           <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
             <li>American Speech-Language-Hearing Association (ASHA). <i>Augmentative and Alternative Communication (AAC) Practice Portal</i>.</li>
             <li>Beukelman, D. R., &amp; Light, J. C. (2020). <i>Augmentative &amp; Alternative Communication: Supporting Children and Adults with Complex Communication Needs</i>. Brookes Publishing.</li>
+            <li>Canitano, R., &amp; Vivanti, G. (2007). Tics and Tourette syndrome in autism spectrum disorders. <i>Autism</i>.</li>
             <li>Mahler, K. (2016). <i>Interoception: The Eighth Sensory System</i>. AAPC Publishing.</li>
+            <li>Tourette Association of America. <i>Understanding Tics, Tourette Syndrome, and Co-Occurring Conditions</i>.</li>
             <li>Zisk, A. H., &amp; Dalton, E. (2019). Augmentative and Alternative Communication for Speaking Autistic Adults: Overview and Recommendations. <i>Autism in Adulthood</i>.</li>
           </ul>
         </div>

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useParams, useNavigate, useLocation } from 'react-router-dom';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Sidebar } from './components/Sidebar';
 import { ArticleContent } from './components/ArticleContent';
 import { Header } from './components/Header';
@@ -139,6 +140,7 @@ export function App() {
         <Route path="/" element={<AppContent />} />
         <Route path="/:articleId" element={<AppContent />} />
       </Routes>
+      <SpeedInsights />
     </BrowserRouter>
   );
 }
