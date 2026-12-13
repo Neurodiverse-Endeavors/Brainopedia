@@ -18,7 +18,7 @@ export function DailyLifeContent({ setCurrentArticle }: DailyLifeContentProps) {
       ========================================== */}
       <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-          Daily Life & Practical Considerations
+          Daily Life &amp; Practical Considerations
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
@@ -28,7 +28,7 @@ export function DailyLifeContent({ setCurrentArticle }: DailyLifeContentProps) {
 
             <div className="flex items-center gap-4 mb-5 pr-2">
               <div className="w-12 h-12 rounded-full bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166]">
-                <MessageSquare className="w-6 h-6" />
+                <MessageSquare className="w-6 h-6 text-[#ffd166]" color="#ffd166" strokeWidth={2.25} />
               </div>
               <h3 className="text-[#0c264d] font-bold text-lg">
                 Communication in Daily Life
@@ -42,32 +42,32 @@ export function DailyLifeContent({ setCurrentArticle }: DailyLifeContentProps) {
             />
 
             <p className="mb-4 text-xs text-slate-700 leading-relaxed pr-2">
-              Autistic people communicate in diverse ways, often diverging from neurotypical expectations:
+              Autistic people communicate in diverse ways, and speaking ability can vary across settings or shift during stress and fatigue:
             </p>
 
             <div className="space-y-2.5 pr-2">
               <div className="flex items-start gap-2.5">
                 <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1 shrink-0"></div>
                 <span className="text-xs text-slate-700 leading-relaxed">
-                  <strong>Verbal communication:</strong> Many are fluent but may struggle with processing speed or social pragmatics.
+                  <strong>Verbal communication:</strong> Many speak fluently but may need extra processing time or clear, direct language rather than subtle hints.
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
                 <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] mt-1 shrink-0"></div>
                 <span className="text-xs text-slate-700 leading-relaxed">
-                  <strong>Selective mutism:</strong> Speaking in certain comfortable situations but not others.
+                  <strong>Situational mutism:</strong> Speaking comfortably in familiar spaces while finding speech difficult or inaccessible in unfamiliar or high-stress settings.
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
                 <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1 shrink-0"></div>
                 <span className="text-xs text-slate-700 leading-relaxed">
-                  <strong>Nonspeaking:</strong> Roughly 25-30% of autistic people are nonspeaking or minimally speaking.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
+                  <strong>Nonspeaking:</strong> Roughly 25–30% of autistic children are minimally verbal or nonspeaking, though speech and communication skills continue to develop across childhood.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
                 <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] mt-1 shrink-0"></div>
                 <span className="text-xs text-slate-700 leading-relaxed">
-                  <strong>AAC users:</strong> Utilizing tablets, letter boards, or sign language to communicate.
+                  <strong>AAC users:</strong> Using speech-generating tablets, typing, picture systems, or sign language as primary or backup communication tools.
                 </span>
               </div>
             </div>
@@ -78,8 +78,8 @@ export function DailyLifeContent({ setCurrentArticle }: DailyLifeContentProps) {
             <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
 
             <div className="flex items-center gap-4 mb-5 pr-2">
-              <div className="w-12 h-12 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d]">
-                <Headphones className="w-6 h-6" />
+              <div className="w-12 h-12 rounded-full bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d]">
+                <Headphones className="w-6 h-6 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
               </div>
               <h3 className="text-[#0c264d] font-bold text-lg">
                 Sensory Experiences
@@ -93,26 +93,26 @@ export function DailyLifeContent({ setCurrentArticle }: DailyLifeContentProps) {
             />
 
             <p className="mb-4 text-xs text-slate-700 leading-relaxed pr-2">
-              Sensory differences are not just "preferences"; they profoundly affect daily functioning:<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
+              Sensory differences shape every part of daily life—from home comfort and clothing choices to recognizing hunger, thirst, or fatigue:<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
             </p>
 
             <div className="space-y-2.5 pr-2">
               <div className="flex items-start gap-2.5">
                 <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] mt-1 shrink-0"></div>
                 <span className="text-xs text-slate-700 leading-relaxed">
-                  <strong>Environmental management:</strong> Curating home spaces to reduce overwhelming stimuli.
+                  <strong>Environmental management:</strong> Adjusting lighting, acoustics, scents, and seating at home to lower daily sensory strain.
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
                 <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1 shrink-0"></div>
                 <span className="text-xs text-slate-700 leading-relaxed">
-                  <strong>Accommodations:</strong> Using tools like noise-canceling headphones or tinted lenses.
+                  <strong>Accommodations:</strong> Using noise-reducing headphones, sunglasses or tinted lenses, and low-friction clothing.
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
                 <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] mt-1 shrink-0"></div>
                 <span className="text-xs text-slate-700 leading-relaxed">
-                  <strong>Sensory seeking:</strong> Actively engaging in "stimming" or sensory input to self-regulate.
+                  <strong>Sensory seeking &amp; interoception:</strong> Engaging in movement, deep pressure, or stimming to stay regulated and notice internal body cues.
                 </span>
               </div>
             </div>
@@ -123,8 +123,8 @@ export function DailyLifeContent({ setCurrentArticle }: DailyLifeContentProps) {
             <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
 
             <div className="flex items-center gap-4 mb-5 pr-2">
-              <div className="w-12 h-12 rounded-lg bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d]">
-                <ListChecks className="w-6 h-6" />
+              <div className="w-12 h-12 rounded-lg bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d]">
+                <ListChecks className="w-6 h-6 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
               </div>
               <h3 className="text-[#0c264d] font-bold text-lg">
                 Executive Functioning
@@ -138,26 +138,26 @@ export function DailyLifeContent({ setCurrentArticle }: DailyLifeContentProps) {
             />
 
             <p className="mb-4 text-xs text-slate-700 leading-relaxed pr-2">
-              Managing the "business of being alive" can require significantly more cognitive effort:<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
+              Planning, switching tasks, and carrying out everyday life skills can require substantial executive effort:<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
             </p>
 
             <div className="space-y-2.5 pr-2">
               <div className="flex items-start gap-2.5">
                 <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
                 <span className="text-xs text-slate-700 leading-relaxed">
-                  <strong>Visual supports:</strong> Using checklists, calendars, and timers to compensate for internal organization challenges.
+                  <strong>Visual supports:</strong> Using step-by-step checklists, visual schedules, calendars, and reminders to reduce memory load.
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
                 <div className="w-2 h-2 rounded-full bg-[#0c264d] mt-1.5 shrink-0"></div>
                 <span className="text-xs text-slate-700 leading-relaxed">
-                  <strong>Task initiation:</strong> Finding it difficult to start even simple tasks without a clear "on-ramp."
+                  <strong>Task initiation &amp; switching:</strong> Breaking chores or errands into small entry steps and allowing buffer time between activities.
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
                 <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
                 <span className="text-xs text-slate-700 leading-relaxed">
-                  <strong>Routines:</strong> Relying on strict routines to reduce the daily cognitive load.
+                  <strong>Routines:</strong> Relying on predictable daily sequences to conserve mental energy and lower decision fatigue.
                 </span>
               </div>
             </div>
@@ -169,10 +169,10 @@ export function DailyLifeContent({ setCurrentArticle }: DailyLifeContentProps) {
 
             <div className="flex items-center gap-4 mb-5 pr-2">
               <div className="w-12 h-12 rounded-lg bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166]">
-                <BatteryCharging className="w-6 h-6" />
+                <BatteryCharging className="w-6 h-6 text-[#ffd166]" color="#ffd166" strokeWidth={2.25} />
               </div>
               <h3 className="text-[#0c264d] font-bold text-lg">
-                Energy & Burnout
+                Energy &amp; Burnout
               </h3>
             </div>
 
@@ -183,26 +183,26 @@ export function DailyLifeContent({ setCurrentArticle }: DailyLifeContentProps) {
             />
 
             <p className="mb-4 text-xs text-slate-700 leading-relaxed pr-2">
-              Navigating a neurotypical world requires constant adaptation and energy expenditure:
+              Sustained masking, sensory strain, and unmet support needs can steadily drain daily reserves:
             </p>
 
             <div className="space-y-2.5 pr-2">
               <div className="flex items-start gap-2.5">
                 <div className="w-2 h-2 rounded-full bg-[#0c264d] mt-1.5 shrink-0"></div>
                 <span className="text-xs text-slate-700 leading-relaxed">
-                  <strong>Autistic Burnout:</strong> Chronic exhaustion and loss of skills caused by prolonged masking and over-exertion.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup>
+                  <strong>Autistic Burnout:</strong> Pervasive exhaustion, reduced sensory tolerance, and skill dips resulting from prolonged overload without adequate recovery.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup>
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
                 <div className="w-2 h-2 rounded-full bg-[#ffd166] mt-1.5 shrink-0"></div>
                 <span className="text-xs text-slate-700 leading-relaxed">
-                  <strong>Recovery:</strong> Needing significant, dedicated "recharge time" after social or sensory-heavy outings.
+                  <strong>Recovery:</strong> Building in quiet low-demand downtime after school, work, or social and sensory outings.
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
                 <div className="w-2 h-2 rounded-full bg-[#0c264d] mt-1.5 shrink-0"></div>
                 <span className="text-xs text-slate-700 leading-relaxed">
-                  <strong>Pacing:</strong> Learning to measure and protect daily energy reserves.
+                  <strong>Pacing:</strong> Matching daily expectations to real energy levels rather than pushing past warning signs.
                 </span>
               </div>
             </div>
@@ -215,7 +215,7 @@ export function DailyLifeContent({ setCurrentArticle }: DailyLifeContentProps) {
       ========================================== */}
       <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-          Living Arrangements & Housing
+          Living Arrangements &amp; Housing
         </h2>
 
         <ImageWithFallback
@@ -225,7 +225,7 @@ export function DailyLifeContent({ setCurrentArticle }: DailyLifeContentProps) {
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
-          Autistic adults live in a wide variety of settings. The right environment depends entirely on an individual's support needs, financial resources, and personal preferences. There is no single "correct" way to live.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup>
+          Autistic adults live in a wide variety of settings. The best fit depends on personal preferences, sensory and support needs, and practical resources—and can evolve across life stages.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup>
         </p>
 
         {/* 4 Icon-Free 3D Accent Border Cards */}
@@ -238,7 +238,7 @@ export function DailyLifeContent({ setCurrentArticle }: DailyLifeContentProps) {
                 Independent
               </h3>
               <p className="text-xs text-slate-700 leading-relaxed">
-                Living alone, with roommates, or with a partner without formal support services. This relies heavily on strong executive functioning and self-advocacy skills.
+                Living alone, with roommates, or with a partner without formal support services, often supported by self-chosen routines and household systems.
               </p>
             </div>
           </div>
@@ -251,7 +251,7 @@ export function DailyLifeContent({ setCurrentArticle }: DailyLifeContentProps) {
                 Supported Living
               </h3>
               <p className="text-xs text-slate-700 leading-relaxed">
-                Living independently in a private residence, but receiving scheduled visits from support workers to assist with tasks like budgeting, meal prep, or cleaning.
+                Living in a private home or apartment with flexible, tailored assistance for bills, appointments, groceries, cooking, or home upkeep.
               </p>
             </div>
           </div>
@@ -264,7 +264,7 @@ export function DailyLifeContent({ setCurrentArticle }: DailyLifeContentProps) {
                 With Family
               </h3>
               <p className="text-xs text-slate-700 leading-relaxed">
-                Remaining in the family home. This can be a purposeful choice for connection and safety, or a necessity due to a lack of affordable housing or high support needs.
+                Sharing a home with family members for mutual support, closeness, or cost reasons, ideally alongside clear adult boundaries and autonomy.
               </p>
             </div>
           </div>
@@ -277,7 +277,7 @@ export function DailyLifeContent({ setCurrentArticle }: DailyLifeContentProps) {
                 Residential Options
               </h3>
               <p className="text-xs text-slate-700 leading-relaxed">
-                Shared living environments or group homes designed for individuals with higher support needs, offering structured routines and 24-hour staff assistance.
+                Shared homes or staffed residential programs offering predictable schedules, sensory-aware spaces, and ongoing daily support when needed.
               </p>
             </div>
           </div>
@@ -287,6 +287,7 @@ export function DailyLifeContent({ setCurrentArticle }: DailyLifeContentProps) {
       {/* BOTTOM BACK BUTTON */}
       <div className="mt-8 mb-12 flex justify-end w-full clear-both">
         <button
+          type="button"
           onClick={() => setCurrentArticle?.('autism')}
           className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm"
         >
@@ -302,13 +303,13 @@ export function DailyLifeContent({ setCurrentArticle }: DailyLifeContentProps) {
         {/* CITED STUDIES: GREEN */}
         <div className="mb-6">
           <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
-            Cited Studies & Statistics
+            Cited Studies &amp; Statistics
           </h4>
           <div className="text-xs space-y-3 text-slate-600 leading-relaxed" style={{ textIndent: 0 }}>
-            <p>1. Tager-Flusberg, H., & Kasari, C. (2013). Minimally verbal school-aged children with autism spectrum disorder: The neglected end of the spectrum. <i>Autism Research</i>.</p>
+            <p>1. Tager-Flusberg, H., &amp; Kasari, C. (2013). Minimally verbal school-aged children with autism spectrum disorder: The neglected end of the spectrum. <i>Autism Research</i>.</p>
             <p>2. Belek, B. (2019). Articulating sensory experience: What properties of the world matter to autistic people? <i>Ethos</i>.</p>
-            <p>3. Gallego, E., et al. (2022). Executive Functions in Children and Adolescents with Autism Spectrum Disorder. <i>Children</i>.</p>
-            <p>4. Raymaker, D. M., et al. (2020). 'Having All of Your Internal Resources Exhausted Beyond Measure': An Exploratory Study of Autistic Burnout. <i>Autism in Adulthood</i>.</p>
+            <p>3. Raymaker, D. M., et al. (2020). &lsquo;Having All of Your Internal Resources Exhausted Beyond Measure&rsquo;: An Exploratory Study of Autistic Burnout. <i>Autism in Adulthood</i>.</p>
+            <p>4. Gallego, E., et al. (2022). Executive Functions in Children and Adolescents with Autism Spectrum Disorder. <i>Children</i>.</p>
             <p>5. Autism Society. (2024). Housing Options and Models for Residential Supports. <i>Autism Society of America</i>.</p>
           </div>
         </div>
@@ -321,6 +322,7 @@ export function DailyLifeContent({ setCurrentArticle }: DailyLifeContentProps) {
           <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
             <li>American Psychiatric Association. (2022). <i>Diagnostic and Statistical Manual of Mental Disorders</i> (5th ed., text rev.). American Psychiatric Publishing.</li>
             <li>Autism Housing Network. (2024). Housing Directory and National Resources.</li>
+            <li>Raymaker, D. M., et al. (2026). The AASPIRE Autistic Burnout Scale: Creation, pilot testing, and psychometric properties of a new measure of autistic burnout. <i>Center for Open Science</i>.</li>
           </ul>
         </div>
       </div>
