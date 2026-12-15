@@ -16,13 +16,27 @@ interface BiomedicalPathwaysProps {
   setCurrentArticle?: (article: string) => void;
 }
 
-const cellularPathways = [
+interface CellularPathway {
+  name: string;
+  forms?: string;
+  tag: string;
+  subtitle: string;
+  citation: string;
+  topBar: string;
+  tagClass: string;
+  plainEnglish: string;
+  mechanism: string;
+  target: string;
+  evidence: string;
+}
+
+const cellularPathways: CellularPathway[] = [
   {
     name: 'N-Acetylcysteine (NAC)',
     tag: 'Antioxidant · Glutamate',
     subtitle: 'Glutathione Precursor & Cystine-Glutamate Antiporter',
     citation: '2, 4, 12',
-    stripe: 'bg-[#0c264d]',
+    topBar: 'border-t-4 border-[#0c264d]',
     tagClass: 'bg-[#0c264d] text-[#ffd166]',
     plainEnglish:
       'Helps cool down cellular "stress" and turn down the volume on an overloaded brain signaling system linked to intense irritability or repetitive distress.',
@@ -34,11 +48,12 @@ const cellularPathways = [
       'Stanford University is conducting Phase 2 and Phase 3 randomized controlled trials (NCT05664789 and NCT04278898) pairing MRI and EEG neuroimaging to test how NAC shifts glutamate neurobiology and RRBs in prepubescent autistic children. Showing that response depends closely on underlying neurobiology, a July 2026 double-blind pilot trial in Pediatric Neurology found NAC was well tolerated in youth with Neurofibromatosis Type 1 (NF1) but did not improve secondary ADHD or executive function at 8 weeks. Pediatric psychiatry reviews note clinical benefits typically emerge at divided doses between 600 mg and 2,700 mg daily, with GI upset as the most common side effect.',
   },
   {
-    name: 'Folate Pathway (L-Methylfolate & Folinic Acid / Leucovorin)',
+    name: 'Folate Pathway',
+    forms: 'L-Methylfolate & Folinic Acid (Leucovorin)',
     tag: 'Methylation · Folate',
     subtitle: 'Active Folate Transport & Cerebral Folate Deficiency',
     citation: '3, 10, 11',
-    stripe: 'bg-[#ffd166]',
+    topBar: 'border-t-4 border-[#ffd166]',
     tagClass: 'bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25',
     plainEnglish:
       'Delivers a brain-ready form of Vitamin B9 when a person’s body has trouble converting standard folate or moving it past blocked cellular gates into the brain.',
@@ -54,7 +69,7 @@ const cellularPathways = [
     tag: 'NMDA · GABA',
     subtitle: 'Excitatory Braking & Calming Neurotransmitter Synthesis',
     citation: '1, 6, 9',
-    stripe: 'bg-[#0c264d]',
+    topBar: 'border-t-4 border-[#0c264d]',
     tagClass: 'bg-[#0c264d] text-[#ffd166]',
     plainEnglish:
       'Works like a gentle brake pedal for an overstimulated nervous system, helping the brain convert stressed, racing chemical signals into calmer ones.',
@@ -70,7 +85,7 @@ const cellularPathways = [
     tag: 'Membrane · Immune',
     subtitle: 'Neural Membrane Flexibility & Anti-Inflammatory Signaling',
     citation: '5, 7, 8, 13',
-    stripe: 'bg-[#ffd166]',
+    topBar: 'border-t-4 border-[#ffd166]',
     tagClass: 'bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25',
     plainEnglish:
       'Healthy fats that soothe low-grade brain inflammation and keep brain cell walls flexible so signals travel smoothly.',
@@ -195,33 +210,39 @@ export function BiomedicalPathways({
         </div>
       </section>
 
-      {/* ===== CRITICAL PHARMACOLOGICAL SAFETY ALERT (High-Visibility Maroon — Placed After Big Picture, Before Deep Dives) ===== */}
+      {/* ===== CRITICAL PHARMACOLOGICAL SAFETY ALERT (High-Contrast Navy + Gold Framing per V5.27 Palette Rules) ===== */}
       <div
         role="alert"
-        className="bg-[#fdf2f8] border-l-4 border-[#be185d] border-y border-r border-[#be185d]/20 p-5 rounded-r-xl shadow-sm"
+        className="bg-white border-l-4 border-[#0c264d] border-y border-r border-gray-200 rounded-r-xl shadow-sm overflow-hidden"
       >
-        <div className="flex items-start gap-3">
-          <AlertTriangle
-            className="text-[#be185d] w-6 h-6 shrink-0 mt-0.5"
-            color="#be185d"
-            strokeWidth={2.25}
-          />
-          <div className="min-w-0 flex-1 space-y-2.5">
-            <h2 className="font-bold text-[#831843] uppercase tracking-wider text-sm">
-              Critical Pharmacological Alert: OTC &amp; Prescription Interactions
+        <div className="bg-[#0c264d] px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <AlertTriangle
+              className="text-[#ffd166] w-5 h-5 shrink-0"
+              color="#ffd166"
+              strokeWidth={2.25}
+            />
+            <h2 className="font-bold text-white uppercase tracking-wider text-xs sm:text-sm">
+              Critical Pharmacological Alert: <br />OTC &amp; Prescription Interactions
             </h2>
-            <p className="text-sm text-slate-700 leading-relaxed">
-              &ldquo;Over-the-counter&rdquo; does not mean biologically mild. Targeted supplements actively shift brain chemistry, liver-enzyme metabolism, and blood flow—so avoid stacking them with prescription medications (such as SSRIs, stimulants, blood thinners, or NMDA antagonists like memantine) without prescriber oversight.
-            </p>
-            <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
-              <li>
-                <strong className="text-[#831843]">Example — L-Methylfolate + SSRIs/SNRIs:</strong> Active folate boosts serotonin and dopamine production; combining high doses with serotonergic prescriptions can intensify agitation, trigger manic switches in vulnerable individuals, or heighten <strong>Serotonin Syndrome</strong> risk.
-              </li>
-              <li>
-                <strong className="text-[#831843]">Example — NAC or High-Dose EPA + Vascular/Anticoagulant Meds:</strong> NAC widens blood vessels and can cause sharp drops in blood pressure or severe headaches alongside nitrates or antihypertensives, while high-dose EPA omega-3s carry mild blood-thinning effects that compound with anticoagulants.
-              </li>
-            </ul>
           </div>
+          <span className="bg-[#ffd166] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+            Safety Check
+          </span>
+        </div>
+
+        <div className="p-5 space-y-2.5">
+          <p className="text-sm text-slate-700 leading-relaxed">
+            &ldquo;Over-the-counter&rdquo; does not mean biologically mild. Targeted supplements actively shift brain chemistry, liver-enzyme metabolism, and blood flow—so avoid stacking them with prescription medications (such as SSRIs, stimulants, blood thinners, or NMDA antagonists like memantine) without prescriber oversight.
+          </p>
+          <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+            <li>
+              <strong className="text-[#0c264d]">Example — L-Methylfolate + SSRIs/SNRIs:</strong> Active folate boosts serotonin and dopamine production; combining high doses with serotonergic prescriptions can intensify agitation, trigger manic switches in vulnerable individuals, or heighten <strong>Serotonin Syndrome</strong> risk.
+            </li>
+            <li>
+              <strong className="text-[#0c264d]">Example — NAC or High-Dose EPA + Vascular/Anticoagulant Meds:</strong> NAC widens blood vessels and can cause sharp drops in blood pressure or severe headaches alongside nitrates or antihypertensives, while high-dose EPA omega-3s carry mild blood-thinning effects that compound with anticoagulants.
+            </li>
+          </ul>
         </div>
       </div>
 
@@ -230,7 +251,7 @@ export function BiomedicalPathways({
       ========================================== */}
       <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-          Precision Over Generalization: Why Responses Vary Widely
+          Precision Over Generalization: <br />Why Responses Vary Widely
         </h2>
 
         <ImageWithFallback
@@ -279,7 +300,7 @@ export function BiomedicalPathways({
             </div>
           </div>
 
-          {/* Card 3: Biomarkers (Full-Width Navy Stripe) */}
+          {/* Card 3: Biomarkers (Full-Width Navy Stripe — Zero Inner Dots/Bullets) */}
           <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
             <div className="pl-2 space-y-2.5">
@@ -289,17 +310,17 @@ export function BiomedicalPathways({
               <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
                 <strong>In Plain English:</strong> Instead of guessing which supplement might help, doctors can sometimes run targeted blood tests to look for specific hidden shortages first.
               </p>
-              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed">
-                <li>
+              <div className="space-y-2 text-xs text-slate-700 leading-relaxed">
+                <p className="border-b border-gray-100 pb-2">
                   <strong className="text-[#0c264d]">Folate Receptor Autoantibodies (FRAA):</strong> Investigated to help identify individuals with impaired cerebral folate transport who may be evaluated for folinic acid rather than broad empiric use.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
-                </li>
-                <li>
+                </p>
+                <p className="border-b border-gray-100 pb-2">
                   <strong className="text-[#0c264d]">Red Blood Cell (RBC) Magnesium:</strong> Standard serum blood tests capture only about 1% of the body&apos;s magnesium and often miss intracellular depletion linked to hyperactivity and sensory tension.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">9</sup>
-                </li>
-                <li>
+                </p>
+                <p>
                   <strong className="text-[#0c264d]">Omega-3 Index &amp; Inflammatory Markers:</strong> Baseline blood EPA/DHA percentages and inflammatory profiles help clarify whether attention or mood challenges overlap with low essential fatty acid status.
-                </li>
-              </ul>
+                </p>
+              </div>
             </div>
           </div>
 
@@ -322,11 +343,11 @@ export function BiomedicalPathways({
       </section>
 
       {/* ==========================================
-          SECTION 3: CORE PATHWAYS & 2025–2026 EVIDENCE (Gold Outer Card — Split-Rail Dossier)
+          SECTION 3: CORE PATHWAYS & 2025–2026 EVIDENCE (Gold Outer Card — Centered Top Header Drawer + Full-Width Stacked Details)
       ========================================== */}
       <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-          Core Cellular Pathways &amp; 2025–2026 Clinical Evidence
+          Core Cellular Pathways: <br />2025–2026 Clinical Evidence
         </h2>
 
         <ImageWithFallback
@@ -336,32 +357,41 @@ export function BiomedicalPathways({
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
-          Each intervention below targets a distinct cellular mechanism. Every row begins with a plain-English summary before outlining the underlying biology, clinical target, and latest 2025–2026 randomized trials, retractions, and regulatory boundaries.
+          Each intervention below targets a distinct cellular mechanism. Every card opens with the supplement name centered at the top, followed by a plain-English summary, the underlying biology, clinical target, and latest 2025–2026 randomized trials, retractions, and regulatory boundaries.
         </p>
 
-        {/* Split-Rail Dossier (4 / 8 Layout — Concise Non-Overflowing Pills) */}
-        <div className="max-w-5xl mx-auto space-y-4">
+        {/* Full-Width Pathway Cards — Centered Top Header Drawer + Stacked Details Below */}
+        <div className="max-w-5xl mx-auto space-y-5">
           {cellularPathways.map((item) => (
             <div
               key={item.name}
-              className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200"
+              className={`bg-white rounded-xl border border-gray-200 ${item.topBar} shadow-sm overflow-hidden`}
             >
-              <div className={`absolute left-0 top-0 bottom-0 w-1.5 ${item.stripe}`}></div>
-              <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
+              {/* Centered Top Title Banner */}
+              <div className="bg-[#f4f4f4]/80 px-6 py-4 border-b border-gray-200 text-center space-y-1.5">
                 <span
-                  className={`${item.tagClass} text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start`}
+                  className={`${item.tagClass} inline-block text-xs uppercase tracking-wider font-bold px-3 py-1 rounded whitespace-nowrap`}
                 >
                   {item.tag}
                 </span>
-                <h3 className="text-[#0c264d] font-bold text-base">
+                <h3 className="text-[#0c264d] font-bold text-base sm:text-lg leading-snug">
                   {item.name}
-                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px] whitespace-nowrap leading-none">
                     {item.citation}
                   </sup>
                 </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{item.subtitle}</p>
+                {item.forms && (
+                  <p className="text-sm font-bold text-[#0c264d] leading-snug">
+                    {item.forms}
+                  </p>
+                )}
+                <p className="text-xs text-slate-600 leading-relaxed max-w-2xl mx-auto">
+                  {item.subtitle}
+                </p>
               </div>
-              <div className="lg:col-span-8 min-w-0 p-5 space-y-3">
+
+              {/* Stacked Pathway Details */}
+              <div className="p-6 space-y-3">
                 <p className="text-sm text-[#0c264d] bg-[#ffd166]/20 border border-[#ffd166] p-3 rounded-lg leading-relaxed">
                   <strong>In Plain English:</strong> {item.plainEnglish}
                 </p>
@@ -410,14 +440,14 @@ export function BiomedicalPathways({
                 <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
                   <strong>In Plain English:</strong> Sometimes a calming vitamin does the exact opposite at first—making a sensitive person wired, cranky, or wide awake if the dose jumps up too fast.
                 </p>
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2.5 leading-relaxed">
-                  <li>
+                <div className="space-y-2.5 text-xs text-slate-700 leading-relaxed">
+                  <p className="border-b border-gray-100 pb-2.5">
                     <strong className="text-[#0c264d]">The &ldquo;Over-Methylation&rdquo; Paradox:</strong> Although L-methylfolate is frequently recommended for <i>MTHFR</i> variants, flooding the methylation cycle too quickly in sensitive individuals can trigger acute irritability, insomnia, anxiety, and heightened sensory overload through rapid surges in dopamine and norepinephrine synthesis.
-                  </li>
-                  <li>
+                  </p>
+                  <p>
                     <strong className="text-[#0c264d]">Glutamate–GABA Paradoxical Excitability:</strong> Even though NAC and Magnesium + B6 are used to calm excitatory signaling, abrupt shifts in glutamate or GABA balance can occasionally cause temporary agitation, emotional lability, or disrupted sleep during the first 1–2 weeks of titration.
-                  </li>
-                </ul>
+                  </p>
+                </div>
               </div>
 
               {/* Right Column: Prescription Stacking Risks */}
@@ -433,17 +463,17 @@ export function BiomedicalPathways({
                 <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
                   <strong>In Plain English:</strong> Supplements and prescriptions share the same body pathways, so combining them can accidentally double a drug&apos;s effect or drop blood pressure too low.
                 </p>
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2.5 leading-relaxed">
-                  <li>
+                <div className="space-y-2.5 text-xs text-slate-700 leading-relaxed">
+                  <p className="border-b border-gray-100 pb-2.5">
                     <strong className="text-[#0c264d]">L-Methylfolate + SSRIs / SNRIs:</strong> Because active folate serves as a cofactor for monoamine synthesis, combining high doses with serotonergic medications increases risks of Serotonin Syndrome or manic activation in individuals with mood vulnerability.
-                  </li>
-                  <li>
+                  </p>
+                  <p className="border-b border-gray-100 pb-2.5">
                     <strong className="text-[#0c264d]">High-Dose Omega-3s + Blood Thinners / Stimulants:</strong> High-EPA formulas exert mild antiplatelet effects alongside anticoagulants and can alter membrane fluidity, occasionally shifting how sensitive individuals respond to stimulants.
-                  </li>
-                  <li>
+                  </p>
+                  <p>
                     <strong className="text-[#0c264d]">NAC + Nitroglycerin / Antihypertensives:</strong> NAC promotes vasodilation and can trigger pronounced drops in blood pressure or throbbing headaches when paired with nitrates or certain blood-pressure medications.
-                  </li>
-                </ul>
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -471,7 +501,7 @@ export function BiomedicalPathways({
       ========================================== */}
       <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-          Formulation Traps, Bioavailability &amp; Quality Oversight
+          Formulation Traps, <br />Bioavailability &amp; Quality Oversight
         </h2>
 
         <ImageWithFallback
@@ -605,7 +635,7 @@ export function BiomedicalPathways({
       <div className="clear-both mt-16 font-spartan">
         <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
 
-{/* CITED STUDIES: GREEN (Chronological Order) */}
+        {/* CITED STUDIES: GREEN (Chronological Order) */}
         <div className="mb-6">
           <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
             Cited Studies &amp; Statistics

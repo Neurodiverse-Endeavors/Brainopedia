@@ -303,7 +303,7 @@ export function RelationshipsContent({ setCurrentArticle }: RelationshipsContent
       ========================================== */}
       <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-          Body Autonomy, Relationship Safety &amp; Safety Circles
+          Body Autonomy: <br /> Relationship Safety &amp; Safety Circles
         </h2>
 
         <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
@@ -439,7 +439,7 @@ export function RelationshipsContent({ setCurrentArticle }: RelationshipsContent
       ========================================== */}
       <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-          Privacy Boundaries, Oversharing &amp; Interview Protection
+          Privacy Boundaries: <br /> Oversharing &amp; Interview Protection
         </h2>
 
         <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
