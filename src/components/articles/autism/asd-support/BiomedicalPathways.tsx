@@ -109,9 +109,7 @@ export function BiomedicalPathways({
           <h1 className="text-3xl font-normal text-[#0c264d] mb-2">
             Biological Pathways &amp; OTC Support
           </h1>
-          <p className="text-sm text-slate-700 leading-relaxed max-w-2xl">
-            Plain-English takeaways alongside 2025–2026 clinical trial updates, cellular mechanisms, and safety boundaries for targeted over-the-counter supports in neurodivergence.
-          </p>
+
         </div>
 
         <button
@@ -131,14 +129,16 @@ export function BiomedicalPathways({
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Start Here: The Big Picture
         </h2>
-
+          <p className="text-sm text-slate-700 leading-relaxed max-w-2xl">
+            Plain-English takeaways alongside 2025–2026 clinical trial updates, cellular mechanisms, and safety boundaries for targeted over-the-counter supports in neurodivergence.
+          </p> <br />
         <ImageWithFallback
           src="/images/autism/autism-support-biomed-pathways-big-picture.webp"
           alt="Accessible diagram illustrating four targeted cellular maintenance pathways: calming cellular stress, brain-ready Vitamin B9, nervous-system braking, and soothing healthy fats"
           className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
-        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
           Supplement science can sound intimidating, packed with biochemistry terms and conflicting headlines. At its core, the idea is simple: none of these over-the-counter (OTC) supports &ldquo;cure&rdquo; or erase autism. Instead, clinicians use them like targeted maintenance for specific bottlenecks in the body—cooling down cellular stress, filling a missing nutritional building block, or helping an overworked nervous system settle. Every card on this page opens with an <strong>In Plain English</strong> summary before diving into the deeper science.
         </p>
 
@@ -260,7 +260,7 @@ export function BiomedicalPathways({
           className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
         />
 
-        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
           Autism and ADHD are biologically heterogeneous rather than a single metabolic profile. Understanding responder subgroups, biomarker testing, and placebo rates helps families read supplement claims with calm, realistic expectations.
         </p>
 
@@ -356,7 +356,7 @@ export function BiomedicalPathways({
           className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
-        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
           Each intervention below targets a distinct cellular mechanism. Every card opens with the supplement name centered at the top, followed by a plain-English summary, the underlying biology, clinical target, and latest 2025–2026 randomized trials, retractions, and regulatory boundaries.
         </p>
 
@@ -415,10 +415,10 @@ export function BiomedicalPathways({
       ========================================== */}
       <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-          Neurotransmitter Paradoxes &amp; Prescription Stacking Risks
+          Neurotransmitter Paradoxes &amp; <br />Prescription Stacking Risks
         </h2>
 
-        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
           Autistic nervous systems often react more strongly to small biochemical shifts. Recognizing unexpected &ldquo;opposite&rdquo; reactions—and knowing which prescription combinations carry real clinical risk—prevents avoidable distress.
         </p>
 
@@ -496,7 +496,7 @@ export function BiomedicalPathways({
         </div>
       </section>
 
-      {/* ==========================================
+  {/* ==========================================
           SECTION 5: FORMULATION TRAPS & QUALITY SAFEGUARDS (Gold Outer Card — Clean Rounded-Square Badges)
       ========================================== */}
       <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
@@ -510,23 +510,25 @@ export function BiomedicalPathways({
           className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
-        <p className="text-sm text-slate-700 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
           Two bottles with the same front label can behave completely differently in the body depending on chemical form, storage stability, and independent purity testing.
         </p>
 
-        {/* 4 Compact Cards — Alternating Clean Rounded-Square Badges (No Outer Rings) + Bare Icon Closing Tile */}
+        {/* 4 Compact Cards — Icon + Title Top Row with Full-Width Copy Underneath + Bare Icon Closing Tile */}
         <div className="max-w-5xl mx-auto space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Card 1: Standard Rounded-Square Badge (Navy) */}
-            <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
               <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-              <div className="w-10 h-10 rounded-lg bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-sm mt-0.5">
-                <Pill className="w-5 h-5 text-[#ffd166]" color="#ffd166" strokeWidth={2.25} />
-              </div>
-              <div className="pr-2 flex-1 min-w-0 space-y-2">
-                <h3 className="text-[#0c264d] font-bold text-base">
+              <div className="flex items-center gap-3.5 mb-3 pr-2">
+                <div className="w-10 h-10 rounded-lg bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-sm">
+                  <Pill className="w-5 h-5 text-[#ffd166]" color="#ffd166" strokeWidth={2.25} />
+                </div>
+                <h3 className="text-[#0c264d] font-bold text-base leading-snug">
                   Vitamin B6 Toxicity: Pyridoxine HCl vs. P5P
                 </h3>
+              </div>
+              <div className="pr-2 space-y-2.5">
                 <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
                   <strong>In Plain English:</strong> Cheap B6 can build up and irritate nerves (causing tingling in hands or feet), so doctors typically prefer the active &ldquo;P5P&rdquo; form at modest doses.
                 </p>
@@ -537,15 +539,17 @@ export function BiomedicalPathways({
             </div>
 
             {/* Card 2: Inverted Rounded-Square Badge (Gold + Explicit Navy Icon + Border) */}
-            <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
               <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-              <div className="w-10 h-10 rounded-lg bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 flex items-center justify-center shrink-0 shadow-sm mt-0.5">
-                <Droplets className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
-              </div>
-              <div className="pr-2 flex-1 min-w-0 space-y-2">
-                <h3 className="text-[#0c264d] font-bold text-base">
+              <div className="flex items-center gap-3.5 mb-3 pr-2">
+                <div className="w-10 h-10 rounded-lg bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 flex items-center justify-center shrink-0 shadow-sm">
+                  <Droplets className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
+                </div>
+                <h3 className="text-[#0c264d] font-bold text-base leading-snug">
                   Magnesium Salt Bioavailability
                 </h3>
+              </div>
+              <div className="pr-2 space-y-2.5">
                 <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
                   <strong>In Plain English:</strong> Store-brand magnesium oxide mostly just triggers trips to the bathroom; calmer brain support usually needs better-absorbed types like glycinate.
                 </p>
@@ -556,15 +560,17 @@ export function BiomedicalPathways({
             </div>
 
             {/* Card 3: Inverted Rounded-Square Badge (Gold + Explicit Navy Icon + Border) */}
-            <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
               <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-              <div className="w-10 h-10 rounded-lg bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 flex items-center justify-center shrink-0 shadow-sm mt-0.5">
-                <PackageCheck className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
-              </div>
-              <div className="pr-2 flex-1 min-w-0 space-y-2">
-                <h3 className="text-[#0c264d] font-bold text-base">
+              <div className="flex items-center gap-3.5 mb-3 pr-2">
+                <div className="w-10 h-10 rounded-lg bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 flex items-center justify-center shrink-0 shadow-sm">
+                  <PackageCheck className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
+                </div>
+                <h3 className="text-[#0c264d] font-bold text-base leading-snug">
                   NAC Oxidation &amp; Storage Stability
                 </h3>
+              </div>
+              <div className="pr-2 space-y-2.5">
                 <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
                   <strong>In Plain English:</strong> NAC spoils quickly once air hits it—losing strength and smelling like rotten eggs—so tightly sealed blister packs work far better.
                 </p>
@@ -575,15 +581,17 @@ export function BiomedicalPathways({
             </div>
 
             {/* Card 4: Standard Rounded-Square Badge (Navy) */}
-            <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
               <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-              <div className="w-10 h-10 rounded-lg bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-sm mt-0.5">
-                <Award className="w-5 h-5 text-[#ffd166]" color="#ffd166" strokeWidth={2.25} />
-              </div>
-              <div className="pr-2 flex-1 min-w-0 space-y-2">
-                <h3 className="text-[#0c264d] font-bold text-base">
+              <div className="flex items-center gap-3.5 mb-3 pr-2">
+                <div className="w-10 h-10 rounded-lg bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-sm">
+                  <Award className="w-5 h-5 text-[#ffd166]" color="#ffd166" strokeWidth={2.25} />
+                </div>
+                <h3 className="text-[#0c264d] font-bold text-base leading-snug">
                   DSHEA Oversight &amp; Third-Party Seals
                 </h3>
+              </div>
+              <div className="pr-2 space-y-2.5">
                 <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
                   <strong>In Plain English:</strong> The FDA does not test supplements before they hit shelves, so look for an independent safety stamp (USP, NSF, or IFOS) right on the bottle.
                 </p>
@@ -594,31 +602,31 @@ export function BiomedicalPathways({
             </div>
           </div>
 
-          {/* Full-Width Closing Takeaway — Bare Open High-Contrast Icon */}
+          {/* Full-Width Closing Takeaway — Bare Open High-Contrast Icon + Full-Width Copy Underneath */}
           <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="pl-2 flex flex-col sm:flex-row items-start gap-4">
+            <div className="pl-2 flex items-center gap-3 mb-3">
               <HeartHandshake
-                className="w-6 h-6 text-[#0c264d] shrink-0 mt-0.5"
+                className="w-6 h-6 text-[#0c264d] shrink-0"
                 color="#0c264d"
                 strokeWidth={2.25}
               />
-              <div className="flex-1 min-w-0 space-y-2">
-                <h3 className="text-[#0c264d] font-bold text-base">
-                  Clinical Takeaway: Targeted Support, Not Blanket Stacks
-                </h3>
-                <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
-                  <strong>In Plain English:</strong> Fewer, better-matched supplements chosen with a clinician almost always beat a cabinet full of guesswork.
-                </p>
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  Biomedical pathways work best when matched to documented individual bottlenecks—such as confirmed intracellular magnesium depletion, oxidative stress, or clinician-evaluated folate transport issues—rather than broad multi-bottle stacks. Third-party quality testing, conservative dosing, and medical supervision keep safety firmly ahead of hype.
-                </p>
-              </div>
+              <h3 className="text-[#0c264d] font-bold text-base leading-snug">
+                Clinical Takeaway: Targeted Support, Not Blanket Stacks
+              </h3>
+            </div>
+            <div className="pl-2 space-y-2.5">
+              <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
+                <strong>In Plain English:</strong> Fewer, better-matched supplements chosen with a clinician almost always beat a cabinet full of guesswork.
+              </p>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                Biomedical pathways work best when matched to documented individual bottlenecks—such as confirmed intracellular magnesium depletion, oxidative stress, or clinician-evaluated folate transport issues—rather than broad multi-bottle stacks. Third-party quality testing, conservative dosing, and medical supervision keep safety firmly ahead of hype.
+              </p>
             </div>
           </div>
         </div>
       </section>
-
+      
       {/* ===== BOTTOM BACK BUTTON (Right-Aligned) ===== */}
       <div className="mt-8 mb-12 flex justify-end w-full clear-both">
         <button

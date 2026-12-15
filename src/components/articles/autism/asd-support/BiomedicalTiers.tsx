@@ -171,7 +171,7 @@ export function BiomedicalTiers({ setCurrentArticle }: BiomedicalTiersProps) {
           className="block mx-auto w-full max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
         />
 
-        <div className="max-w-3xl mx-auto text-center space-y-4 mb-8">
+        <div className="max-w-3xl mx-auto text-left space-y-4 mb-8">
           <p className="text-sm text-slate-700 leading-relaxed">
             It is critical to state clearly: none of the interventions below &ldquo;cure&rdquo; autism. Autism is a lifelong neurodevelopmental difference. However, autistic individuals experience significantly higher rates of co-occurring physical conditions—such as gastrointestinal disorders, immune dysregulation, sleep disturbances, and nutritional deficiencies.
           </p>
@@ -289,8 +289,8 @@ export function BiomedicalTiers({ setCurrentArticle }: BiomedicalTiersProps) {
         </div>
       </section>
 
-      {/* ==========================================
-          SECTION 3: TIER 2 — THE "GRAY AREA" (Gold #ffd166 Outer Card — Split-Rail Dossier + Locked-Width Table)
+   {/* ==========================================
+          SECTION 3: TIER 2 — THE "GRAY AREA" (Gold #ffd166 Outer Card — Centered Top Header Drawer + Locked-Width Table)
       ========================================== */}
       <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-4 sm:p-6 shadow-sm flow-root w-full max-w-full min-w-0 overflow-hidden">
         <div className="text-center mb-2">
@@ -306,30 +306,39 @@ export function BiomedicalTiers({ setCurrentArticle }: BiomedicalTiersProps) {
           These interventions carry biological plausibility or early trial signals for specific subgroups of autistic individuals, yet they lack the large-scale, long-term clinical consensus required for routine pediatric care. Any trial warrants careful physician supervision.
         </p>
 
-        {/* Split-Rail Dossier (4 / 8 Layout — Concise Non-Overflowing Pills) */}
-        <div className="max-w-5xl mx-auto space-y-4 mb-10">
+        {/* Full-Width Intervention Cards — Centered Top Header Drawer + Stacked Summary Below */}
+        <div className="max-w-5xl mx-auto space-y-5 mb-10">
           {tier2Interventions.map((item) => (
             <div
               key={item.name}
-              className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200"
+              className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden"
             >
-              <div className={`absolute left-0 top-0 bottom-0 w-1.5 ${item.stripe}`}></div>
-              <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
+              {/* Top 4px Brand Accent Bar (Uses existing item.stripe bg class) */}
+              <div className={`h-1 w-full ${item.stripe}`}></div>
+
+              {/* Centered Top Title Banner */}
+              <div className="bg-[#f4f4f4]/80 px-6 py-4 border-b border-gray-200 text-center space-y-1.5">
                 <span
-                  className={`${item.tagClass} text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0 self-start`}
+                  className={`${item.tagClass} inline-block max-w-full text-xs uppercase tracking-wider font-bold px-3 py-1 rounded leading-snug`}
                 >
                   {item.tag}
                 </span>
-                <h3 className="text-[#0c264d] font-bold text-base">
+                <h3 className="text-[#0c264d] font-bold text-base sm:text-lg leading-snug">
                   {item.name}
-                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px] whitespace-nowrap leading-none">
                     {item.citation}
                   </sup>
                 </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{item.subtitle}</p>
+                <p className="text-xs text-slate-600 leading-relaxed max-w-2xl mx-auto">
+                  {item.subtitle}
+                </p>
               </div>
-              <div className="lg:col-span-8 min-w-0 p-5 flex items-center">
-                <p className="text-sm text-slate-700 leading-relaxed">{item.summary}</p>
+
+              {/* Full-Width Summary Below */}
+              <div className="p-5 sm:p-6">
+                <p className="text-sm text-slate-700 leading-relaxed">
+                  {item.summary}
+                </p>
               </div>
             </div>
           ))}
@@ -345,7 +354,7 @@ export function BiomedicalTiers({ setCurrentArticle }: BiomedicalTiersProps) {
               Tier 2 Supplement &amp; Herbal Quick-Reference Guide
             </h3>
             <p className="text-xs text-slate-700 max-w-3xl mx-auto leading-relaxed">
-              Systematic reviews note that over-the-counter supplements typically help most when correcting a verified deficiency, whereas herbal products carry distinct safety risks due to limited pre-market FDA regulation.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">19</sup>
+              Systematic reviews note that over-the-counter supplements typically help most when correcting a verified deficiency, whereas herbal products carry distinct safety risks due to limited pre-market FDA regulation.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px] whitespace-nowrap leading-none">19</sup>
             </p>
           </div>
 
@@ -373,9 +382,9 @@ export function BiomedicalTiers({ setCurrentArticle }: BiomedicalTiersProps) {
                     } ${idx < supplementTableRows.length - 1 ? 'border-b border-[#0c264d]/15' : ''}`}
                   >
                     <td className="px-2.5 py-3 border-r border-[#0c264d]/10 align-top break-words text-[#0c264d]">
-                      <strong className="text-sm font-bold block leading-tight">
+                      <strong className="text-sm font-bold block leading-snug">
                         {row.name}
-                        <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">
+                        <sup className="text-[#10b981] font-bold ml-[2px] text-[10px] whitespace-nowrap leading-none">
                           {row.citation}
                         </sup>
                       </strong>
