@@ -24,4 +24,11 @@ export const mentalHealthRoutes: RouteMap = {
   // COMPULSIONS & COPING
   // ==========================================
   'compulsions-coping': lazy(() => import('../CompulsionsCoping').then(m => ({ default: m.CompulsionsCoping }))),
+
+
+  // ==========================================
+  // SUBSTANCES and SELK-MEDICATION
+  // ==========================================
+
+  'substances-self-medication': lazy(() => import('../SubstancesSelfMedication').then(m => ({ default: m.SubstancesSelfMedication }))),
 };

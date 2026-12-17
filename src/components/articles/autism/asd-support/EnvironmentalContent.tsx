@@ -29,7 +29,7 @@ export function EnvironmentalContent({ setCurrentArticle }: EnvironmentalContent
         <ImageWithFallback
           src="/images/autism/autism-support-EnviroSupptab-5things.webp"
           alt="5 sensory supports"
-          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
+          className="block mx-auto w-full max-w-xl h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">

@@ -27,10 +27,10 @@ export function MoodEmotions({ setCurrentArticle, initialTab }: MoodEmotionsProp
   return (
     <article className="space-y-6 text-[#0c264d] font-spartan max-w-full w-full min-w-0 animate-in fade-in duration-300">
       
-      {/* HEADER */}
-      <div className="pb-6 border-b-4 border-[#0c264d] mb-10 mt-6 flex flex-col md:flex-row md:items-start justify-between gap-6">
+      {/* Header Area */}
+      <div className="pb-2 border-b-2 border-[#0c264d] mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <h1 className="text-3xl text-[#0c264d] font-normal">
-          Mood &amp; Emotions Crossovers
+          Moods & Emotions Crossovers
         </h1>
 
         <button 

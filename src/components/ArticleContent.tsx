@@ -235,25 +235,7 @@ const seoMap: Record<string, { title: string; description: string; noindex?: boo
     description: 'Understand Tourette Syndrome, a neurological condition characterized by involuntary motor and vocal tics, along with affirming support strategies.',
   },
 
-  // Volume V: Mental Health Crossovers
-  'anxiety-stress': {
-    title: 'Anxiety & Stress Crossovers | Brainopedia',
-    description: 'Explore the intersection of neurodivergence and anxiety disorders, including Generalized Anxiety, Social Anxiety, and specific phobias.',
-  },
-  'mood-emotions': {
-    title: 'Mood & Emotions | Brainopedia',
-    description: 'Understand how neurodivergent profiles intersect with mood disorders and emotional regulation, including Depression, RSD, and Bipolar Disorder.',
-  },
-  'trauma-burnout': {
-    title: 'Trauma & Burnout | Brainopedia',
-    description: 'Learn about Neurodivergent Burnout, Complex PTSD (C-PTSD), and the systemic trauma often experienced by neurodivergent individuals navigating a neurotypical world.',
-  },
-  'compulsions-coping': {
-    title: 'Compulsions & Coping | Brainopedia',
-    description: 'Discover how OCD, body-focused repetitive behaviors (BFRBs), and restrictive sensory eating patterns (ARFID) commonly co-occur with neurodivergence.',
-  },
-
-  // Volume VI: Genetic or Environmental
+  // Volume V: Genetic or Environmental
   'downsyndrome': {
     title: 'Down Syndrome | Brainopedia',
     description: 'Discover the genetic origins, developmental characteristics, and supportive care strategies for individuals living with Down Syndrome.',
@@ -270,25 +252,45 @@ const seoMap: Record<string, { title: string; description: string; noindex?: boo
     title: 'Epilepsy & Seizure Disorders | Brainopedia',
     description: 'Explore the neurological origins of Epilepsy, different types of seizures, and modern approaches to treatment and daily management.',
   },
-
-  // Volume VII: Acquired Neurodivergence
-  'tbi': {
-    title: 'Traumatic Brain Injury (TBI) | Brainopedia',
-    description: 'Understand the acute and long-term cognitive, emotional, and physical impacts of Traumatic Brain Injury (TBI) and post-concussion recovery.',
-  },
-  'cte': {
-    title: 'Chronic Traumatic Encephalopathy (CTE) | Brainopedia',
-    description: 'Learn about Chronic Traumatic Encephalopathy (CTE), a progressive brain condition linked to repeated head trauma, its symptoms, and ongoing research.',
-  },
   'pandas': {
     title: 'PANDAS & PANS | Brainopedia',
     description: 'Discover the characteristics of PANDAS and PANS, autoimmune conditions triggered by infections that cause sudden-onset neuropsychiatric symptoms.',
+  },
+
+  // Volume VI: Mental Health Crossovers
+  'anxiety-stress': {
+    title: 'Anxiety & Stress Crossovers | Brainopedia',
+    description: 'Explore the intersection of neurodivergence and anxiety disorders, including Generalized Anxiety, Social Anxiety, and specific phobias.',
+  },
+  'mood-emotions': {
+    title: 'Mood & Emotions | Brainopedia',
+    description: 'Understand how neurodivergent profiles intersect with mood disorders and emotional regulation, including Depression, RSD, and Bipolar Disorder.',
+  },
+  'trauma-burnout': {
+    title: 'Trauma & Burnout | Brainopedia',
+    description: 'Learn about Neurodivergent Burnout, Complex PTSD (C-PTSD), and the systemic trauma often experienced by neurodivergent individuals navigating a neurotypical world.',
+  },
+  'compulsions-coping': {
+    title: 'Compulsions & Coping | Brainopedia',
+    description: 'Discover how OCD, body-focused repetitive behaviors (BFRBs), and restrictive sensory eating patterns (ARFID) commonly co-occur with neurodivergence.',
+  },
+  'substances-self-medication': {
+    title: 'Substances & Self-Medication | Brainopedia',
+    description: 'Explore how sensory overload, social masking, executive friction, and burnout intersect with substance use, along with neurodiversity-affirming recovery supports.',
   },
 
   // Custom Deep Dives & Tools
   'rsd-deep-dive': {
     title: 'Rejection Sensitive Dysphoria (RSD) | Brainopedia',
     description: 'Take a deep dive into Rejection Sensitive Dysphoria (RSD), exploring its connection to ADHD, emotional regulation, and effective coping strategies.',
+  },
+  'autism-neuromodulation': {
+    title: 'Neuromodulation & Emerging Supports for Autism | Brainopedia',
+    description: 'Explore investigational neurotechnology, including rTMS, tDCS, vagus nerve stimulation, and median nerve research for autonomic and sensory regulation in autism.',
+  },
+  'biomedical-pathways': {
+    title: 'Biological Pathways & OTC Support | Brainopedia',
+    description: 'Explore cellular mechanisms, 2025–2026 clinical trial updates, formulation differences, and pharmacological safety boundaries for targeted over-the-counter supports in neurodivergence.',
   },
   'symptom-wheel-demo': {
     title: 'Interactive Symptom Wheel | Brainopedia',
@@ -304,15 +306,6 @@ const seoMap: Record<string, { title: string; description: string; noindex?: boo
     title: 'Board of Directors | Neurodiverse Endeavors',
     description: 'Official Board of Directors for Neurodiverse Endeavors 501(c)(3).',
     noindex: true,
-  },
-
-  'autism-neuromodulation': {
-    title: 'Neuromodulation & Emerging Supports for Autism | Brainopedia',
-    description: 'Explore investigational neurotechnology, including rTMS, tDCS, vagus nerve stimulation, and median nerve research for autonomic and sensory regulation in autism.',
-  },
-  'biomedical-pathways': {
-    title: 'Biological Pathways & OTC Support | Brainopedia',
-    description: 'Explore cellular mechanisms, 2025–2026 clinical trial updates, formulation differences, and pharmacological safety boundaries for targeted over-the-counter supports in neurodivergence.',
   },
 };
 

@@ -32,6 +32,7 @@ import {
   Smile,
   Radio,
   Waves,
+  LifeBuoy,
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -102,6 +103,7 @@ const categories = [
       { id: 'mood-emotions', label: 'Mood & Emotions', icon: Smile },
       { id: 'trauma-burnout', label: 'Trauma & Burnout', icon: Shield },
       { id: 'compulsions-coping', label: 'Compulsions & Coping', icon: RefreshCw },
+      { id: 'substances-self-medication', label: 'Substances & Self-Medication', icon: LifeBuoy },
     ],
   },
 ];
