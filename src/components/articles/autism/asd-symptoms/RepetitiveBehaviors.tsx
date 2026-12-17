@@ -19,26 +19,24 @@ interface RepetitiveBehaviorsProps {
 export function RepetitiveBehaviors({ setCurrentArticle }: RepetitiveBehaviorsProps) {
   return (
     <article className="space-y-8 text-[#0c264d] font-spartan max-w-full w-full min-w-0 animate-in fade-in duration-300">
-      {/* SECTION 1: INTRO (CANVA SLATE CARD + CENTERED w-64 GRAPHIC) */}
+      {/* SECTION 1: INTRO (CANVA SLATE CARD + CENTERED w-96 GRAPHIC) */}
       <section className="bg-[#576d8e]/15 border-2 border-[#576d8e] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Restricted/Repetitive Behaviors
         </h2>
 
-        <div className="mx-auto w-64 max-w-full mb-6">
-          <ImageWithFallback
-            src="/images/autism/autism-symptoms-Reptab-pattern.webp"
-            alt="Kaleidoscope pattern showing repetitive patterns in motion"
-            className="block mx-auto w-64 max-w-full h-auto rounded-lg shadow-sm border border-[#576d8e]"
-          />
-        </div>
+        <ImageWithFallback
+          src="/images/autism/autism-symptoms-Reptab-pattern.webp"
+          alt="Kaleidoscope pattern showing repetitive patterns in motion"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#576d8e]"
+        />
 
         <p className="text-sm text-slate-700 leading-relaxed text-center max-w-3xl mx-auto">
           While these behaviors are often clinically categorized as &ldquo;restricted&rdquo; or &ldquo;repetitive,&rdquo; they frequently serve as essential tools for emotional regulation, deep focus, and joyful expression. Explore the four primary ways these behaviors naturally present across the spectrum below.
         </p>
       </section>
 
-      {/* SECTION 2: STEREOTYPED OR REPETITIVE MOVEMENTS (GOLD CARD + w-64 GRAPHIC + INVERTED SLATE/GOLD ROUNDED SQUARES) */}
+      {/* SECTION 2: STEREOTYPED OR REPETITIVE MOVEMENTS (GOLD CARD + w-96 GRAPHIC + INVERTED SLATE/GOLD ROUNDED SQUARES) */}
       <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Stereotyped or Repetitive Movements, Speech, or Object Use
@@ -47,7 +45,7 @@ export function RepetitiveBehaviors({ setCurrentArticle }: RepetitiveBehaviorsPr
         <ImageWithFallback
           src="/images/autism/autism-symptoms-Reptab-movements.webp"
           alt="Illustration representing stereotyped movements and self-regulatory stimming"
-          className="block mx-auto w-64 max-w-full h-auto mb-3 rounded-lg shadow-sm border border-[#ffd166] bg-white"
+          className="block mx-auto w-96 max-w-full h-auto mb-3 rounded-lg shadow-sm border border-[#ffd166] bg-white"
         />
         <p className="text-center text-xs italic text-slate-600 max-w-md mx-auto mb-6">
           Stimming can include physical movements or vocalizations that actively help regulate the nervous system.
@@ -109,7 +107,7 @@ export function RepetitiveBehaviors({ setCurrentArticle }: RepetitiveBehaviorsPr
         </div>
       </section>
 
-      {/* SECTION 3: INSISTENCE ON SAMENESS (CANVA SLATE CARD + w-64 GRAPHIC + INVERTED SLATE/GOLD DOUBLE RINGS) */}
+      {/* SECTION 3: INSISTENCE ON SAMENESS (CANVA SLATE CARD + w-96 GRAPHIC + INVERTED SLATE/GOLD DOUBLE RINGS) */}
       <section className="bg-[#576d8e]/15 border-2 border-[#576d8e] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Insistence on Sameness and Predictable Routines
@@ -118,7 +116,7 @@ export function RepetitiveBehaviors({ setCurrentArticle }: RepetitiveBehaviorsPr
         <ImageWithFallback
           src="/images/autism/autism-symptoms-Reptab-sameness.webp"
           alt="Illustration representing comfort in sameness and structured routines"
-          className="block mx-auto w-64 max-w-full h-auto mb-3 rounded-lg shadow-sm border border-[#576d8e] bg-white"
+          className="block mx-auto w-96 max-w-full h-auto mb-3 rounded-lg shadow-sm border border-[#576d8e] bg-white"
         />
         <p className="text-center text-xs italic text-slate-600 max-w-md mx-auto mb-6">
           Predictability provides a strong sense of safety and reduces cognitive load in an unpredictable world.
@@ -153,7 +151,7 @@ export function RepetitiveBehaviors({ setCurrentArticle }: RepetitiveBehaviorsPr
         </div>
       </section>
 
-      {/* SECTION 4: DEEP FOCUSED INTERESTS (GOLD CARD + w-64 GRAPHIC + INVERTED HORIZONTAL FEATURE CARDS) */}
+      {/* SECTION 4: DEEP FOCUSED INTERESTS (GOLD CARD + w-96 GRAPHIC + INVERTED HORIZONTAL FEATURE CARDS) */}
       <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Highly Focused, Passionate Interests
@@ -162,7 +160,7 @@ export function RepetitiveBehaviors({ setCurrentArticle }: RepetitiveBehaviorsPr
         <ImageWithFallback
           src="/images/autism/autism-symptoms-Reptab-interests.webp"
           alt="Illustration representing deep specialized interests and flow states"
-          className="block mx-auto w-64 max-w-full h-auto mb-3 rounded-lg shadow-sm border border-[#ffd166] bg-white"
+          className="block mx-auto w-96 max-w-full h-auto mb-3 rounded-lg shadow-sm border border-[#ffd166] bg-white"
         />
         <p className="text-center text-xs italic text-slate-600 max-w-md mx-auto mb-6">
           Deep, specialized interests often lead to profound expertise, flow states, and immense personal joy.
@@ -203,7 +201,7 @@ export function RepetitiveBehaviors({ setCurrentArticle }: RepetitiveBehaviorsPr
         </div>
       </section>
 
-      {/* SECTION 5: SENSORY REACTIVITY (CANVA SLATE CARD + w-64 GRAPHIC + 2-COLOR SLATE/GOLD CSS DIAMONDS) */}
+      {/* SECTION 5: SENSORY REACTIVITY (CANVA SLATE CARD + w-96 GRAPHIC + 2-COLOR SLATE/GOLD CSS DIAMONDS) */}
       <section className="bg-[#576d8e]/15 border-2 border-[#576d8e] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Hyper- or Hyporeactivity to Sensory Input
@@ -212,7 +210,7 @@ export function RepetitiveBehaviors({ setCurrentArticle }: RepetitiveBehaviorsPr
         <ImageWithFallback
           src="/images/autism/autism-symptoms-Reptab-sensory.webp"
           alt="Illustration representing heightened and reduced sensory reactivity"
-          className="block mx-auto w-64 max-w-full h-auto mb-3 rounded-lg shadow-sm border border-[#576d8e] bg-white"
+          className="block mx-auto w-96 max-w-full h-auto mb-3 rounded-lg shadow-sm border border-[#576d8e] bg-white"
         />
         <p className="text-center text-xs italic text-slate-600 max-w-md mx-auto mb-6">
           Sensory processing differences mean the environment is often experienced with unique and powerful intensity.
@@ -285,14 +283,14 @@ export function RepetitiveBehaviors({ setCurrentArticle }: RepetitiveBehaviorsPr
           Stimming, Classic OCD &amp; Tourettic OCD
         </h2>
 
-<div className="max-w-3xl mx-auto space-y-3 mb-8 text-sm text-slate-700 leading-relaxed text-left">
-  <p>
-    On the surface, tapping an object, repeating a phrase, lining up items, or adjusting clothing can look nearly identical across autism, Obsessive-Compulsive Disorder (OCD), and co-occurring tic conditions.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup> Looking at <em>how a behavior feels internally</em>—rather than just what it looks like from the outside—helps separate core autistic traits from separate conditions that can happen alongside autism.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5, 6</sup>
-  </p>
-  <p>
-    Below, the first pattern—<strong className="text-[#0c264d]">stimming and sameness</strong>—is a natural part of autism itself. The next two—<strong className="text-[#0c264d]">classic OCD</strong> and <strong className="text-[#0c264d]">Tourettic OCD (TOCD)</strong>, an intermediate tic–OCD presentation driven by physical tension and &ldquo;not just right&rdquo; sensations—are distinct, co-occurring conditions rather than symptoms of autism.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 4</sup>
-  </p>
-</div>
+        <div className="max-w-3xl mx-auto space-y-3 mb-8 text-sm text-slate-700 leading-relaxed text-left">
+          <p>
+            On the surface, tapping an object, repeating a phrase, lining up items, or adjusting clothing can look nearly identical across autism, Obsessive-Compulsive Disorder (OCD), and co-occurring tic conditions.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup> Looking at <em>how a behavior feels internally</em>—rather than just what it looks like from the outside—helps separate core autistic traits from separate conditions that can happen alongside autism.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5, 6</sup>
+          </p>
+          <p>
+            Below, the first pattern—<strong className="text-[#0c264d]">stimming and sameness</strong>—is a natural part of autism itself. The next two—<strong className="text-[#0c264d]">classic OCD</strong> and <strong className="text-[#0c264d]">Tourettic OCD (TOCD)</strong>, an intermediate tic–OCD presentation driven by physical tension and &ldquo;not just right&rdquo; sensations—are distinct, co-occurring conditions rather than symptoms of autism.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 4</sup>
+          </p>
+        </div>
 
         {/* Icon-Free Split-Rail Dossier (4 / 8 Layout — Alternating Slate & Gold Stripes) */}
         <div className="max-w-5xl mx-auto space-y-4 mb-6">
