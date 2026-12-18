@@ -383,6 +383,7 @@ export function Home({ setCurrentArticle }: HomeProps) {
                     { id: 'mood-emotions', label: 'Mood & Emotions' },
                     { id: 'trauma-burnout', label: 'Trauma & Burnout' },
                     { id: 'compulsions-coping', label: 'Compulsions' },
+                    { id: 'substances-self-medication', label: 'Substances' },
                   ].map((item) => (
                     <button
                       type="button"
