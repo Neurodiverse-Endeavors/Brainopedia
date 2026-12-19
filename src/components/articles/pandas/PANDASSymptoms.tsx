@@ -1,6 +1,5 @@
 import { useSearchParams } from 'react-router-dom';
 import { ImageWithFallback } from '../../figma/ImageWithFallback';
-
 import {
   Activity,
   ClipboardList,
@@ -12,7 +11,6 @@ import {
   Thermometer,
   TrendingUp,
 } from 'lucide-react';
-
 
 type TabId = 'primary' | 'associated' | 'cycle';
 
@@ -88,7 +86,7 @@ export function PANDASSymptoms({
       </div>
 
       {/* ===== LEFT-ALIGNED INTRO BELOW TABS (V5.28 STANDARD) ===== */}
-      <div className="mb-8 max-w-5xl mx-auto">
+      <div className="mb-8 text-left">
         <p className="text-sm text-slate-700 leading-relaxed text-left">
           Unlike gradual-onset childhood anxiety, OCD, or developmental tic disorders, PANDAS and PANS are clinically defined by the hyperacute co-eruption of severe obsessive-compulsive symptoms, tics, or restricted food intake alongside motor, autonomic, cognitive, and REM-sleep changes over 24 to 72 hours.
         </p>
@@ -121,19 +119,19 @@ export function PANDASSymptoms({
                 <h3 className="font-bold text-base text-white">
                   Core Diagnostic Entry Symptoms Across PANDAS &amp; PANS
                 </h3>
-                <span className="bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                <span className="inline-block max-w-full bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded">
                   24–72 Hour Onset
                 </span>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 {/* Tile 1: Abrupt-Onset OCD */}
-                <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-                  <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
+                <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col min-w-0">
+                  <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
                       PANDAS &amp; PANS Core
                     </span>
-                    <span className="bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                    <span className="inline-block max-w-full bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded">
                       Intrusive Loops
                     </span>
                   </div>
@@ -148,12 +146,12 @@ export function PANDASSymptoms({
                 </div>
 
                 {/* Tile 2: Abrupt-Onset Tics */}
-                <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-                  <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
+                <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col min-w-0">
+                  <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
                       PANDAS Core / PANS Motor
                     </span>
-                    <span className="bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                    <span className="inline-block max-w-full bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded">
                       Motor &amp; Vocal Release
                     </span>
                   </div>
@@ -168,12 +166,12 @@ export function PANDASSymptoms({
                 </div>
 
                 {/* Tile 3: Full-Width Foundation — Severe Food & Fluid Restriction */}
-                <div className="lg:col-span-2 bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                <div className="lg:col-span-2 bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden min-w-0">
                   <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
                       PANS Primary Gatekeeper
                     </span>
-                    <span className="bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                    <span className="inline-block max-w-full bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded">
                       Acute ARFID Crossover
                     </span>
                   </div>
@@ -308,7 +306,7 @@ export function PANDASSymptoms({
 
             {/* 2x2 Grid — Strictly Icon-Free 3D Accent Cards Inside Navy Container */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
-              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden min-w-0">
                 <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
                 <div className="pl-2 space-y-2">
                   <h3 className="text-[#0c264d] font-bold text-base border-b border-gray-100 pb-1">
@@ -320,7 +318,7 @@ export function PANDASSymptoms({
                 </div>
               </div>
 
-              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden min-w-0">
                 <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
                 <div className="pl-2 space-y-2">
                   <h3 className="text-[#0c264d] font-bold text-base border-b border-gray-100 pb-1">
@@ -332,7 +330,7 @@ export function PANDASSymptoms({
                 </div>
               </div>
 
-              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden min-w-0">
                 <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
                 <div className="pl-2 space-y-2">
                   <h3 className="text-[#0c264d] font-bold text-base border-b border-gray-100 pb-1">
@@ -344,7 +342,7 @@ export function PANDASSymptoms({
                 </div>
               </div>
 
-              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden min-w-0">
                 <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
                 <div className="pl-2 space-y-2">
                   <h3 className="text-[#0c264d] font-bold text-base border-b border-gray-100 pb-1">
@@ -371,7 +369,7 @@ export function PANDASSymptoms({
             {/* 2x2 Grid — Mixing Double-Ring Circles & Clean Rounded Squares (Navy + Gold Pair) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
               {/* Card 1: Standard Double-Ring Circle (Navy + Gold) */}
-              <div className="p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
+              <div className="p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col min-w-0">
                 <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
                 <div className="flex items-center gap-3.5 mb-3 pr-2">
                   <div className="w-10 h-10 rounded-full bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166]">
@@ -387,7 +385,7 @@ export function PANDASSymptoms({
               </div>
 
               {/* Card 2: Inverted Twin Double-Ring Circle (Gold + Navy, Explicit Contrast) */}
-              <div className="p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
+              <div className="p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col min-w-0">
                 <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
                 <div className="flex items-center gap-3.5 mb-3 pr-2">
                   <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d]">
@@ -403,7 +401,7 @@ export function PANDASSymptoms({
               </div>
 
               {/* Card 3: Inverted Twin Clean Rounded Square (Gold + Explicit Navy Icon + Border) */}
-              <div className="p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
+              <div className="p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col min-w-0">
                 <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
                 <div className="flex items-center gap-3.5 mb-3 pr-2">
                   <div className="w-10 h-10 rounded-lg bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 flex items-center justify-center shrink-0 shadow-sm">
@@ -419,7 +417,7 @@ export function PANDASSymptoms({
               </div>
 
               {/* Card 4: Standard Clean Rounded Square (Navy + Gold) */}
-              <div className="p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
+              <div className="p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col min-w-0">
                 <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
                 <div className="flex items-center gap-3.5 mb-3 pr-2">
                   <div className="w-10 h-10 rounded-lg bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-sm">
@@ -484,7 +482,7 @@ export function PANDASSymptoms({
         </div>
       )}
 
-   {/* =====================================================================
+      {/* =====================================================================
           TAB 3: THE FLARE CYCLE (Gold #ffd166 + Dark Cyan #0A9DC4)
       ===================================================================== */}
       {activeTab === 'cycle' && (
@@ -510,14 +508,14 @@ export function PANDASSymptoms({
               <div className="absolute left-2 sm:left-3 top-4 bottom-4 w-0.5 bg-[#0A9DC4]/40"></div>
 
               {/* Stage 1: Standard Double-Ring Circle (Dark Cyan + Gold Ring) */}
-              <div className="relative bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+              <div className="relative bg-white p-5 rounded-xl border border-gray-200 shadow-sm min-w-0">
                 <div className="absolute -left-[22px] sm:-left-[26px] top-6 w-3 h-3 rounded-full bg-[#0A9DC4] ring-4 ring-white"></div>
-                <div className="flex items-center gap-3.5 mb-2.5">
+                <div className="flex items-start sm:items-center gap-3.5 mb-2.5">
                   <div className="w-10 h-10 rounded-full bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166]">
                     <Thermometer className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
                   </div>
-                  <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-                    <span className="bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                  <div className="flex flex-wrap items-center gap-2.5 min-w-0 flex-1">
+                    <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded">
                       Inciting Exposure
                     </span>
                     <h3 className="text-[#0c264d] font-bold text-base leading-snug">
@@ -531,14 +529,14 @@ export function PANDASSymptoms({
               </div>
 
               {/* Stage 2: Inverted Twin Clean Rounded Square (Gold + Explicit Navy Icon + Border) */}
-              <div className="relative bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+              <div className="relative bg-white p-5 rounded-xl border border-gray-200 shadow-sm min-w-0">
                 <div className="absolute -left-[22px] sm:-left-[26px] top-6 w-3 h-3 rounded-full bg-[#ffd166] ring-4 ring-white"></div>
-                <div className="flex items-center gap-3.5 mb-2.5">
+                <div className="flex items-start sm:items-center gap-3.5 mb-2.5">
                   <div className="w-10 h-10 rounded-lg bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 flex items-center justify-center shrink-0 shadow-sm">
                     <TrendingUp className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
                   </div>
-                  <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-                    <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                  <div className="flex flex-wrap items-center gap-2.5 min-w-0 flex-1">
+                    <span className="inline-block max-w-full bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded">
                       Vertical Climb
                     </span>
                     <h3 className="text-[#0c264d] font-bold text-base leading-snug">
@@ -552,14 +550,14 @@ export function PANDASSymptoms({
               </div>
 
               {/* Stage 3: Standard Clean Rounded Square (Dark Cyan + White Icon) */}
-              <div className="relative bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+              <div className="relative bg-white p-5 rounded-xl border border-gray-200 shadow-sm min-w-0">
                 <div className="absolute -left-[22px] sm:-left-[26px] top-6 w-3 h-3 rounded-full bg-[#0A9DC4] ring-4 ring-white"></div>
-                <div className="flex items-center gap-3.5 mb-2.5">
+                <div className="flex items-start sm:items-center gap-3.5 mb-2.5">
                   <div className="w-10 h-10 rounded-lg bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-sm">
                     <Hourglass className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
                   </div>
-                  <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-                    <span className="bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                  <div className="flex flex-wrap items-center gap-2.5 min-w-0 flex-1">
+                    <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded">
                       Sloped Descent
                     </span>
                     <h3 className="text-[#0c264d] font-bold text-base leading-snug">
@@ -573,14 +571,14 @@ export function PANDASSymptoms({
               </div>
 
               {/* Stage 4: Inverted Twin Double-Ring Circle (Gold + Dark Cyan Ring, Explicit Navy Icon) */}
-              <div className="relative bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+              <div className="relative bg-white p-5 rounded-xl border border-gray-200 shadow-sm min-w-0">
                 <div className="absolute -left-[22px] sm:-left-[26px] top-6 w-3 h-3 rounded-full bg-[#ffd166] ring-4 ring-white"></div>
-                <div className="flex items-center gap-3.5 mb-2.5">
+                <div className="flex items-start sm:items-center gap-3.5 mb-2.5">
                   <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0A9DC4]">
                     <Repeat className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
                   </div>
-                  <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-                    <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                  <div className="flex flex-wrap items-center gap-2.5 min-w-0 flex-1">
+                    <span className="inline-block max-w-full bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded">
                       Memory Response
                     </span>
                     <h3 className="text-[#0c264d] font-bold text-base leading-snug">
@@ -595,7 +593,7 @@ export function PANDASSymptoms({
             </div>
           </section>
 
-          {/* SECTION 2: THREE CLINICAL TRAJECTORY PATTERNS (Dark Cyan Outer Card — Architectural Bento) */}
+          {/* SECTION 2: THREE CLINICAL TRAJECTORY PATTERNS (Dark Cyan Outer Card — Full-Width Centered-Drawer Cards) */}
           <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
             <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
               Three Clinical Trajectory Patterns Over Time
@@ -605,119 +603,109 @@ export function PANDASSymptoms({
               Multidisciplinary PANS clinic cohorts and multi-year follow-up studies show that children do not all follow identical long-term curves after their first acute episode.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6, 9</sup>
             </p>
 
-            <div className="max-w-5xl mx-auto space-y-4">
+            <div className="max-w-5xl mx-auto space-y-5">
+              {/* Spotlight Banner */}
               <div className="bg-[#0A9DC4] text-white rounded-xl px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
                 <h3 className="font-bold text-base text-white">
                   Longitudinal Course Subtypes Observed in Specialty Cohorts
                 </h3>
-                <span className="bg-[#ffd166] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                <span className="inline-block max-w-full bg-[#ffd166] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded">
                   Cohort Patterns
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                {/* Tile 1: Single-Episode */}
-                <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-                  <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
-                    <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
-                      Monophasic Course
-                    </span>
-                    <span className="bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
-                      Full Baseline Return
-                    </span>
-                  </div>
-                  <div className="p-5 flex-1">
-                    <h4 className="text-[#0c264d] font-bold text-base mb-1.5">
-                      Isolated Single-Episode Resolution
-                    </h4>
-                    <p className="text-xs text-slate-700 leading-relaxed text-left">
-                      A subset of children experience one dramatic post-infectious episode that resolves completely following targeted antimicrobial, anti-inflammatory, and behavioral care, without developing recurrent neuropsychiatric spikes during later childhood illnesses.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup>
-                    </p>
-                  </div>
+              {/* Trajectory Card 1: Monophasic / Single-Episode (Dark Cyan Top Bar) */}
+              <div className="bg-white rounded-xl border border-gray-200 border-t-4 border-[#0A9DC4] shadow-sm overflow-hidden w-full min-w-0">
+                <div className="bg-[#f4f4f4]/80 px-5 sm:px-6 py-4 border-b border-gray-200 text-center space-y-1.5">
+                  <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-3 py-1 rounded leading-snug">
+                    Monophasic Course · Full Baseline Return
+                  </span>
+                  <h4 className="text-[#0c264d] font-bold text-base sm:text-lg leading-snug">
+                    Isolated Single-Episode Resolution
+                  </h4>
                 </div>
-
-                {/* Tile 2: Relapsing-Remitting */}
-                <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-                  <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
-                    <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
-                      Episodic Course
-                    </span>
-                    <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
-                      Classic Sawtooth
-                    </span>
-                  </div>
-                  <div className="p-5 flex-1">
-                    <h4 className="text-[#0c264d] font-bold text-base mb-1.5">
-                      Relapsing-Remitting Flares With Clear Remissions
-                    </h4>
-                    <p className="text-xs text-slate-700 leading-relaxed text-left">
-                      The hallmark trajectory in clinic and community surveys: children return fully or nearly to their pre-illness baseline for months at a time, punctuated by discrete, recognizable exacerbations during seasonal infection waves that gradually become milder and less frequent with age.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6, 7, 9</sup>
-                    </p>
-                  </div>
+                <div className="p-5 sm:p-6">
+                  <p className="text-sm text-slate-700 leading-relaxed text-left">
+                    A subset of children experience one dramatic post-infectious episode that resolves completely following targeted antimicrobial, anti-inflammatory, and behavioral care, without developing recurrent neuropsychiatric spikes during later childhood illnesses.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup>
+                  </p>
                 </div>
+              </div>
 
-                {/* Tile 3: Full-Width Foundation — Chronic-Static / Overlapping */}
-                <div className="lg:col-span-2 bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-                  <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
-                      Stacked or Persistent Course
-                    </span>
-                    <span className="bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
-                      Multidisciplinary Care
-                    </span>
-                  </div>
-                  <div className="p-5">
-                    <h4 className="text-[#0c264d] font-bold text-base mb-1.5">
-                      Chronic-Static or Stacked Flares
-                    </h4>
-                    <p className="text-xs text-slate-700 leading-relaxed text-left">
-                      In roughly one-quarter to one-third of youth followed in specialty cohorts over two to five years, closely spaced flares stack before baseline recovers—transitioning into a more persistent course marked by ongoing OCD, tics, REM sleep motor disruption, or executive fatigue that benefits from sustained CBT/ERP, sleep support, psychiatric care, and school accommodations.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7, 8, 9</sup>
-                    </p>
-                  </div>
+              {/* Trajectory Card 2: Relapsing-Remitting (Gold Top Bar) */}
+              <div className="bg-white rounded-xl border border-gray-200 border-t-4 border-[#ffd166] shadow-sm overflow-hidden w-full min-w-0">
+                <div className="bg-[#f4f4f4]/80 px-5 sm:px-6 py-4 border-b border-gray-200 text-center space-y-1.5">
+                  <span className="inline-block max-w-full bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-3 py-1 rounded leading-snug">
+                    Episodic Course · Classic Sawtooth
+                  </span>
+                  <h4 className="text-[#0c264d] font-bold text-base sm:text-lg leading-snug">
+                    Relapsing-Remitting Flares With Clear Remissions
+                  </h4>
+                </div>
+                <div className="p-5 sm:p-6">
+                  <p className="text-sm text-slate-700 leading-relaxed text-left">
+                    The hallmark trajectory in clinic and community surveys: children return fully or nearly to their pre-illness baseline for months at a time, punctuated by discrete, recognizable exacerbations during seasonal infection waves that gradually become milder and less frequent with age.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6, 7, 9</sup>
+                  </p>
+                </div>
+              </div>
+
+              {/* Trajectory Card 3: Chronic-Static / Stacked Flares (Dark Cyan Top Bar) */}
+              <div className="bg-white rounded-xl border border-gray-200 border-t-4 border-[#0A9DC4] shadow-sm overflow-hidden w-full min-w-0">
+                <div className="bg-[#f4f4f4]/80 px-5 sm:px-6 py-4 border-b border-gray-200 text-center space-y-1.5">
+                  <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-3 py-1 rounded leading-snug">
+                    Stacked or Persistent Course · Multidisciplinary Care
+                  </span>
+                  <h4 className="text-[#0c264d] font-bold text-base sm:text-lg leading-snug">
+                    Chronic-Static or Stacked Flares
+                  </h4>
+                </div>
+                <div className="p-5 sm:p-6">
+                  <p className="text-sm text-slate-700 leading-relaxed text-left">
+                    In roughly one-quarter to one-third of youth followed in specialty cohorts over two to five years, closely spaced flares stack before baseline recovers—transitioning into a more persistent course marked by ongoing OCD, tics, REM sleep motor disruption, or executive fatigue that benefits from sustained CBT/ERP, sleep support, psychiatric care, and school accommodations.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7, 8, 9</sup>
+                  </p>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* SECTION 3: INTERPRETING SYMPTOM FLUCTUATIONS (Gold Outer Card — Broadsheet Monograph + Bare Open Icon) */}
+          {/* SECTION 3: INTERPRETING SYMPTOM FLUCTUATIONS (Gold Outer Card — Wide Stacked Monograph + Bare Open Icon) */}
           <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
             <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
               Prospective Cohort Findings &amp; Grounded Symptom Tracking
             </h2>
 
             <div className="max-w-5xl mx-auto space-y-4">
-              <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200">
-                <div className="p-6 border-t-2 border-[#0A9DC4] min-w-0 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-100">
-                    <h3 className="text-[#0c264d] font-bold text-base">
-                      What Prospective Strep Studies Show
-                    </h3>
-                    <span className="bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
-                      Cohort Nuance
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-700 leading-relaxed text-left">
-                    In an 8-month prospective school cohort of 693 elementary students, positive Group A streptococcal cultures correlated with increased movement and behavioral ratings—particularly balance/swaying and distal choreiform movements in children with repeated strep infections.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup> At the same time, prospective longitudinal studies comparing PANDAS and non-PANDAS youth with Tourette syndrome or OCD found that the majority of everyday tic and OCD exacerbations were not preceded by strep, though antecedent strep infection amplified the predictive impact of psychosocial stress in a sensitive minority.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3, 4, 5</sup>
-                  </p>
+              {/* Monograph Sheet 1: Full-Width Dark Cyan Top Rule */}
+              <div className="bg-white rounded-xl border border-gray-200 border-t-2 border-t-[#0A9DC4] shadow-sm p-5 sm:p-6 w-full min-w-0 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-100">
+                  <h3 className="text-[#0c264d] font-bold text-base">
+                    What Prospective Strep Studies Show
+                  </h3>
+                  <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded">
+                    Cohort Nuance
+                  </span>
                 </div>
+                <p className="text-sm text-slate-700 leading-relaxed text-left">
+                  In an 8-month prospective school cohort of 693 elementary students, positive Group A streptococcal cultures correlated with increased movement and behavioral ratings—particularly balance/swaying and distal choreiform movements in children with repeated strep infections.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup> At the same time, prospective longitudinal studies comparing PANDAS and non-PANDAS youth with Tourette syndrome or OCD found that the majority of everyday tic and OCD exacerbations were not preceded by strep, though antecedent strep infection amplified the predictive impact of psychosocial stress in a sensitive minority.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3, 4, 5</sup>
+                </p>
+              </div>
 
-                <div className="p-6 border-t-2 border-[#ffd166] min-w-0 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-100">
-                    <h3 className="text-[#0c264d] font-bold text-base">
-                      True Flare Clusters vs. Everyday Fatigue
-                    </h3>
-                    <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
-                      Practical Tracking
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-700 leading-relaxed text-left">
-                    Every child—especially one with underlying neurodivergent traits—has harder afternoons driven by growth spurts, poor sleep, academic transitions, or sensory overload. Rather than treating every brief tic or anxious evening as an immune emergency, clinicians encourage tracking multi-domain 48-to-72-hour shifts (such as simultaneous urinary urgency, handwriting changes, food refusal, and sleep thrashing) to guide proportionate medical checkups.
-                  </p>
+              {/* Monograph Sheet 2: Full-Width Gold Top Rule */}
+              <div className="bg-white rounded-xl border border-gray-200 border-t-2 border-t-[#ffd166] shadow-sm p-5 sm:p-6 w-full min-w-0 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-100">
+                  <h3 className="text-[#0c264d] font-bold text-base">
+                    True Flare Clusters vs. Everyday Fatigue
+                  </h3>
+                  <span className="inline-block max-w-full bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded">
+                    Practical Tracking
+                  </span>
                 </div>
+                <p className="text-sm text-slate-700 leading-relaxed text-left">
+                  Every child—especially one with underlying neurodivergent traits—has harder afternoons driven by growth spurts, poor sleep, academic transitions, or sensory overload. Rather than treating every brief tic or anxious evening as an immune emergency, clinicians encourage tracking multi-domain 48-to-72-hour shifts (such as simultaneous urinary urgency, handwriting changes, food refusal, and sleep thrashing) to guide proportionate medical checkups.
+                </p>
               </div>
 
               {/* Bare Open High-Contrast Icon Note */}
-              <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+              <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden w-full min-w-0">
                 <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
                 <div className="pl-2 flex items-center gap-3 mb-2">
                   <ClipboardList
@@ -747,6 +735,7 @@ export function PANDASSymptoms({
               Back to All About PANDAS
             </button>
           </div>
+
           {/* ===== REFERENCES SECTION (TAB 3) ===== */}
           <div className="clear-both mt-16 font-spartan">
             <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
@@ -777,7 +766,7 @@ export function PANDASSymptoms({
               <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed text-left p-0 m-0" style={{ textIndent: 0 }}>
                 <li>American Academy of Pediatrics Board of Directors. (2025). Pediatric acute-onset neuropsychiatric syndrome (PANS): Clinical report. <i>Pediatrics</i>.</li>
                 <li>Leon, J., Hommer, R., Grant, P., et al. (2017). Longitudinal outcomes of children with pediatric autoimmune neuropsychiatric disorder associated with streptococcal infections (PANDAS). <i>European Child &amp; Adolescent Psychiatry</i>.</li>
-                <li>Thienemann, M., Murphy, T., Leckman, J., et al. (2017). Clinical management of pediatric acute-onset neuropsychiatric syndrome: Part I—psychiatric and behavioral interventions. <i>Journal of Child and Adolescent Psychopharmacology</i>.</li>
+                <li>Thienemann, M., Murphy, T., Leckman, J., et al. (2017). Clinical management of pediatric acute-onset neuropsychiatric syndrome: Part I—psychiatric and behavioral interventions. <i>Journal of the American Academy of Child and Adolescent Psychiatry</i>.</li>
               </ul>
             </div>
           </div>
