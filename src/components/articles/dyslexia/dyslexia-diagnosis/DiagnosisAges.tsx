@@ -67,7 +67,7 @@ export function DiagnosisAges({ setCurrentArticle }: DiagnosisAgesProps) {
             <ImageWithFallback 
               src="/images/dyslexia/dyslexia-diagnosis-ages-TAB-intro.webp"
               alt="Assessment across different age groups"
-              className="w-64 h-auto rounded-md border border-gray-300 block mx-auto mb-6 shadow-sm"
+              className="w-full max-w-md h-auto rounded-md border border-gray-300 block mx-auto mb-6 shadow-sm"
             />
             <p className="mb-10 text-slate-700 leading-relaxed text-center max-w-3xl mx-auto">
               Dyslexia presents differently depending on an individual's stage of development and academic demands. As a result, the focus of a comprehensive evaluation shifts from early phonological skills in childhood to complex comprehension and compensatory strategies in adulthood.
@@ -137,7 +137,7 @@ export function DiagnosisAges({ setCurrentArticle }: DiagnosisAgesProps) {
           <ImageWithFallback 
             src="/images/dyslexia/dyslexia-diagnosis-ages-TAB-compare.webp"
             alt="Comparing school and private evaluations"
-            className="block mx-auto w-64 max-w-2xl mb-8 rounded-lg shadow-sm border border-slate-200 bg-white"
+            className="block mx-auto w-96 max-w-2xl mb-8 rounded-lg shadow-sm border border-slate-200 bg-white"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
