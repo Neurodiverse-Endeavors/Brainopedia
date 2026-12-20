@@ -25,7 +25,7 @@ import {
   MessageSquare,
   Lightbulb,
   Grid3x3,
-  Infinity,
+  Infinity as InfinityIcon,
   Dna,
   Droplets,
   Shield,
@@ -33,6 +33,9 @@ import {
   Radio,
   Waves,
   LifeBuoy,
+  Layers,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -40,19 +43,23 @@ interface SidebarProps {
   setCurrentArticle: (id: string) => void;
   isOpen: boolean;
   closeSidebar: () => void;
+  isCollapsed?: boolean;
+  onToggleCollapse?: () => void;
 }
 
 const categories = [
   {
     name: 'Core Neurodevelopmental',
+    railIcon: Layers,
     bgStyle: 'bg-sky-100 border-sky-200 text-[#0c264d]',
     articles: [
       { id: 'adhd', label: 'ADHD', icon: Zap },
-      { id: 'autism', label: 'Autism or "ASD"', icon: Infinity },
+      { id: 'autism', label: 'Autism or "ASD"', icon: InfinityIcon },
     ],
   },
   {
     name: 'Learning Differences & Profiles',
+    railIcon: BookOpen,
     bgStyle: 'bg-[#f4f4f4] border-slate-200 text-[#0c264d]',
     articles: [
       { id: 'dyslexia', label: 'Dyslexia', icon: BookOpen },
@@ -67,7 +74,8 @@ const categories = [
   },
   {
     name: 'Processing & Sensory',
-    bgStyle: 'bg-blue-100 border-blue-200 text-[#0c264d]',
+    railIcon: Ear,
+    bgStyle: 'bg-[#d6eef8] border-[#b3dff2] text-[#0c264d]',
     articles: [
       { id: 'apd', label: 'Auditory Processing Disorder or "APD"', icon: Headphones },
       { id: 'visual-processing', label: 'Visual Processing Disorder', icon: ScanEye },
@@ -78,6 +86,7 @@ const categories = [
   },
   {
     name: 'Movement & Motor',
+    railIcon: Focus,
     bgStyle: 'bg-emerald-100 border-emerald-200 text-[#0c264d]',
     articles: [
       { id: 'dyspraxia', label: 'Dyspraxia or "DCD"', icon: Focus },
@@ -86,6 +95,7 @@ const categories = [
   },
   {
     name: 'Genetic or Environmental',
+    railIcon: Dna,
     bgStyle: 'bg-cyan-100 border-cyan-200 text-[#0c264d]',
     articles: [
       { id: 'downsyndrome', label: 'Down Syndrome', icon: Dna },
@@ -97,6 +107,7 @@ const categories = [
   },
   {
     name: 'Mental Health Crossovers',
+    railIcon: Shield,
     bgStyle: 'bg-yellow-100 border-yellow-200 text-[#0c264d]',
     articles: [
       { id: 'anxiety-stress', label: 'Anxiety & Stress', icon: Activity },
@@ -108,8 +119,36 @@ const categories = [
   },
 ];
 
-export function Sidebar({ currentArticle, setCurrentArticle, isOpen, closeSidebar }: SidebarProps) {
+export function Sidebar({
+  currentArticle,
+  setCurrentArticle,
+  isOpen,
+  closeSidebar,
+  isCollapsed: controlledCollapsed,
+  onToggleCollapse,
+}: SidebarProps) {
   const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({});
+  const [localCollapsed, setLocalCollapsed] = useState(false);
+
+  const isCollapsed = controlledCollapsed ?? localCollapsed;
+
+  const handleToggleCollapse = () => {
+    if (onToggleCollapse) {
+      onToggleCollapse();
+    } else {
+      setLocalCollapsed((prev) => !prev);
+    }
+  };
+
+  const handleExpandToCategory = (categoryName: string) => {
+    if (isCollapsed) {
+      handleToggleCollapse();
+    }
+    setExpandedCategories((prev) => ({
+      ...prev,
+      [categoryName]: true,
+    }));
+  };
 
   const toggleCategory = (categoryName: string) => {
     setExpandedCategories((prev) => ({
@@ -123,6 +162,12 @@ export function Sidebar({ currentArticle, setCurrentArticle, isOpen, closeSideba
     closeSidebar();
   };
 
+  const isArticleActive = (id: string) =>
+    currentArticle === id || currentArticle.startsWith(`${id}-`);
+
+  const isCategoryActive = (articles: { id: string }[]) =>
+    articles.some((art) => isArticleActive(art.id));
+
   return (
     <>
       {isOpen && (
@@ -131,12 +176,144 @@ export function Sidebar({ currentArticle, setCurrentArticle, isOpen, closeSideba
 
       <aside
         className={`
-        fixed top-0 left-0 xl:relative h-[100dvh] xl:h-auto w-72 max-w-[85vw] bg-[#ffd166] border-r border-[#0c264d] 
-        transition-transform duration-300 z-50 xl:z-0 overflow-y-auto
-        ${isOpen ? 'translate-x-0' : '-translate-x-full xl:translate-x-0'}
-      `}
+          fixed top-0 left-0 xl:relative w-72 max-w-[85vw]
+          ${isCollapsed ? 'xl:w-16' : 'xl:w-72'}
+          bg-[#ffd166] border-r border-[#0c264d] shrink-0
+          transition-all duration-300 z-50 xl:z-20
+          ${
+            isOpen
+              ? 'h-[100dvh] overflow-y-auto translate-x-0 xl:h-auto xl:overflow-visible'
+              : 'h-full -translate-x-full xl:h-auto xl:translate-x-0'
+          }
+        `}
       >
-        <div className="flex flex-col min-h-full font-spartan">
+        {/* ===== DESKTOP SLIM ICON RAIL (SCROLLS TOGETHER WITH MAIN PAGE) ===== */}
+        {isCollapsed && (
+          <div className="hidden xl:flex flex-col items-center py-3 px-2 gap-1.5 font-spartan">
+            {/* Expand Rail Button */}
+            <div className="relative group pb-2 mb-1 border-b border-[#0c264d]/20 w-full flex justify-center">
+              <button
+                type="button"
+                onClick={handleToggleCollapse}
+                aria-label="Expand navigation sidebar"
+                className="w-10 h-10 rounded-lg bg-[#0c264d] text-[#ffd166] hover:bg-[#0A9DC4] hover:text-white transition-colors flex items-center justify-center shadow-sm font-normal"
+              >
+                <PanelLeftOpen className="w-5 h-5 shrink-0" color="currentColor" strokeWidth={2.25} />
+              </button>
+              <span className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2.5 py-1.5 rounded-md bg-[#0c264d] text-white text-xs whitespace-nowrap shadow-md opacity-0 group-hover:opacity-100 transition-opacity z-50">
+                Expand Sidebar
+              </span>
+            </div>
+
+            {/* Home Icon */}
+            <div className="relative group">
+              <button
+                type="button"
+                onClick={() => handleArticleClick('home')}
+                aria-label="Home"
+                className={`w-10 h-10 rounded-lg transition-colors flex items-center justify-center font-normal ${
+                  currentArticle === 'home'
+                    ? 'bg-[#0A9DC4] text-white shadow-sm'
+                    : 'text-[#0c264d] hover:bg-[#0c264d] hover:text-white'
+                }`}
+              >
+                <Brain className="w-5 h-5 shrink-0" strokeWidth={2.25} />
+              </button>
+              <span className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2.5 py-1.5 rounded-md bg-[#0c264d] text-white text-xs whitespace-nowrap shadow-md opacity-0 group-hover:opacity-100 transition-opacity z-50">
+                Home
+              </span>
+            </div>
+
+            {/* About Icon */}
+            <div className="relative group">
+              <button
+                type="button"
+                onClick={() => handleArticleClick('about')}
+                aria-label="About Brainopedia"
+                className={`w-10 h-10 rounded-lg transition-colors flex items-center justify-center font-normal ${
+                  currentArticle === 'about'
+                    ? 'bg-[#0A9DC4] text-white shadow-sm'
+                    : 'text-[#0c264d] hover:bg-[#0c264d] hover:text-white'
+                }`}
+              >
+                <Info className="w-5 h-5 shrink-0" strokeWidth={2.25} />
+              </button>
+              <span className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2.5 py-1.5 rounded-md bg-[#0c264d] text-white text-xs whitespace-nowrap shadow-md opacity-0 group-hover:opacity-100 transition-opacity z-50">
+                About Brainopedia
+              </span>
+            </div>
+
+            <div className="w-8 border-t border-[#0c264d]/20 my-1" />
+
+            {/* 6 Encyclopedia Volume Shortcuts (Matching Live 6-Volume Pastels) */}
+            {categories.map((category) => {
+              const RailIcon = category.railIcon;
+              const active = isCategoryActive(category.articles);
+              return (
+                <div key={category.name} className="relative group">
+                  <button
+                    type="button"
+                    onClick={() => handleExpandToCategory(category.name)}
+                    aria-label={`Open ${category.name}`}
+                    className={`w-10 h-10 rounded-lg border transition-colors flex items-center justify-center font-normal shadow-sm ${
+                      active
+                        ? 'bg-[#0A9DC4] text-white border-[#0A9DC4]'
+                        : `${category.bgStyle} hover:bg-[#0c264d] hover:text-white hover:border-[#0c264d]`
+                    }`}
+                  >
+                    <RailIcon className="w-5 h-5 shrink-0" strokeWidth={2.25} />
+                  </button>
+                  <span className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2.5 py-1.5 rounded-md bg-[#0c264d] text-white text-xs whitespace-nowrap shadow-md opacity-0 group-hover:opacity-100 transition-opacity z-50">
+                    {category.name}
+                  </span>
+                </div>
+              );
+            })}
+
+            <div className="w-8 border-t border-[#0c264d]/20 my-1" />
+
+            {/* Blog & Updates Icon */}
+            <div className="relative group">
+              <button
+                type="button"
+                onClick={() => handleArticleClick('blog')}
+                aria-label="Blog & Updates"
+                className={`w-10 h-10 rounded-lg transition-colors flex items-center justify-center font-normal ${
+                  currentArticle === 'blog'
+                    ? 'bg-[#0A9DC4] text-white shadow-sm'
+                    : 'text-[#0c264d] hover:bg-[#0c264d] hover:text-white'
+                }`}
+              >
+                <Newspaper className="w-5 h-5 shrink-0" strokeWidth={2.25} />
+              </button>
+              <span className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2.5 py-1.5 rounded-md bg-[#0c264d] text-white text-xs whitespace-nowrap shadow-md opacity-0 group-hover:opacity-100 transition-opacity z-50">
+                Blog &amp; Updates
+              </span>
+            </div>
+
+            {/* Support Our Mission Icon (V5.29 Core Palette) */}
+            <div className="relative group mt-1">
+              <button
+                type="button"
+                onClick={() => handleArticleClick('donate')}
+                aria-label="Support Our Mission"
+                className={`w-10 h-10 rounded-lg border transition-colors flex items-center justify-center font-normal shadow-sm ${
+                  currentArticle === 'donate'
+                    ? 'bg-[#0A9DC4] text-white border-[#0A9DC4]'
+                    : 'bg-[#0c264d] text-[#ffd166] border-[#0c264d] hover:bg-[#0A9DC4] hover:text-white hover:border-[#0A9DC4]'
+                }`}
+              >
+                <Heart className="w-5 h-5 shrink-0" color="currentColor" strokeWidth={2.25} />
+              </button>
+              <span className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2.5 py-1.5 rounded-md bg-[#0c264d] text-white text-xs whitespace-nowrap shadow-md opacity-0 group-hover:opacity-100 transition-opacity z-50">
+                Support Our Mission
+              </span>
+            </div>
+          </div>
+        )}
+
+        {/* ===== FULL SIDEBAR VIEW (USED ON MOBILE DRAWER & EXPANDED XL DESKTOP) ===== */}
+        <div className={`flex flex-col min-h-full font-spartan ${isCollapsed ? 'xl:hidden' : ''}`}>
           {/* Mobile Drawer Header */}
           <div className="xl:hidden flex items-center justify-between px-4 py-3 border-b border-[#0c264d] sticky top-0 bg-[#ffd166] z-10">
             <span className="text-[#0c264d] font-bold text-sm uppercase tracking-wider">
@@ -149,6 +326,23 @@ export function Sidebar({ currentArticle, setCurrentArticle, isOpen, closeSideba
               aria-label="Close navigation menu"
             >
               <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Desktop Collapse Header Bar */}
+          <div className="hidden xl:flex items-center justify-between px-4 py-2.5 border-b border-[#0c264d]/20">
+            <span className="text-xs uppercase tracking-wider text-[#0c264d]/80 font-bold">
+              Browse Volumes
+            </span>
+            <button
+              type="button"
+              onClick={handleToggleCollapse}
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-normal text-[#0c264d] hover:bg-[#0c264d] hover:text-white transition-colors"
+              aria-label="Collapse sidebar into slim icon rail"
+              title="Collapse sidebar"
+            >
+              <span>Collapse</span>
+              <PanelLeftClose className="w-4 h-4 shrink-0" strokeWidth={2.25} />
             </button>
           </div>
 
@@ -182,7 +376,7 @@ export function Sidebar({ currentArticle, setCurrentArticle, isOpen, closeSideba
               </button>
             </div>
 
-            {/* Encyclopedia Volumes */}
+            {/* Encyclopedia Volumes — Live Opaque 6-Volume Pastel Bars */}
             <div className="mb-4 pt-4 border-t border-[#0c264d]/15">
               <h2 className="text-sm uppercase tracking-wider text-[#0c264d]/70 mb-2.5 px-2 font-bold">
                 Encyclopedia Volumes
@@ -216,7 +410,7 @@ export function Sidebar({ currentArticle, setCurrentArticle, isOpen, closeSideba
                             className={`
                               w-full flex items-center justify-start gap-2.5 px-2.5 py-1.5 rounded-md transition-colors text-left text-xs font-normal
                               ${
-                                currentArticle === art.id
+                                isArticleActive(art.id)
                                   ? 'bg-[#0A9DC4] text-white shadow-sm'
                                   : 'text-[#0c264d] hover:bg-[#0c264d] hover:text-white'
                               }
@@ -254,13 +448,13 @@ export function Sidebar({ currentArticle, setCurrentArticle, isOpen, closeSideba
               <button
                 type="button"
                 onClick={() => handleArticleClick('donate')}
-                className={`w-full flex items-center gap-2.5 px-3 py-1.5 rounded-md transition-colors text-left mt-3 border text-sm font-normal ${
+                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-md transition-colors text-left mt-3 border text-sm font-normal shadow-sm ${
                   currentArticle === 'donate'
-                    ? 'bg-[#be185d] text-white border-[#be185d] shadow-sm'
-                    : 'bg-[#fdf2f8] text-[#831843] border-[#be185d] hover:bg-[#be185d] hover:text-white'
+                    ? 'bg-[#0A9DC4] text-white border-[#0A9DC4]'
+                    : 'bg-[#0c264d] text-[#ffd166] border-[#0c264d] hover:bg-[#0A9DC4] hover:text-white hover:border-[#0A9DC4]'
                 }`}
               >
-                <Heart className="w-4 h-4 shrink-0" />
+                <Heart className="w-4 h-4 shrink-0" color="currentColor" />
                 <span>Support Our Mission</span>
               </button>
             </div>

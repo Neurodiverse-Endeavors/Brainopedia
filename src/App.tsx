@@ -13,6 +13,7 @@ function AppContent() {
   const location = useLocation();
   const [searchQuery, setSearchQuery] = useState('');
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   const currentArticle = articleId || 'home';
 
@@ -105,16 +106,22 @@ function AppContent() {
       </div>
 
       <div className="flex print:block">
-        <div className="print:hidden">
+        <div className="print:hidden flex">
           <Sidebar
             currentArticle={currentArticle}
             setCurrentArticle={setCurrentArticle}
             isOpen={isSidebarOpen}
             closeSidebar={() => setIsSidebarOpen(false)}
+            isCollapsed={isSidebarCollapsed}
+            onToggleCollapse={() => setIsSidebarCollapsed((prev) => !prev)}
           />
         </div>
 
-        <main className="flex-1 p-2 md:p-8 lg:p-12 max-w-5xl mx-auto w-full print:p-0 print:max-w-none">
+        <main
+          className={`flex-1 min-w-0 p-2 md:p-8 lg:p-12 mx-auto w-full transition-all duration-300 print:p-0 print:max-w-none ${
+            isSidebarCollapsed ? 'max-w-7xl' : 'max-w-6xl'
+          }`}
+        >
           <ArticleContent
             articleId={currentArticle}
             setCurrentArticle={setCurrentArticle}
