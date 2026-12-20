@@ -42,21 +42,20 @@ export function MisophoniaDiagnosis({
   return (
     <article className="max-w-6xl mx-auto text-[#0c264d] font-spartan animate-in fade-in duration-300 w-full min-w-0">
       {/* ===== HEADER WRAPPER (H1 + SINGLE RESPONSIVE BACK BUTTON ONLY) ===== */}
-      <div className="pb-6 border-b-4 border-[#0c264d] mb-8 mt-6 flex flex-col md:flex-row md:items-start justify-between gap-6">
-        <h1 className="text-3xl font-normal text-[#0c264d]">
-          Testing &amp; Diagnosing Misophonia
-        </h1>
+<div className="pb-6 border-b-4 border-[#0c264d] mb-8 mt-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+  <h1 className="text-2xl lg:text-3xl font-normal text-[#0c264d] leading-tight min-w-0">
+    Testing &amp; Diagnosing Misophonia
+  </h1>
 
-        <button
-          type="button"
-          onClick={() => setCurrentArticle?.('misophonia')}
-          className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm self-start text-sm"
-        >
-          <span className="text-xl">←</span>
-          Back to All About Misophonia
-        </button>
-      </div>
-
+  <button
+    type="button"
+    onClick={() => setCurrentArticle?.('misophonia')}
+    className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-sm self-start md:self-center text-sm"
+  >
+    <span className="text-lg leading-none">←</span>
+    All About Misophonia
+  </button>
+</div>
       {/* ===== TAB SUB-NAVIGATION (FULL-WIDTH 3-COLUMN CENTERED GRID) ===== */}
       <div
         role="tablist"
