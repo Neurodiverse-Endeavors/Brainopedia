@@ -73,7 +73,7 @@ export function ADHDSupportTabMedical({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#0c264d]/15">
               <div className="bg-white p-6 space-y-3">
                 <span className="inline-block text-xs uppercase tracking-wider font-bold px-4 py-1.5 rounded-full bg-[#0c264d] text-white">
-                  01 · First-Line Efficacy
+                  First-Line Efficacy
                 </span>
                 <p className="text-sm text-slate-700 leading-relaxed">
                   Medication is often the first-line treatment for ADHD, particularly for moderate to severe symptoms. Stimulant medications are highly effective for about 70-80% of people with ADHD,<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 2</sup> with improvements typically seen in attention, impulse control, and hyperactivity. Meta-analyses consistently demonstrate large effect sizes for stimulant medications across multiple outcome domains.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3, 4</sup>
@@ -82,7 +82,7 @@ export function ADHDSupportTabMedical({
 
               <div className="bg-white p-6 space-y-3">
                 <span className="inline-block text-xs uppercase tracking-wider font-bold px-4 py-1.5 rounded-full bg-[#0A9DC4] text-white">
-                  02 · Stimulant Medications
+                  Stimulant Medications
                 </span>
                 <h3 className="text-[#0c264d] font-bold text-base">
                   Stimulant Medications
@@ -110,7 +110,7 @@ export function ADHDSupportTabMedical({
       {/* ==========================================
           SECTION 2: NON-STIMULANTS & CONSIDERATIONS (Dark Cyan #0A9DC4 + Navy #0c264d)
       ========================================== */}
-      <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root min-w-0">
+      <section className="bg-[#ffd166]/15 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root min-w-0">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Non-Stimulant Options & Clinical Considerations
         </h2>
@@ -122,7 +122,7 @@ export function ADHDSupportTabMedical({
               <div className="bg-white p-6 space-y-4">
                 <div className="pb-3 border-b border-[#0c264d]/10 space-y-2.5">
                   <span className="inline-block text-xs uppercase tracking-wider font-bold px-4 py-1.5 rounded-full bg-[#0A9DC4] text-white">
-                    01 · Alternative Options
+                    Alternative Options
                   </span>
                   <h3 className="text-[#0c264d] font-bold text-lg">
                     Non-Stimulant Medications
@@ -150,7 +150,7 @@ export function ADHDSupportTabMedical({
               <div className="bg-white p-6 space-y-4">
                 <div className="pb-3 border-b border-[#0c264d]/10 space-y-2.5">
                   <span className="inline-block text-xs uppercase tracking-wider font-bold px-4 py-1.5 rounded-full bg-[#0c264d] text-white">
-                    02 · Ongoing Care
+                    Ongoing Care
                   </span>
                   <h3 className="text-[#0c264d] font-bold text-lg">
                     Medication Considerations
@@ -197,7 +197,7 @@ export function ADHDSupportTabMedical({
             Side-by-Side Reference
           </span>
           <h2 className="text-[#0c264d] font-bold text-2xl">
-            ADHD Medication Comparison
+            Comparing Medications
           </h2>
         </div>
 
