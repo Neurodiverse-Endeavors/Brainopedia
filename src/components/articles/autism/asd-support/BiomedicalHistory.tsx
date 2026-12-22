@@ -69,7 +69,7 @@ export function BiomedicalHistory({
         <ImageWithFallback
           src="/images/autism/autism-support-biomed-history-evolution.webp"
           alt="Historical timeline graphic showing the evolution of autism biomedical care from 1960s biological research through the 1995 DAN! network and its 2011 retirement into modern academic medicine"
-          className="block mx-auto w-full max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0A9DC4]"
+          className="block mx-auto w-full max-w-2xl h-auto mb-6 rounded-lg shadow-sm border border-[#0A9DC4]"
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
@@ -296,7 +296,7 @@ export function BiomedicalHistory({
         <ImageWithFallback
           src="/images/autism/autism-support-biomed-history-clinical-divide.webp"
           alt="Side-by-side comparison diagram contrasting board-certified academic biomedical care with unregulated cash-only integrative clinics"
-          className="block mx-auto w-full max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
+          className="block mx-auto w-full max-w-2xl h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-left mb-6 max-w-3xl mx-auto">

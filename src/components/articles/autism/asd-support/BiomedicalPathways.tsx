@@ -102,23 +102,20 @@ export function BiomedicalPathways({
   setCurrentArticle,
 }: BiomedicalPathwaysProps) {
   return (
-    <article className="space-y-8 text-[#0c264d] font-spartan max-w-6xl mx-auto w-full min-w-0">
+    <article className="space-y-8 text-[#0c264d] font-spartan max-w-6xl mx-auto w-full min-w-0 animate-fadeIn">
       {/* ===== PAGE HEADER ===== */}
-      <div className="pb-6 border-b-4 border-[#0c264d] mb-10 mt-6 flex flex-col md:flex-row md:items-start justify-between gap-6">
-        <div className="min-w-0">
-          <h1 className="text-3xl font-normal text-[#0c264d] mb-2">
-            Biological Pathways &amp; OTC Support
-          </h1>
-
-        </div>
+      <div className="pb-6 border-b-4 border-[#0c264d] mb-8 mt-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <h1 className="text-2xl lg:text-3xl font-normal text-[#0c264d] leading-tight min-w-0">
+          Biological Pathways &amp; OTC Support
+        </h1>
 
         <button
           type="button"
           onClick={() => setCurrentArticle?.('autism-support-biomedical')}
-          className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm self-start text-sm"
+          className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-sm self-start md:self-center text-sm"
         >
-          <span className="text-xl">←</span>
-          Back to Biomedical &amp; Alternative
+          <span className="text-lg leading-none">←</span>
+          Biomedical &amp; Alternative
         </button>
       </div>
 
@@ -129,21 +126,23 @@ export function BiomedicalPathways({
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Start Here: The Big Picture
         </h2>
-          <p className="text-sm text-slate-700 leading-relaxed max-w-2xl">
-            Plain-English takeaways alongside 2025–2026 clinical trial updates, cellular mechanisms, and safety boundaries for targeted over-the-counter supports in neurodivergence.
-          </p> <br />
+
+        <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-6">
+          Plain-English takeaways alongside 2025–2026 clinical trial updates, cellular mechanisms, and safety boundaries for targeted over-the-counter supports in neurodivergence.
+        </p>
+
         <ImageWithFallback
           src="/images/autism/autism-support-biomed-pathways-big-picture.webp"
           alt="Accessible diagram illustrating four targeted cellular maintenance pathways: calming cellular stress, brain-ready Vitamin B9, nervous-system braking, and soothing healthy fats"
           className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
-        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
+        <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-8">
           Supplement science can sound intimidating, packed with biochemistry terms and conflicting headlines. At its core, the idea is simple: none of these over-the-counter (OTC) supports &ldquo;cure&rdquo; or erase autism. Instead, clinicians use them like targeted maintenance for specific bottlenecks in the body—cooling down cellular stress, filling a missing nutritional building block, or helping an overworked nervous system settle. Every card on this page opens with an <strong>In Plain English</strong> summary before diving into the deeper science.
         </p>
 
         {/* Wide Horizontal Feature Blocks — Alternating Navy & Gold Smaller Double-Ring Badges */}
-        <div className="max-w-5xl mx-auto space-y-4">
+        <div className="w-full space-y-4">
           {/* Standard Badge (Navy + Gold Ring) */}
           <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
             <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
@@ -154,7 +153,7 @@ export function BiomedicalPathways({
               <h3 className="text-[#0c264d] font-bold text-base mb-1">
                 One Size Rarely Fits All
               </h3>
-              <p className="text-sm text-slate-700 leading-relaxed">
+              <p className="text-sm text-slate-700 leading-relaxed text-left">
                 A supplement that noticeably helps one autistic child or adult may do very little for the next person because every body has different nutritional gaps, genetics, and stress triggers.
               </p>
             </div>
@@ -170,7 +169,7 @@ export function BiomedicalPathways({
               <h3 className="text-[#0c264d] font-bold text-base mb-1">
                 Test When You Can &amp; Change One Thing at a Time
               </h3>
-              <p className="text-sm text-slate-700 leading-relaxed">
+              <p className="text-sm text-slate-700 leading-relaxed text-left">
                 Starting four new bottles at once makes it impossible to tell what is helping and what is causing stomach upset or restless sleep. Lab checks when appropriate and slow, single-item trials take out the guesswork.
               </p>
             </div>
@@ -186,7 +185,7 @@ export function BiomedicalPathways({
               <h3 className="text-[#0c264d] font-bold text-base mb-1">
                 &ldquo;Natural&rdquo; Still Acts Like Medicine
               </h3>
-              <p className="text-sm text-slate-700 leading-relaxed">
+              <p className="text-sm text-slate-700 leading-relaxed text-left">
                 Over-the-counter vitamins and amino acids directly affect brain chemistry and can clash with prescriptions or trigger temporary jitteriness, so keeping a doctor or pharmacist in the loop protects safety.
               </p>
             </div>
@@ -202,7 +201,7 @@ export function BiomedicalPathways({
               <h3 className="text-[#0c264d] font-bold text-base mb-1">
                 Ingredient Form &amp; Purity Make a Major Difference
               </h3>
-              <p className="text-sm text-slate-700 leading-relaxed">
+              <p className="text-sm text-slate-700 leading-relaxed text-left">
                 Two bottles with the same word on the front label can behave very differently in the body depending on how well the ingredient absorbs and whether an independent lab verified its purity.
               </p>
             </div>
@@ -210,7 +209,7 @@ export function BiomedicalPathways({
         </div>
       </section>
 
-      {/* ===== CRITICAL PHARMACOLOGICAL SAFETY ALERT (High-Contrast Navy + Gold Framing per V5.27 Palette Rules) ===== */}
+      {/* ===== CRITICAL PHARMACOLOGICAL SAFETY ALERT (High-Contrast Navy + Gold Framing per V5.29 Palette Rules) ===== */}
       <div
         role="alert"
         className="bg-white border-l-4 border-[#0c264d] border-y border-r border-gray-200 rounded-r-xl shadow-sm overflow-hidden"
@@ -222,20 +221,20 @@ export function BiomedicalPathways({
               color="#ffd166"
               strokeWidth={2.25}
             />
-            <h2 className="font-bold text-white uppercase tracking-wider text-xs sm:text-sm">
+            <h2 className="font-bold text-white uppercase tracking-wider text-xs sm:text-sm text-left">
               Critical Pharmacological Alert: <br />OTC &amp; Prescription Interactions
             </h2>
           </div>
-          <span className="bg-[#ffd166] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+          <span className="bg-[#ffd166] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0">
             Safety Check
           </span>
         </div>
 
         <div className="p-5 space-y-2.5">
-          <p className="text-sm text-slate-700 leading-relaxed">
+          <p className="w-full text-sm text-slate-700 leading-relaxed text-left">
             &ldquo;Over-the-counter&rdquo; does not mean biologically mild. Targeted supplements actively shift brain chemistry, liver-enzyme metabolism, and blood flow—so avoid stacking them with prescription medications (such as SSRIs, stimulants, blood thinners, or NMDA antagonists like memantine) without prescriber oversight.
           </p>
-          <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+          <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed text-left">
             <li>
               <strong className="text-[#0c264d]">Example — L-Methylfolate + SSRIs/SNRIs:</strong> Active folate boosts serotonin and dopamine production; combining high doses with serotonergic prescriptions can intensify agitation, trigger manic switches in vulnerable individuals, or heighten <strong>Serotonin Syndrome</strong> risk.
             </li>
@@ -260,12 +259,12 @@ export function BiomedicalPathways({
           className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
         />
 
-        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
+        <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-8">
           Autism and ADHD are biologically heterogeneous rather than a single metabolic profile. Understanding responder subgroups, biomarker testing, and placebo rates helps families read supplement claims with calm, realistic expectations.
         </p>
 
         {/* Icon-Free 3D Accent Border Cards (Strict Navy Outer Card Rule — Zero Inner Icons/Dots) */}
-        <div className="max-w-5xl mx-auto space-y-4">
+        <div className="w-full space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Card 1: Responder Subgroups (Navy Stripe) */}
             <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
@@ -274,10 +273,10 @@ export function BiomedicalPathways({
                 <h3 className="text-[#0c264d] font-bold text-base border-b border-gray-100 pb-1">
                   The &ldquo;Responder Subgroup&rdquo; Reality
                 </h3>
-                <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
+                <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed text-left">
                   <strong>In Plain English:</strong> A supplement usually only helps if it fixes a problem your specific body actually has—like adding air only to a tire that is low.
                 </p>
-                <p className="text-xs text-slate-700 leading-relaxed">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
                   Biomedical interventions target specific metabolic bottlenecks rather than neurodivergence as a whole. Large unselected clinical trials often report modest average effects because a targeted compound may noticeably help a distinct 20%–30% biological subgroup while offering little benefit to the remaining majority.
                 </p>
               </div>
@@ -290,10 +289,10 @@ export function BiomedicalPathways({
                 <h3 className="text-[#0c264d] font-bold text-base border-b border-gray-100 pb-1">
                   Why Double-Blind Replication Matters
                 </h3>
-                <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
+                <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed text-left">
                   <strong>In Plain English:</strong> When families hope something will work—or when a child naturally has a good month—things can look better even from a sugar pill, which is why blinded studies matter.
                 </p>
-                <p className="text-xs text-slate-700 leading-relaxed">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
                   Caregiver-reported outcomes in neurodevelopmental trials routinely show 25%–40% placebo response rates. Because expectation, natural developmental growth, and routine shifts can temporarily move rating scales, open-label anecdotes cannot replace double-blind, placebo-controlled replication.
                 </p>
               </div>
@@ -307,17 +306,17 @@ export function BiomedicalPathways({
               <h3 className="text-[#0c264d] font-bold text-base border-b border-gray-100 pb-1">
                 Clinically Discussed Baseline Biomarkers
               </h3>
-              <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
+              <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed text-left">
                 <strong>In Plain English:</strong> Instead of guessing which supplement might help, doctors can sometimes run targeted blood tests to look for specific hidden shortages first.
               </p>
-              <div className="space-y-2 text-xs text-slate-700 leading-relaxed">
-                <p className="border-b border-gray-100 pb-2">
+              <div className="space-y-2 text-xs text-slate-700 leading-relaxed text-left">
+                <p className="border-b border-gray-100 pb-2 text-left">
                   <strong className="text-[#0c264d]">Folate Receptor Autoantibodies (FRAA):</strong> Investigated to help identify individuals with impaired cerebral folate transport who may be evaluated for folinic acid rather than broad empiric use.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
                 </p>
-                <p className="border-b border-gray-100 pb-2">
+                <p className="border-b border-gray-100 pb-2 text-left">
                   <strong className="text-[#0c264d]">Red Blood Cell (RBC) Magnesium:</strong> Standard serum blood tests capture only about 1% of the body&apos;s magnesium and often miss intracellular depletion linked to hyperactivity and sensory tension.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">9</sup>
                 </p>
-                <p>
+                <p className="text-left">
                   <strong className="text-[#0c264d]">Omega-3 Index &amp; Inflammatory Markers:</strong> Baseline blood EPA/DHA percentages and inflammatory profiles help clarify whether attention or mood challenges overlap with low essential fatty acid status.
                 </p>
               </div>
@@ -331,10 +330,10 @@ export function BiomedicalPathways({
               <h3 className="text-[#0c264d] font-bold text-base border-b border-gray-100 pb-1">
                 One Variable at a Time
               </h3>
-              <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
+              <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed text-left">
                 <strong>In Plain English:</strong> Add only one new item at a time and keep brief notes for a couple of weeks so you actually know what caused any good or bad change.
               </p>
-              <p className="text-sm text-slate-700 leading-relaxed">
+              <p className="text-sm text-slate-700 leading-relaxed text-left">
                 Introducing multiple supplements simultaneously makes it nearly impossible to tell which compound is helping and which is causing insomnia, stomach pain, or agitation. Slow, single-variable titration paired with a brief symptom log gives families and physicians clear data.
               </p>
             </div>
@@ -356,12 +355,12 @@ export function BiomedicalPathways({
           className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
-        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
+        <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-8">
           Each intervention below targets a distinct cellular mechanism. Every card opens with the supplement name centered at the top, followed by a plain-English summary, the underlying biology, clinical target, and latest 2025–2026 randomized trials, retractions, and regulatory boundaries.
         </p>
 
         {/* Full-Width Pathway Cards — Centered Top Header Drawer + Stacked Details Below */}
-        <div className="max-w-5xl mx-auto space-y-5">
+        <div className="w-full space-y-5">
           {cellularPathways.map((item) => (
             <div
               key={item.name}
@@ -370,7 +369,7 @@ export function BiomedicalPathways({
               {/* Centered Top Title Banner */}
               <div className="bg-[#f4f4f4]/80 px-6 py-4 border-b border-gray-200 text-center space-y-1.5">
                 <span
-                  className={`${item.tagClass} inline-block text-xs uppercase tracking-wider font-bold px-3 py-1 rounded whitespace-nowrap`}
+                  className={`${item.tagClass} inline-block max-w-full text-xs uppercase tracking-wider font-bold px-3 py-1 rounded whitespace-nowrap`}
                 >
                   {item.tag}
                 </span>
@@ -385,23 +384,23 @@ export function BiomedicalPathways({
                     {item.forms}
                   </p>
                 )}
-                <p className="text-xs text-slate-600 leading-relaxed max-w-2xl mx-auto">
+                <p className="text-xs text-slate-600 leading-relaxed">
                   {item.subtitle}
                 </p>
               </div>
 
               {/* Stacked Pathway Details */}
               <div className="p-6 space-y-3">
-                <p className="text-sm text-[#0c264d] bg-[#ffd166]/20 border border-[#ffd166] p-3 rounded-lg leading-relaxed">
+                <p className="text-sm text-[#0c264d] bg-[#ffd166]/20 border border-[#ffd166] p-3 rounded-lg leading-relaxed text-left">
                   <strong>In Plain English:</strong> {item.plainEnglish}
                 </p>
-                <p className="text-sm text-slate-700 leading-relaxed">
+                <p className="text-sm text-slate-700 leading-relaxed text-left">
                   <strong className="text-[#0c264d]">Mechanism:</strong> {item.mechanism}
                 </p>
-                <p className="text-xs text-slate-700 leading-relaxed bg-[#f4f4f4]/70 p-3 rounded-lg border border-gray-200">
+                <p className="text-xs text-slate-700 leading-relaxed text-left bg-[#f4f4f4]/70 p-3 rounded-lg border border-gray-200">
                   <strong className="text-[#0c264d]">Clinical Target:</strong> {item.target}
                 </p>
-                <p className="text-xs text-slate-700 leading-relaxed">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
                   <strong className="text-[#0c264d]">2025–2026 Research &amp; Clinical Context:</strong> {item.evidence}
                 </p>
               </div>
@@ -418,12 +417,12 @@ export function BiomedicalPathways({
           Neurotransmitter Paradoxes &amp; <br />Prescription Stacking Risks
         </h2>
 
-        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
+        <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-8">
           Autistic nervous systems often react more strongly to small biochemical shifts. Recognizing unexpected &ldquo;opposite&rdquo; reactions—and knowing which prescription combinations carry real clinical risk—prevents avoidable distress.
         </p>
 
         {/* Icon-Free Broadsheet Monograph 2-Column Ledger (Strict Navy Outer Card Rule — Zero Inner Icons/Dots) */}
-        <div className="max-w-5xl mx-auto space-y-4">
+        <div className="w-full space-y-4">
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
             <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200 pl-1.5">
@@ -433,18 +432,18 @@ export function BiomedicalPathways({
                   <h3 className="text-[#0c264d] font-bold text-base">
                     Neurotransmitter Paradoxes
                   </h3>
-                  <span className="bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                  <span className="bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0">
                     Titration Watch
                   </span>
                 </div>
-                <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
+                <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed text-left">
                   <strong>In Plain English:</strong> Sometimes a calming vitamin does the exact opposite at first—making a sensitive person wired, cranky, or wide awake if the dose jumps up too fast.
                 </p>
-                <div className="space-y-2.5 text-xs text-slate-700 leading-relaxed">
-                  <p className="border-b border-gray-100 pb-2.5">
+                <div className="space-y-2.5 text-xs text-slate-700 leading-relaxed text-left">
+                  <p className="border-b border-gray-100 pb-2.5 text-left">
                     <strong className="text-[#0c264d]">The &ldquo;Over-Methylation&rdquo; Paradox:</strong> Although L-methylfolate is frequently recommended for <i>MTHFR</i> variants, flooding the methylation cycle too quickly in sensitive individuals can trigger acute irritability, insomnia, anxiety, and heightened sensory overload through rapid surges in dopamine and norepinephrine synthesis.
                   </p>
-                  <p>
+                  <p className="text-left">
                     <strong className="text-[#0c264d]">Glutamate–GABA Paradoxical Excitability:</strong> Even though NAC and Magnesium + B6 are used to calm excitatory signaling, abrupt shifts in glutamate or GABA balance can occasionally cause temporary agitation, emotional lability, or disrupted sleep during the first 1–2 weeks of titration.
                   </p>
                 </div>
@@ -456,21 +455,21 @@ export function BiomedicalPathways({
                   <h3 className="text-[#0c264d] font-bold text-base">
                     Key Prescription Stacking Risks
                   </h3>
-                  <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                  <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0">
                     Drug Interactions
                   </span>
                 </div>
-                <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
+                <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed text-left">
                   <strong>In Plain English:</strong> Supplements and prescriptions share the same body pathways, so combining them can accidentally double a drug&apos;s effect or drop blood pressure too low.
                 </p>
-                <div className="space-y-2.5 text-xs text-slate-700 leading-relaxed">
-                  <p className="border-b border-gray-100 pb-2.5">
+                <div className="space-y-2.5 text-xs text-slate-700 leading-relaxed text-left">
+                  <p className="border-b border-gray-100 pb-2.5 text-left">
                     <strong className="text-[#0c264d]">L-Methylfolate + SSRIs / SNRIs:</strong> Because active folate serves as a cofactor for monoamine synthesis, combining high doses with serotonergic medications increases risks of Serotonin Syndrome or manic activation in individuals with mood vulnerability.
                   </p>
-                  <p className="border-b border-gray-100 pb-2.5">
+                  <p className="border-b border-gray-100 pb-2.5 text-left">
                     <strong className="text-[#0c264d]">High-Dose Omega-3s + Blood Thinners / Stimulants:</strong> High-EPA formulas exert mild antiplatelet effects alongside anticoagulants and can alter membrane fluidity, occasionally shifting how sensitive individuals respond to stimulants.
                   </p>
-                  <p>
+                  <p className="text-left">
                     <strong className="text-[#0c264d]">NAC + Nitroglycerin / Antihypertensives:</strong> NAC promotes vasodilation and can trigger pronounced drops in blood pressure or throbbing headaches when paired with nitrates or certain blood-pressure medications.
                   </p>
                 </div>
@@ -485,10 +484,10 @@ export function BiomedicalPathways({
               <h3 className="text-[#0c264d] font-bold text-base border-b border-gray-100 pb-1">
                 Bring Your Full Supplement List to Every Clinic Visit
               </h3>
-              <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
+              <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed text-left">
                 <strong>In Plain English:</strong> Take photos of the backs of your supplement bottles so your doctor or pharmacist can check exact ingredients against any prescriptions in seconds.
               </p>
-              <p className="text-sm text-slate-700 leading-relaxed">
+              <p className="text-sm text-slate-700 leading-relaxed text-left">
                 Share exact brand names, doses, and forms (such as P5P versus pyridoxine HCl, or L-methylfolate versus folinic acid) with your pediatrician, psychiatrist, or pharmacist—especially before starting, raising, or stopping any prescription medication.
               </p>
             </div>
@@ -496,7 +495,7 @@ export function BiomedicalPathways({
         </div>
       </section>
 
-  {/* ==========================================
+      {/* ==========================================
           SECTION 5: FORMULATION TRAPS & QUALITY SAFEGUARDS (Gold Outer Card — Clean Rounded-Square Badges)
       ========================================== */}
       <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
@@ -510,12 +509,12 @@ export function BiomedicalPathways({
           className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
-        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
+        <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-8">
           Two bottles with the same front label can behave completely differently in the body depending on chemical form, storage stability, and independent purity testing.
         </p>
 
         {/* 4 Compact Cards — Icon + Title Top Row with Full-Width Copy Underneath + Bare Icon Closing Tile */}
-        <div className="max-w-5xl mx-auto space-y-4">
+        <div className="w-full space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Card 1: Standard Rounded-Square Badge (Navy) */}
             <div className="p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
@@ -529,10 +528,10 @@ export function BiomedicalPathways({
                 </h3>
               </div>
               <div className="pr-2 space-y-2.5">
-                <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
+                <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed text-left">
                   <strong>In Plain English:</strong> Cheap B6 can build up and irritate nerves (causing tingling in hands or feet), so doctors typically prefer the active &ldquo;P5P&rdquo; form at modest doses.
                 </p>
-                <p className="text-xs text-slate-700 leading-relaxed">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
                   Many commercial &ldquo;Mag + B6&rdquo; blends rely on inexpensive <strong>pyridoxine hydrochloride</strong>, which at high doses can paradoxically inhibit active B6 enzymes and cause peripheral sensory neuropathy. Clinician-guided protocols generally favor the active coenzyme form, <strong>Pyridoxal-5&apos;-Phosphate (P5P)</strong>, at conservative doses with periodic review.
                 </p>
               </div>
@@ -550,10 +549,10 @@ export function BiomedicalPathways({
                 </h3>
               </div>
               <div className="pr-2 space-y-2.5">
-                <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
+                <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed text-left">
                   <strong>In Plain English:</strong> Store-brand magnesium oxide mostly just triggers trips to the bathroom; calmer brain support usually needs better-absorbed types like glycinate.
                 </p>
-                <p className="text-xs text-slate-700 leading-relaxed">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
                   Common retail forms like <strong>magnesium oxide</strong> have roughly 4% bioavailability and act primarily as osmotic laxatives, causing loose stools or cramping without meaningfully reaching neural pathways. Neurological and calming targets typically use <strong>magnesium glycinate, taurate, or L-threonate</strong>.
                 </p>
               </div>
@@ -571,10 +570,10 @@ export function BiomedicalPathways({
                 </h3>
               </div>
               <div className="pr-2 space-y-2.5">
-                <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
+                <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed text-left">
                   <strong>In Plain English:</strong> NAC spoils quickly once air hits it—losing strength and smelling like rotten eggs—so tightly sealed blister packs work far better.
                 </p>
-                <p className="text-xs text-slate-700 leading-relaxed">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
                   N-acetylcysteine degrades quickly when exposed to air and humidity, losing potency and developing a strong sulfur odor that triggers sensory refusal. Pharmaceutical-grade blister packs or tightly sealed bottles with intact desiccants help preserve stability.
                 </p>
               </div>
@@ -592,10 +591,10 @@ export function BiomedicalPathways({
                 </h3>
               </div>
               <div className="pr-2 space-y-2.5">
-                <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
+                <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed text-left">
                   <strong>In Plain English:</strong> The FDA does not test supplements before they hit shelves, so look for an independent safety stamp (USP, NSF, or IFOS) right on the bottle.
                 </p>
-                <p className="text-xs text-slate-700 leading-relaxed">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
                   In the U.S., OTC supplements are regulated as foods rather than pre-approved drugs under DSHEA, and independent lab audits periodically uncover inaccurate dosing, oxidized fish oils, or heavy metal contamination. Independent verification—such as <strong>USP, NSF, or IFOS</strong> (for omega-3 purity and oxidation)—adds an essential safety layer.
                 </p>
               </div>
@@ -616,17 +615,17 @@ export function BiomedicalPathways({
               </h3>
             </div>
             <div className="pl-2 space-y-2.5">
-              <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed">
+              <p className="text-xs text-[#0c264d] bg-[#f4f4f4] p-2.5 rounded-lg leading-relaxed text-left">
                 <strong>In Plain English:</strong> Fewer, better-matched supplements chosen with a clinician almost always beat a cabinet full of guesswork.
               </p>
-              <p className="text-sm text-slate-700 leading-relaxed">
+              <p className="text-sm text-slate-700 leading-relaxed text-left">
                 Biomedical pathways work best when matched to documented individual bottlenecks—such as confirmed intracellular magnesium depletion, oxidative stress, or clinician-evaluated folate transport issues—rather than broad multi-bottle stacks. Third-party quality testing, conservative dosing, and medical supervision keep safety firmly ahead of hype.
               </p>
             </div>
           </div>
         </div>
       </section>
-      
+
       {/* ===== BOTTOM BACK BUTTON (Right-Aligned) ===== */}
       <div className="mt-8 mb-12 flex justify-end w-full clear-both">
         <button
@@ -635,7 +634,7 @@ export function BiomedicalPathways({
           className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm text-sm"
         >
           <span className="text-xl">←</span>
-          Back to Biomedical &amp; Alternative
+          Biomedical &amp; Alternative
         </button>
       </div>
 
@@ -648,7 +647,7 @@ export function BiomedicalPathways({
           <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
             Cited Studies &amp; Statistics
           </h4>
-          <div className="text-xs space-y-3 text-slate-600 leading-relaxed" style={{ textIndent: 0 }}>
+          <div className="text-xs space-y-3 text-slate-600 leading-relaxed text-left" style={{ textIndent: 0 }}>
             <p>1. Mousain-Bosc, M., et al. (2006). Improvement of neurobehavioral disorders in children supplemented with magnesium-vitamin B6. <i>Magnesium Research</i>.</p>
             <p>2. Hardan, A. Y., et al. (2012). A randomized controlled pilot trial of oral N-acetylcysteine in children with autism. <i>Biological Psychiatry</i>.</p>
             <p>3. Frye, R. E., et al. (2013). Cerebral folate receptor autoantibodies in autism spectrum disorder. <i>Molecular Psychiatry</i>.</p>
@@ -670,7 +669,7 @@ export function BiomedicalPathways({
           <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
             Background Sources
           </h4>
-          <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed p-0 m-0" style={{ textIndent: 0 }}>
+          <ul className="list-none text-xs space-y-3 text-slate-600 leading-relaxed text-left p-0 m-0" style={{ textIndent: 0 }}>
             <li>ClinicalTrials.gov Active 2025–2026 Pathway Trials: Stanford NAC MRI/EEG RRB Trials, FOLIN-A Folinic Acid Trial, University of Reading Adult P5P Sensory Hyperreactivity Trial, and Omega-3 HRV &amp; Inflammatory Biomarker Trial.</li>
             <li>Raising Children Network. <i>Vitamin B6 and Magnesium: Autism Therapies Guide &amp; Safety Guidance</i>.</li>
             <li>Rossignol, D. A., &amp; Frye, R. E. (2012). A review of research trends in physiological abnormalities in autism spectrum disorders.</li>
