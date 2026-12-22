@@ -18,11 +18,11 @@ export function MedicalContent({ setCurrentArticle }: MedicalContentProps) {
   return (
     <article className="space-y-8 text-[#0c264d] font-spartan w-full max-w-full min-w-0">
       {/* ==========================================
-          SECTION 1: MEDICAL MANAGEMENT & MEDICATIONS (Dark Cyan #0A9DC4 + Navy #0c264d)
+          SECTION 1: MEDICATION MANAGEMENT (Dark Cyan #0A9DC4 + Navy #0c264d)
       ========================================== */}
       <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-4 sm:p-6 shadow-sm flow-root w-full max-w-full min-w-0 overflow-hidden">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-          Medical Management
+          Medication Management
         </h2>
 
         {/* Preserved Oversized Graphic (> w-96) */}

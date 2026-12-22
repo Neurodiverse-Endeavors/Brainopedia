@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { ImageWithFallback } from '../../../figma/ImageWithFallback';
 import {
   Clock,
@@ -177,6 +178,37 @@ const dietaryProtocols: DietaryProtocolItem[] = [
 ];
 
 export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
+  const [returnTab] = useState<'nutrition' | 'sleep' | 'biomedical'>(() => {
+    const saved =
+      typeof window !== 'undefined'
+        ? sessionStorage.getItem('asdGutReturnTab')
+        : null;
+    if (saved === 'nutrition' || saved === 'sleep') {
+      return saved;
+    }
+    return 'biomedical';
+  });
+
+  useEffect(() => {
+    sessionStorage.removeItem('asdGutReturnTab');
+  }, []);
+
+  const backLabel =
+    returnTab === 'nutrition'
+      ? 'Nutrition'
+      : returnTab === 'sleep'
+        ? 'Sleep'
+        : 'Biomedical & Alternative';
+
+  const handleBack = () => {
+    if (returnTab === 'nutrition' || returnTab === 'sleep') {
+      sessionStorage.setItem('asdSupportPendingTab', returnTab);
+      setCurrentArticle?.('autism-support');
+    } else {
+      setCurrentArticle?.('autism-support-biomedical');
+    }
+  };
+
   return (
     <article className="space-y-8 text-[#0c264d] font-spartan max-w-6xl mx-auto w-full min-w-0 animate-fadeIn">
       {/* ===== PAGE HEADER ===== */}
@@ -186,11 +218,11 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
         </h1>
         <button
           type="button"
-          onClick={() => setCurrentArticle?.('autism-support-biomedical')}
+          onClick={handleBack}
           className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-sm self-start md:self-center text-sm"
         >
           <span className="text-lg leading-none">←</span>
-          Biomedical &amp; Alternative
+          {backLabel}
         </button>
       </div>
 
@@ -918,11 +950,11 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
       <div className="mt-8 mb-12 flex justify-end w-full clear-both">
         <button
           type="button"
-          onClick={() => setCurrentArticle?.('autism-support-biomedical')}
+          onClick={handleBack}
           className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm text-sm"
         >
           <span className="text-xl">←</span>
-          Biomedical &amp; Alternative
+          {backLabel}
         </button>
       </div>
 
