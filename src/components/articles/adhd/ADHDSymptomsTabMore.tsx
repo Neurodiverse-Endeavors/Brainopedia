@@ -86,21 +86,13 @@ export function ADHDSymptomsTabMore({ setCurrentArticle }: TabMoreProps = {}) {
       {/* ==========================================
           SECTION 1: BEYOND THE DSM-5 & ASSOCIATED RISKS (Cyan #2abcd4 + Navy #0c264d)
       ========================================== */}
-      <section className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
+      <section className="bg-[#]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
           Associated Risks & Broader Impacts
         </p>
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Beyond the DSM-5: Additional ADHD Symptoms
         </h2>
-
-        {/* Preserved Oversized Diagram (max-w-3xl) */}
-        <ImageWithFallback
-          src="/images/adhd/adhd-support-more-TAB-unmanaged.webp"
-          alt="Associated risks and broader impacts of unmanaged ADHD across mental health, physical health, and social domains"
-          className="block mx-auto w-full max-w-3xl h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4] bg-white"
-        />
-
         {/* Important Banner — Standard Double-Ring Circle Badge (Navy + Cyan) */}
         <div className="max-w-5xl mx-auto mb-8 flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
           <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
@@ -114,6 +106,14 @@ export function ADHDSymptomsTabMore({ setCurrentArticle }: TabMoreProps = {}) {
             </p>
           </div>
         </div>
+        {/* Preserved Oversized Diagram (max-w-3xl) */}
+        <ImageWithFallback
+          src="/images/adhd/adhd-support-more-TAB-unmanaged.webp"
+          alt="Associated risks and broader impacts of unmanaged ADHD across mental health, physical health, and social domains"
+          className="block mx-auto w-full max-w-3xl h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4] bg-white"
+        />
+
+
 
         <h3 className="text-[#0c264d] font-bold mb-4 text-xl text-center">
           Associated Risks and Broader Impacts of ADHD
@@ -242,7 +242,7 @@ export function ADHDSymptomsTabMore({ setCurrentArticle }: TabMoreProps = {}) {
         {/* Preserved Oversized Symptom Wheel (max-w-md) */}
         <ImageWithFallback
           src="/images/adhd/adhd-more-symptoms-wheel.webp"
-          alt="ADHD symptoms stack showing additional symptoms beyond DSM-5 criteria"
+          alt="ADHD additional symptoms beyond DSM-5 criteria as a pie chart wheel"
           className="block mx-auto w-full max-w-md h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
         />
 

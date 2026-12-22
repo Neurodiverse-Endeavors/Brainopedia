@@ -1,190 +1,379 @@
-import React, { useState } from 'react';
+import { useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import {
+  BookOpen,
+  Box,
+  Brain,
+  Calculator,
+  CheckCircle2,
+  Compass,
+  Edit3,
+  Feather,
+  Heart,
+  HelpCircle,
+  Layers,
+  Lightbulb,
+  MessageCircle,
+  PenTool,
+  RefreshCw,
+  Search,
+  Shield,
+  Sparkles,
+  Target,
+  Volume2,
+  Zap,
+} from 'lucide-react';
 import { ImageWithFallback } from '../../figma/ImageWithFallback';
-import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../ui/tabs';
 
 interface DyslexiaOverviewProps {
   setCurrentArticle?: (article: string) => void;
   initialTab?: string;
 }
 
-export function DyslexiaOverview({ setCurrentArticle }: DyslexiaOverviewProps) {
-  const navigate = useNavigate();
+export function DyslexiaOverview({
+  setCurrentArticle,
+  initialTab,
+}: DyslexiaOverviewProps) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const activeTab = searchParams.get('tab') || 'what-is';
+  const activeTab = searchParams.get('tab') || initialTab || 'what-is';
 
   const handleTabChange = (newTab: string) => {
-    setSearchParams({ tab: newTab });
+    setSearchParams({ tab: newTab }, { replace: true });
   };
+
+  useEffect(() => {
+    if (initialTab) {
+      setSearchParams({ tab: initialTab }, { replace: true });
+    }
+  }, [initialTab, setSearchParams]);
+
+  const tabs = [
+    { id: 'what-is', label: 'What is Dyslexia' },
+    { id: 'brain', label: 'The Reading Brain' },
+    { id: 'strengths', label: 'Strengths & Future' },
+  ];
 
   function WhatIsContent() {
     return (
-      <div className="animate-fadeIn">
-        {/* INTRO: BLUE BOX WITH FLOATED VIDEO */}
-        <div className="bg-[#f0f9ff] p-6 rounded-lg border-l-4 border-[#2abcd4] mb-8">
-          <div className="w-48 md:w-64 rounded-md shadow-sm float-right ml-6 mb-4 overflow-hidden"> 
-            <video 
-              autoPlay 
-              loop 
-              muted 
+      <div className="space-y-8 animate-fadeIn">
+        {/* ==========================================
+            SECTION 1: WHAT IS DYSLEXIA? (Navy #0c264d + Cyan #2abcd4)
+            Treatment: Centered Looping Video + Icon-Free 3D Left-Accent-Stripe Cards
+        ========================================== */}
+        <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
+          <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
+            Foundations &amp; Definition
+          </p>
+          <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+            What is Dyslexia?
+          </h2>
+
+          {/* Centered w-96 Looping MP4/WebP Video Pattern */}
+          <div className="mx-auto w-96 max-w-full mb-6">
+            <video
+              autoPlay
+              loop
+              muted
               playsInline
               poster="/images/dyslexia/dyslexia-overview-intro.webp"
-              className="w-full h-auto object-contain"
+              className="w-full h-auto rounded-lg shadow-sm border border-[#0c264d] bg-white"
               aria-label="word salad with dyslexia in the middle"
             >
-              <source 
-                src="/images/dyslexia/dyslexia-overview-intro.mp4" 
-                type="video/mp4" 
+              <source
+                src="/images/dyslexia/dyslexia-overview-intro.mp4"
+                type="video/mp4"
               />
-              <img 
-                src="/images/dyslexia/dyslexia-overview-intro.webp" 
+              <ImageWithFallback
+                src="/images/dyslexia/dyslexia-overview-intro.webp"
                 alt="word salad with dyslexia in the middle"
-                className="w-full h-auto object-contain"
+                className="block mx-auto w-96 max-w-full h-auto rounded-lg shadow-sm border border-[#0c264d]"
               />
             </video>
           </div>
 
-          <p className="mb-4 text-gray-800 leading-relaxed">
-            Dyslexia is a specific learning disorder that primarily affects reading and language processing. 
-            It is neurobiological in origin and characterized by difficulties with accurate and/or fluent word recognition, 
-            poor spelling, and decoding abilities. These difficulties typically result from a deficit in the 
-            phonological component of language that is often unexpected in relation to other cognitive abilities.
-          </p>
-          <p className="text-gray-800 leading-relaxed">
-            Importantly, dyslexia is not a reflection of low intelligence or lack of effort. Many individuals with dyslexia 
-            have average or above-average intelligence and can be highly successful when provided with appropriate support 
-            and accommodations.
-          </p>
-        </div>
-
-        {/* SECTION 1: WHAT IS DYSLEXIA? */}
-        <section className="space-y-4 mb-8 clear-both">
-          <h2 className="text-[#0c264d] font-bold text-2xl border-b border-[#ffd166] pb-2">What is Dyslexia?</h2>
-
-          <div className="bg-white rounded-md border-l-4 border-[#2abcd4] p-5 shadow-sm mt-4">
-            <h3 className="text-[#0c264d] font-bold mb-2 text-sm uppercase tracking-wider">The IDA Definition</h3>
-            <p className="italic text-gray-700 text-sm leading-relaxed">
-              "Dyslexia is a specific learning disability that is neurobiological in origin. It is characterized by 
-              difficulties with accurate and/or fluent word recognition and by poor spelling and decoding abilities. 
-              These difficulties typically result from a deficit in the phonological component of language that is often 
-              unexpected in relation to other cognitive abilities and the provision of effective classroom instruction."
-            </p>
-          </div>
-        </section>
-
-        {/* SECTION 1.5: KEY CHARACTERISTICS */}
-        <section className="bg-[#f0f9ff] p-8 rounded-2xl mb-8 clear-both">
-          <h3 className="text-[#0c264d] font-bold mb-6 text-2xl">Key Characteristics</h3>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            <div className="bg-white rounded-xl border-2 border-[#2abcd4] p-5 shadow-sm flex flex-col items-center text-center transition-transform hover:-translate-y-1">
-              <div className="w-14 h-14 bg-[#f0f9ff] rounded-full flex items-center justify-center mb-3 text-[#0A9DC4]">
-                <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="https://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" /></svg>
-              </div>
-              <h4 className="font-bold text-[#0c264d] mb-2 text-md">Phonological Processing</h4>
-              <p className="text-sm text-gray-700 leading-relaxed">Trouble with the sound structure of language.</p>
-            </div>
-
-            <div className="bg-white rounded-xl border-2 border-[#2abcd4] p-5 shadow-sm flex flex-col items-center text-center transition-transform hover:-translate-y-1">
-              <div className="w-14 h-14 bg-[#f0f9ff] rounded-full flex items-center justify-center mb-3 text-[#0A9DC4]">
-                <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="https://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-              </div>
-              <h4 className="font-bold text-[#0c264d] mb-2 text-md">Word Decoding</h4>
-              <p className="text-sm text-gray-700 leading-relaxed">Difficulty sounding out written words.</p>
-            </div>
-
-            <div className="bg-white rounded-xl border-2 border-[#2abcd4] p-5 shadow-sm flex flex-col items-center text-center transition-transform hover:-translate-y-1">
-              <div className="w-14 h-14 bg-[#f0f9ff] rounded-full flex items-center justify-center mb-3 text-[#0A9DC4]">
-                <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="https://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-              </div>
-              <h4 className="font-bold text-[#0c264d] mb-2 text-md">Reading Fluency</h4>
-              <p className="text-sm text-gray-700 leading-relaxed">Slow, effortful reading even of familiar text.</p>
-            </div>
-
-            <div className="bg-white rounded-xl border-2 border-[#2abcd4] p-5 shadow-sm flex flex-col items-center text-center transition-transform hover:-translate-y-1">
-              <div className="w-14 h-14 bg-[#f0f9ff] rounded-full flex items-center justify-center mb-3 text-[#0A9DC4]">
-                <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="https://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
-              </div>
-              <h4 className="font-bold text-[#0c264d] mb-2 text-md">Spelling Difficulties</h4>
-              <p className="text-sm text-gray-700 leading-relaxed">Persistent spelling errors despite instruction.</p>
-            </div>
-
-            <div className="bg-white rounded-xl border-2 border-[#2abcd4] p-5 shadow-sm flex flex-col items-center text-center transition-transform hover:-translate-y-1">
-              <div className="w-14 h-14 bg-[#f0f9ff] rounded-full flex items-center justify-center mb-3 text-[#0A9DC4]">
-                <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="https://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
-              </div>
-              <h4 className="font-bold text-[#0c264d] mb-2 text-md">Neurobiological Basis</h4>
-              <p className="text-sm text-gray-700 leading-relaxed">Differences in brain structure/function related to reading.</p>
-            </div>
-
-            <div className="bg-white rounded-xl border-2 border-[#2abcd4] p-5 shadow-sm flex flex-col items-center text-center transition-transform hover:-translate-y-1">
-              <div className="w-14 h-14 bg-[#f0f9ff] rounded-full flex items-center justify-center mb-3 text-[#0A9DC4]">
-                <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="https://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-              </div>
-              <h4 className="font-bold text-[#0c264d] mb-2 text-md">Unexpected Difficulty</h4>
-              <p className="text-sm text-gray-700 leading-relaxed">Challenges not explained by intelligence or instruction.</p>
-            </div>
-          </div>
-        </section>
-        <h2 className="text-[#0c264d] font-bold mb-4 text-xl flex items-center justify-center gap-2">
-          Key Points
-        </h2>
-        
-        <ImageWithFallback 
-          src="/images/dyslexia/dyslexia-overview-What-IsTAB-lg-circle.webp"
-          alt="Key POints to be made about Dyslexia"
-          className="w-full h-auto rounded-md border border-gray-300 block mx-auto mb-6 shadow-sm"
-        />
-
-        {/* SECTION 2: PREVALENCE & SPECTRUM */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-8 clear-both">
-          <div className="lg:col-span-7 space-y-6">
-            <div>
-              <h2 className="text-[#0c264d] font-bold text-2xl border-b border-[#ffd166] pb-2 mb-4">How Common is Dyslexia?</h2>
-              <p className="leading-relaxed mb-4">
-                Dyslexia is the most common neurocognitive disorder, representing 80% of all learning disabilities.<sup className="text-green-600 font-bold ml-0.5">1</sup> It occurs across all languages and writing systems, though its manifestation may vary depending on the language.
-              </p>
-              <p className="leading-relaxed">
-                Historically, it was thought to be more common in males. However, recent research suggests similar rates in males and females, indicating that girls may frequently be under-identified in classroom settings.<sup className="text-green-600 font-bold ml-0.5">2</sup>
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-[#0c264d] font-bold text-xl mb-3">Dyslexia as a Spectrum</h3>
-              <p className="leading-relaxed mb-3">
-                Dyslexia exists on a continuum of severity, and its manifestation varies heavily among individuals. No two individuals with dyslexia are exactly alike.
-              </p>
-              <ul className="list-disc ml-6 text-sm text-slate-700 space-y-2">
-                <li><strong>Mild:</strong> Reading difficulties that respond well to intervention.</li>
-                <li><strong>Moderate:</strong> More significant challenges requiring intensive, sustained intervention.</li>
-                <li><strong>Severe:</strong> Persistent, substantial difficulties despite appropriate intervention.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 w-full flex justify-center">
-            {/* Dyslexia By The Numbers Infobox */}
-            <div className="bg-white rounded-md border-2 border-[#0c264d] p-6 w-full max-w-sm shadow-sm">
-              <h3 className="text-center text-[#0c264d] font-bold mb-6 text-lg">Dyslexia by the Numbers</h3>
-              
-              <div className="mb-6 pb-6 border-b-2 border-gray-200 text-center">
-                <div className="text-4xl font-bold text-[#2abcd4]">5-20%</div>
-                <div className="text-sm text-[#0c264d] mt-1">of the global population has some<br/>degree of dyslexia<sup className="text-green-600 font-bold ml-0.5">3</sup></div>
-              </div>
-
-              <div className="mb-6 pb-6 border-b-2 border-gray-200 text-center">
-                <div className="bg-[#0c264d] text-white rounded p-4">
-                  <div className="text-3xl font-bold">80%</div>
-                  <div className="text-sm mt-1">of all diagnosed learning disabilities are Dyslexia<sup className="text-green-600 font-bold ml-0.5">1</sup></div>
+          <div className="max-w-5xl mx-auto space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* 3D Accent Card 1 */}
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]" />
+                <div className="pl-2">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-1.5 border-b border-gray-100 pb-1">
+                    Neurobiological Profile
+                  </h3>
+                  <p className="text-sm text-slate-700 leading-relaxed text-left">
+                    Dyslexia is a specific learning disorder that primarily affects reading and language processing. It is neurobiological in origin and characterized by difficulties with accurate and/or fluent word recognition, poor spelling, and decoding abilities. These difficulties typically result from a deficit in the phonological component of language that is often unexpected in relation to other cognitive abilities.
+                  </p>
                 </div>
               </div>
 
-              <div>
-                <div className="text-sm text-center mb-3 text-[#0c264d] font-bold">High Overlap with ADHD</div>
-                <div className="flex justify-center items-center gap-3">
-                  <div className="bg-[#ffd166]/20 border border-[#ffd166] rounded p-3 text-center w-full">
-                    <div className="font-bold text-[#0c264d] text-xl">25-40%</div>
-                    <div className="text-xs text-gray-700 mt-1">of those with Dyslexia<br/>also have ADHD<sup className="text-green-600 font-bold ml-0.5">4</sup></div>
+              {/* 3D Accent Card 2 */}
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]" />
+                <div className="pl-2">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-1.5 border-b border-gray-100 pb-1">
+                    Intelligence &amp; Potential
+                  </h3>
+                  <p className="text-sm text-slate-700 leading-relaxed text-left">
+                    Importantly, dyslexia is not a reflection of low intelligence or lack of effort. Many individuals with dyslexia have average or above-average intelligence and can be highly successful when provided with appropriate support and accommodations.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Standalone IDA Definition 3D Card */}
+            <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]" />
+              <div className="pl-2 space-y-2">
+                <h3 className="text-[#0c264d] font-bold text-xs uppercase tracking-wider border-b border-gray-100 pb-1.5">
+                  The IDA Definition
+                </h3>
+                <p className="italic text-slate-700 text-sm leading-relaxed text-left">
+                  &ldquo;Dyslexia is a specific learning disability that is neurobiological in origin. It is characterized by difficulties with accurate and/or fluent word recognition and by poor spelling and decoding abilities. These difficulties typically result from a deficit in the phonological component of language that is often unexpected in relation to other cognitive abilities and the provision of effective classroom instruction.&rdquo;
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==========================================
+            SECTION 2: KEY CHARACTERISTICS (Cyan #2abcd4 + Navy #0c264d)
+            Treatment: 2-Column Feature Grid with Smaller Double-Ring Badges (Standard & Inverted Twin)
+        ========================================== */}
+        <section className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
+          <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+            Key Characteristics
+          </h2>
+
+          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Characteristic 1: Standard Double-Ring (Navy + Cyan Ring) */}
+            <div className="flex items-start gap-4 p-5 bg-white rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+              <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]" />
+              <div className="w-10 h-10 rounded-full bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#2abcd4] mt-0.5">
+                <Volume2
+                  className="w-5 h-5 text-[#2abcd4]"
+                  color="#2abcd4"
+                  strokeWidth={2.25}
+                />
+              </div>
+              <div className="pr-2 flex-1">
+                <h3 className="font-bold text-[#0c264d] mb-1 text-base">
+                  Phonological Processing
+                </h3>
+                <p className="text-sm text-slate-700 leading-relaxed text-left">
+                  Trouble with the sound structure of language.
+                </p>
+              </div>
+            </div>
+
+            {/* Characteristic 2: Inverted Twin Double-Ring (Cyan + Navy Ring) */}
+            <div className="flex items-start gap-4 p-5 bg-white rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+              <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]" />
+              <div className="w-10 h-10 rounded-full bg-[#2abcd4] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d] mt-0.5">
+                <Search
+                  className="w-5 h-5 text-[#0c264d]"
+                  color="#0c264d"
+                  strokeWidth={2.25}
+                />
+              </div>
+              <div className="pr-2 flex-1">
+                <h3 className="font-bold text-[#0c264d] mb-1 text-base">
+                  Word Decoding
+                </h3>
+                <p className="text-sm text-slate-700 leading-relaxed text-left">
+                  Difficulty sounding out written words.
+                </p>
+              </div>
+            </div>
+
+            {/* Characteristic 3: Inverted Twin Double-Ring (Cyan + Navy Ring) */}
+            <div className="flex items-start gap-4 p-5 bg-white rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+              <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]" />
+              <div className="w-10 h-10 rounded-full bg-[#2abcd4] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d] mt-0.5">
+                <BookOpen
+                  className="w-5 h-5 text-[#0c264d]"
+                  color="#0c264d"
+                  strokeWidth={2.25}
+                />
+              </div>
+              <div className="pr-2 flex-1">
+                <h3 className="font-bold text-[#0c264d] mb-1 text-base">
+                  Reading Fluency
+                </h3>
+                <p className="text-sm text-slate-700 leading-relaxed text-left">
+                  Slow, effortful reading even of familiar text.
+                </p>
+              </div>
+            </div>
+
+            {/* Characteristic 4: Standard Double-Ring (Navy + Cyan Ring) */}
+            <div className="flex items-start gap-4 p-5 bg-white rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+              <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]" />
+              <div className="w-10 h-10 rounded-full bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#2abcd4] mt-0.5">
+                <PenTool
+                  className="w-5 h-5 text-[#2abcd4]"
+                  color="#2abcd4"
+                  strokeWidth={2.25}
+                />
+              </div>
+              <div className="pr-2 flex-1">
+                <h3 className="font-bold text-[#0c264d] mb-1 text-base">
+                  Spelling Difficulties
+                </h3>
+                <p className="text-sm text-slate-700 leading-relaxed text-left">
+                  Persistent spelling errors despite instruction.
+                </p>
+              </div>
+            </div>
+
+            {/* Characteristic 5: Standard Double-Ring (Navy + Cyan Ring) */}
+            <div className="flex items-start gap-4 p-5 bg-white rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+              <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]" />
+              <div className="w-10 h-10 rounded-full bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#2abcd4] mt-0.5">
+                <Brain
+                  className="w-5 h-5 text-[#2abcd4]"
+                  color="#2abcd4"
+                  strokeWidth={2.25}
+                />
+              </div>
+              <div className="pr-2 flex-1">
+                <h3 className="font-bold text-[#0c264d] mb-1 text-base">
+                  Neurobiological Basis
+                </h3>
+                <p className="text-sm text-slate-700 leading-relaxed text-left">
+                  Differences in brain structure/function related to reading.
+                </p>
+              </div>
+            </div>
+
+            {/* Characteristic 6: Inverted Twin Double-Ring (Cyan + Navy Ring) */}
+            <div className="flex items-start gap-4 p-5 bg-white rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+              <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]" />
+              <div className="w-10 h-10 rounded-full bg-[#2abcd4] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d] mt-0.5">
+                <HelpCircle
+                  className="w-5 h-5 text-[#0c264d]"
+                  color="#0c264d"
+                  strokeWidth={2.25}
+                />
+              </div>
+              <div className="pr-2 flex-1">
+                <h3 className="font-bold text-[#0c264d] mb-1 text-base">
+                  Unexpected Difficulty
+                </h3>
+                <p className="text-sm text-slate-700 leading-relaxed text-left">
+                  Challenges not explained by intelligence or instruction.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==========================================
+            PRESERVED FULL-WIDTH KEY POINTS INFOGRAPHIC (UNCHANGED)
+        ========================================== */}
+        <section className="clear-both">
+          <h2 className="text-[#0c264d] font-bold mb-4 text-xl flex items-center justify-center gap-2">
+            Key Points
+          </h2>
+
+          <ImageWithFallback
+            src="/images/dyslexia/dyslexia-overview-What-IsTAB-lg-circle.webp"
+            alt="Key Points to be made about Dyslexia"
+            className="w-full max-w-full h-auto rounded-md border border-gray-300 block mx-auto mb-2 shadow-sm"
+          />
+        </section>
+
+        {/* ==========================================
+            SECTION 3: PREVALENCE, SPECTRUM & INFOBOX (Navy #0c264d + Cyan #2abcd4)
+            Treatment: Icon-Free 3D Cards + Preserved "Dyslexia by the Numbers" Infobox
+        ========================================== */}
+        <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root clear-both">
+          <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+            How Common is Dyslexia?
+          </h2>
+
+          <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-7 space-y-4">
+              {/* 3D Accent Card: Global Prevalence */}
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]" />
+                <div className="pl-2 space-y-3">
+                  <h3 className="text-[#0c264d] font-bold text-base border-b border-gray-100 pb-1">
+                    Global Prevalence &amp; Identification
+                  </h3>
+                  <p className="text-sm text-slate-700 leading-relaxed text-left">
+                    Dyslexia is the most common neurocognitive disorder, representing 80% of all learning disabilities.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> It occurs across all languages and writing systems, though its manifestation may vary depending on the language.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
+                  </p>
+                  <p className="text-sm text-slate-700 leading-relaxed text-left">
+                    Historically, it was thought to be more common in males. However, recent research suggests similar rates in males and females, indicating that girls may frequently be under-identified in classroom settings.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup>
+                  </p>
+                </div>
+              </div>
+
+              {/* 3D Accent Card: Dyslexia as a Spectrum */}
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]" />
+                <div className="pl-2 space-y-3">
+                  <h3 className="text-[#0c264d] font-bold text-base border-b border-gray-100 pb-1">
+                    Dyslexia as a Spectrum
+                  </h3>
+                  <p className="text-sm text-slate-700 leading-relaxed text-left">
+                    Dyslexia exists on a continuum of severity, and its manifestation varies heavily among individuals. No two individuals with dyslexia are exactly alike.
+                  </p>
+                  <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
+                    <li>
+                      <strong>Mild:</strong> Reading difficulties that respond well to intervention.
+                    </li>
+                    <li>
+                      <strong>Moderate:</strong> More significant challenges requiring intensive, sustained intervention.
+                    </li>
+                    <li>
+                      <strong>Severe:</strong> Persistent, substantial difficulties despite appropriate intervention.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Preserved Dyslexia By The Numbers Infobox */}
+            <div className="lg:col-span-5 w-full flex justify-center">
+              <div className="bg-white rounded-md border-2 border-[#0c264d] p-6 w-full max-w-sm shadow-sm">
+                <h3 className="text-center text-[#0c264d] font-bold mb-6 text-lg">
+                  Dyslexia by the Numbers
+                </h3>
+
+                <div className="mb-6 pb-6 border-b-2 border-gray-200 text-center">
+                  <div className="text-4xl font-bold text-[#2abcd4]">5-20%</div>
+                  <div className="text-sm text-[#0c264d] mt-1">
+                    of the global population has some
+                    <br />
+                    degree of dyslexia<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
+                  </div>
+                </div>
+
+                <div className="mb-6 pb-6 border-b-2 border-gray-200 text-center">
+                  <div className="bg-[#0c264d] text-white rounded p-4">
+                    <div className="text-3xl font-bold">80%</div>
+                    <div className="text-sm mt-1">
+                      of all diagnosed learning disabilities are Dyslexia<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="text-sm text-center mb-3 text-[#0c264d] font-bold">
+                    High Overlap with ADHD
+                  </div>
+                  <div className="flex justify-center items-center gap-3">
+                    <div className="bg-[#ffd166]/20 border border-[#ffd166] rounded p-3 text-center w-full">
+                      <div className="font-bold text-[#0c264d] text-xl">
+                        25-40%
+                      </div>
+                      <div className="text-xs text-slate-700 mt-1">
+                        of those with Dyslexia
+                        <br />
+                        also have ADHD<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -192,335 +381,817 @@ export function DyslexiaOverview({ setCurrentArticle }: DyslexiaOverviewProps) {
           </div>
         </section>
 
-        {/* SECTION 2.5: CO-OCCURRING CONDITIONS */}
-        <section className="bg-[#f0f9ff] p-8 rounded-2xl clear-both">
-          <h3 className="text-[#0c264d] font-bold mb-6 text-2xl">Co-occurring Conditions</h3>
-          <p className="leading-relaxed mb-6">
+        {/* ==========================================
+            SECTION 4: CO-OCCURRING CONDITIONS (Cyan #2abcd4 + Navy #0c264d)
+            Treatment: Wide Horizontal Feature Blocks with Flat Unringed Rounded-Square Badges
+        ========================================== */}
+        <section className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root clear-both">
+          <h2 className="text-[#0c264d] font-bold mb-3 text-2xl text-center">
+            Co-occurring Conditions
+          </h2>
+          <p className="text-sm text-slate-700 leading-relaxed text-left max-w-3xl mx-auto mb-6">
             Dyslexia frequently co-occurs with other neurodevelopmental and mental health conditions:
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            <div className="bg-white rounded-xl border-2 border-[#2abcd4] p-5 shadow-sm flex flex-col items-center text-center transition-transform hover:-translate-y-1">
-              <div className="w-14 h-14 bg-[#f0f9ff] rounded-full flex items-center justify-center mb-3 text-[#0A9DC4]">
-                <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="https://www.w3.org/2000/svg">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
+          <div className="max-w-5xl mx-auto space-y-3.5">
+            {/* Condition 1: Standard Flat Navy Square */}
+            <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+              <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]" />
+              <div className="w-10 h-10 rounded-lg bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+                <Zap
+                  className="w-5 h-5 text-[#2abcd4]"
+                  color="#2abcd4"
+                  strokeWidth={2.25}
+                />
               </div>
-              <h4 className="font-bold text-[#0c264d] mb-2 text-md">ADHD</h4>
-              <p className="text-sm text-gray-700 leading-relaxed">25-40% of individuals with dyslexia also have ADHD.<sup className="text-green-600 font-bold ml-0.5">4</sup></p>
+              <div className="pr-2 flex-1">
+                <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                  ADHD
+                </h3>
+                <p className="text-sm text-slate-700 leading-relaxed text-left">
+                  25-40% of individuals with dyslexia also have ADHD.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
+                </p>
+              </div>
             </div>
 
-            <div className="bg-white rounded-xl border-2 border-[#2abcd4] p-5 shadow-sm flex flex-col items-center text-center transition-transform hover:-translate-y-1">
-              <div className="w-14 h-14 bg-[#f0f9ff] rounded-full flex items-center justify-center mb-3 text-[#0A9DC4]">
-                <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="https://www.w3.org/2000/svg">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                </svg>
+            {/* Condition 2: Inverted Flat Cyan Square */}
+            <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+              <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]" />
+              <div className="w-10 h-10 rounded-lg bg-[#2abcd4] text-[#0c264d] border border-[#0c264d]/20 flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+                <Edit3
+                  className="w-5 h-5 text-[#0c264d]"
+                  color="#0c264d"
+                  strokeWidth={2.25}
+                />
               </div>
-              <h4 className="font-bold text-[#0c264d] mb-2 text-md">Dysgraphia</h4>
-              <p className="text-sm text-gray-700 leading-relaxed">Writing difficulties often co-occur with dyslexia.</p>
+              <div className="pr-2 flex-1">
+                <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                  Dysgraphia
+                </h3>
+                <p className="text-sm text-slate-700 leading-relaxed text-left">
+                  Writing difficulties often co-occur with dyslexia.
+                </p>
+              </div>
             </div>
 
-            <div className="bg-white rounded-xl border-2 border-[#2abcd4] p-5 shadow-sm flex flex-col items-center text-center transition-transform hover:-translate-y-1">
-              <div className="w-14 h-14 bg-[#f0f9ff] rounded-full flex items-center justify-center mb-3 text-[#0A9DC4]">
-                <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="https://www.w3.org/2000/svg">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2v14a2 2 0 002 2v14a2 2 0 002 2z" />
-                </svg>
+            {/* Condition 3: Standard Flat Navy Square */}
+            <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+              <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]" />
+              <div className="w-10 h-10 rounded-lg bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+                <Calculator
+                  className="w-5 h-5 text-[#2abcd4]"
+                  color="#2abcd4"
+                  strokeWidth={2.25}
+                />
               </div>
-              <h4 className="font-bold text-[#0c264d] mb-2 text-md">Dyscalculia</h4>
-              <p className="text-sm text-gray-700 leading-relaxed">Some individuals have both reading and math learning disabilities.</p>
+              <div className="pr-2 flex-1">
+                <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                  Dyscalculia
+                </h3>
+                <p className="text-sm text-slate-700 leading-relaxed text-left">
+                  Some individuals have both reading and math learning disabilities.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
+                </p>
+              </div>
             </div>
 
-            <div className="bg-white rounded-xl border-2 border-[#2abcd4] p-5 shadow-sm flex flex-col items-center text-center transition-transform hover:-translate-y-1">
-              <div className="w-14 h-14 bg-[#f0f9ff] rounded-full flex items-center justify-center mb-3 text-[#0A9DC4]">
-                <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="https://www.w3.org/2000/svg">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                </svg>
+            {/* Condition 4: Inverted Flat Cyan Square */}
+            <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+              <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]" />
+              <div className="w-10 h-10 rounded-lg bg-[#2abcd4] text-[#0c264d] border border-[#0c264d]/20 flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+                <Heart
+                  className="w-5 h-5 text-[#0c264d]"
+                  color="#0c264d"
+                  strokeWidth={2.25}
+                />
               </div>
-              <h4 className="font-bold text-[#0c264d] mb-2 text-md">Anxiety & Depression</h4>
-              <p className="text-sm text-gray-700 leading-relaxed">Higher rates due to academic struggles and negative experiences.</p>
+              <div className="pr-2 flex-1">
+                <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                  Anxiety &amp; Depression
+                </h3>
+                <p className="text-sm text-slate-700 leading-relaxed text-left">
+                  Higher rates due to academic struggles and negative experiences.
+                </p>
+              </div>
             </div>
 
-            <div className="bg-white rounded-xl border-2 border-[#2abcd4] p-5 shadow-sm flex flex-col items-center text-center transition-transform hover:-translate-y-1">
-              <div className="w-14 h-14 bg-[#f0f9ff] rounded-full flex items-center justify-center mb-3 text-[#0A9DC4]">
-                <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="https://www.w3.org/2000/svg">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                </svg>
+            {/* Condition 5: Standard Flat Navy Square */}
+            <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+              <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]" />
+              <div className="w-10 h-10 rounded-lg bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+                <MessageCircle
+                  className="w-5 h-5 text-[#2abcd4]"
+                  color="#2abcd4"
+                  strokeWidth={2.25}
+                />
               </div>
-              <h4 className="font-bold text-[#0c264d] mb-2 text-md">Language Disorders</h4>
-              <p className="text-sm text-gray-700 leading-relaxed">Broader oral language difficulties may be present.</p>
+              <div className="pr-2 flex-1">
+                <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                  Language Disorders
+                </h3>
+                <p className="text-sm text-slate-700 leading-relaxed text-left">
+                  Broader oral language difficulties may be present.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup>
+                </p>
+              </div>
             </div>
           </div>
         </section>
+
+        {/* BOTTOM BACK BUTTON (Immediately Before References) */}
+        <div className="mt-8 mb-12 flex justify-end w-full clear-both">
+          <button
+            type="button"
+            onClick={() => setCurrentArticle?.('dyslexia')}
+            className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm text-sm"
+          >
+            <span className="text-xl">←</span>
+            All About Dyslexia
+          </button>
+        </div>
+
+        {/* ===== REFERENCES SECTION (TAB 1 SELF-CONTAINED) ===== */}
+        <div className="clear-both mt-16 font-spartan">
+          <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
+
+          {/* CITED STUDIES: GREEN */}
+          <div className="mb-6">
+            <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
+              Cited Studies &amp; Statistics
+            </h4>
+            <div
+              className="text-xs space-y-3 text-slate-600 leading-relaxed text-left"
+              style={{ textIndent: 0 }}
+            >
+              <p>
+                1. Shaywitz, S. E. (1998). Dyslexia. <i>New England Journal of Medicine</i>.
+              </p>
+              <p>
+                2. Ziegler, J. C., &amp; Goswami, U. (2005). Reading acquisition, developmental dyslexia, and skilled reading across languages. <i>Psychological Bulletin</i>.
+              </p>
+              <p>
+                3. Landerl, K., &amp; Moll, K. (2010). Comorbidity of learning disorders. <i>Journal of Child Psychology and Psychiatry</i>.
+              </p>
+              <p>
+                4. Quinn, J. M., &amp; Wagner, R. K. (2015). Gender differences in reading impairment. <i>Journal of Learning Disabilities</i>.
+              </p>
+              <p>
+                5. Snowling, M. J., &amp; Melby-Lervåg, M. (2016). Oral language deficits in familial dyslexia. <i>Psychological Bulletin</i>.
+              </p>
+            </div>
+          </div>
+
+          {/* BACKGROUND SOURCES: CYAN */}
+          <div>
+            <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
+              Background Sources
+            </h4>
+            <ul
+              className="list-none text-xs space-y-3 text-slate-600 leading-relaxed text-left p-0 m-0"
+              style={{ textIndent: 0 }}
+            >
+              <li>
+                American Psychiatric Association. (2022). <i>Diagnostic and Statistical Manual of Mental Disorders</i> (5th ed., text rev.). American Psychiatric Publishing.
+              </li>
+              <li>
+                International Dyslexia Association. (2017). <i>Dyslexia in the Classroom: What Every Teacher Needs to Know</i>.
+              </li>
+              <li>
+                Shaywitz, S. (2003). <i>Overcoming Dyslexia</i>. Knopf.
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     );
   }
 
   function ReadingBrainContent() {
     return (
-      <div className="animate-fadeIn space-y-8">
-        {/* SECTION 3: THE READING BRAIN */}
-        <section className="clear-both">
-          <h2 className="text-[#0c264d] font-bold text-2xl border-b border-[#ffd166] pb-2 mb-6">Understanding the Reading Brain</h2>
-          
-          <div className="bg-[#f0f9ff] p-6 rounded-lg border border-[#0A9DC4]/20 shadow-sm mb-8 flow-root">
-            {/* Floated Video */}
-            <div className="w-48 md:w-64 rounded-xl overflow-hidden shadow-sm float-right ml-6 mb-4">
-              <video 
-                autoPlay 
-                loop 
-                muted 
-                playsInline
-                poster="/images/dyslexia/dyslexia-overview-books-fly.webp"
-                className="w-full h-auto object-contain"
-                aria-label="Books flying out of a swirl, representing the challenges of reading with dyslexia"
-              >
-                <source 
-                  src="/images/dyslexia/dyslexia-overview-books-fly.mp4" 
-                  type="video/mp4" 
-                />
-              </video>
-            </div>
-
-            <h3 className="text-[#0c264d] font-bold text-xl mb-3">A Culturally Acquired Skill</h3>
-            <p className="leading-relaxed text-slate-700 mb-4">
-              Research into the "reading brain" has revealed a fascinating truth: reading is not an innate, evolutionary survival skill like breathing or speaking. Instead, it is a culturally acquired skill that requires the brain to structurally repurpose existing neural circuits. 
-            </p>
-            <p className="leading-relaxed text-slate-700">
-              According to the <strong>Neuronal Recycling Hypothesis</strong> (proposed by cognitive neuroscientist Stanislas Dehaene), humans must "recycle" neurons originally evolved for object and face recognition to recognize letters and words instead. In dyslexia, these repurposed circuits function and connect differently.
-            </p>
-          </div>
-
-          <h3 className="text-[#0c264d] font-bold text-xl mb-4">The Dual-Route Model of Reading</h3>
-          <div className="grid md:grid-cols-2 gap-4 mb-8">
-            <div className="bg-white p-5 rounded-lg border-t-4 border-[#2abcd4] shadow-sm">
-              <h4 className="font-bold text-[#0c264d] text-lg mb-2">1. The Ventral Route (Fast)</h4>
-              <p className="text-sm text-slate-700">Also known as the lexical route, this pathway instantly recognizes familiar words visually as whole units. It relies heavily on the Visual Word Form Area.</p>
-            </div>
-            <div className="bg-white p-5 rounded-lg border-t-4 border-[#ffd166] shadow-sm">
-              <h4 className="font-bold text-[#0c264d] text-lg mb-2">2. The Dorsal Route (Slow)</h4>
-              <p className="text-sm text-slate-700">Also known as the sub-lexical route, this pathway is used for "sounding out" new or unfamiliar words phonologically. Dyslexia is often characterized by a deficit in this route.</p>
-            </div>
-          </div>
-
-          <h3 className="text-[#0c264d] font-bold text-xl mb-4">Differences in the Dyslexic Brain</h3>
-          <p className="leading-relaxed mb-6 text-slate-700">
-            Neuroimaging studies (fMRI and DTI) show that individuals with dyslexia display specific functional and structural differences during reading tasks:<sup className="text-[#10b981] font-bold ml-0.5">5</sup>
+      <div className="space-y-8 animate-fadeIn">
+        {/* ==========================================
+            SECTION 1: UNDERSTANDING THE READING BRAIN & DUAL-ROUTE MODEL (Gold #ffd166 + Navy #0c264d)
+            Treatment: Centered Looping Video + Full-Width Top Header Bars (No 1/2 Numbers on Parallel Routes)
+        ========================================== */}
+        <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
+          <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
+            Cognitive Neuroscience
           </p>
-          
-          <div className="space-y-4 mb-8">
-            <div className="bg-white p-4 rounded-lg border border-gray-100 shadow-sm flex flex-col sm:flex-row gap-4 items-start">
-              <div className="bg-[#f0f9ff] text-[#0c264d] font-bold p-3 rounded-md w-full sm:w-1/3 shrink-0">
-                Visual Word Form Area (VWFA)
-              </div>
-              <div className="text-sm text-slate-700 pt-1">
-                Often called the "brain's letterbox," this left-hemisphere region is specialized for rapid word recognition. In dyslexic brains, it is frequently <strong>hypoactive (under-activated)</strong>, making fluent reading difficult.
-              </div>
-            </div>
+          <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+            Understanding the Reading Brain
+          </h2>
 
-            <div className="bg-white p-4 rounded-lg border border-gray-100 shadow-sm flex flex-col sm:flex-row gap-4 items-start">
-              <div className="bg-[#f0f9ff] text-[#0c264d] font-bold p-3 rounded-md w-full sm:w-1/3 shrink-0">
-                Temporo-Parietal Cortex
-              </div>
-              <div className="text-sm text-slate-700 pt-1">
-                Responsible for phonological processing (mapping sounds to letters). Reduced activity here directly correlates with difficulties decoding and sounding out words.
-              </div>
-            </div>
-
-            <div className="bg-white p-4 rounded-lg border border-gray-100 shadow-sm flex flex-col sm:flex-row gap-4 items-start">
-              <div className="bg-[#f0f9ff] text-[#0c264d] font-bold p-3 rounded-md w-full sm:w-1/3 shrink-0">
-                Compensatory Detours
-              </div>
-              <div className="text-sm text-slate-700 pt-1">
-                To make up for under-active left hemisphere regions, the dyslexic brain recruits the <strong>right hemisphere</strong> and relies heavily on the <strong>frontal lobe</strong> (memory/attention). This works, but is much more cognitively demanding and slower.
-              </div>
-            </div>
+          {/* Centered w-96 Looping MP4/WebP Video Pattern */}
+          <div className="mx-auto w-96 max-w-full mb-6">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              poster="/images/dyslexia/dyslexia-overview-books-fly.webp"
+              className="w-full h-auto rounded-lg shadow-sm border border-[#ffd166] bg-white"
+              aria-label="Books flying out of a swirl, representing the challenges of reading with dyslexia"
+            >
+              <source
+                src="/images/dyslexia/dyslexia-overview-books-fly.mp4"
+                type="video/mp4"
+              />
+              <ImageWithFallback
+                src="/images/dyslexia/dyslexia-overview-books-fly.webp"
+                alt="Books flying out of a swirl, representing the challenges of reading with dyslexia"
+                className="block mx-auto w-96 max-w-full h-auto rounded-lg shadow-sm border border-[#ffd166]"
+              />
+            </video>
           </div>
 
-          <div className="bg-[#f0f9ff] border-l-4 border-[#0A9DC4] p-5 rounded-lg mb-6 shadow-sm">
-            <h3 className="text-[#0c264d] font-bold text-lg mb-2">The Phonological Core Deficit</h3>
-            <p className="text-sm leading-relaxed text-slate-700">
-              The most well-established explanation for dyslexia is the <strong>phonological deficit hypothesis</strong>. 
-              This theory proposes that dyslexia stems from a specific impairment in the representation, storage, and/or retrieval of speech sounds. 
-              When phonological processing is impaired in the dorsal route, learning letter-sound correspondences is difficult, and reading remains effortful rather than automatic.
-            </p>
-          </div>
-          
-          <div className="bg-white p-5 rounded-lg border border-[#10b981]/30 shadow-sm">
-            <h3 className="text-[#0c264d] font-bold text-lg mb-2 flex items-center gap-2">
-              <svg className="w-5 h-5 text-[#10b981]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-              The Promise of Neuroplasticity
-            </h3>
-            <p className="text-sm leading-relaxed text-slate-700">
-              Crucially, the brain is plastic. Intense, targeted reading intervention (specifically structured phonological and orthographic training) has been shown to physically increase gray matter, strengthen white matter tracts, and normalize brain activation patterns.
-            </p>
+          <div className="max-w-5xl mx-auto space-y-6">
+            {/* Standalone Card 1: A Culturally Acquired Skill */}
+            <div className="bg-white rounded-xl border border-[#0c264d]/20 shadow-sm overflow-hidden">
+              <div className="bg-[#0c264d] text-[#ffd166] px-6 py-3 min-h-[46px] flex items-center">
+                <span className="block text-sm uppercase tracking-wider font-bold leading-tight">
+                  Evolutionary Circuits · Neuronal Recycling
+                </span>
+              </div>
+              <div className="p-6 space-y-3">
+                <h3 className="text-[#0c264d] font-bold text-xl">
+                  A Culturally Acquired Skill
+                </h3>
+                <p className="text-sm leading-relaxed text-slate-700 text-left">
+                  Research into the &ldquo;reading brain&rdquo; has revealed a fascinating truth: reading is not an innate, evolutionary survival skill like breathing or speaking. Instead, it is a culturally acquired skill that requires the brain to structurally repurpose existing neural circuits.
+                </p>
+                <p className="text-sm leading-relaxed text-slate-700 text-left">
+                  According to the <strong>Neuronal Recycling Hypothesis</strong> (proposed by cognitive neuroscientist Stanislas Dehaene),<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup> humans must &ldquo;recycle&rdquo; neurons originally evolved for object and face recognition to recognize letters and words instead. In dyslexia, these repurposed circuits function and connect differently.
+                </p>
+              </div>
+            </div>
+
+            {/* Standalone Card 2: The Dual-Route Model of Reading (Parallel Split Dossier, No Numbers) */}
+            <div className="space-y-3">
+              <h3 className="text-[#0c264d] font-bold text-xl text-center">
+                The Dual-Route Model of Reading<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
+              </h3>
+
+              <div className="bg-white rounded-xl border border-[#0c264d]/20 shadow-sm overflow-hidden">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#0c264d]/15">
+                  <div className="bg-white flex flex-col">
+                    <div className="bg-[#0c264d] text-[#ffd166] px-5 py-2.5 min-h-[46px] md:h-12 flex items-center">
+                      <span className="block text-xs sm:text-[13px] uppercase tracking-wider font-bold leading-tight">
+                        Lexical Pathway · Fast Recognition
+                      </span>
+                    </div>
+                    <div className="p-6 space-y-2 flex-1">
+                      <h4 className="font-bold text-[#0c264d] text-lg">
+                        The Ventral Route (Fast)
+                      </h4>
+                      <p className="text-sm text-slate-700 leading-relaxed text-left">
+                        Also known as the lexical route, this pathway instantly recognizes familiar words visually as whole units. It relies heavily on the Visual Word Form Area.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="bg-white flex flex-col">
+                    <div className="bg-[#ffd166] text-[#0c264d] border-b border-[#0c264d]/15 px-5 py-2.5 min-h-[46px] md:h-12 flex items-center">
+                      <span className="block text-xs sm:text-[13px] uppercase tracking-wider font-bold leading-tight">
+                        Sub-Lexical Pathway · Decoding
+                      </span>
+                    </div>
+                    <div className="p-6 space-y-2 flex-1">
+                      <h4 className="font-bold text-[#0c264d] text-lg">
+                        The Dorsal Route (Slow)
+                      </h4>
+                      <p className="text-sm text-slate-700 leading-relaxed text-left">
+                        Also known as the sub-lexical route, this pathway is used for &ldquo;sounding out&rdquo; new or unfamiliar words phonologically. Dyslexia is often characterized by a deficit in this route.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
+
+        {/* ==========================================
+            SECTION 2: DIFFERENCES IN THE DYSLEXIC BRAIN (Navy #0c264d + Gold #ffd166)
+            Treatment: Icon-Free 4 / 8 Split-Rail Dossier with w-1.5 Left 3D Accent Stripes
+        ========================================== */}
+        <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
+          <h2 className="text-[#0c264d] font-bold mb-3 text-2xl text-center">
+            Differences in the Dyslexic Brain
+          </h2>
+          <p className="text-sm leading-relaxed mb-6 text-slate-700 text-left max-w-3xl mx-auto">
+            Neuroimaging studies (fMRI and DTI) show that individuals with dyslexia display specific functional and structural differences during reading tasks:<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup>
+          </p>
+
+          <div className="max-w-5xl mx-auto space-y-4">
+            {/* Split-Rail Row 1 */}
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]" />
+              <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#0c264d]/10">
+                <div className="lg:col-span-4 p-5 pl-6 bg-[#f4f4f4]/60 flex flex-col justify-center space-y-1">
+                  <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]/70">
+                    Left Occipito-Temporal
+                  </span>
+                  <h3 className="text-[#0c264d] font-bold text-base leading-snug">
+                    Visual Word Form Area (VWFA)
+                  </h3>
+                </div>
+                <div className="lg:col-span-8 p-5 flex items-center">
+                  <p className="text-sm text-slate-700 leading-relaxed text-left">
+                    Often called the &ldquo;brain&apos;s letterbox,&rdquo; this left-hemisphere region is specialized for rapid word recognition. In dyslexic brains, it is frequently <strong>hypoactive (under-activated)</strong>, making fluent reading difficult.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Split-Rail Row 2 */}
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]" />
+              <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#0c264d]/10">
+                <div className="lg:col-span-4 p-5 pl-6 bg-[#f4f4f4]/60 flex flex-col justify-center space-y-1">
+                  <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]/70">
+                    Sound-to-Letter Mapping
+                  </span>
+                  <h3 className="text-[#0c264d] font-bold text-base leading-snug">
+                    Temporo-Parietal Cortex
+                  </h3>
+                </div>
+                <div className="lg:col-span-8 p-5 flex items-center">
+                  <p className="text-sm text-slate-700 leading-relaxed text-left">
+                    Responsible for phonological processing (mapping sounds to letters). Reduced activity here directly correlates with difficulties decoding and sounding out words.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Split-Rail Row 3 */}
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]" />
+              <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#0c264d]/10">
+                <div className="lg:col-span-4 p-5 pl-6 bg-[#f4f4f4]/60 flex flex-col justify-center space-y-1">
+                  <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]/70">
+                    Alternative Neural Pathways
+                  </span>
+                  <h3 className="text-[#0c264d] font-bold text-base leading-snug">
+                    Compensatory Detours
+                  </h3>
+                </div>
+                <div className="lg:col-span-8 p-5 flex items-center">
+                  <p className="text-sm text-slate-700 leading-relaxed text-left">
+                    To make up for under-active left hemisphere regions, the dyslexic brain recruits the <strong>right hemisphere</strong> and relies heavily on the <strong>frontal lobe</strong> (memory/attention). This works, but is much more cognitively demanding and slower.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==========================================
+            SECTION 3: PHONOLOGICAL CORE & NEUROPLASTICITY (Gold #ffd166 + Navy #0c264d)
+            Treatment: Consistent Ringed Pairing (Ringed Circle Badge + Inverted Gold Ringed Square Badge)
+        ========================================== */}
+        <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
+          <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+            Core Theory &amp; Brain Plasticity
+          </h2>
+
+          <div className="max-w-5xl mx-auto space-y-4">
+            {/* Feature Block 1: Standard Ringed Circle (Navy + Gold Ring) */}
+            <div className="flex flex-col sm:flex-row items-start gap-4 p-6 bg-white rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+              <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]" />
+              <div className="w-10 h-10 rounded-full bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+                <Layers
+                  className="w-5 h-5 text-[#ffd166]"
+                  color="#ffd166"
+                  strokeWidth={2.25}
+                />
+              </div>
+              <div className="pr-2 flex-1 space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <h3 className="text-[#0c264d] font-bold text-lg">
+                    The Phonological Core Deficit
+                  </h3>
+                  <span className="inline-block text-xs uppercase tracking-wider font-bold px-2.5 py-0.5 rounded bg-[#0c264d] text-[#ffd166]">
+                    Primary Mechanism
+                  </span>
+                </div>
+                <p className="text-sm leading-relaxed text-slate-700 text-left">
+                  The most well-established explanation for dyslexia is the <strong>phonological deficit hypothesis</strong>.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup> This theory proposes that dyslexia stems from a specific impairment in the representation, storage, and/or retrieval of speech sounds. When phonological processing is impaired in the dorsal route, learning letter-sound correspondences is difficult, and reading remains effortful rather than automatic.
+                </p>
+              </div>
+            </div>
+
+            {/* Feature Block 2: Inverted Ringed Rounded Square (Gold + Navy Ring, Explicit Navy Icon) */}
+            <div className="flex flex-col sm:flex-row items-start gap-4 p-6 bg-white rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+              <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]" />
+              <div className="w-10 h-10 rounded-lg bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d] mt-0.5">
+                <RefreshCw
+                  className="w-5 h-5 text-[#0c264d]"
+                  color="#0c264d"
+                  strokeWidth={2.25}
+                />
+              </div>
+              <div className="pr-2 flex-1 space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <h3 className="text-[#0c264d] font-bold text-lg">
+                    The Promise of Neuroplasticity
+                  </h3>
+                  <span className="inline-block text-xs uppercase tracking-wider font-bold px-2.5 py-0.5 rounded bg-[#ffd166]/40 text-[#0c264d]">
+                    Evidence-Based Growth
+                  </span>
+                </div>
+                <p className="text-sm leading-relaxed text-slate-700 text-left">
+                  Crucially, the brain is plastic. Intense, targeted reading intervention (specifically structured phonological and orthographic training) has been shown to physically increase gray matter, strengthen white matter tracts, and normalize brain activation patterns.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* BOTTOM BACK BUTTON (Immediately Before References) */}
+        <div className="mt-8 mb-12 flex justify-end w-full clear-both">
+          <button
+            type="button"
+            onClick={() => setCurrentArticle?.('dyslexia')}
+            className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm text-sm"
+          >
+            <span className="text-xl">←</span>
+            All About Dyslexia
+          </button>
+        </div>
+
+        {/* ===== REFERENCES SECTION (TAB 2 SELF-CONTAINED) ===== */}
+        <div className="clear-both mt-16 font-spartan">
+          <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
+
+          {/* CITED STUDIES: GREEN */}
+          <div className="mb-6">
+            <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
+              Cited Studies &amp; Statistics
+            </h4>
+            <div
+              className="text-xs space-y-3 text-slate-600 leading-relaxed text-left"
+              style={{ textIndent: 0 }}
+            >
+              <p>
+                1. Coltheart, M., et al. (2001). DRC: A dual route cascaded model of visual word recognition and reading aloud. <i>Psychological Review</i>.
+              </p>
+              <p>
+                2. Ramus, F., et al. (2003). Theories of developmental dyslexia: Insights from a multiple case study of dyslexic adults. <i>Brain</i>.
+              </p>
+              <p>
+                3. Shaywitz, B. A., et al. (2004). Development of left occipitotemporal systems for skilled reading in children after a phonologically-based intervention. <i>Biological Psychiatry</i>.
+              </p>
+              <p>
+                4. Dehaene, S., &amp; Cohen, L. (2007). Cultural recycling of cortical maps. <i>Neuron</i>.
+              </p>
+              <p>
+                5. Richlan, F., et al. (2011). Meta-analyzing brain dysfunctions in dyslexic children and adults. <i>NeuroImage</i>.
+              </p>
+            </div>
+          </div>
+
+          {/* BACKGROUND SOURCES: CYAN */}
+          <div>
+            <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
+              Background Sources
+            </h4>
+            <ul
+              className="list-none text-xs space-y-3 text-slate-600 leading-relaxed text-left p-0 m-0"
+              style={{ textIndent: 0 }}
+            >
+              <li>
+                Dehaene, S. (2009). <i>Reading in the Brain: The New Science of How We Read</i>. Viking.
+              </li>
+              <li>
+                International Dyslexia Association. (2017). <i>Dyslexia in the Classroom: What Every Teacher Needs to Know</i>.
+              </li>
+              <li>
+                Shaywitz, S. (2003). <i>Overcoming Dyslexia</i>. Knopf.
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     );
   }
 
   function StrengthsContent() {
     return (
-      <div className="animate-fadeIn">
-        {/* SECTION 4: STRENGTHS */}
-        <section className="space-y-6 mb-12 clear-both">
-          <h2 className="text-[#0c264d] font-bold text-2xl border-b border-[#ffd166] pb-2">Dyslexia and Strengths</h2>
-          
-          {/* Floated Image - Moved precisely into Tab 3 as requested */}
-          <ImageWithFallback 
-            src="/images/dyslexia/dyslexia-overview-strengths.webp" 
+      <div className="space-y-8 animate-fadeIn">
+        {/* ==========================================
+            SECTION 1: DYSLEXIA AND STRENGTHS (Gold #ffd166 + Canva Slate #2abcd4)
+            Treatment: Centered w-96 Graphic + 2-Column Double-Ring Feature Grid + Full-Width Slate Header Bar Card
+        ========================================== */}
+        <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
+          <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
+            Capabilities &amp; Perspective
+          </p>
+          <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+            Dyslexia and Strengths
+          </h2>
+
+          <ImageWithFallback
+            src="/images/dyslexia/dyslexia-overview-strengths.webp"
             alt="show a colorful brain with different areas highlighted to represent the creative strengths of many individuals with dyslexia"
-            className="w-32 md:w-48 h-auto rounded-lg shadow-sm float-right ml-6 mb-4"
+            className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
           />
 
-          <p className="leading-relaxed text-slate-700">
-            While dyslexia presents undeniable challenges in traditional academic settings, many individuals with dyslexia 
-            also demonstrate notable cognitive and creative strengths:
+          <p className="text-sm leading-relaxed text-slate-700 text-left max-w-3xl mx-auto mb-6">
+            While dyslexia presents undeniable challenges in traditional academic settings, many individuals with dyslexia also demonstrate notable cognitive and creative strengths:
           </p>
-          
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 list-disc ml-6 text-sm text-slate-700 mb-6">
-            <li><strong>Creative thinking:</strong> Generating novel ideas</li>
-            <li><strong>Visual-spatial reasoning:</strong> Mentally manipulating 3D objects</li>
-            <li><strong>Big-picture thinking:</strong> Seeing broad connections</li>
-            <li><strong>Problem-solving:</strong> Innovative approaches</li>
-            <li><strong>Narrative reasoning:</strong> Storytelling strengths</li>
-            <li><strong>Resilience:</strong> Determination from overcoming adversity</li>
-          </ul>
 
-          <p className="leading-relaxed text-sm italic text-gray-600 border-l-4 border-[#ffd166] pl-4 clear-both">
-            Many highly successful individuals in diverse fields—including entrepreneurs, artists, scientists, and leaders—have dyslexia.
-          </p>
-        </section>
+          <div className="max-w-5xl mx-auto space-y-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Strength 1: Standard Slate + Gold Ring */}
+              <div className="flex items-start gap-4 p-5 bg-white rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]" />
+                <div className="w-10 h-10 rounded-full bg-[#2abcd4] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+                  <Lightbulb
+                    className="w-5 h-5 text-[#ffd166]"
+                    color="#ffd166"
+                    strokeWidth={2.25}
+                  />
+                </div>
+                <div className="pr-2 flex-1">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                    Creative Thinking
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    Generating novel ideas
+                  </p>
+                </div>
+              </div>
 
-        {/* SECTION 5: MOVING FORWARD */}
-        <section className="space-y-6 clear-both">
-          <h2 className="text-[#0c264d] font-bold text-2xl border-b border-[#ffd166] pb-2">Moving Forward</h2>
+              {/* Strength 2: Inverted Gold + Slate Ring (Explicit Navy Icon) */}
+              <div className="flex items-start gap-4 p-5 bg-white rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]" />
+                <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#576d8e] mt-0.5">
+                  <Box
+                    className="w-5 h-5 text-[#0c264d]"
+                    color="#0c264d"
+                    strokeWidth={2.25}
+                  />
+                </div>
+                <div className="pr-2 flex-1">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                    Visual-Spatial Reasoning
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    Mentally manipulating 3D objects
+                  </p>
+                </div>
+              </div>
 
-          <p className="leading-relaxed text-slate-700">
-            Dyslexia is a well-researched, neurobiological condition that affects reading but does not limit potential. 
-            With understanding, appropriate instruction, accommodations, and support, individuals with dyslexia can develop 
-            strong reading skills and succeed academically, professionally, and personally.
-          </p>            
-          
-          {/* YOUTUBE EMBED - CENTERED & SMALLER */}
-          <div className="flex justify-center my-8">
-            <div className="w-full max-w-md rounded-lg overflow-hidden shadow-lg border border-gray-200">
-              <iframe
-                className="w-full aspect-video"
-                src="https://www.youtube.com/embed/11r7CFlK2sc"
-                title="Dyslexia Video"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              ></iframe>
+              {/* Strength 3: Inverted Gold + Slate Ring (Explicit Navy Icon) */}
+              <div className="flex items-start gap-4 p-5 bg-white rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]" />
+                <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#576d8e] mt-0.5">
+                  <Compass
+                    className="w-5 h-5 text-[#0c264d]"
+                    color="#0c264d"
+                    strokeWidth={2.25}
+                  />
+                </div>
+                <div className="pr-2 flex-1">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                    Big-Picture Thinking
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    Seeing broad connections
+                  </p>
+                </div>
+              </div>
+
+              {/* Strength 4: Standard Slate + Gold Ring */}
+              <div className="flex items-start gap-4 p-5 bg-white rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]" />
+                <div className="w-10 h-10 rounded-full bg-[#2abcd4] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+                  <Target
+                    className="w-5 h-5 text-[#ffd166]"
+                    color="#ffd166"
+                    strokeWidth={2.25}
+                  />
+                </div>
+                <div className="pr-2 flex-1">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                    Problem-Solving
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    Innovative approaches
+                  </p>
+                </div>
+              </div>
+
+              {/* Strength 5: Standard Slate + Gold Ring */}
+              <div className="flex items-start gap-4 p-5 bg-white rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]" />
+                <div className="w-10 h-10 rounded-full bg-[#2abcd4] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+                  <Feather
+                    className="w-5 h-5 text-[#ffd166]"
+                    color="#ffd166"
+                    strokeWidth={2.25}
+                  />
+                </div>
+                <div className="pr-2 flex-1">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                    Narrative Reasoning
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    Storytelling strengths
+                  </p>
+                </div>
+              </div>
+
+              {/* Strength 6: Inverted Gold + Slate Ring (Explicit Navy Icon) */}
+              <div className="flex items-start gap-4 p-5 bg-white rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]" />
+                <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#576d8e] mt-0.5">
+                  <Shield
+                    className="w-5 h-5 text-[#0c264d]"
+                    color="#0c264d"
+                    strokeWidth={2.25}
+                  />
+                </div>
+                <div className="pr-2 flex-1">
+                  <h3 className="text-[#0c264d] font-bold text-base mb-1">
+                    Resilience
+                  </h3>
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    Determination from overcoming adversity
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Standalone Real-World Impact Card with Full-Width Slate Header Bar */}
+            <div className="bg-white rounded-xl border border-[#0c264d]/20 shadow-sm overflow-hidden">
+              <div className="bg-[#2abcd4] text-white px-6 py-3 min-h-[46px] flex items-center">
+                <span className="block text-sm uppercase tracking-wider font-bold leading-tight">
+                  Real-World Impact
+                </span>
+              </div>
+              <div className="p-5">
+                <p className="text-sm italic text-slate-700 leading-relaxed text-left">
+                  Many highly successful individuals in diverse fields—including entrepreneurs, artists, scientists, and leaders—have dyslexia.
+                </p>
+              </div>
             </div>
           </div>
-
-          <p className="leading-relaxed text-slate-700">
-            The key is recognizing dyslexia early, providing evidence-based intervention, celebrating strengths, and 
-            fostering an environment where individuals with dyslexia can thrive.
-          </p>
         </section>
+
+        {/* ==========================================
+            SECTION 2: MOVING FORWARD (Canva Slate #2abcd4 + Gold #ffd166)
+            Treatment: Bare Open High-Contrast Icons + Full-Width Gold Bar Two-Div 16:9 YouTube Card
+        ========================================== */}
+        <section className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
+          <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+            Moving Forward
+          </h2>
+
+          <div className="max-w-5xl mx-auto space-y-5">
+            {/* Standalone Card 1: Bare Open High-Contrast Icon + Gold Left Stripe */}
+            <div className="bg-white p-6 rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]" />
+              <div className="pl-2 flex items-start gap-3.5">
+                <Sparkles
+                  className="w-6 h-6 text-[#0c264d] shrink-0 mt-0.5"
+                  color="#0c264d"
+                  strokeWidth={2.25}
+                />
+                <p className="text-sm leading-relaxed text-slate-700 text-left">
+                  Dyslexia is a well-researched, neurobiological condition that affects reading but does not limit potential. With understanding, appropriate instruction, accommodations, and support, individuals with dyslexia can develop strong reading skills and succeed academically, professionally, and personally.
+                </p>
+              </div>
+            </div>
+
+            {/* V5.29 Two-Div Responsive 16:9 YouTube Embed Card */}
+            <div className="bg-white rounded-xl border border-[#0c264d]/20 shadow-sm max-w-2xl mx-auto w-full overflow-hidden">
+              <div className="bg-[#ffd166] text-[#0c264d] border-b border-[#0c264d]/15 px-6 py-3 min-h-[46px] flex items-center justify-center">
+                <span className="block text-sm uppercase tracking-wider font-bold leading-tight">
+                  Featured Video
+                </span>
+              </div>
+              <div className="p-6">
+                <div className="max-w-2xl mx-auto w-full">
+                  <div className="relative w-full overflow-hidden pt-[56.25%] rounded-lg shadow-inner border border-[#0c264d] border-opacity-10 bg-slate-50">
+                    <iframe
+                      className="absolute top-0 left-0 w-full h-full rounded-lg"
+                      src="https://www.youtube.com/embed/11r7CFlK2sc?rel=0"
+                      title="Understanding Dyslexia Video"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Standalone Card 2: Bare Open High-Contrast Icon + Slate Left Stripe */}
+            <div className="bg-white p-6 rounded-xl border border-[#0c264d]/20 shadow-sm relative overflow-hidden">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]" />
+              <div className="pl-2 flex items-start gap-3.5">
+                <CheckCircle2
+                  className="w-6 h-6 text-[#576d8e] shrink-0 mt-0.5"
+                  color="#2abcd4"
+                  strokeWidth={2.25}
+                />
+                <p className="text-sm leading-relaxed text-slate-700 text-left">
+                  The key is recognizing dyslexia early, providing evidence-based intervention, celebrating strengths, and fostering an environment where individuals with dyslexia can thrive.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* BOTTOM BACK BUTTON (Immediately Before References) */}
+        <div className="mt-8 mb-12 flex justify-end w-full clear-both">
+          <button
+            type="button"
+            onClick={() => setCurrentArticle?.('dyslexia')}
+            className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm text-sm"
+          >
+            <span className="text-xl">←</span>
+            All About Dyslexia
+          </button>
+        </div>
+
+        {/* ===== REFERENCES SECTION (TAB 3 SELF-CONTAINED) ===== */}
+        <div className="clear-both mt-16 font-spartan">
+          <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
+
+          {/* BACKGROUND SOURCES: CYAN */}
+          <div>
+            <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
+              Background Sources
+            </h4>
+            <ul
+              className="list-none text-xs space-y-3 text-slate-600 leading-relaxed text-left p-0 m-0"
+              style={{ textIndent: 0 }}
+            >
+              <li>
+                Eide, B. L., &amp; Eide, F. F. (2011). <i>The Dyslexic Advantage: Unlocking the Hidden Potential of the Dyslexic Brain</i>. Penguin.
+              </li>
+              <li>
+                International Dyslexia Association. (2017). <i>Dyslexia in the Classroom: What Every Teacher Needs to Know</i>.
+              </li>
+              <li>
+                Shaywitz, S. (2003). <i>Overcoming Dyslexia</i>. Knopf.
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     );
   }
 
   return (
-    <article className="max-w-6xl animate-fadeIn">
-
-      {/* Main Title & Desktop Back Button */}
-      <div className="pb-2 border-b-2 border-[#0c264d] mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <h1 className="text-3xl font-spartan text-[#0c264d] font-normal">
+    <article className="max-w-6xl mx-auto w-full min-w-0 font-spartan text-[#0c264d] animate-fadeIn">
+      {/* ===== HEADER WRAPPER (H1 + SINGLE RESPONSIVE COMPACT BACK BUTTON ONLY) ===== */}
+      <div className="pb-6 border-b-4 border-[#0c264d] mb-8 mt-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <h1 className="text-2xl lg:text-3xl font-normal text-[#0c264d] leading-tight min-w-0">
           Dyslexia: Overview
         </h1>
 
-        <button 
+        <button
+          type="button"
           onClick={() => setCurrentArticle?.('dyslexia')}
-          className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white font-normal text-sm font-spartan py-2.5 px-5 rounded-lg transition-all duration-200 flex items-center gap-2 whitespace-nowrap shadow-sm shrink-0 md:block hidden"
+          className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-sm self-start md:self-center text-sm"
         >
-          <span className="text-lg">←</span>
+          <span className="text-lg leading-none">←</span>
           All About Dyslexia
         </button>
       </div>
 
-      {/* Mobile Back Button */}
-      <button 
-        onClick={() => setCurrentArticle?.('dyslexia')}
-        className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white font-normal text-sm font-spartan py-2.5 px-5 rounded-lg transition-all duration-200 flex items-center gap-2 whitespace-nowrap md:hidden mb-6 shadow-sm shrink-0"
+      {/* ===== TAB SUB-NAVIGATION (FULL-WIDTH 3-COLUMN CENTERED GRID) ===== */}
+      <div
+        role="tablist"
+        aria-label="Dyslexia overview sections"
+        className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 clear-both"
       >
-        <span className="text-lg">←</span>
-        All About Dyslexia
-      </button>
-
-      {/* TAB NAVIGATION */}
-      <Tabs defaultValue={activeTab} value={activeTab} onValueChange={handleTabChange} className="w-full">
-        <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3 gap-3 mb-12 bg-transparent h-auto p-0">
-          <TabsTrigger value="what-is" className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white data-[state=active]:bg-[#0A9DC4] data-[state=active]:text-white data-[state=active]:shadow-md font-normal text-sm transition-all duration-200 shadow-sm rounded-lg !px-6 !py-3 md:!py-2 !h-auto">
-            What is Dyslexia
-          </TabsTrigger>
-          <TabsTrigger value="brain" className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white data-[state=active]:bg-[#0A9DC4] data-[state=active]:text-white data-[state=active]:shadow-md font-normal text-sm transition-all duration-200 shadow-sm rounded-lg !px-6 !py-3 md:!py-2 !h-auto">
-            The Reading Brain
-          </TabsTrigger>
-          <TabsTrigger value="strengths" className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white data-[state=active]:bg-[#0A9DC4] data-[state=active]:text-white data-[state=active]:shadow-md font-normal text-sm transition-all duration-200 shadow-sm rounded-lg !px-6 !py-3 md:!py-2 !h-auto">
-            Strengths & Future
-          </TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="what-is" className="space-y-8">
-          {WhatIsContent()}
-        </TabsContent>
-
-        <TabsContent value="brain" className="space-y-8">
-          {ReadingBrainContent()}
-        </TabsContent>
-
-        <TabsContent value="strengths" className="space-y-8">
-          {StrengthsContent()}
-        </TabsContent>
-      </Tabs>
-
-      {/* Bottom navigation button */}
-      <div className="mt-16 mb-6 flex flex-col md:flex-row md:justify-end clear-both">
-        <button 
-          onClick={() => setCurrentArticle?.('dyslexia')}
-          className="bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white font-normal text-sm font-spartan py-2.5 px-5 rounded-lg transition-all duration-200 flex items-center gap-2 whitespace-nowrap shadow-sm shrink-0"
-        >
-          <span className="text-lg">←</span>
-          All About Dyslexia
-        </button>
+        {tabs.map((tab) => {
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => handleTabChange(tab.id)}
+              className={`w-full px-6 py-3 rounded-md transition-colors duration-200 font-normal text-sm shadow-sm text-center flex items-center justify-center ${
+                isActive
+                  ? 'bg-[#0A9DC4] text-white'
+                  : 'bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white'
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
       </div>
 
-      {/* ===== REFERENCES SECTION ===== */}
-      <div className="clear-both"></div>
-      
-      <div className="clear-both mt-16 font-spartan">
-        <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
-        
-        {/* CITED STUDIES: GREEN */}
-        <div className="mb-6">
-          <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-4 border-b-2 border-[#10b981] pb-2">
-            Cited Studies & Statistics
-          </h4>
-          <div className="text-xs space-y-4 text-slate-700 leading-relaxed" style={{ textIndent: 0 }}>
-            <p>1. Ziegler, J. C., & Goswami, U. (2005). Reading acquisition, developmental dyslexia, and skilled reading across languages. <i>Psychological Bulletin</i>.</p>
-            <p>2. Snowling, M. J., & Melby-Lervåg, M. (2016). Oral language deficits in familial dyslexia. <i>Psychological Bulletin</i>.</p>
-            <p>3. Quinn, J. M., & Wagner, R. K. (2015). Gender differences in reading impairment. <i>Journal of Learning Disabilities</i>.</p>
-            <p>4. Landerl, K., & Moll, K. (2010). Comorbidity of learning disorders. <i>Journal of Child Psychology and Psychiatry</i>.</p>
-            <p>5. Richlan, F., et al. (2011). Meta-analyzing brain dysfunctions in dyslexic children and adults. <i>Neuroimage</i>.</p>
-          </div>
-        </div>
-        
-        {/* BACKGROUND SOURCES: CYAN */}
-        <div>
-          <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-4 border-b-2 border-[#2abcd4] pb-2">
-            Background Sources
-          </h4>
-          <div className="text-xs space-y-4 text-slate-700 leading-relaxed" style={{ textIndent: 0 }}>
-            <p>International Dyslexia Association. (2017). <i>Dyslexia in the Classroom: What Every Teacher Needs to Know</i>.</p>
-            <p>American Psychiatric Association. (2022). <i>Diagnostic and Statistical Manual of Mental Disorders</i> (5th ed., text rev.). American Psychiatric Publishing.</p>
-            <p>Shaywitz, S. (2003). <i>Overcoming Dyslexia</i>. Knopf.</p>
-            <p>Eide, B. L., & Eide, F. F. (2011). <i>The Dyslexic Advantage: Unlocking the Hidden Potential of the Dyslexic Brain</i>. Penguin.</p>
-          </div>
-        </div>
+      {/* ACTIVE TAB CONTENT */}
+      <div className="min-h-[400px]">
+        {activeTab === 'what-is' && WhatIsContent()}
+        {activeTab === 'brain' && ReadingBrainContent()}
+        {activeTab === 'strengths' && StrengthsContent()}
       </div>
     </article>
   );

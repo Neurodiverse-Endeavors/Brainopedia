@@ -64,14 +64,15 @@ export function DyslexiaSymptomsImpact({ setCurrentArticle }: DyslexiaSymptomsIm
             <h2 className="text-[#0c264d] font-bold mb-4 text-2xl clear-both text-center">
               The Broader Impact
             </h2>
+                        <p className="mb-10 text-slate-700 leading-relaxed text-center max-w-3xl mx-auto">
+              The impact of dyslexia extends far beyond reading and spelling challenges. When unrecognized or unsupported, the condition can profoundly affect academic experiences, social interactions, and emotional well-being throughout the lifespan. However, with early identification and targeted interventions, individuals can develop effective strategies to navigate these hurdles and build lasting resilience.
+            </p>
             <ImageWithFallback 
               src="/images/dyslexia/dyslexia-symptoms-impact-TAB-intro.webp"
               alt="Broader impacts of dyslexia"
               className="w-full h-auto rounded-md border border-gray-300 block mx-auto mb-6 shadow-sm"
             />
-            <p className="mb-10 text-slate-700 leading-relaxed text-center max-w-3xl mx-auto">
-              The impact of dyslexia extends far beyond reading and spelling challenges. When unrecognized or unsupported, the condition can profoundly affect academic experiences, social interactions, and emotional well-being throughout the lifespan. However, with early identification and targeted interventions, individuals can develop effective strategies to navigate these hurdles and build lasting resilience.
-            </p>
+
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
