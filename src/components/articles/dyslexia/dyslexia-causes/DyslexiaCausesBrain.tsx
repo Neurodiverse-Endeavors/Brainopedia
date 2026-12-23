@@ -396,14 +396,15 @@ export function DyslexiaCausesBrain({
         ========================================== */}
         <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root clear-both">
           <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-            The Phonological Deficit Hypothesis
+            Sound-Processing Difficulty &
+Speech-Sound Decoding Deficit
           </h2>
 
           {/* Added Graphic (Strict Lowercase Hyphenated .webp) */}
           <ImageWithFallback
             src="/images/dyslexia/dyslexia-causes-brain-phonological-deficit.webp"
             alt="Diagram of the Phonological Deficit Hypothesis linking speech-sound representations, phoneme awareness, and phonological memory"
-            className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d] bg-white"
+            className="block mx-auto w-full max-w-2xl h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d] bg-white"
           />
 
           <p className="mb-8 text-sm text-slate-700 leading-relaxed text-left max-w-3xl mx-auto">
@@ -476,14 +477,14 @@ export function DyslexiaCausesBrain({
         ========================================== */}
         <section className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root clear-both">
           <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-            Additional Theories
+            Competing Hypotheses
           </h2>
 
           {/* Added Graphic (Strict Lowercase Hyphenated .webp) */}
           <ImageWithFallback
             src="/images/dyslexia/dyslexia-causes-brain-additional-theories.webp"
             alt="Comparison of Double-Deficit, Magnocellular, and Cerebellar theories of dyslexia"
-            className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4] bg-white"
+            className="block mx-auto w-full max-w-2xl h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4] bg-white"
           />
 
           <p className="mb-8 text-sm text-slate-700 leading-relaxed text-left max-w-3xl mx-auto">
