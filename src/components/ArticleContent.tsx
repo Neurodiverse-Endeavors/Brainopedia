@@ -288,6 +288,28 @@ const seoMap: Record<string, { title: string; description: string; noindex?: boo
     title: 'Neuromodulation & Emerging Supports for Autism | Brainopedia',
     description: 'Explore investigational neurotechnology, including rTMS, tDCS, vagus nerve stimulation, and median nerve research for autonomic and sensory regulation in autism.',
   },
+  'autism-gut-symptoms': {
+    title: 'Autism & Gut Symptoms | Brainopedia',
+    description: 'Recognize common digestive patterns in autism, hidden nonverbal pain clues, interoception and sensory bathroom barriers, medical red flags, and 7-day doctor visit tracking.',
+  },
+'autism-safety-childhood': {
+    title: 'Childhood Safety & Protection for Autism | Brainopedia',
+    description: 'Practical childhood autism safety guide covering wandering and water safety, layered home locks, pica, fire drills, abduction prevention, and bodily autonomy.',
+  },
+  'autism-safety-adolescence': {
+    title: 'Adolescent Autism Safety & Risk Navigation | Brainopedia',
+    description: 'Guidance for autistic teens and families covering bullying, internet and social media safety, sexual health and consent, dating, driving prep, and traffic stops.',
+  },
+  'autism-safety-adulthood': {
+    title: 'Adult Autism Safety & Independent Living | Brainopedia',
+    description: 'Actionable safety guide for autistic adults covering healthy relationships, workplace accommodations, medication management, independent home safety, scams, and supported decision-making.',
+  },
+  'autism-safety-wandering': {
+    title: 'Autism Wandering Safety: Tracking Tech & Home Prevention | Brainopedia',
+    description: 'Compare police radio-frequency programs (Project Lifesaver), special-needs GPS trackers, kids smartwatches, Apple Find My and AirTags, home alarms, and funding options.',
+  },
+
+
   'biomedical-pathways': {
     title: 'Biological Pathways & OTC Support | Brainopedia',
     description: 'Explore cellular mechanisms, 2025–2026 clinical trial updates, formulation differences, and pharmacological safety boundaries for targeted over-the-counter supports in neurodivergence.',
