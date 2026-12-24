@@ -95,13 +95,13 @@ const dedicatedGpsRows = [
 
 const watchAndBluetoothCards = [
   {
-    title: 'Carrier Kids’ GPS Watches',
-    body: 'Devices such as Verizon GizmoWatch and T-Mobile SyncUP Kids Watch pair affordable monthly carrier plans with real-time GPS maps, geofencing alerts, and calling or texting restricted strictly to parent-approved contacts—ideal for children who tolerate watches and benefit from simple two-way check-ins.',
+    title: 'Carrier Kids’ & Teens’ GPS Watches',
+    body: 'Devices such as Verizon GizmoWatch and T-Mobile SyncUP Kids Watch pair affordable monthly carrier plans with real-time GPS maps, geofencing alerts, and calling or texting restricted strictly to parent-approved contacts—ideal for youth who tolerate watches and benefit from simple two-way check-ins.',
     inverted: false,
     Icon: Watch,
   },
   {
-    title: 'Independent 4G LTE Kids’ Watches',
+    title: 'Independent 4G LTE Youth GPS Watches',
     body: 'Standalone cellular watches like TickTalk, Gabb Watch, and Lil Tracker offer GPS location tracking, SOS alert buttons, and voice messaging without open web browsers or social media. Specialty brands such as Lil Tracker also offer optional locking watch bands for wearers who tend to unbuckle standard straps.',
     inverted: true,
     Icon: Smartphone,
@@ -170,11 +170,11 @@ const techComparisonRows = [
     bestUse: 'Older kids/teens in Apple households who tolerate a watch',
   },
   {
-    tech: 'Kids’ 4G GPS Smartwatches (Gizmo / TickTalk / Lil Tracker)',
+    tech: 'Kids’ & Teens’ 4G GPS Watches (Gizmo / TickTalk / Lil Tracker)',
     realtime: 'Yes (on caregiver’s phone)',
     indoorsWoods: 'Moderate (cellular + Wi-Fi)',
     monthlyFee: 'Typically ~$10–$20/mo',
-    bestUse: 'Kids who keep watches on and use approved-contact calling',
+    bestUse: 'Kids and teens who keep watches on and use approved-contact calling',
   },
   {
     tech: 'iPhone + Find My (People)',
@@ -263,8 +263,8 @@ export function AutismSafetyWandering({ setCurrentArticle }: AutismSafetyWanderi
 
         <ImageWithFallback
           src="/images/autism/autism-support-safety-wandering-rf.webp"
-          alt="Clean editorial illustration showing a layered wandering safety network connecting a home, radio-frequency directional rescue signal, and community responders"
-          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0A9DC4]"
+          alt="Clean editorial illustration of an autistic teenager wearing a subtle Project Lifesaver wrist transmitter outdoors near a park trailhead, standing calmly with a caregiver and local emergency responders equipped with a directional radio receiver antenna"
+          className="block mx-auto w-full max-w-xl h-auto mb-6 rounded-lg shadow-sm border border-[#0A9DC4]"
         />
 
         <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-6">
@@ -323,6 +323,12 @@ export function AutismSafetyWandering({ setCurrentArticle }: AutismSafetyWanderi
           Dedicated Special-Needs GPS Trackers
         </h2>
 
+        <ImageWithFallback
+          src="/images/autism/autism-support-safety-wandering-gps.webp"
+          alt="Editorial illustration of an autistic teen sitting on an outdoor bench wearing a secured sensory-friendly AngelSense tracker and walking in sneakers with GPS SmartSole insoles, as a caregiver nearby checks real-time location maps on a smartphone app"
+          className="block mx-auto w-full max-w-xl h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
+        />
+
         <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-6">
           Dedicated cellular GPS trackers combine GPS satellites, 4G LTE cell networks, and Wi-Fi to display real-time location maps directly on a caregiver&apos;s smartphone app. They require a monthly cellular data subscription and regular charging, and excel when you want daily route checks or tamper-resistant wearing options:
         </p>
@@ -372,24 +378,24 @@ export function AutismSafetyWandering({ setCurrentArticle }: AutismSafetyWanderi
       </section>
 
       {/* ==========================================
-          SECTION 3: KIDS' GPS SMARTWATCHES & BLUETOOTH TAGS (Dark Cyan #0A9DC4 — Centered Flat Rounded-Square Badges Over Info)
+          SECTION 3: KIDS' & TEENS' GPS SMARTWATCHES & BLUETOOTH TAGS (Dark Cyan #0A9DC4 — Centered Flat Rounded-Square Badges Over Info)
       ========================================== */}
       <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
           Layer 3 · Everyday Wearables &amp; Proximity Backup
         </p>
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-          Kids&apos; GPS Smartwatches &amp; Bluetooth Proximity Tags
+          Kids&apos; &amp; Teens&apos; GPS Smartwatches &amp; Bluetooth Proximity Tags
         </h2>
 
         <ImageWithFallback
           src="/images/autism/autism-support-safety-wandering-wearables.webp"
-          alt="Minimalist editorial graphic comparing wearable wandering safety tools including a kids cellular smartwatch, hidden shoe clip tag, and proximity wristband"
-          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0A9DC4]"
+          alt="Clean editorial illustration of an autistic teenager wearing a cellular GPS smartwatch while walking on a neighborhood sidewalk with a family member, with an inset view of the smartwatch showing real-time parent-approved contacts and map location"
+          className="block mx-auto w-full max-w-xl h-auto mb-6 rounded-lg shadow-sm border border-[#0A9DC4]"
         />
 
         <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-6">
-          For children who tolerate a wristwatch—or families looking for a lower-cost backup layer during crowded theme-park trips, airports, or neighborhood errands—cellular kids&apos; watches and short-range Bluetooth tags fill distinct roles:
+          For youth and teens who tolerate a wristwatch—or families looking for a lower-cost backup layer during crowded community trips, parks, airports, or neighborhood errands—cellular watches and short-range Bluetooth tags fill distinct roles:
         </p>
 
         {/* 4 Stacked-Icon Cards — Centered Clean Flat Rounded-Square Badges Over Info (No Outer Rings, Dots, or Diamonds) */}
@@ -441,6 +447,12 @@ export function AutismSafetyWandering({ setCurrentArticle }: AutismSafetyWanderi
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Apple Find My, AirTags &amp; Apple Watch For Your Kids
         </h2>
+
+        <ImageWithFallback
+          src="/images/autism/autism-support-safety-wandering-apple.webp"
+          alt="Editorial illustration of an autistic teen wearing a cellular Apple Watch with a secure sensory band walking outdoors with a parent, who holds an iPhone showing the Find My 'Check In' interface with live arrival/departure route map"
+          className="block mx-auto w-full max-w-xl h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
+        />
 
         <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-6">
           Many families already own iPhones and ask whether an Apple AirTag or Apple Watch can replace a dedicated autism tracker. Because Apple&apos;s tools work in very different ways under the hood, knowing what each product can—and cannot—do prevents dangerous surprises:
@@ -564,8 +576,8 @@ export function AutismSafetyWandering({ setCurrentArticle }: AutismSafetyWanderi
 
         <ImageWithFallback
           src="/images/autism/autism-support-safety-wandering-home.webp"
-          alt="Clean editorial illustration highlighting home wandering prevention layers including a door contact chime, high flip lock, car buckle guard, and calm enclosed safety bed"
-          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0A9DC4]"
+          alt="Editorial illustration of an autistic teenager and caregiver inside their home near an entry door fitted with a high flip lock and wireless chime sensor, with an auto-shutoff kitchen stove and a cushioned enclosed safety bed visible"
+          className="block mx-auto w-full max-w-xl h-auto mb-6 rounded-lg shadow-sm border border-[#0A9DC4]"
         />
 
         <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-6">
@@ -609,6 +621,12 @@ export function AutismSafetyWandering({ setCurrentArticle }: AutismSafetyWanderi
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Quick Comparison of Tracking Technologies &amp; Funding Help
         </h2>
+
+        <ImageWithFallback
+          src="/images/autism/autism-support-safety-wandering-funding.webp"
+          alt="Editorial illustration of an autistic young adult and family member sitting together at a table reviewing an autism safety waiver application and equipment planning checklist, with visual icons of wearable trackers, home chimes, and registration forms"
+          className="block mx-auto w-full max-w-xl h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
+        />
 
         <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-6">
           No single device fits every child, teen, or adult. Use this comparison to match tracking technology to your neighborhood&apos;s cell coverage, your loved one&apos;s sensory tolerance, and your family&apos;s budget:
