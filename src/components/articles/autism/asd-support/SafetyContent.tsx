@@ -337,7 +337,7 @@ export function SafetyContent({ setCurrentArticle }: SafetyContentProps) {
         </div>
       </section>
 
-      {/* ==========================================
+{/* ==========================================
           SECTION 2: THREE LIFESPAN SAFETY GUIDES (Navy #0c264d — Strictly Icon-Free Architectural Bento Cards)
       ========================================== */}
       <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
@@ -354,77 +354,126 @@ export function SafetyContent({ setCurrentArticle }: SafetyContentProps) {
 
         {/* 3 Full-Width Icon-Free Architectural Cards (Strict Navy Outer Card Rule — Zero Inner Icons/Dots/Diamonds) */}
         <div className="w-full space-y-4">
-          {lifespanGuides.map((guide) => (
-            <div
-              key={guide.id}
-              id={guide.id}
-              className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden scroll-mt-6"
-            >
-              <div className={`absolute left-0 top-0 bottom-0 w-1.5 ${guide.stripe}`}></div>
+          {lifespanGuides.map((guide) => {
+            const titleColon = guide.title.indexOf(':');
+            const titleLine1 =
+              titleColon !== -1 ? guide.title.slice(0, titleColon + 1) : guide.title;
+            const titleLine2 =
+              titleColon !== -1 ? guide.title.slice(titleColon + 1).trim() : '';
 
-              {/* #f4f4f4 Top Header Drawer */}
-              <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
-                  {guide.stageLabel}
-                </span>
-                <span
-                  className={`${guide.badgeClass} text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0`}
-                >
-                  {guide.badge}
-                </span>
-              </div>
+            const beamsColon = guide.prismBeams.indexOf(':');
+            const beamsLine1 =
+              beamsColon !== -1
+                ? guide.prismBeams.slice(0, beamsColon + 1)
+                : guide.prismBeams;
+            const beamsLine2 =
+              beamsColon !== -1 ? guide.prismBeams.slice(beamsColon + 1).trim() : '';
 
-              {/* Card Body */}
-              <div className="pl-6 pr-5 py-5 space-y-3">
-                <div className="space-y-1">
-                  <h3 className="text-[#0c264d] font-bold text-lg">
-                    {guide.title}
-                    <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">
-                      {guide.citation}
-                    </sup>
-                  </h3>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#0c264d]/75 text-left">
-                    {guide.prismBeams}
-                  </p>
+            return (
+              <div
+                key={guide.id}
+                id={guide.id}
+                className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden scroll-mt-6"
+              >
+                <div className={`absolute left-0 top-0 bottom-0 w-1.5 ${guide.stripe}`}></div>
+
+                {/* #f4f4f4 Top Header Drawer */}
+                <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
+                    {guide.stageLabel}
+                  </span>
+                  <span
+                    className={`${guide.badgeClass} text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0`}
+                  >
+                    {guide.badge}
+                  </span>
                 </div>
 
-                <p className="text-sm text-slate-700 leading-relaxed text-left">
-                  {guide.summary}
-                </p>
+                {/* Card Body */}
+                <div className="pl-6 pr-5 py-5 space-y-3">
+                  <div className="space-y-2 text-center">
+                    <h3 className="text-[#0c264d] font-bold text-lg text-center leading-snug">
+                      {titleLine1}
+                      {titleLine2 && (
+                        <>
+                          <br />
+                          {titleLine2}
+                        </>
+                      )}
+                      <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">
+                        {guide.citation}
+                      </sup>
+                    </h3>
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#0c264d]/75 text-center leading-relaxed">
+                      {beamsLine1}
+                      {beamsLine2 && (
+                        <>
+                          <br />
+                          {beamsLine2}
+                        </>
+                      )}
+                    </p>
+                  </div>
 
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
-                  {guide.highlights.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+                  {guide.id === 'safety-card-childhood' && (
+                    <ImageWithFallback
+                      src="/images/autism/autism-support-safety-stage-childhood.webp"
+                      alt="Editorial illustration representing childhood autism safety with a secured backyard gate, fenced water barrier, door chime, and supportive caregiver"
+                      className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
+                    />
+                  )}
+                  {guide.id === 'safety-card-adolescence' && (
+                    <ImageWithFallback
+                      src="/images/autism/autism-support-safety-stage-adolescence.webp"
+                      alt="Editorial illustration representing adolescent autism safety with a confident teen navigating digital privacy, healthy friendships, and safe driving preparation"
+                      className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
+                    />
+                  )}
+                  {guide.id === 'safety-card-adulthood' && (
+                    <ImageWithFallback
+                      src="/images/autism/autism-support-safety-stage-adulthood.webp"
+                      alt="Editorial illustration representing adult autism safety with an independent adult managing home safety, healthcare passports, workplace boundaries, and financial security"
+                      className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
+                    />
+                  )}
 
-                <div className="pt-1 flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => handleOpenSafetyGuide(guide.route, guide.id)}
-                    className="px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded-lg hover:bg-[#0c264d] hover:text-white transition-colors duration-200 font-bold text-sm inline-block shadow-sm"
-                  >
-                    Read more →
-                  </button>
-                  {guide.secondaryLink && (
+                  <p className="text-sm text-slate-700 leading-relaxed text-left">
+                    {guide.summary}
+                  </p>
+
+                  <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
+                    {guide.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+
+                  <div className="pt-1 flex flex-wrap items-center gap-3">
                     <button
                       type="button"
-                      onClick={() =>
-                        handleOpenSafetyGuide(guide.secondaryLink.route, guide.id)
-                      }
-                      className="px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded-lg hover:bg-[#0c264d] hover:text-white transition-colors duration-200 font-normal text-sm inline-block shadow-sm"
+                      onClick={() => handleOpenSafetyGuide(guide.route, guide.id)}
+                      className="px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded-lg hover:bg-[#0c264d] hover:text-white transition-colors duration-200 font-bold text-sm inline-block shadow-sm"
                     >
-                      {guide.secondaryLink.label}
+                      Read more →
                     </button>
-                  )}
+                    {guide.secondaryLink && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleOpenSafetyGuide(guide.secondaryLink.route, guide.id)
+                        }
+                        className="px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded-lg hover:bg-[#0c264d] hover:text-white transition-colors duration-200 font-normal text-sm inline-block shadow-sm"
+                      >
+                        {guide.secondaryLink.label}
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
-
-      {/* ==========================================
+{/* ==========================================
           SECTION 3: UNIVERSAL SAFETY FOUNDATIONS (Gold #ffd166 — Centered Double-Ring Icon Over Info)
       ========================================== */}
       <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
@@ -434,6 +483,12 @@ export function SafetyContent({ setCurrentArticle }: SafetyContentProps) {
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Four Foundations That Protect Every Autistic Person
         </h2>
+
+        <ImageWithFallback
+          src="/images/autism/autism-support-safety-foundations.webp"
+          alt="Editorial illustration representing four core autism safety foundations: personal autonomy, sensory and communication planning, cross-age flexibility, and calm emergency rehearsal"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
+        />
 
         <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-6">
           No matter which life stage you are focusing on right now, four core principles make every safety plan calmer, more dignified, and far more likely to hold up in real life:
@@ -490,6 +545,12 @@ export function SafetyContent({ setCurrentArticle }: SafetyContentProps) {
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Everyday Emergency &amp; Communication Readiness
         </h2>
+
+        <ImageWithFallback
+          src="/images/autism/autism-support-safety-readiness.webp"
+          alt="Editorial illustration of an autism sensory evacuation go-bag holding noise-reducing ear defenders, a portable battery bank, a laminated communication card, and safe snacks"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
+        />
 
         <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-6">
           Emergencies are loud, unpredictable, and fast—exactly the conditions that make autistic sensory processing and spoken communication hardest. Keeping two simple kits ready ahead of time protects both children and independent adults:
