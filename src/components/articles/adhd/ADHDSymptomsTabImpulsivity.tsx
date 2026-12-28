@@ -23,7 +23,7 @@ export function ADHDSymptomsTabImpulsivity({ setCurrentArticle }: ADHDSymptomsTa
       {/* ==========================================
           SECTION 1: INTRO & LIFESPAN CASCADE (Dark Cyan #0A9DC4 + Gold #ffd166)
       ========================================== */}
-      <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
+      <section className="bg-[#ffd166]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Impulsivity Symptoms
         </h2>
