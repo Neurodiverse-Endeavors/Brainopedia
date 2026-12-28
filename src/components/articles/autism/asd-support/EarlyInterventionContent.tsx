@@ -4,17 +4,10 @@ import {
   ClipboardList,
   Home,
   Users,
-  Stethoscope,
-  GraduationCap,
+  MessageSquare,
+  Activity,
+  Ear,
   Compass,
-  UserCheck,
-  Building2,
-  Languages,
-  Wallet,
-  ShieldCheck,
-  MapPin,
-  BookOpen,
-  HeartHandshake,
 } from 'lucide-react';
 
 interface EarlyInterventionContentProps {
@@ -45,6 +38,136 @@ const partCTimeline = [
     title: 'Transition Smoothly to School-District Services (Part B)',
     detail:
       'Because Part C ends on a child’s 3rd birthday (with extended-option exceptions in a few states), your Service Coordinator must hold a transition conference with your local school district at least 90 days—and up to 9 months—before age 3 so Part B preschool IEP evaluations finish without a gap in support.',
+  },
+];
+
+const barrierCategories = [
+  {
+    category: 'System Delays',
+    tag: 'Waitlists & Eligibility',
+    tagClass: 'bg-[#0c264d] text-[#2abcd4]',
+    stripe: 'bg-[#0c264d]',
+    title: 'Diagnostic & Referral Bottlenecks',
+    points: [
+      {
+        lead: 'Long specialist waitlists:',
+        text: 'Families often wait 6 to 18 months—or longer—for a formal evaluation from a developmental pediatrician, child psychologist, or multidisciplinary clinic.',
+      },
+      {
+        lead: 'The "wait and see" approach:',
+        text: 'Primary care providers or relatives sometimes reassure parents that a toddler will "catch up" or "talk when ready," delaying referrals during key early windows.',
+      },
+      {
+        lead: 'Diagnosis vs. eligibility confusion:',
+        text: 'Many families do not realize that under IDEA Part C, U.S. children under age 3 can typically be self-referred for free public evaluations without a doctor’s referral or formal diagnosis.',
+        citation: '3',
+      },
+      {
+        lead: 'The "age-3 transition cliff":',
+        text: 'Shifting from home-based Part C services into school-district preschool (Part B) frequently brings stricter eligibility rules, paperwork gaps, or sudden drops in therapy hours.',
+      },
+    ],
+  },
+  {
+    category: 'Cost & Coverage',
+    tag: 'Financial Hurdles',
+    tagClass: 'bg-[#2abcd4] text-[#0c264d]',
+    stripe: 'bg-[#2abcd4]',
+    title: 'Financial & Insurance Hurdles',
+    points: [
+      {
+        lead: 'High out-of-pocket costs:',
+        text: 'Deductibles, co-pays, and annual visit limits can make private speech, occupational, physical, or developmental therapies unaffordable even for insured households.',
+      },
+      {
+        lead: 'Insurance red tape:',
+        text: 'Prior authorizations, strict "medical necessity" documentation, narrow provider networks, and rules requiring a formal medical diagnosis before covering therapy routinely stall care.',
+      },
+      {
+        lead: 'Patchwork public funding:',
+        text: 'Medicaid waiver waitlists, income cutoffs, and sliding-scale family fees vary widely by state and county—often leaving middle-income families caught between qualifying for aid and affording private pay.',
+      },
+    ],
+  },
+  {
+    category: 'Access & Location',
+    tag: 'Workforce Gaps',
+    tagClass: 'bg-[#2abcd4] text-[#0c264d]',
+    stripe: 'bg-[#2abcd4]',
+    title: 'Geographic & Workforce Shortages',
+    points: [
+      {
+        lead: 'Rural and underserved "therapy deserts":',
+        text: 'Many rural areas and smaller towns face ongoing shortages of pediatric speech-language pathologists (SLPs), occupational therapists (OTs), physical therapists (PTs), and autism-informed clinicians.',
+      },
+      {
+        lead: 'Transportation and connectivity gaps:',
+        text: 'Long drives to specialty clinics create major hurdles for families without reliable vehicles or public transit, while limited broadband access can restrict telehealth coaching.',
+      },
+    ],
+  },
+  {
+    category: 'Equity & Bias',
+    tag: 'Systemic Gaps',
+    tagClass: 'bg-[#0c264d] text-[#2abcd4]',
+    stripe: 'bg-[#0c264d]',
+    title: 'Presentation, Demographic & Cultural Disparities',
+    points: [
+      {
+        lead: 'Gender and masking bias:',
+        text: 'Children who present less stereotypically—frequently girls, gender-diverse kids, or toddlers with strong early vocabulary or quieter sensory traits—are often missed by checklists modeled on traditional male presentations.',
+      },
+      {
+        lead: 'Racial and socioeconomic inequities:',
+        text: 'Black, Hispanic/Latino, Indigenous, and lower-income children have historically experienced longer delays in identification, higher rates of behavioral mislabeling, and reduced access to specialty clinics.',
+      },
+      {
+        lead: 'Language and cultural barriers:',
+        text: 'Shortages of bilingual evaluators and therapists, poorly translated intake packets, and culturally mismatched screening tools make navigating systems much harder for non-English-speaking families.',
+      },
+    ],
+  },
+  {
+    category: 'Daily Realities',
+    tag: 'Caregiver Load',
+    tagClass: 'bg-[#0c264d] text-[#2abcd4]',
+    stripe: 'bg-[#0c264d]',
+    title: 'Family Logistics & Navigation Overload',
+    points: [
+      {
+        lead: 'System fragmentation:',
+        text: 'Parents are frequently expected to act as full-time care coordinators—juggling separate intakes, records, and referrals across pediatricians, state agencies, school districts, and private clinics.',
+      },
+      {
+        lead: 'Work and childcare conflicts:',
+        text: 'Most therapies operate during standard weekday business hours, creating difficult barriers for caregivers without flexible jobs, paid leave, or childcare for siblings.',
+      },
+      {
+        lead: 'Caregiver burnout:',
+        text: 'Trying to decode an unfamiliar system while managing daily meltdowns, sleep disruption, or financial stress can leave families exhausted before services even begin.',
+      },
+    ],
+  },
+  {
+    category: 'Emotional Barriers',
+    tag: 'Trust & Fit',
+    tagClass: 'bg-[#2abcd4] text-[#0c264d]',
+    stripe: 'bg-[#2abcd4]',
+    title: 'Stigma, Misinformation & Trust Concerns',
+    points: [
+      {
+        lead: 'Fear of labeling:',
+        text: 'Some families delay evaluations out of worry that a formal label will follow their child negatively in school or invite judgment from extended family and community members.',
+      },
+      {
+        lead: 'Medical mistrust:',
+        text: 'Communities with a history of dismissal or mistreatment by healthcare institutions may be understandably cautious about engaging with clinics or state agencies.',
+      },
+      {
+        lead: 'Difficulty finding affirming care:',
+        text: 'Parents seeking neurodiversity-affirming, play-based, or communication-first support (rather than rigid compliance-focused programs) often face extra wait time locating aligned providers.',
+      },
+    ],
   },
 ];
 
@@ -139,6 +262,33 @@ const lifespanStages = [
     tagClass: 'bg-[#0c264d] text-[#2abcd4]',
     details:
       'Sustainable career pacing, family or community roles, preventative physical and mental healthcare, late-identification self-understanding for adults diagnosed later in life, and long-term support planning as needs evolve with age.',
+  },
+];
+
+const earlySymptomCards = [
+  {
+    title: 'Reframing Behaviors as Communication',
+    body: 'When a toddler cannot yet say “my ears hurt,” “that transition was too fast,” or “my belly aches,” distress often comes out as throwing, bolting, head-banging, or crying. Viewing intense behavior as nervous-system dysregulation or an unmet need—rather than defiance—leads to safer, faster problem-solving.',
+    inverted: false,
+    Icon: MessageSquare,
+  },
+  {
+    title: 'Sensory Overload & Everyday Triggers',
+    body: 'Sudden meltdowns during hair washing, grocery store aisles, blender noise, or car-seat buckling often trace back to sensory pain or overwhelm. Mapping what soothes your child (deep pressure, dim rooms, water, swinging, quiet music) helps prevent overload before it peaks.',
+    inverted: true,
+    Icon: Activity,
+  },
+  {
+    title: 'Communication Differences & Early Signals',
+    body: 'Early autistic communication frequently looks different from textbook milestones: leading a parent’s hand to a snack, echoing favorite song or movie phrases (echolalia / Gestalt Language Processing), or pointing with gaze rather than words. Honoring every signal as real communication encourages far more back-and-forth interaction.',
+    inverted: true,
+    Icon: Ear,
+  },
+  {
+    title: 'Attention, Play & Deep Interests',
+    body: 'Lining up cars, sorting blocks by color, or watching wheels spin is meaningful, organizing play—not “wrong” play. Joining right alongside your child’s focus (copying their play gently before adding a small playful turn) builds joint attention far more naturally than pulling them away from what they love.',
+    inverted: false,
+    Icon: Compass,
   },
 ];
 
@@ -295,10 +445,103 @@ export function EarlyInterventionContent({ setCurrentArticle }: EarlyInterventio
         </div>
       </section>
 
-      {/* ==========================================
-          SECTION 2: EVIDENCE-BASED EARLY MODELS & ESSENTIAL US RESOURCES (Navy #0c264d — Strictly Icon-Free Split-Rail Dossier & 3D Cards)
+     {/* ==========================================
+          SECTION 2: THE REALITY — COMMON BARRIERS TO EARLY INTERVENTION (Navy #0c264d — Strictly Icon-Free Wide Horizontal Blocks)
       ========================================== */}
       <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
+        <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
+          The Reality · What Families Actually Run Into
+        </p>
+        <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+          The Reality: Barriers to Early Intervention
+        </h2>
+
+        <ImageWithFallback
+          src="/images/autism/autism-support-early-intervention-barriers.webp"
+          alt="Editorial illustration showing a caregiver navigating winding paths past calendar waitlists, paperwork hurdles, and distance markers toward welcoming early childhood support"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
+        />
+
+        <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-6">
+          On paper, early intervention sounds straightforward—call an intake line, finish an evaluation in 45 days, and start supportive coaching at home. In practice, families regularly run into frustrating systemic roadblocks that have nothing to do with how hard they are advocating. Naming these six common barriers upfront helps caregivers prepare for delays without blaming themselves:
+        </p>
+
+        <div className="w-full space-y-4">
+          {/* High-Contrast Navy Spotlight Band */}
+          <div className="bg-[#0c264d] text-white rounded-xl px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <h3 className="font-bold text-base text-white">
+              Six Real-World Roadblocks Between Concern &amp; Support
+            </h3>
+            <span className="inline-block max-w-full bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+              Know Ahead of Time
+            </span>
+          </div>
+
+          {/* Full-Width Horizontal Barrier Blocks (Strictly Icon-Free inside Navy Outer Card) */}
+          <div className="space-y-4 w-full">
+            {barrierCategories.map((barrier) => (
+              <div
+                key={barrier.title}
+                className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden"
+              >
+                <div className={`absolute left-0 top-0 bottom-0 w-1.5 ${barrier.stripe}`}></div>
+                <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                  <div className="space-y-0.5 min-w-0">
+                    <span className="block text-xs uppercase tracking-wider font-bold text-[#0c264d]/75">
+                      {barrier.category}
+                    </span>
+                    <h3 className="text-[#0c264d] font-bold text-base">
+                      {barrier.title}
+                    </h3>
+                  </div>
+                  <span
+                    className={`${barrier.tagClass} text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0`}
+                  >
+                    {barrier.tag}
+                  </span>
+                </div>
+                <div className="pl-6 pr-5 py-4">
+                  <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
+                    {barrier.points.map((point) => (
+                      <li key={point.lead}>
+                        <strong className="text-[#0c264d]">{point.lead}</strong>{' '}
+                        {point.text}
+                        {point.citation && (
+                          <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">
+                            {point.citation}
+                          </sup>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Full-Width Icon-Free Foundation Bridge Tile */}
+          <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+            <div className="pl-2 space-y-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Systemic Hurdles Are Not a Parental Failure—and You Still Have Leverage
+                </h3>
+                <span className="inline-block max-w-full bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                  Next Steps Below
+                </span>
+              </div>
+              <p className="text-sm text-slate-700 leading-relaxed text-left">
+                Hitting waitlists, insurance denials, or dismissed concerns does <em>not</em> mean your child missed a closing window. You can start with a free Part C self-referral today while joining private evaluation lists in parallel—and use the free legal rights, language-access protections, Medicaid waiver options, and waitlist workarounds detailed in <strong>Provider Options, Rights &amp; Workarounds</strong> below.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      {/* ==========================================
+          SECTION 3: EVIDENCE-BASED EARLY MODELS & ESSENTIAL US RESOURCES (Cyan #2abcd4 — Clean Icon-Free Split-Rail Dossier & 3D Resource Cards)
+      ========================================== */}
+      <section className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
           What Early Support Looks Like &amp; Official Laws
         </p>
@@ -310,7 +553,7 @@ export function EarlyInterventionContent({ setCurrentArticle }: EarlyInterventio
           Early intervention for babies and toddlers looks very different from classroom instruction—it happens on the floor through shared play, sensory comfort, and responsive parent-child moments. Below is what the leading research-backed early approaches look like in practice, followed by authoritative U.S. resources explaining the exact legal rules:
         </p>
 
-        {/* Icon-Free Split-Rail Dossier (4 / 8 Layout — Strict Navy Outer Card Rule: Zero Inner Icons/Dots/Diamonds) */}
+        {/* Split-Rail Dossier (4 / 8 Layout) */}
         <div className="w-full space-y-4 mb-8">
           {earlyModels.map((model) => (
             <div
@@ -347,9 +590,8 @@ export function EarlyInterventionContent({ setCurrentArticle }: EarlyInterventio
           Essential US Early Intervention Resources
         </h3>
 
-        {/* Strictly Icon-Free 3D Accent Cards for Authoritative External Resources */}
+        {/* Clean 3D Accent Cards for Authoritative External Resources */}
         <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Wide 3D Accent Card (Navy Stripe) */}
           <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
             <div className="pl-2 space-y-1.5">
@@ -369,7 +611,6 @@ export function EarlyInterventionContent({ setCurrentArticle }: EarlyInterventio
             </div>
           </div>
 
-          {/* Wide 3D Accent Card (Cyan Stripe) */}
           <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
             <div className="pl-2 space-y-1.5">
@@ -389,7 +630,6 @@ export function EarlyInterventionContent({ setCurrentArticle }: EarlyInterventio
             </div>
           </div>
 
-          {/* Wide 3D Accent Card (Cyan Stripe) */}
           <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
             <div className="pl-2 space-y-1.5">
@@ -409,7 +649,6 @@ export function EarlyInterventionContent({ setCurrentArticle }: EarlyInterventio
             </div>
           </div>
 
-          {/* Wide 3D Accent Card (Navy Stripe) */}
           <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
             <div className="pl-2 space-y-1.5">
@@ -432,10 +671,9 @@ export function EarlyInterventionContent({ setCurrentArticle }: EarlyInterventio
       </section>
 
       {/* ==========================================
-          SECTION 3: RESEARCHING STRATEGIES & VETTING PROGRAMS (Cyan #2abcd4 + Navy #0c264d)
-          Treatment: Preserved Oversized Graphic (max-w-lg) + Wide Horizontal Feature Blocks (Flat Rounded-Square Badges) + Broadsheet Green/Red Flags Ledger
+          SECTION 4: RESEARCHING STRATEGIES & VETTING PROGRAMS (Navy #0c264d — Strictly Icon-Free 3D Accent Cards & Broadsheet Ledger)
       ========================================== */}
-      <section className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
+      <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
           Blending Supports &amp; Quality Vetting
         </p>
@@ -448,7 +686,7 @@ export function EarlyInterventionContent({ setCurrentArticle }: EarlyInterventio
           <ImageWithFallback
             src="/images/autism/autism-support-EarlyIntervtab-ResStartegies.webp"
             alt="Brainopedia roadmap showing path of EI"
-            className="block mx-auto w-full max-w-full h-auto rounded-lg shadow-sm border border-[#2abcd4]"
+            className="block mx-auto w-full max-w-full h-auto rounded-lg shadow-sm border border-[#0c264d]"
           />
         </div>
 
@@ -456,137 +694,89 @@ export function EarlyInterventionContent({ setCurrentArticle }: EarlyInterventio
           An early flag or diagnosis often leaves parents sorting through dozens of conflicting recommendations at once. Most families combine elements from more than one lane—matching clinical tools, developmental community supports, and home-life comfort—while keeping communication open across the whole care team:
         </p>
 
-        {/* Wide Horizontal Feature Blocks — Consistent Flat Unringed Rounded-Square Badges + 2-Color CSS Dots */}
+        {/* 3 Wide Icon-Free 3D Accent Cards (Strict Navy Outer Card Rule — Zero Inner Icons/Dots/Diamonds) */}
         <div className="w-full space-y-4 mb-6">
-          {/* Block 1: Standard Flat Rounded Square (Navy + Cyan) */}
-          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="w-10 h-10 rounded-lg bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-sm mt-0.5">
-              <Stethoscope className="w-5 h-5 text-[#2abcd4]" color="#2abcd4" strokeWidth={2.25} />
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+            <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-[#0c264d] font-bold text-base">
+                Medically &amp; Clinically Driven
+              </h3>
+              <span className="inline-block max-w-full bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                Clinical Lane
+              </span>
             </div>
-            <div className="flex-1 min-w-0 pr-2">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-gray-100">
-                <h3 className="text-[#0c264d] font-bold text-base">
-                  Medically &amp; Clinically Driven
-                </h3>
-                <span className="inline-block max-w-full bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
-                  Clinical Lane
-                </span>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5">
-                <div className="flex items-start gap-2.5">
-                  <div className="w-2 h-2 rounded-full bg-[#0c264d] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700 leading-relaxed text-left">
-                    <strong>Baseline medical rule-outs:</strong> Hearing and vision screening (essential whenever speech is delayed), plus checking sleep, feeding, iron/ferritin, or digestive comfort.
-                  </span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <div className="w-2 h-2 rounded-full bg-[#2abcd4] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700 leading-relaxed text-left">
-                    <strong>Evidence-based developmental models:</strong> Play-based NDBIs, speech-language and AAC evaluation, and occupational or physical therapy tailored to the child&apos;s sensory-motor profile.
-                  </span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <div className="w-2 h-2 rounded-full bg-[#0c264d] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700 leading-relaxed text-left">
-                    <strong>Structured goal tracking:</strong> Clear, measurable goals reviewed with parents regularly—measuring real-life communication and comfort rather than robotic compliance.
-                  </span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <div className="w-2 h-2 rounded-full bg-[#2abcd4] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700 leading-relaxed text-left">
-                    <strong>Licensed oversight:</strong> Credentialed specialists who coordinate with your pediatrician and explain <em>why</em> each strategy is chosen.
-                  </span>
-                </div>
-              </div>
+            <div className="pl-6 pr-5 py-5">
+              <ul className="list-disc ml-5 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5 text-xs text-slate-700 leading-relaxed text-left">
+                <li>
+                  <strong className="text-[#0c264d]">Baseline medical rule-outs:</strong> Hearing and vision screening (essential whenever speech is delayed), plus checking sleep, feeding, iron/ferritin, or digestive comfort.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Evidence-based developmental models:</strong> Play-based NDBIs, speech-language and AAC evaluation, and occupational or physical therapy tailored to the child&apos;s sensory-motor profile.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Structured goal tracking:</strong> Clear, measurable goals reviewed with parents regularly—measuring real-life communication and comfort rather than robotic compliance.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Licensed oversight:</strong> Credentialed specialists who coordinate with your pediatrician and explain <em>why</em> each strategy is chosen.
+                </li>
+              </ul>
             </div>
           </div>
 
-          {/* Block 2: Inverted Twin Flat Rounded Square (Cyan + Navy) */}
-          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
-            <div className="w-10 h-10 rounded-lg bg-[#2abcd4] text-[#0c264d] flex items-center justify-center shrink-0 shadow-sm mt-0.5">
-              <GraduationCap className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+            <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-[#0c264d] font-bold text-base">
+                Educational, Developmental &amp; Community
+              </h3>
+              <span className="inline-block max-w-full bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                Community Lane
+              </span>
             </div>
-            <div className="flex-1 min-w-0 pr-2">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-gray-100">
-                <h3 className="text-[#0c264d] font-bold text-base">
-                  Educational, Developmental &amp; Community
-                </h3>
-                <span className="inline-block max-w-full bg-[#2abcd4]/25 text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
-                  Community Lane
-                </span>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5">
-                <div className="flex items-start gap-2.5">
-                  <div className="w-2 h-2 rounded-full bg-[#2abcd4] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700 leading-relaxed text-left">
-                    <strong>Inclusive childcare &amp; preschool prep:</strong> Coaching daycare staff on visual schedules, quiet corners, and smooth transitions before kindergarten.
-                  </span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <div className="w-2 h-2 rounded-full bg-[#0c264d] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700 leading-relaxed text-left">
-                    <strong>Community playgroups &amp; storytimes:</strong> Low-pressure sensory library hours, adaptive swim or gymnastics classes, and parallel-play spaces.
-                  </span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <div className="w-2 h-2 rounded-full bg-[#2abcd4] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700 leading-relaxed text-left">
-                    <strong>Peer &amp; parent networks:</strong> Connecting with local parent support groups and autistic-led family communities who share practical regional tips.
-                  </span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <div className="w-2 h-2 rounded-full bg-[#0c264d] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700 leading-relaxed text-left">
-                    <strong>Part C-to-Part B coordination:</strong> Preparing school-district teams early so supports carry seamlessly into preschool at age 3.
-                  </span>
-                </div>
-              </div>
+            <div className="pl-6 pr-5 py-5">
+              <ul className="list-disc ml-5 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5 text-xs text-slate-700 leading-relaxed text-left">
+                <li>
+                  <strong className="text-[#0c264d]">Inclusive childcare &amp; preschool prep:</strong> Coaching daycare staff on visual schedules, quiet corners, and smooth transitions before kindergarten.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Community playgroups &amp; storytimes:</strong> Low-pressure sensory library hours, adaptive swim or gymnastics classes, and parallel-play spaces.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Peer &amp; parent networks:</strong> Connecting with local parent support groups and autistic-led family communities who share practical regional tips.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Part C-to-Part B coordination:</strong> Preparing school-district teams early so supports carry seamlessly into preschool at age 3.
+                </li>
+              </ul>
             </div>
           </div>
 
-          {/* Block 3: Standard Flat Rounded Square (Navy + Cyan) */}
-          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="w-10 h-10 rounded-lg bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-sm mt-0.5">
-              <Compass className="w-5 h-5 text-[#2abcd4]" color="#2abcd4" strokeWidth={2.25} />
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+            <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-[#0c264d] font-bold text-base">
+                Family &amp; Needs-Guided
+              </h3>
+              <span className="inline-block max-w-full bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                Home-First Lane
+              </span>
             </div>
-            <div className="flex-1 min-w-0 pr-2">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-gray-100">
-                <h3 className="text-[#0c264d] font-bold text-base">
-                  Family &amp; Needs-Guided
-                </h3>
-                <span className="inline-block max-w-full bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
-                  Home-First Lane
-                </span>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5">
-                <div className="flex items-start gap-2.5">
-                  <div className="w-2 h-2 rounded-full bg-[#0c264d] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700 leading-relaxed text-left">
-                    <strong>Sustainable weekly schedule:</strong> Protecting naps, unstructured free play, and family downtime—more clinic hours are not automatically better if a toddler is exhausted.
-                  </span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <div className="w-2 h-2 rounded-full bg-[#2abcd4] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700 leading-relaxed text-left">
-                    <strong>Child-led joy &amp; interests:</strong> Using favorite vehicles, water play, spinning objects, or music as bridges for connection rather than taking them away to &ldquo;earn&rdquo; compliance.
-                  </span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <div className="w-2 h-2 rounded-full bg-[#0c264d] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700 leading-relaxed text-left">
-                    <strong>Cultural &amp; linguistic alignment:</strong> Supporting bilingual households (speaking two languages at home does <em>not</em> confuse autistic toddlers or delay speech).
-                  </span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <div className="w-2 h-2 rounded-full bg-[#2abcd4] mt-1.5 shrink-0"></div>
-                  <span className="text-xs text-slate-700 leading-relaxed text-left">
-                    <strong>Flexible pacing:</strong> Adjusting goals whenever a child&apos;s sleep, sensory needs, or family circumstances shift.
-                  </span>
-                </div>
-              </div>
+            <div className="pl-6 pr-5 py-5">
+              <ul className="list-disc ml-5 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5 text-xs text-slate-700 leading-relaxed text-left">
+                <li>
+                  <strong className="text-[#0c264d]">Sustainable weekly schedule:</strong> Protecting naps, unstructured free play, and family downtime—more clinic hours are not automatically better if a toddler is exhausted.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Child-led joy &amp; interests:</strong> Using favorite vehicles, water play, spinning objects, or music as bridges for connection rather than taking them away to &ldquo;earn&rdquo; compliance.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Cultural &amp; linguistic alignment:</strong> Supporting bilingual households (speaking two languages at home does <em>not</em> confuse autistic toddlers or delay speech).
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Flexible pacing:</strong> Adjusting goals whenever a child&apos;s sleep, sensory needs, or family circumstances shift.
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -629,9 +819,9 @@ export function EarlyInterventionContent({ setCurrentArticle }: EarlyInterventio
       </section>
 
       {/* ==========================================
-          SECTION 4: NAVIGATING ROADMAPS (Navy #0c264d — Strictly Icon-Free Split-Rail Dossier)
+          SECTION 5: NAVIGATING ROADMAPS (Cyan #2abcd4 — Clean Split-Rail Dossier)
       ========================================== */}
-      <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
+      <section className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
           The Big-Picture Lifespan View
         </p>
@@ -642,7 +832,7 @@ export function EarlyInterventionContent({ setCurrentArticle }: EarlyInterventio
           Early intervention is the opening chapter of a lifelong journey—not a race against a closing door. Seeing how legal frameworks and support priorities evolve across all five life stages helps families focus on today&apos;s step without getting overwhelmed by the years ahead:
         </p>
 
-        {/* 5 Chronological Lifespan Rows — Icon-Free 4/8 Split-Rail Dossier (Zero Inner Icons/Dots/Diamonds) */}
+        {/* 5 Chronological Lifespan Rows — 4/8 Split-Rail Dossier */}
         <div className="space-y-4 w-full">
           {lifespanStages.map((item) => (
             <div
@@ -676,28 +866,30 @@ export function EarlyInterventionContent({ setCurrentArticle }: EarlyInterventio
       </section>
 
       {/* ==========================================
-          SECTION 5: PROVIDER OPTIONS, ORGANIZATIONS & NAVIGATING BARRIERS (Cyan #2abcd4 — Consistent Bare Open High-Contrast Icons)
+          SECTION 6: PROVIDER OPTIONS, RIGHTS & PRACTICAL WORKAROUNDS (Navy #0c264d — Strictly Icon-Free 3D Cards & Bento Ledger)
       ========================================== */}
-      <section className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
+      <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
-          Your Team &amp; Real-World Navigation
+          Your Team &amp; Practical Workarounds
         </p>
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-          Provider Options &amp; Services
+          Provider Options, Rights &amp; Workarounds
         </h2>
         <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-8">
-          Early intervention involves a mix of developmental specialists, public agencies, and community organizations. Knowing each professional&apos;s exact role—and how to work around common waitlists, language, and insurance hurdles—puts families in the driver&apos;s seat:
+          Early intervention involves a mix of developmental specialists, public agencies, and community organizations. Knowing each professional&apos;s role—and how to use your legal rights to push past waitlists, language gaps, and insurance hurdles—puts families in the driver&apos;s seat:
         </p>
 
-        {/* 2-Column Cards — Consistent Bare Open High-Contrast Icons + w-1.5 Left Stripes */}
+        {/* 2-Column Icon-Free 3D Accent Cards (Strict Navy Outer Card Rule) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full mb-5">
-          <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="pl-2">
-              <div className="flex items-center gap-3 mb-3.5 pb-2 border-b border-gray-100">
-                <UserCheck className="w-6 h-6 text-[#0c264d] shrink-0" color="#0c264d" strokeWidth={2.25} />
-                <h3 className="text-[#0c264d] font-bold text-base">Who Offers Support</h3>
-              </div>
+            <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
+              <h3 className="text-[#0c264d] font-bold text-base">Who Offers Support</h3>
+              <span className="inline-block max-w-full bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-0.5 rounded whitespace-nowrap shrink-0">
+                Care Team
+              </span>
+            </div>
+            <div className="pl-6 pr-5 py-5">
               <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
                 <li>
                   <strong className="text-[#0c264d]">Service Coordinator:</strong> Your main point of contact in Part C who organizes evaluations, drafts the IFSP, connects you to agencies, and guides the age-3 transition.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
@@ -721,13 +913,15 @@ export function EarlyInterventionContent({ setCurrentArticle }: EarlyInterventio
             </div>
           </div>
 
-          <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
-            <div className="pl-2">
-              <div className="flex items-center gap-3 mb-3.5 pb-2 border-b border-gray-100">
-                <Building2 className="w-6 h-6 text-[#0c264d] shrink-0" color="#0c264d" strokeWidth={2.25} />
-                <h3 className="text-[#0c264d] font-bold text-base">Organizations &amp; Support Hubs</h3>
-              </div>
+            <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
+              <h3 className="text-[#0c264d] font-bold text-base">Organizations &amp; Support Hubs</h3>
+              <span className="inline-block max-w-full bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-0.5 rounded whitespace-nowrap shrink-0">
+                Free Help
+              </span>
+            </div>
+            <div className="pl-6 pr-5 py-5">
               <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
                 <li>
                   <strong className="text-[#0c264d]">State Part C Lead Agencies:</strong> Public state/county programs (often called Early Start, First Steps, Birth to Three, or Infant &amp; Toddler Connection) delivering IFSP services.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
@@ -752,61 +946,54 @@ export function EarlyInterventionContent({ setCurrentArticle }: EarlyInterventio
           </div>
         </div>
 
-        {/* Navigating Barriers — 2x2 Grid with Consistent Bare Open High-Contrast Icons + w-1.5 Left Stripes */}
-        <div className="w-full bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-          <h3 className="text-[#0c264d] font-bold text-base mb-4 pb-2 border-b border-gray-100 text-center">
-            Navigating Common Barriers
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* Turning Barriers Into Action — Strictly Icon-Free 2x2 Grid inside Navy Outer Card */}
+        <div className="w-full bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+          <div className="bg-[#0c264d] text-white px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-bold text-base text-white">
+              Turning Barriers Into Action: Your Rights &amp; Workarounds
+            </h3>
+            <span className="inline-block max-w-full bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+              Practical Steps
+            </span>
+          </div>
+          <div className="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="bg-[#f4f4f4]/70 rounded-xl p-4 border border-gray-200 relative overflow-hidden">
               <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-              <div className="pl-2 flex items-start gap-3">
-                <Languages className="w-6 h-6 text-[#0c264d] shrink-0 mt-0.5" color="#0c264d" strokeWidth={2.25} />
-                <div className="space-y-1 flex-1 min-w-0">
-                  <h4 className="font-bold text-[#0c264d] text-sm">Language Access Rights</h4>
-                  <p className="text-xs text-slate-700 leading-relaxed text-left">
-                    Under IDEA Part C, evaluations, IFSP meetings, and written notices must be provided in your family&apos;s native language—with a qualified interpreter at no cost whenever needed.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup> Never feel pressured to rely on a friend or older child to translate medical or legal meetings.
-                  </p>
-                </div>
+              <div className="pl-2 space-y-1">
+                <h4 className="font-bold text-[#0c264d] text-sm">Language Access Rights</h4>
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  Under IDEA Part C, evaluations, IFSP meetings, and written notices must be provided in your family&apos;s native language—with a qualified interpreter at no cost whenever needed.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup> Never feel pressured to rely on a friend or older child to translate medical or legal meetings.
+                </p>
               </div>
             </div>
 
             <div className="bg-[#f4f4f4]/70 rounded-xl p-4 border border-gray-200 relative overflow-hidden">
               <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
-              <div className="pl-2 flex items-start gap-3">
-                <Wallet className="w-6 h-6 text-[#0c264d] shrink-0 mt-0.5" color="#0c264d" strokeWidth={2.25} />
-                <div className="space-y-1 flex-1 min-w-0">
-                  <h4 className="font-bold text-[#0c264d] text-sm">Finances &amp; Free Services</h4>
-                  <p className="text-xs text-slate-700 leading-relaxed text-left">
-                    Part C referrals, evaluations, service coordination, and IFSP development are free nationwide. Ongoing therapies are free in many states or offered on an income-based sliding scale—and under federal rules, no family can be denied Part C services because of inability to pay.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
-                  </p>
-                </div>
+              <div className="pl-2 space-y-1">
+                <h4 className="font-bold text-[#0c264d] text-sm">Finances &amp; Free Services</h4>
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  Part C referrals, evaluations, service coordination, and IFSP development are free nationwide. Ongoing therapies are free in many states or offered on an income-based sliding scale—and under federal rules, no family can be denied Part C services because of inability to pay.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
+                </p>
               </div>
             </div>
 
             <div className="bg-[#f4f4f4]/70 rounded-xl p-4 border border-gray-200 relative overflow-hidden">
               <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
-              <div className="pl-2 flex items-start gap-3">
-                <ShieldCheck className="w-6 h-6 text-[#0c264d] shrink-0 mt-0.5" color="#0c264d" strokeWidth={2.25} />
-                <div className="space-y-1 flex-1 min-w-0">
-                  <h4 className="font-bold text-[#0c264d] text-sm">Insurance &amp; Medicaid Waivers</h4>
-                  <p className="text-xs text-slate-700 leading-relaxed text-left">
-                    Ask your Service Coordinator whether your state offers a Medicaid waiver (such as a Katie Beckett / TEFRA option) that covers children based on disability need rather than parent income. Part C programs generally require written parental consent before billing private insurance if billing could affect your coverage caps or premiums.
-                  </p>
-                </div>
+              <div className="pl-2 space-y-1">
+                <h4 className="font-bold text-[#0c264d] text-sm">Insurance &amp; Medicaid Waivers</h4>
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  Ask your Service Coordinator whether your state offers a Medicaid waiver (such as a Katie Beckett / TEFRA option) that covers children based on disability need rather than parent income. Part C programs generally require written parental consent before billing private insurance if billing could affect your coverage caps or premiums.
+                </p>
               </div>
             </div>
 
             <div className="bg-[#f4f4f4]/70 rounded-xl p-4 border border-gray-200 relative overflow-hidden">
               <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-              <div className="pl-2 flex items-start gap-3">
-                <MapPin className="w-6 h-6 text-[#0c264d] shrink-0 mt-0.5" color="#0c264d" strokeWidth={2.25} />
-                <div className="space-y-1 flex-1 min-w-0">
-                  <h4 className="font-bold text-[#0c264d] text-sm">Where to Start &amp; Waitlists</h4>
-                  <p className="text-xs text-slate-700 leading-relaxed text-left">
-                    Call your state Part C intake line <em>and</em> join private developmental evaluation waitlists at the same time—do not wait for one to finish before starting the other. While waiting, you can immediately start hearing/vision checks, simple home visual routines, and free caregiver-coaching videos or library groups.
-                  </p>
-                </div>
+              <div className="pl-2 space-y-1">
+                <h4 className="font-bold text-[#0c264d] text-sm">Where to Start &amp; Waitlists</h4>
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  Call your state Part C intake line <em>and</em> join private developmental evaluation waitlists at the same time—do not wait for one to finish before starting the other. While waiting, you can immediately start hearing/vision checks, simple home visual routines, and free caregiver-coaching videos or library groups.
+                </p>
               </div>
             </div>
           </div>
@@ -814,9 +1001,9 @@ export function EarlyInterventionContent({ setCurrentArticle }: EarlyInterventio
       </section>
 
       {/* ==========================================
-          SECTION 6: UNDERSTANDING SYMPTOMS DURING EARLY INTERVENTION (Navy #0c264d — Strictly Icon-Free 3D Accent Cards)
+          SECTION 7: UNDERSTANDING SYMPTOMS DURING EARLY INTERVENTION (Cyan #2abcd4 — Centered Flat Rounded-Square Badges Over Info)
       ========================================== */}
-      <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
+      <section className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
           Reading Toddler Cues With Compassion
         </p>
@@ -827,7 +1014,7 @@ export function EarlyInterventionContent({ setCurrentArticle }: EarlyInterventio
         <ImageWithFallback
           src="/images/autism/autism-support-EarlyIntervtab-road-thru-the-years.webp"
           alt="road symbolizing autism journey"
-          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0c264d]"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
         />
 
         <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-6">
@@ -836,7 +1023,7 @@ export function EarlyInterventionContent({ setCurrentArticle }: EarlyInterventio
 
         {/* Wide 3D Callout Card — Direct Link to Symptoms & Characteristics */}
         <div className="w-full bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden mb-5">
-          <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+          <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
           <div className="pl-2">
             <p className="text-xs text-slate-700 leading-relaxed text-left">
               <strong className="text-[#0c264d]">For Complete Symptom Information:</strong> See the{' '}
@@ -855,62 +1042,51 @@ export function EarlyInterventionContent({ setCurrentArticle }: EarlyInterventio
           </div>
         </div>
 
-        {/* 4 Expanded 2-Column Icon-Free 3D Accent Cards (Zero Inner Icons/Dots/Diamonds) */}
+        {/* 4 Stacked-Icon Cards — Centered Clean Flat Rounded-Square Badges Over Info (No Outer Rings) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="pl-2 space-y-1.5">
-              <h3 className="text-[#0c264d] font-bold text-sm border-b border-gray-100 pb-1">
-                Reframing Behaviors as Communication
-              </h3>
-              <p className="text-xs text-slate-700 leading-relaxed text-left">
-                When a toddler cannot yet say &ldquo;my ears hurt,&rdquo; &ldquo;that transition was too fast,&rdquo; or &ldquo;my belly aches,&rdquo; distress often comes out as throwing, bolting, head-banging, or crying. Viewing intense behavior as nervous-system dysregulation or an unmet need—rather than defiance—leads to safer, faster problem-solving.
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
-            <div className="pl-2 space-y-1.5">
-              <h3 className="text-[#0c264d] font-bold text-sm border-b border-gray-100 pb-1">
-                Sensory Overload &amp; Everyday Triggers
-              </h3>
-              <p className="text-xs text-slate-700 leading-relaxed text-left">
-                Sudden meltdowns during hair washing, grocery store aisles, blender noise, or car-seat buckling often trace back to sensory pain or overwhelm. Mapping what soothes your child (deep pressure, dim rooms, water, swinging, quiet music) helps prevent overload before it peaks.
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
-            <div className="pl-2 space-y-1.5">
-              <h3 className="text-[#0c264d] font-bold text-sm border-b border-gray-100 pb-1">
-                Communication Differences &amp; Early Signals
-              </h3>
-              <p className="text-xs text-slate-700 leading-relaxed text-left">
-                Early autistic communication frequently looks different from textbook milestones: leading a parent&apos;s hand to a snack, echoing favorite song or movie phrases (echolalia / Gestalt Language Processing), or pointing with gaze rather than words. Honoring every signal as real communication encourages far more back-and-forth interaction.
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="pl-2 space-y-1.5">
-              <h3 className="text-[#0c264d] font-bold text-sm border-b border-gray-100 pb-1">
-                Attention, Play &amp; Deep Interests
-              </h3>
-              <p className="text-xs text-slate-700 leading-relaxed text-left">
-                Lining up cars, sorting blocks by color, or watching wheels spin is meaningful, organizing play—not &ldquo;wrong&rdquo; play. Joining right alongside your child&apos;s focus (copying their play gently before adding a small playful turn) builds joint attention far more naturally than pulling them away from what they love.
-              </p>
-            </div>
-          </div>
+          {earlySymptomCards.map((item) => {
+            const IconComponent = item.Icon;
+            return (
+              <div
+                key={item.title}
+                className="flex flex-col p-6 pt-7 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden"
+              >
+                <div
+                  className={`absolute top-0 left-0 right-0 h-1.5 ${
+                    item.inverted ? 'bg-[#2abcd4]' : 'bg-[#0c264d]'
+                  }`}
+                ></div>
+                <div
+                  className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 shadow-sm mx-auto mb-3.5 ${
+                    item.inverted
+                      ? 'bg-[#2abcd4] text-[#0c264d]'
+                      : 'bg-[#0c264d] text-[#2abcd4]'
+                  }`}
+                >
+                  <IconComponent
+                    className={`w-5 h-5 ${
+                      item.inverted ? 'text-[#0c264d]' : 'text-[#2abcd4]'
+                    }`}
+                    color={item.inverted ? '#0c264d' : '#2abcd4'}
+                    strokeWidth={2.25}
+                  />
+                </div>
+                <h3 className="text-[#0c264d] font-bold text-base text-center mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  {item.body}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
       {/* ==========================================
-          SECTION 7: RESEARCH & GUIDING PRINCIPLES (Cyan #2abcd4 — Consistent Smaller Double-Ring Circle Badges)
+          SECTION 8: RESEARCH & GUIDING PRINCIPLES (Navy #0c264d — Strictly Icon-Free 3D Accent Cards)
       ========================================== */}
-      <section className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
+      <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
           Evidence Without Panic
         </p>
@@ -919,30 +1095,34 @@ export function EarlyInterventionContent({ setCurrentArticle }: EarlyInterventio
         </h2>
 
         <div className="space-y-4 w-full">
-          {/* Card 1: Standard Double-Ring Circle Badge (Navy + Cyan Ring) */}
-          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#2abcd4] mt-0.5">
-              <BookOpen className="w-5 h-5 text-[#2abcd4]" color="#2abcd4" strokeWidth={2.25} />
-            </div>
-            <div className="pr-2 flex-1 min-w-0 space-y-2">
+          {/* Icon-Free 3D Card 1 (Navy Stripe) */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+            <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-[#0c264d] font-bold text-base">
                 What Early Intervention Research Actually Shows<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 6</sup>
               </h3>
+              <span className="inline-block max-w-full bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                Research Summary
+              </span>
+            </div>
+            <div className="pl-6 pr-5 py-5">
               <p className="text-sm text-slate-700 leading-relaxed text-left">
                 Large meta-analyses—most notably the <strong>Project AIM</strong> reviews pooling hundreds of early childhood studies—show that developmental and naturalistic play-based approaches (NDBIs) produce meaningful improvements in social communication, language, and daily living skills, while also noting that higher-intensity hours alone do not automatically guarantee better outcomes.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 6</sup> Equally important: while early childhood is a helpful window for building communication and caregiver confidence, there is no &ldquo;missed window&rdquo; where learning stops—autistic brains continue developing skills and thriving throughout life.
               </p>
             </div>
           </div>
 
-          {/* Card 2: Inverted Twin Double-Ring Circle Badge (Cyan + Navy Ring) */}
-          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#2abcd4] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d] mt-0.5">
-              <HeartHandshake className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
-            </div>
-            <div className="pr-2 flex-1 min-w-0 space-y-2">
+          {/* Icon-Free 3D Card 2 (Cyan Stripe) */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+            <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-[#0c264d] font-bold text-base">Remember</h3>
+              <span className="inline-block max-w-full bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                Guiding Principle
+              </span>
+            </div>
+            <div className="pl-6 pr-5 py-5">
               <p className="text-sm text-slate-700 leading-relaxed text-left">
                 Early intervention is never about &ldquo;fixing&rdquo; autism or making a toddler appear non-autistic—it is about opening doors to communication, easing sensory distress, celebrating your child&apos;s strengths, and helping your whole family feel supported and connected. The goal is a happier, more autonomous life on your child&apos;s own terms.
               </p>
