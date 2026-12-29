@@ -1,4 +1,5 @@
 import { ImageWithFallback } from '../../figma/ImageWithFallback';
+import { YouTubeVideoCard } from '../../YouTubeVideoCard';
 
 interface ADHDSupportTabSelfManagementProps {
   setCurrentArticle?: (article: string) => void;
@@ -56,27 +57,14 @@ export function ADHDSupportTabSelfManagement({
           </div>
 
           {/* YouTube Video Embed 1 */}
-          <div className="bg-white rounded-xl border border-[#0c264d]/20 shadow-sm max-w-2xl mx-auto w-full overflow-hidden">
-            <div className="bg-[#0A9DC4] text-white px-6 py-3 min-h-[46px] flex items-center justify-center">
-              <span className="block text-sm uppercase tracking-wider font-bold leading-tight">
-                Featured Video
-              </span>
-            </div>
-            <div className="p-6 space-y-4">
-              <h3 className="text-[#0c264d] font-bold text-lg text-center font-spartan">
-                Finding Motivation with ADHD
-              </h3>
-              <div className="relative w-full overflow-hidden pt-[56.25%] rounded-lg shadow-inner border border-[#0c264d] border-opacity-10 bg-slate-50">
-                <iframe
-                  className="absolute top-0 left-0 w-full h-full rounded-lg"
-                  src="https://www.youtube.com/embed/OM0Xv0eVGtY?rel=0"
-                  title="Video about finding motivation for those with ADHD"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
-            </div>
-          </div>
+        <YouTubeVideoCard
+          videoId="OM0Xv0eVGtY"
+          heading="Featured Video: ADHD and Motivation"
+          iframeTitle="ADHD and Motivation"
+          sourceLabel="How to ADHD"
+          caption="Jessica McCabe (How to ADHD) explains why getting started can feel so hard for ADHD brains and shares practical ways to rebuild the 'Motivation Bridge' by filling in the missing planks."
+          variant="light"
+        />
         </div>
       </section>
 
@@ -159,27 +147,14 @@ export function ADHDSupportTabSelfManagement({
           </div>
 
           {/* YouTube Video Embed 2 */}
-          <div className="bg-white rounded-xl border border-[#0c264d]/20 shadow-sm max-w-2xl mx-auto w-full overflow-hidden">
-            <div className="bg-[#ffd166] text-[#0c264d] border-b border-[#0c264d]/15 px-6 py-3 min-h-[46px] flex items-center justify-center">
-              <span className="block text-sm uppercase tracking-wider font-bold leading-tight">
-                Featured Video
-              </span>
-            </div>
-            <div className="p-6 space-y-4">
-              <h3 className="text-[#0c264d] font-bold text-lg text-center font-spartan">
-                Time Management for ADHD
-              </h3>
-              <div className="relative w-full overflow-hidden pt-[56.25%] rounded-lg shadow-inner border border-[#0c264d] border-opacity-10 bg-slate-50">
-                <iframe
-                  className="absolute top-0 left-0 w-full h-full rounded-lg"
-                  src="https://www.youtube.com/embed/YLkOZhROvA4?rel=0"
-                  title="Time Management Strategies for ADHD"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
-            </div>
-          </div>
+          <YouTubeVideoCard
+          videoId="YLkOZhROvA4"
+          heading="Featured Video: How to Get Stuff Done When You Have ADHD"
+          iframeTitle="How to Get Stuff Done When You Have ADHD"
+          sourceLabel="How to ADHD"
+          caption="Jessica McCabe (How to ADHD) explains why ADHD brains struggle to start, stay focused, and know when to stop—and walks through using the Pomodoro Technique to break tasks into manageable timed intervals."
+          variant="light"
+        />
         </div>
       </section>
 

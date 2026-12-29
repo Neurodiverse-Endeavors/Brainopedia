@@ -10,6 +10,7 @@ import {
   Info,
 } from 'lucide-react';
 import { ImageWithFallback } from '../../figma/ImageWithFallback';
+import { YouTubeVideoCard } from '../../YouTubeVideoCard';
 
 interface ADHDSymptomsTabFemalesProps {
   setCurrentArticle?: (article: string) => void;
@@ -473,20 +474,25 @@ export function ADHDSymptomsTabFemales({
         </div>
 
         {/* Style A YouTube Video Embed (Preserved Verbatim) */}
-        <div className="mt-8 bg-white p-5 rounded-xl border border-gray-200 shadow-sm max-w-2xl mx-auto w-full">
-          <h3 className="text-[#0c264d] font-bold mb-4 text-base text-center font-spartan">
-            Featured Video: ADHD in Women
-          </h3>
-          <div className="relative w-full overflow-hidden pt-[56.25%] rounded-lg shadow-inner border border-[#0c264d] border-opacity-10 bg-slate-50">
-            <iframe
-              className="absolute top-0 left-0 w-full h-full rounded-lg"
-              src="https://www.youtube.com/embed/EMpt40zNK-w?rel=0"
-              title="ADHD in Women"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
-        </div>
+        <YouTubeVideoCard
+          videoId="dmeE3qTJRUw"
+          heading="Featured Video: ADHD in Girls — How to Recognize the Symptoms"
+          iframeTitle="ADHD in Girls: How to Recognize the Symptoms"
+          sourceLabel="How to ADHD"
+          caption="Jessica McCabe (How to ADHD) walks through why ADHD is frequently missed in girls and highlights common inattentive, internalized, and social-emotional signs to watch for."
+          variant="light"
+        />
+
+
+<YouTubeVideoCard
+          videoId="EMpt40zNK-w"
+          heading="Featured Video: ADHD in Women"
+          iframeTitle="ADHD in Women"
+          sourceLabel="Video Overview"
+          variant="light"
+        />
+
+
       </section>
 
       {/* ==========================================

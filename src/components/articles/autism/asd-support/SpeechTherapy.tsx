@@ -1,9 +1,9 @@
 import { useSearchParams } from 'react-router-dom';
-import { SpeechFoundationsTab } from '././speech/SpeechFoundationsTab';
-import { SpeechEarlyChildhoodTab } from '././speech/SpeechEarlyChildhoodTab';
-import { SpeechKidsTab } from '././speech/SpeechKidsTab';
-import { SpeechTeensTab } from '././speech/SpeechTeensTab';
-import { SpeechAdultsTab } from '././speech/SpeechAdultsTab';
+import { SpeechFoundationsTab } from './speech/SpeechFoundationsTab';
+import { SpeechEarlyChildhoodTab } from './speech/SpeechEarlyChildhoodTab';
+import { SpeechKidsTab } from './speech/SpeechKidsTab';
+import { SpeechTeensTab } from './speech/SpeechTeensTab';
+import { SpeechAdultsTab } from './speech/SpeechAdultsTab';
 
 export type SpeechTabId =
   | 'foundations'
@@ -56,25 +56,26 @@ export function SpeechTherapy({
       id="full-speech-article"
       className="space-y-8 text-[#0c264d] font-spartan max-w-full w-full min-w-0"
     >
-      {/* ===== PAGE HEADER ===== */}
-      <div className="pb-6 border-b-4 border-[#0c264d] mb-6 mt-6 flex flex-col md:flex-row md:items-start justify-between gap-6">
-        <h1 className="text-3xl font-normal text-[#0c264d]">
+      {/* ===== PAGE HEADER (V5.29 H1 + Single Responsive Compact Back Button ONLY) ===== */}
+      <div className="pb-6 border-b-4 border-[#0c264d] mb-8 mt-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <h1 className="text-2xl lg:text-3xl font-normal text-[#0c264d] leading-tight min-w-0">
           Speech and Language Therapy
         </h1>
         <button
           type="button"
           onClick={() => setCurrentArticle?.('autism-support-therapies')}
-          className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm self-start text-sm"
+          className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-sm self-start md:self-center text-sm"
         >
-          <span className="text-xl">←</span>
-          Back to Therapies &amp; Treatment
+          <span className="text-lg leading-none">←</span>
+          Therapies &amp; Treatment
         </button>
       </div>
 
-      {/* ===== TAB NAVIGATION (V5.26 Strict font-normal, Active Dark Cyan) ===== */}
-      <nav
+      {/* ===== FULL-WIDTH CENTERED TAB NAVIGATION (V5.29 font-normal, Active Dark Cyan) ===== */}
+      <div
+        role="tablist"
         aria-label="Speech and Language Therapy sections"
-        className="flex flex-wrap gap-2.5 pb-2"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-8 clear-both"
       >
         {speechTabs.map((tab) => {
           const isActive = activeTab === tab.id;
@@ -82,9 +83,10 @@ export function SpeechTherapy({
             <button
               key={tab.id}
               type="button"
+              role="tab"
+              aria-selected={isActive}
               onClick={() => handleTabChange(tab.id)}
-              aria-current={isActive ? 'page' : undefined}
-              className={`px-4 py-2.5 rounded-lg font-normal text-sm transition-colors duration-200 shadow-sm whitespace-nowrap ${
+              className={`w-full px-4 py-3 rounded-md transition-colors duration-200 font-normal text-sm shadow-sm text-center flex items-center justify-center ${
                 isActive
                   ? 'bg-[#0A9DC4] text-white'
                   : 'bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white'
@@ -94,7 +96,7 @@ export function SpeechTherapy({
             </button>
           );
         })}
-      </nav>
+      </div>
 
       {/* ===== ACTIVE TAB CONTENT ===== */}
       {activeTab === 'foundations' && (

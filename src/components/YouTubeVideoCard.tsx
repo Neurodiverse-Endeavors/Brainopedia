@@ -3,7 +3,8 @@ import { Play } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 
 interface YouTubeVideoCardProps {
-  videoId: string;
+  videoId?: string;
+  playlistId?: string;
   heading: string;
   iframeTitle: string;
   sourceLabel?: string;
@@ -16,6 +17,7 @@ interface YouTubeVideoCardProps {
 
 export function YouTubeVideoCard({
   videoId,
+  playlistId,
   heading,
   iframeTitle,
   sourceLabel,
@@ -23,33 +25,24 @@ export function YouTubeVideoCard({
   logoSrc = '/images/brainopedia-bulb-logo.webp',
   posterSrc,
   posterAlt,
-  variant = 'dark',
 }: YouTubeVideoCardProps) {
   const [isPlaying, setIsPlaying] = useState(false);
 
-  const isDark = variant === 'dark';
+  const embedSrc = playlistId
+    ? `https://www.youtube.com/embed/videoseries?list=${playlistId}&rel=0&autoplay=1`
+    : `https://www.youtube.com/embed/${videoId}?rel=0&autoplay=1`;
 
   return (
-    <div
-      className={`max-w-2xl mx-auto w-full my-6 rounded-xl font-spartan ${
-        isDark
-          ? 'bg-slate-900 p-6 shadow-lg border-2 border-[#0c264d]'
-          : 'bg-white p-5 shadow-sm border border-[#0c264d]/20'
-      }`}
-    >
-      <h3
-        className={`font-bold mb-4 text-center font-spartan ${
-          isDark ? 'text-white text-xl' : 'text-[#0c264d] text-base'
-        }`}
-      >
+    <div className="max-w-2xl mx-auto w-full my-6 rounded-xl font-spartan bg-white p-5 shadow-sm border border-[#0c264d]/20">
+      <h3 className="font-bold mb-4 text-center font-spartan text-[#0c264d] text-base">
         {heading}
       </h3>
 
-      <div className="relative w-full overflow-hidden pt-[56.25%] rounded-lg shadow-inner border border-[#0c264d]/15 bg-[#0c264d]">
+      <div className="relative w-full overflow-hidden pt-[56.25%] rounded-lg shadow-inner bg-[#0c264d] border border-[#0c264d]/20">
         {isPlaying ? (
           <iframe
             className="absolute top-0 left-0 w-full h-full rounded-lg"
-            src={`https://www.youtube.com/embed/${videoId}?rel=0&autoplay=1`}
+            src={embedSrc}
             title={iframeTitle}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
@@ -59,9 +52,9 @@ export function YouTubeVideoCard({
             type="button"
             onClick={() => setIsPlaying(true)}
             aria-label={`Play video: ${iframeTitle}`}
-            className="group absolute inset-0 w-full h-full flex flex-col items-center justify-center p-4 sm:p-6 text-center cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#ffd166]"
+            className="group absolute inset-0 w-full h-full bg-[#0c264d] flex flex-col items-center justify-center p-4 sm:p-6 text-center cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#ffd166]"
           >
-            {posterSrc ? (
+            {posterSrc && (
               <>
                 <ImageWithFallback
                   src={posterSrc}
@@ -70,17 +63,17 @@ export function YouTubeVideoCard({
                 />
                 <div className="absolute inset-0 bg-[#0c264d]/45 group-hover:bg-[#0c264d]/30 transition-colors duration-200" />
               </>
-            ) : (
-              <div className="absolute inset-0 bg-gradient-to-br from-[#0c264d] via-[#0c264d] to-[#576d8e]" />
             )}
 
             <div className="relative z-10 flex flex-col items-center gap-2.5 sm:gap-3 max-w-lg">
               {!posterSrc && (
-                <ImageWithFallback
-                  src={logoSrc}
-                  alt="Brainopedia glowing cyan brain lightbulb logo"
-                  className="w-20 sm:w-24 max-w-full h-auto object-contain transition-transform duration-200 group-hover:scale-105"
-                />
+                <div className="bg-[#0c264d] p-1 rounded-lg flex items-center justify-center">
+                  <ImageWithFallback
+                    src={logoSrc}
+                    alt="Brainopedia glowing cyan brain lightbulb logo"
+                    className="w-20 sm:w-24 max-w-full h-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                  />
+                </div>
               )}
 
               {sourceLabel && (
@@ -109,11 +102,7 @@ export function YouTubeVideoCard({
       </div>
 
       {caption && (
-        <p
-          className={`text-xs leading-relaxed text-left mt-3 ${
-            isDark ? 'text-slate-300' : 'text-slate-600'
-          }`}
-        >
+        <p className="text-xs leading-relaxed text-left mt-3 text-slate-600">
           {caption}
         </p>
       )}

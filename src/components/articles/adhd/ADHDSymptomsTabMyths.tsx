@@ -405,7 +405,7 @@ export function ADHDSymptomsTabMyths({
         <ImageWithFallback
           src="/images/adhd/adhd-myths-justice.webp"
           alt="Lady Justice statue"
-          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
+          className="block mx-auto w-52 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
         {/* 6 Cards — Alternating Dark Cyan & Gold CSS Diamonds */}

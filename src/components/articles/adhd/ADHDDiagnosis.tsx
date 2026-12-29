@@ -97,7 +97,7 @@ export function ADHDDiagnosis({ setCurrentArticle, initialTab }: ADHDDiagnosisPr
             ========================================= */}
         <TabsContent value="process" className="space-y-8 animate-fadeIn">
           {/* Section 1: Overview */}
-          <section className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
+          <section className="bg-[#ffd166]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
             <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
               Clinical Evaluation
             </p>
