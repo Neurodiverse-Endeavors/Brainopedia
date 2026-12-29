@@ -8,77 +8,18 @@ import {
   Sun,
 } from 'lucide-react';
 import { ImageWithFallback } from '../../../figma/ImageWithFallback';
+import { YouTubeVideoCard } from '../../../YouTubeVideoCard';
 
 interface SleepContentProps {
   setCurrentArticle?: (article: string) => void;
 }
-
-interface MedicalRuleOutItem {
-  name: string;
-  tag: string;
-  subtitle: string;
-  citation?: string;
-  stripe: string;
-  tagClass: string;
-  details: string;
-  whatToAsk: string;
-}
-
-const medicalRuleOuts: MedicalRuleOutItem[] = [
-  {
-    name: 'Restless Legs Syndrome (RLS) & Low Ferritin',
-    tag: 'Often Overlooked',
-    subtitle: 'Leg Discomfort, Kicking & Iron-Store Links',
-    citation: '6',
-    stripe: 'bg-[#0c264d]',
-    tagClass: 'bg-[#0c264d] text-[#ffd166]',
-    details:
-      'Restless legs syndrome causes an uncomfortable urge to move the legs at rest—especially in the evening—and frequently gets misread as behavioral "bedtime stalling." In a pediatric sleep-clinic study of autistic children with chronic insomnia, 39% met criteria for RLS. Because brain iron helps regulate dopamine pathways involved in calm nighttime movement, low stored iron (ferritin) often overlaps with selective eating and restless sleep.',
-    whatToAsk:
-      'Ask your clinician about checking serum ferritin (not just basic hemoglobin) when bedtime leg kicking, pacing, or restless tossing is present—especially alongside narrow food intake.',
-  },
-  {
-    name: 'Gastrointestinal Pain, Reflux & Constipation',
-    tag: 'Hidden Discomfort',
-    subtitle: 'Nighttime Waking Driven by Physical Belly Pain',
-    stripe: 'bg-[#ffd166]',
-    tagClass: 'bg-[#ffd166] text-[#0c264d]',
-    details:
-      'Lying flat at bedtime makes acid reflux (GERD) and trapped-stool pressure feel noticeably worse. Autistic children and adults who experience chronic constipation, reflux, or food-pipe inflammation often wake abruptly 1 to 3 hours after falling asleep, arch their backs, or stay awake crying or pacing without being able to name stomach pain.',
-    whatToAsk:
-      'Track stool frequency, throat clearing, and nighttime waking patterns for a week and discuss medical GI screening with a pediatrician or gastroenterologist before assuming waking is purely behavioral.',
-  },
-  {
-    name: 'Sleep-Disordered Breathing & Sleep Apnea',
-    tag: 'Airway Check',
-    subtitle: 'Snoring, Mouth Breathing & Fragmented Rest',
-    stripe: 'bg-[#0c264d]',
-    tagClass: 'bg-[#0c264d] text-[#ffd166]',
-    details:
-      'Enlarged tonsils or adenoids, nasal allergies, low muscle tone, or obstructive sleep apnea (OSA) can repeatedly jolt the brain out of deep restorative sleep. Even when someone appears to spend enough hours in bed, micro-arousals leave them exhausted, emotionally raw, and struggling with attention the next day.',
-    whatToAsk:
-      'Report habitual snoring, gasping, pauses in breathing, heavy nighttime sweating, or persistent mouth breathing—an overnight sleep study (polysomnography) or ENT evaluation can clarify airway issues.',
-  },
-  {
-    name: 'Nocturnal Seizures & Medication Timing',
-    tag: 'Clinical Review',
-    subtitle: 'Co-Occurring Epilepsy & Prescription Side Effects',
-    citation: '8',
-    stripe: 'bg-[#ffd166]',
-    tagClass: 'bg-[#ffd166] text-[#0c264d]',
-    details:
-      'Autistic people have higher lifetime rates of co-occurring epilepsy, and subtle nighttime seizures can fragment sleep architecture without obvious daytime signs. In addition, common medications for co-occurring ADHD, anxiety, or asthma—such as late-day stimulants, activating SSRIs, or steroid inhalers—can delay sleep onset or cause early waking.',
-    whatToAsk:
-      'Follow the American Academy of Neurology guideline by reviewing all current prescriptions, over-the-counter medicines, and caffeine intake with your prescriber before adding sleep aids.',
-  },
-];
 
 export function SleepContent({ setCurrentArticle }: SleepContentProps) {
   return (
     <div className="space-y-8 animate-fadeIn w-full max-w-full min-w-0 font-spartan">
       {/* ==========================================
           SECTION 1: WHY SLEEP IS DIFFERENT IN AUTISM (Gold #ffd166 + Navy #0c264d)
-          Treatment: Centered w-96 Graphic + 2-Column Split Dossier with Matched Full-Width Top Header Bars
+          Treatment: Centered w-96 Graphic + 2-Column Split Dossier + Style A Video Card
       ========================================== */}
       <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
@@ -140,11 +81,21 @@ export function SleepContent({ setCurrentArticle }: SleepContentProps) {
             </div>
           </div>
         </div>
+
+        {/* V5.29 Style A: Framed Standard Video Explainer */}
+<YouTubeVideoCard
+          videoId="Q2a75v8wzgU"
+          heading="Featured Video: The Connection Between Autism and Sleep"
+          iframeTitle="The Connection Between Autism and Sleep"
+          sourceLabel="The Transmitter"
+          caption="A concise neuroscience overview from The Transmitter explaining what drives sleep disruption in autistic people, including how co-occurring anxiety and ADHD interfere with winding down."
+          variant="light"
+        />
       </section>
 
       {/* ==========================================
           SECTION 2: MEDICAL RULE-OUTS FIRST (Navy #0c264d + Gold #ffd166)
-          Treatment: Strictly Icon-Free Split-Rail Dossier (4 / 8 Layout with w-1.5 Left 3D Stripes)
+          Treatment: Strictly Icon-Free Split-Rail Dossier (4 / 8 Inline JSX Cards with w-1.5 Left 3D Stripes)
       ========================================== */}
       <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
@@ -158,49 +109,123 @@ export function SleepContent({ setCurrentArticle }: SleepContentProps) {
           Before focusing solely on bedtime routines or sleep aids, the American Academy of Neurology (AAN) practice guideline recommends evaluating coexisting medical conditions and medications that physically interrupt sleep.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">8</sup> Catching these treatable root causes often unlocks better rest far faster than behavioral strategies alone:
         </p>
 
-        {/* Icon-Free Split-Rail Dossier (Mandatory V5.29 Navy Outer Rule — Zero Inner Icons/Dots/Diamonds) */}
+        {/* Icon-Free Split-Rail Dossier — Plain Inline Editable JSX Cards (Zero Inner Icons/Dots/Diamonds) */}
         <div className="max-w-5xl mx-auto space-y-4">
-          {medicalRuleOuts.map((item) => (
-            <div
-              key={item.name}
-              className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200"
-            >
-              <div className={`absolute left-0 top-0 bottom-0 w-1.5 ${item.stripe}`} />
+          {/* Card 1: RLS & Low Ferritin */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]" />
+            <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
               <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
-                <span
-                  className={`${item.tagClass} text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0 self-start`}
-                >
-                  {item.tag}
+                <span className="bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug self-start">
+                  Often Overlooked
                 </span>
                 <h3 className="text-[#0c264d] font-bold text-base">
-                  {item.name}
-                  {item.citation && (
-                    <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">
-                      {item.citation}
-                    </sup>
-                  )}
+                  Restless Legs Syndrome (RLS) &amp; Low Ferritin
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup>
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed text-left">
-                  {item.subtitle}
+                  Leg Discomfort, Kicking &amp; Iron-Store Links
                 </p>
               </div>
               <div className="lg:col-span-8 min-w-0 p-5 space-y-2.5 flex flex-col justify-center">
                 <p className="text-sm text-slate-700 leading-relaxed text-left">
-                  {item.details}
+                  Restless legs syndrome causes an uncomfortable urge to move the legs at rest—especially in the evening—and frequently gets misread as behavioral &ldquo;bedtime stalling.&rdquo; In a pediatric sleep-clinic study of autistic children with chronic insomnia, 39% met criteria for RLS. Because brain iron helps regulate dopamine pathways involved in calm nighttime movement, low stored iron (ferritin) often overlaps with selective eating and restless sleep.
                 </p>
                 <p className="text-xs text-slate-700 leading-relaxed text-left pt-2 border-t border-gray-100">
                   <strong className="text-[#0c264d]">What to Discuss With Your Clinician:</strong>{' '}
-                  {item.whatToAsk}
+                  Ask your clinician about checking serum ferritin (not just basic hemoglobin) when bedtime leg kicking, pacing, or restless tossing is present—especially alongside narrow food intake.
                 </p>
               </div>
             </div>
-          ))}
+          </div>
+
+          {/* Card 2: Gastrointestinal Pain, Reflux & Constipation */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]" />
+            <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+              <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
+                <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug self-start">
+                  Hidden Discomfort
+                </span>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Gastrointestinal Pain, Reflux &amp; Constipation
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed text-left">
+                  Nighttime Waking Driven by Physical Belly Pain
+                </p>
+              </div>
+              <div className="lg:col-span-8 min-w-0 p-5 space-y-2.5 flex flex-col justify-center">
+                <p className="text-sm text-slate-700 leading-relaxed text-left">
+                  Lying flat at bedtime makes acid reflux (GERD) and trapped-stool pressure feel noticeably worse. Autistic children and adults who experience chronic constipation, reflux, or food-pipe inflammation often wake abruptly 1 to 3 hours after falling asleep, arch their backs, or stay awake crying or pacing without being able to name stomach pain.
+                </p>
+                <p className="text-xs text-slate-700 leading-relaxed text-left pt-2 border-t border-gray-100">
+                  <strong className="text-[#0c264d]">What to Discuss With Your Clinician:</strong>{' '}
+                  Track stool frequency, throat clearing, and nighttime waking patterns for a week and discuss medical GI screening with a pediatrician or gastroenterologist before assuming waking is purely behavioral.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 3: Sleep-Disordered Breathing & Sleep Apnea */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]" />
+            <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+              <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
+                <span className="bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug self-start">
+                  Airway Check
+                </span>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Sleep-Disordered Breathing &amp; Sleep Apnea
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed text-left">
+                  Snoring, Mouth Breathing &amp; Fragmented Rest
+                </p>
+              </div>
+              <div className="lg:col-span-8 min-w-0 p-5 space-y-2.5 flex flex-col justify-center">
+                <p className="text-sm text-slate-700 leading-relaxed text-left">
+                  Enlarged tonsils or adenoids, nasal allergies, low muscle tone, or obstructive sleep apnea (OSA) can repeatedly jolt the brain out of deep restorative sleep. Even when someone appears to spend enough hours in bed, micro-arousals leave them exhausted, emotionally raw, and struggling with attention the next day.
+                </p>
+                <p className="text-xs text-slate-700 leading-relaxed text-left pt-2 border-t border-gray-100">
+                  <strong className="text-[#0c264d]">What to Discuss With Your Clinician:</strong>{' '}
+                  Report habitual snoring, gasping, pauses in breathing, heavy nighttime sweating, or persistent mouth breathing—an overnight sleep study (polysomnography) or ENT evaluation can clarify airway issues.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 4: Nocturnal Seizures & Medication Timing */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]" />
+            <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+              <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
+                <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug self-start">
+                  Clinical Review
+                </span>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Nocturnal Seizures &amp; Medication Timing
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">8</sup>
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed text-left">
+                  Co-Occurring Epilepsy &amp; Prescription Side Effects
+                </p>
+              </div>
+              <div className="lg:col-span-8 min-w-0 p-5 space-y-2.5 flex flex-col justify-center">
+                <p className="text-sm text-slate-700 leading-relaxed text-left">
+                  Autistic people have higher lifetime rates of co-occurring epilepsy, and subtle nighttime seizures can fragment sleep architecture without obvious daytime signs. In addition, common medications for co-occurring ADHD, anxiety, or asthma—such as late-day stimulants, activating SSRIs, or steroid inhalers—can delay sleep onset or cause early waking.
+                </p>
+                <p className="text-xs text-slate-700 leading-relaxed text-left pt-2 border-t border-gray-100">
+                  <strong className="text-[#0c264d]">What to Discuss With Your Clinician:</strong>{' '}
+                  Follow the American Academy of Neurology guideline by reviewing all current prescriptions, over-the-counter medicines, and caffeine intake with your prescriber before adding sleep aids.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ==========================================
           SECTION 3: SENSORY ENVIRONMENTS, ROUTINES & LIFESPAN STRATEGIES (Gold #ffd166 + Navy #0c264d)
-          Treatment: Centered w-96 Graphic + Wide Horizontal Blocks with Smaller Double-Ring Circle Badges
+          Treatment: Centered w-96 Graphic + Wide Horizontal Blocks with Smaller Double-Ring Circle Badges + Style B Video Card
       ========================================== */}
       <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
@@ -321,11 +346,23 @@ export function SleepContent({ setCurrentArticle }: SleepContentProps) {
             </div>
           </div>
         </div>
+
+        {/* V5.29 Style B: Dark Slate Feature Card (Lived-Experience Practical Remedies) */}
+
+<YouTubeVideoCard
+          videoId="H8uR2DeqU10"
+          heading="Video: Autism and Sleep — 5 Common Challenges & Practical Remedies"
+          iframeTitle="Autism and Sleep: 5 Common Challenges and Practical Remedies"
+          sourceLabel="Mom on the Spectrum"
+          caption="Autistic creator Taylor Heaton (Mom on the Spectrum) shares lived-experience perspectives on bedtime transition hurdles, sensory barriers, and everyday accommodations that make winding down gentler."
+          variant="dark"
+        />
+  
       </section>
 
       {/* ==========================================
           SECTION 4: MELATONIN & CLINICAL EVIDENCE (Navy #0c264d + Gold #ffd166)
-          Treatment: Strictly Icon-Free 3D Left-Accent-Stripe Cards (Mandatory V5.29 Navy Outer Rule)
+          Treatment: Strictly Icon-Free 3D Left-Accent-Stripe Cards + Style B Clinical Webinar Card
       ========================================== */}
       <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
@@ -349,7 +386,7 @@ export function SleepContent({ setCurrentArticle }: SleepContentProps) {
                 <h3 className="text-[#0c264d] font-bold text-base">
                   What the American Academy of Neurology (AAN) Recommends<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">8</sup>
                 </h3>
-                <span className="bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0">
+                <span className="bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug">
                   Clinical Standard
                 </span>
               </div>
@@ -399,6 +436,16 @@ export function SleepContent({ setCurrentArticle }: SleepContentProps) {
             </div>
           </div>
         </div>
+
+        {/* V5.29 Style B: Dark Slate Clinical Webinar Feature Card */}
+<YouTubeVideoCard
+          videoId="ZRDi_rE9onc"
+          heading="Video: Sleep & Autism Research Updates (Beth Malow, M.D.)"
+          iframeTitle="Research Updates: Bringing Sleep and Autism into Community Settings"
+          sourceLabel="Autism Research Institute · 2025"
+          caption="Vanderbilt neurologist Dr. Beth Malow (Autism Research Institute, 2025) walks through multifactorial sleep issues, emotion regulation, parent sleep education trials, bedtime resistance, night waking, and sleep medications."
+          variant="dark"
+        />
       </section>
 
       {/* ==========================================
@@ -467,16 +514,16 @@ export function SleepContent({ setCurrentArticle }: SleepContentProps) {
                   If sudden nighttime waking, arching, throat clearing, or bedtime distress comes alongside constipation or reflux clues, addressing physical digestive pain often transforms sleep quality. Explore our in-depth guide on hidden GI discomfort, vagal signaling, and evidence-based gut care:
                 </p>
                 <div className="pt-1">
- <button
-  type="button"
-  onClick={() => {
-    sessionStorage.setItem('asdGutReturnTab', 'sleep');
-    setCurrentArticle?.('autism-biomedical-gut');
-  }}
-  className="px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded-lg hover:bg-[#0c264d] hover:text-white transition-colors duration-200 font-bold text-sm shadow-sm"
->
-  Read more →
-</button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sessionStorage.setItem('asdGutReturnTab', 'sleep');
+                      setCurrentArticle?.('autism-biomedical-gut');
+                    }}
+                    className="px-4 py-2 bg-[#ffd166] text-[#0c264d] rounded-lg hover:bg-[#0c264d] hover:text-white transition-colors duration-200 font-bold text-sm shadow-sm"
+                  >
+                    Read more →
+                  </button>
                 </div>
               </div>
             </div>

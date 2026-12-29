@@ -25,31 +25,6 @@ interface GutPriorityGuide {
   jumps: { label: string; targetId: string }[];
 }
 
-interface EcosystemItem {
-  name: string;
-  tag: string;
-  subtitle: string;
-  citation: string;
-  stripe: string;
-  tagClass: string;
-  bigPicture: string;
-  summary: string;
-}
-
-interface DietaryProtocolItem {
-  name: string;
-  tag: string;
-  subtitle: string;
-  citation?: string;
-  stripe: string;
-  tagClass: string;
-  bigPicture: string;
-  summary: string;
-  pros: string;
-  cons: string;
-  takeaway?: string;
-}
-
 const gutPriorityGuides: GutPriorityGuide[] = [
   {
     id: 'constipation-reflux',
@@ -131,141 +106,6 @@ const gutPriorityGuides: GutPriorityGuide[] = [
   },
 ];
 
-const dietaryProtocols: DietaryProtocolItem[] = [
-  {
-    name: 'Gluten-Free / Casein-Free (GFCF)',
-    tag: 'Most Studied',
-    subtitle: 'Small Sample Sizes (n), Blinding Trade-Offs & Fiber Risks',
-    citation: '5, 12, 13',
-    stripe: 'bg-[#0c264d]',
-    tagClass: 'bg-[#0c264d] text-[#2abcd4]',
-    bigPicture:
-      'Going gluten-free and dairy-free is the most talked-about autism diet, yet the science behind it remains surprisingly murky because almost every study has been tiny. When a trial only includes 14 to 20 children, it can easily miss a real benefit in a smaller subgroup—or make a normal developmental leap look like a breakthrough by chance. What we do know with certainty is that cutting dairy and fortified grains brings documented risks for calcium, vitamin D, B12, protein, constipation, and family mealtime stress. Because the downsides are well-known while group benefits remain unproven, doctors advise checking for celiac disease or dairy allergy first rather than starting a blanket GFCF diet.',
-    summary:
-      'Originally proposed under the "opioid excess" idea (suggesting partly digested wheat and dairy proteins slip across a leaky gut wall), GFCF research is limited mainly by tiny study sizes (n), high dropout rates from picky eating, and little funding for large non-drug trials. Strict double-blind studies—where neither families nor researchers know who eats real gluten/casein versus identical decoy snacks—had to stay very small (Hyman et al., 2016, n = 14; Elder et al., 2006, n = 15), creating a high risk of missed responders (false negatives / Type II error) if only a small subgroup reacts. Larger or single-blind trials where parents knew what their child ate (Knivsberg et al., 2002, n = 20; Whiteley et al., 2010, n = 72; and Piwowarczyk et al., 2020, n = 66 testing a gluten-free diet) carry a higher risk of false alarms from natural developmental leaps or parent hope (false positives / Type I error). Even combined, pooled data remains small and low-certainty by standard clinical rating rules (GRADE): Keller et al. (2021; 6 trials, N = 143) found no significant change in clinician-rated core traits, whereas Quan et al. (2022; 8 mostly single-blind trials, N = 297) noted modest dips in repetitive behaviors and cognition without social or communication changes. Recent nutrition reviews also warn that cutting grains often drops fermentable fiber, lowering beneficial Bifidobacterium and worsening chronic constipation.',
-    pros: 'Provides clear, meaningful GI relief when an individual has confirmed celiac disease (always test before removing gluten), wheat or dairy allergy, or clinically observed lactose/casein intolerance.',
-    cons: 'Eliminating dairy and fortified grains without careful dietitian-guided replacements carries well-documented risks for calcium, vitamin D, protein, and B12 shortfalls—alongside lower bone mineral density, worsened constipation, and substantial financial and mealtime burden.',
-    takeaway:
-      'Current evidence shows an absence of proof rather than proof of absence: researchers cannot credibly claim GFCF treats core autism traits, nor rule out benefit in a specific subgroup. Because nutritional downsides are well-documented while group-level benefits remain uncertain, clinicians advise against blanket GFCF diets—recommending medical rule-outs first (celiac blood tests before stopping gluten, allergy or lactose screening), followed only by a time-limited, dietitian-guided personal elimination and reintroduction trial (n-of-1) with structured symptom logs if a family still chooses to test triggers.',
-  },
-  {
-    name: 'Low-FODMAP, SCD & GAPS Diets',
-    tag: 'Highly Restrictive',
-    subtitle: 'Restricting Fermentable Carbohydrates & Complex Sugars',
-    citation: '5',
-    stripe: 'bg-[#2abcd4]',
-    tagClass: 'bg-[#2abcd4] text-[#0c264d]',
-    bigPicture:
-      'These strict diets cut out large families of carbohydrates, grains, starches, and natural sugars in hopes of calming gas, bloating, or unwanted gut bacteria. While a short, dietitian-guided low-FODMAP check can sometimes help older teens or adults pinpoint IBS-type bloating triggers, none of these diets has strong clinical trials supporting routine use for autism. Staying on grain-free or low-FODMAP plans long-term actually starves helpful fiber-loving bacteria. For someone who already eats a narrow list of foods, heavy restrictions can quickly cause weight loss, nutrient gaps, and severe mealtime burnout.',
-    summary:
-      'Low-FODMAP diets temporarily pause specific fermentable carbohydrates (sugars that gas easily in the gut) to calm bloating or IBS-like pain, while the Specific Carbohydrate Diet (SCD) and GAPS cut grains, starches, and complex sugars in favor of broths and fermented foods. Neither SCD nor GAPS has large randomized controlled trials supporting routine autism use, and 2025 nutritional reviews caution that staying on low-FODMAP or grain-free diets long-term cuts prebiotic fuel for beneficial Bifidobacterium.',
-    pros: 'Short-term, dietitian-guided low-FODMAP trials may help identify specific carbohydrate triggers in older youth or adults with painful IBS-type bloating.',
-    cons: 'Extended restriction is hard to sustain alongside sensory food selectivity, raising risks of calorie deficits, weight loss, micronutrient gaps, reduced microbial diversity, and family mealtime burnout.',
-  },
-  {
-    name: 'Emulsifiers & Targeted Elimination Trials',
-    tag: 'Symptom-Guided',
-    subtitle: 'Food Additives, Dyes & Structured Reintroduction',
-    citation: '14',
-    stripe: 'bg-[#0c264d]',
-    tagClass: 'bg-[#0c264d] text-[#2abcd4]',
-    bigPicture:
-      'Instead of banning entire food groups like all wheat or all dairy indefinitely, newer research points toward smaller, smarter experiments. A major 2025 study found that gut bacteria in autistic children may react more strongly to certain packaged-food stabilizers called emulsifiers. Pausing just one specific additive or suspected trigger food for a short window—keeping a simple comfort log, then reintroducing it to check—lets families test real-life effects cleanly. This narrower approach protects safe foods while keeping family meals far less stressful.',
-    summary:
-      'Rather than banning whole food groups indefinitely, emerging data point toward practical, narrower checks. The December 2025 Nature Communications study of 818 children noted heightened microbial sensitivity to synthetic emulsifiers (additives used to thicken or stabilize packaged foods, such as polysorbate-80 and carrageenan) in autistic participants compared to peers. Short-term, symptom-logged trials pausing synthetic dyes, specific emulsifiers, or suspected allergens—followed by planned reintroduction—help families test triggers without shrinking safe foods unnecessarily.',
-    pros: 'Keeps the overall diet broader and less stressful while testing whether specific ultra-processed additives or food triggers worsen bloating, stools, or irritability.',
-    cons: 'Multi-trigger or low-oxalate protocols have limited autism-specific trial evidence; stacking restrictions without systematic reintroduction often narrows an already small food repertoire.',
-  },
-  {
-    name: 'Sensory Selectivity, ARFID & Breaking the Cycle',
-    tag: 'Critical Guardrail',
-    subtitle: 'Protecting Safe Foods, Fiber & Micronutrients',
-    stripe: 'bg-[#2abcd4]',
-    tagClass: 'bg-[#2abcd4] text-[#0c264d]',
-    bigPicture:
-      'Many autistic children and adults experience intense sensory aversions to food textures, smells, or flavors—or a clinical feeding condition called ARFID—meaning they depend on a small set of predictable safe foods to stay nourished. This can create a tough loop where low fiber leads to constipation and stomach pain, which in turn makes trying new foods feel even harder. Removing a person’s few accepted foods without sensory-friendly replacements can rapidly backfire, deepening food refusal and anxiety. Protecting reliable nourishment and a calm relationship with eating always comes first.',
-    summary:
-      'Many autistic children and adults experience intense sensory food aversions or co-occurring Avoidant/Restrictive Food Intake Disorder (ARFID), relying on a small set of predictable safe foods. Current nutrition guidance highlights a self-reinforcing loop: sensory restriction lowers dietary fiber and micronutrient intake, which narrows microbial diversity and worsens constipation and abdominal pain. Removing a person’s few accepted foods without sensory-acceptable replacements can rapidly backfire.',
-    pros: 'Gradual, pressure-free food expansion paired with clinician-guided, clear dissolvable prebiotic fibers (such as partially hydrolyzed guar gum or GOS) supports regularity while honoring sensory limits.',
-    cons: 'Unmonitored elimination diets deepen mealtime anxiety, heighten food refusal, and increase risks of iron, zinc, calcium, vitamin D, and B12 deficiencies.',
-  },
-];
-
-const ecosystemAndPathways: EcosystemItem[] = [
-  {
-    name: 'Bacterial Cohorts & Family Patterns',
-    tag: 'Bacteria',
-    subtitle: 'Age-Specific Shifts & Shared Household Signatures',
-    citation: '26, 28',
-    stripe: 'bg-[#0c264d]',
-    tagClass: 'bg-[#0c264d] text-[#2abcd4]',
-    bigPicture:
-      'There is no single "autism gut bacteria" signature that looks the same in every person. Instead, gut bacteria shift naturally as children grow, with the biggest imbalances typically showing up during the toddler and preschool years. Family studies also reveal that autistic children share many gut patterns with their mothers and siblings simply because they share genetics, homes, and everyday meals. What shows up on a stool test reflects age, household habits, and biology working together.',
-    summary:
-      'Large multi-country datasets highlight nuanced bacterial patterns shaped by age and family environment. A 2024 genetic analysis of stool samples (metagenomic study) from 1,627 children identified multikingdom microbial markers alongside reduced antioxidant and vitamin-making pathways (including ubiquinol-7 and thiamine diphosphate). A 2025 Bulgarian cohort of 302 children and young adults (ages 2–19) reported lower Actinobacteria and higher Proteobacteria, with imbalances most pronounced between ages 0 and 4. Family studies further underscore shared genetics and household influences: a 2025 study of 19 families found lower Bifidobacterium and higher Bacteroides and Clostridium in autistic children compared to siblings, while a 2026 Mexican family study observed closer microbiome similarity between autistic children and their mothers than their fathers.',
-  },
-  {
-    name: 'Gut Fungi (The Mycobiome)',
-    tag: 'Fungi',
-    subtitle: 'Candida Signals vs. Family Dietary Controls',
-    citation: '29',
-    stripe: 'bg-[#2abcd4]',
-    tagClass: 'bg-[#2abcd4] text-[#0c264d]',
-    bigPicture:
-      'Bacteria are not the only residents of the digestive tract—healthy guts also contain small amounts of natural yeasts and fungi, including Candida. Some studies have picked up higher Candida signals in autistic children, which is why "yeast overgrowth" comes up so often in online parent groups. However, most of those studies are one-time snapshots that cannot tell whether yeast caused symptoms or simply grew after antibiotics, constipation, or a sweeter diet. When researchers compared whole families using weekly food logs, overall fungal variety looked much the same across autistic kids, siblings, and parents.',
-    summary:
-      'A 2026 systematic review in Frontiers in Microbiology pooled human fungal data (254 ASD cases vs. 161 controls) and reported higher Candida-related yeast detection and antibody positivity in autistic children. Crucially, the authors emphasized that most studies are one-time snapshots, mix stool fungal DNA with blood antibody tests, and cannot prove whether fungal shifts cause symptoms or simply follow diet, antibiotic exposure, or GI issues. Supporting that caution, a 2025 observational family study (Di Benedetto et al.) pairing fungal sequencing with 7-day food logs across autistic children, siblings, and parents found no significant differences in overall fungal diversity across family members—noting that eating patterns tracked more closely with behavioral challenges.',
-  },
-  {
-    name: 'Gut Viruses (The Virome & Bacteriophages)',
-    tag: 'Virome',
-    subtitle: 'Lower Viral Diversity & Shifts in Bacterial-Targeting Phages',
-    citation: '30',
-    stripe: 'bg-[#0c264d]',
-    tagClass: 'bg-[#0c264d] text-[#2abcd4]',
-    bigPicture:
-      'Hearing about "gut viruses" can sound alarming, but most viruses living in the digestive tract do not infect human cells or make people sick. Instead, they act like microscopic gardeners—infecting gut bacteria to keep different bacterial populations in healthy balance. Early research found less variety in these helpful bacterial viruses among autistic children compared to non-autistic peers. Still, scientists are cautious because everyday diet and home environments can easily shift viral populations too.',
-    summary:
-      'Moving beyond bacteria and yeast, an October 2025 viral stool-sequencing study in Frontiers in Cellular and Infection Microbiology reported lower overall viral diversity and distinct viral community structures in autistic children compared to neurotypical peers. Bacteriophages—specialized viruses that infect gut bacteria rather than human cells and help regulate bacterial populations—accounted for the largest differences, including higher proportions of Podoviridae and altered levels of Microviridae targeting Bacteroides and Prevotella. As with bacterial studies, the authors cautioned that unmeasured diet and environmental variables may contribute to these viral differences.',
-  },
-  {
-    name: 'Tryptophan, Kynurenate & Brain Imaging',
-    tag: 'Metabolites',
-    subtitle: 'Protective Gut Messengers Linked to Brain Activity',
-    citation: '31',
-    stripe: 'bg-[#2abcd4]',
-    tagClass: 'bg-[#2abcd4] text-[#0c264d]',
-    bigPicture:
-      'When you eat everyday protein foods, gut microbes help break down an amino acid called tryptophan and steer it down different chemical paths. Depending on which path it takes, it can become either soothing, brain-protective messengers or more irritating ones. In a 2025 brain-scan study of children and teens, autistic youth had lower levels of one key protective gut messenger, and those lower levels lined up with noticeable differences in brain activity. That offers a compelling clue that gut chemistry and brain signaling interact, though it still does not prove one causes the other.',
-    summary:
-      'Gut microbes help steer whether dietary tryptophan (a common amino acid from food) converts into serotonin or enters the kynurenine pathway—producing protective kynurenic acid (kynurenate) or potentially irritating quinolinic acid. In June 2025, a collaborative UCLA and USC study published in Nature Communications combined stool chemistry tests, functional MRI brain scans, and behavioral assessments in 84 children and teens (ages 8–17, half with ASD). Autistic youth showed significantly lower gut-derived metabolites—particularly kynurenate—which correlated with differences in task-based brain activity and symptom severity, aligning with 2026 scoping reviews noting altered blood serotonin and heightened stress-hormone (HPA-axis) reactivity.',
-  },
-  {
-    name: 'GABA, Glutamate & Brain Signaling Balance',
-    tag: 'Signaling',
-    subtitle: 'Calming vs. Activating Pathways & Realistic Effect Sizes',
-    citation: '32',
-    stripe: 'bg-[#0c264d]',
-    tagClass: 'bg-[#0c264d] text-[#2abcd4]',
-    bigPicture:
-      'Your brain relies on a steady balance between calming chemical signals (like GABA) and revving-up signals (like glutamate) to handle sensory input and daily stress. Interestingly, certain gut bacteria also produce and recycle those exact same chemicals, leading scientists to explore how they might talk to the brain along the vagus nerve. While recent studies noticed modest shifts in GABA-making bacteria among children with higher support needs, a massive 2026 study gave a healthy reality check. Across hundreds of children, autism traits themselves explained less than 1% of overall gut microbiome differences.',
-    summary:
-      'Certain gut bacteria synthesize or break down GABA (the brain’s main calming chemical messenger) and glutamate (its main activating messenger), with 2026 reviews exploring how shifts in GABA-producing pathways may interact with vagus nerve signaling and sensory processing. A November 2026 stool-sequencing analysis of 720 children with ASD and 151 controls found lower levels of the fiber-fermenting bacterium Lachnospiraceae AM48_27BH alongside altered GABA-making and waste-breakdown (putrescine degradation) pathways in children with higher clinical severity—yet also offered an important reality check: clinical traits explained less than 1% of overall microbiome variance.',
-  },
-  {
-    name: 'Short-Chain Fatty Acids (SCFAs) & Inflammation',
-    tag: 'SCFAs',
-    subtitle: 'Gut-Wall Fuel, Brain Immune Cells & Mixed Findings',
-    citation: '33',
-    stripe: 'bg-[#2abcd4]',
-    tagClass: 'bg-[#2abcd4] text-[#0c264d]',
-    bigPicture:
-      'When friendly gut bacteria digest fiber from fruits, grains, beans, or vegetables, they produce soothing fuels called short-chain fatty acids. One of the most important, butyrate, feeds the cells lining the colon, keeps the gut barrier tightly sealed, and helps keep brain immune cells calm. If fiber intake runs low or these helpful fuels dip, the digestive wall can become more irritated and reactive. Even so, studies still disagree on which exact acids run high or low in autism because age, daily diet, and lab techniques vary widely.',
-    summary:
-      'Beneficial bacteria ferment dietary fiber into short-chain fatty acids (SCFAs)—primarily butyrate, acetate, and propionate. Butyrate fuels colon cells, tightens the intestinal barrier via cell-surface sensors (GPR41 and GPR43 receptors), and helps calm brain immune cells (microglia); when butyrate drops or the gut wall weakens, bacterial byproducts and inflammatory immune signals (such as IL-1β and IL-6) can enter circulation. A 2026 systematic review and meta-analysis found that individual studies often conflict on acetate, propionate, and butyrate levels, while pooled data showed elevated valeric and hexanoic acids and a more consistent signal for isobutyric acid—with substantial variation driven by age, diet, and lab methods.',
-  },
-];
-
 export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
   const [returnTab] = useState<'nutrition' | 'sleep' | 'biomedical'>(() => {
     const saved =
@@ -332,9 +172,9 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
       </div>
 
       {/* ==========================================
-          SECTION 1: START HERE — PRACTICAL GUT-HEALTH QUICK MATCHER (Cyan Outer Card)
+          SECTION 1: START HERE — PRACTICAL GUT-HEALTH QUICK MATCHER (Dark Cyan #0A9DC4 Outer Card)
       ========================================== */}
-      <section className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root">
+      <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
           Comfort First, Evidence Always
         </p>
@@ -345,25 +185,26 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
         <ImageWithFallback
           src="/images/autism/autism-support-biomed-gut-girl.webp"
           alt="Illustration showing the bidirectional gut-brain axis connecting digestive health and the nervous system"
-          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0A9DC4]"
         />
 
         <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-6">
           A global meta-analysis of 126 studies estimated that roughly 48.7% of autistic individuals experience at least one GI symptom—most often constipation, stomach pain, diarrhea, or reflux—far higher than non-autistic peers.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> Supporting gut health is never about &ldquo;curing autism&rdquo;—it is about relieving real physical pain without wrecking safe foods or mealtime peace. Pick what feels most urgent right now to get clear starting steps, or scroll down for clinic checklists, diet guardrails, and the full 2025–2026 research archive further below.
         </p>
 
-        {/* INTERACTIVE QUICK MATCHER (Navy Spotlight Header + Selector Grid + Dynamic Action Card) */}
-        <div className="w-full bg-white rounded-xl border border-[#0c264d]/20 shadow-sm overflow-hidden">
-          <div className="bg-[#0c264d] text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-bold text-base text-white">
+        {/* INTERACTIVE QUICK MATCHER (Canva Slate Header + Gold/Dark Cyan Selector Grid + Warm Gold Highlight Panel) */}
+        <div className="w-full bg-white rounded-xl border border-[#576d8e]/40 shadow-sm relative overflow-hidden">
+          <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+          <div className="bg-[#576d8e] text-white pl-6 pr-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-bold text-base text-white min-w-0 leading-snug">
               Quick Matcher: What&apos;s Going On Right Now?
             </h3>
-            <span className="inline-block max-w-full bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+            <span className="inline-block max-w-full bg-[#ffd166] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
               Select a Situation
             </span>
           </div>
 
-          <div className="p-5 space-y-5">
+          <div className="pl-6 pr-5 py-5 space-y-5">
             <div
               role="group"
               aria-label="Filter gut-health starting points by situation"
@@ -379,7 +220,7 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
                     onClick={() => setSelectedPriorityId(guide.id)}
                     className={`w-full px-4 py-2.5 rounded-lg text-xs sm:text-sm font-normal transition-colors duration-200 text-center shadow-sm ${
                       isSelected
-                        ? 'bg-[#0c264d] text-[#2abcd4]'
+                        ? 'bg-[#0A9DC4] text-white'
                         : 'bg-[#ffd166] text-[#0c264d] hover:bg-[#0c264d] hover:text-white'
                     }`}
                   >
@@ -389,9 +230,9 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
               })}
             </div>
 
-            {/* Active Recommendation Panel */}
-            <div className="bg-[#f4f4f4]/70 rounded-xl border border-[#0c264d]/15 p-5 relative overflow-hidden">
-              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+            {/* Active Recommendation Panel — Warm Gold Tint */}
+            <div className="bg-[#ffd166]/15 rounded-xl border border-[#ffd166]/70 p-5 relative overflow-hidden">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
               <div className="pl-2 space-y-3">
                 <h4 className="text-[#0c264d] font-bold text-base">
                   {activePriority.headline}
@@ -399,8 +240,8 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
                 <p className="text-sm text-slate-700 leading-relaxed text-left">
                   {activePriority.summary}
                 </p>
-                <p className="text-xs text-[#0c264d] bg-white border border-[#0c264d]/15 rounded-lg p-3 leading-relaxed text-left">
-                  <strong className="uppercase tracking-wider">
+                <p className="text-xs text-[#0c264d] bg-white border border-[#576d8e]/30 rounded-lg p-3 leading-relaxed text-left">
+                  <strong className="uppercase tracking-wider text-[#0A9DC4]">
                     Question to Bring to Your Doctor or Dietitian:
                   </strong>{' '}
                   {activePriority.clinicQuestion}
@@ -431,11 +272,11 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
       </section>
 
       {/* ==========================================
-          SECTION 2: PROS, CONS & SPECIALIST VISIT PREP (Navy Outer Card — Strictly Icon-Free Architectural Bento)
+          SECTION 2: PROS, CONS & SPECIALIST VISIT PREP (Gold #ffd166 Outer Card — Canva Slate Header Cards with Snug Next-Line Pills)
       ========================================== */}
       <section
         id="gut-action-plan"
-        className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root scroll-mt-6"
+        className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root scroll-mt-6"
       >
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
           Practical Roadmap &amp; Clinic Prep
@@ -449,32 +290,30 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
         </p>
 
         <div className="w-full space-y-4">
-          {/* High-Contrast Navy Spotlight Band */}
-          <div className="bg-[#0c264d] text-white rounded-xl px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
-            <h3 className="font-bold text-base text-white">
+          {/* High-Contrast Canva Slate Spotlight Band */}
+          <div className="bg-[#576d8e] text-white rounded-xl px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
+            <h3 className="font-bold text-base text-white min-w-0 leading-snug">
               Balanced Gut-Health &amp; Clinic Prep Framework
             </h3>
-            <span className="bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0">
+            <span className="bg-[#ffd166] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug">
               Parent Checklist
             </span>
           </div>
 
-          {/* Architectural Bento 2-Column Tiles with #f4f4f4 Header Drawers (Icon-Free inside Navy Outer Card) */}
+          {/* Architectural Bento 2-Column Tiles — Canva Slate Header Bars & Side Borders, Snug Next-Line Pills */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Tile 1: Pros */}
-            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
-                <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
-                  Benefits
-                </span>
-                <span className="bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0">
-                  Pros
-                </span>
-              </div>
-              <div className="p-5 flex-1">
-                <h3 className="text-[#0c264d] font-bold text-base mb-2">
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+              <div className="bg-[#576d8e]/15 pl-6 pr-5 py-3 border-b border-[#576d8e]/25 flex flex-col items-start justify-start gap-1.5 md:min-h-[4.75rem]">
+                <h3 className="text-[#0c264d] font-bold text-base leading-snug">
                   Where Gut Support Truly Shines
                 </h3>
+                <span className="bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug">
+                  Pros · Benefits
+                </span>
+              </div>
+              <div className="pl-6 pr-5 py-5 flex-1">
                 <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
                   <li>
                     Uncovers and relieves painful, overlooked conditions like chronic constipation, GERD, EoE, celiac disease, or food allergies<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 3</sup>
@@ -490,19 +329,17 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
             </div>
 
             {/* Tile 2: Cons */}
-            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
-                <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
-                  Risks
-                </span>
-                <span className="bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0">
-                  Cons
-                </span>
-              </div>
-              <div className="p-5 flex-1">
-                <h3 className="text-[#0c264d] font-bold text-base mb-2">
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+              <div className="bg-[#576d8e]/15 pl-6 pr-5 py-3 border-b border-[#576d8e]/25 flex flex-col items-start justify-start gap-1.5 md:min-h-[4.75rem]">
+                <h3 className="text-[#0c264d] font-bold text-base leading-snug">
                   Real Pitfalls to Guard Against
                 </h3>
+                <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug">
+                  Cons · Risks
+                </span>
+              </div>
+              <div className="pl-6 pr-5 py-5 flex-1">
                 <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
                   <li>
                     Broad elimination diets in selective eaters can lower fiber and <i>Bifidobacterium</i>, worsen constipation, deplete key nutrients, and heighten mealtime anxiety<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup>
@@ -518,19 +355,17 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
             </div>
 
             {/* Tile 3: Pediatric GI Visit Prep */}
-            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
-                <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
-                  Medical Visit
-                </span>
-                <span className="bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0">
-                  Pediatric GI
-                </span>
-              </div>
-              <div className="p-5 flex-1">
-                <h3 className="text-[#0c264d] font-bold text-base mb-2">
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+              <div className="bg-[#576d8e]/15 pl-6 pr-5 py-3 border-b border-[#576d8e]/25 flex flex-col items-start justify-start gap-1.5 md:min-h-[4.75rem]">
+                <h3 className="text-[#0c264d] font-bold text-base leading-snug">
                   Questions for a Gastroenterologist
                 </h3>
+                <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug">
+                  Medical Visit · Pediatric GI
+                </span>
+              </div>
+              <div className="pl-6 pr-5 py-5 flex-1">
                 <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
                   <li>
                     <strong className="text-[#0c264d]">Bring Data:</strong> Track stool frequency and consistency (Bristol Stool Chart), nighttime waking, abdominal posturing, and a 3- to 7-day food and fluid log.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
@@ -546,19 +381,17 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
             </div>
 
             {/* Tile 4: Registered Dietitian & Vetting */}
-            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
-                <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
-                  Nutrition &amp; Vetting
-                </span>
-                <span className="bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0">
-                  Dietitian (RD)
-                </span>
-              </div>
-              <div className="p-5 flex-1">
-                <h3 className="text-[#0c264d] font-bold text-base mb-2">
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+              <div className="bg-[#576d8e]/15 pl-6 pr-5 py-3 border-b border-[#576d8e]/25 flex flex-col items-start justify-start gap-1.5 md:min-h-[4.75rem]">
+                <h3 className="text-[#0c264d] font-bold text-base leading-snug">
                   Questions for a Registered Dietitian (RD)
                 </h3>
+                <span className="bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug">
+                  Nutrition &amp; Vetting · Dietitian
+                </span>
+              </div>
+              <div className="pl-6 pr-5 py-5 flex-1">
                 <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
                   <li>
                     <strong className="text-[#0c264d]">Nutrient Protection:</strong> &ldquo;Given current safe foods, are there gaps in fiber, iron, calcium, vitamin D, or B vitamins we should address safely?&rdquo;
@@ -574,13 +407,18 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
             </div>
           </div>
 
-          {/* Full-Width Icon-Free 3D Foundation Tile (Strict Navy Outer Card Rule — Zero Inner Icons) */}
-          <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="pl-2 space-y-1">
-              <h3 className="text-[#0c264d] font-bold text-base">
+          {/* Full-Width Foundation Tile — Canva Slate Header & Side Border */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+            <div className="bg-[#576d8e]/15 pl-6 pr-5 py-3 border-b border-[#576d8e]/25 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-[#0c264d] font-bold text-base min-w-0 leading-snug">
                 Comfort First, Evidence Always
               </h3>
+              <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug">
+                Core Principle
+              </span>
+            </div>
+            <div className="pl-6 pr-5 py-4">
               <p className="text-sm text-slate-700 leading-relaxed text-left">
                 Treating physical GI pain is one of the highest-impact steps a family can take when digestive symptoms are present. Grounding gut care in validated gastroenterology, autism-informed dietitian guidance, and sensory respect—while staying patient as rigorous 2025–2026 clinical trials mature—protects both bodily comfort and a peaceful relationship with food.
               </p>
@@ -590,11 +428,11 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
       </section>
 
       {/* ==========================================
-          SECTION 3: HIDDEN GI PAIN, VAGAL SIGNALING & PERMEABILITY (Cyan Outer Card — Wide Horizontal Feature Blocks)
+          SECTION 3: HIDDEN GI PAIN, VAGAL SIGNALING & PERMEABILITY (Dark Cyan #0A9DC4 Outer Card — Wide Horizontal Blocks with Dark Cyan & Gold Double-Ring Badges + 4-Color Diamond Study Bullets)
       ========================================== */}
       <section
         id="gut-hidden-pain"
-        className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root scroll-mt-6"
+        className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root scroll-mt-6"
       >
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
           Spotting Physical Discomfort Early
@@ -606,122 +444,179 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
         <ImageWithFallback
           src="/images/autism/autism-support-biomed-gut-vagus.webp"
           alt="Body systems diagram showing vagal nerve signaling between the gut and the brain"
-          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#2abcd4]"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0A9DC4]"
         />
 
         <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-8">
           Regardless of ongoing microbiome debates, clinical gastroenterologists agree on one urgent reality: untreated physical GI pain frequently shows up as sudden distress or behavioral changes in autistic children and adults, and deserves prompt, standard medical care.
         </p>
 
-        {/* Wide Horizontal Feature Blocks — Consistent Smaller Double-Ring Circle Badges (Alternating Navy & Cyan) */}
+        {/* Wide Horizontal Feature Blocks — Consistent Smaller Double-Ring Circle Badges (Alternating Dark Cyan & Gold) */}
         <div className="w-full space-y-4">
-          {/* Standard Badge (Navy + Cyan Ring) */}
+          {/* Block 1: Vagal Superhighway */}
           <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#2abcd4] mt-0.5">
-              <Activity className="w-5 h-5 text-[#2abcd4]" color="#2abcd4" strokeWidth={2.25} />
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+            <div className="w-10 h-10 rounded-full bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+              <Activity className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
             </div>
             <div className="pr-2 flex-1 min-w-0">
-              <h3 className="text-[#0c264d] font-bold text-base mb-1.5">
+              <h3 className="text-[#0c264d] font-bold text-base mb-2">
                 The Vagal Superhighway &amp; Autonomic Threat Signaling
               </h3>
-              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left pb-2.5 mb-2.5 border-b border-gray-200">
+              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5 mb-3">
                 <strong className="font-bold">The Big Picture:</strong> Think of the vagus nerve as a major two-way highway linking the digestive tract to the brain, with about 80% of the traffic heading upward from belly to brain. When the stomach feels comfortable, those signals help the body stay in a calm, settled state. When trapped stool, acid reflux, or throat inflammation causes steady pain, those upward nerves send nonstop alarm messages. That background physical alarm can keep a sensitive nervous system stuck in fight-or-flight distress all day.
               </p>
-              <p className="text-xs uppercase tracking-wider font-bold text-[#0c264d]/70 mb-1 text-left">
+              <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] mb-2 text-left">
                 The Deeper Science
               </p>
-              <p className="text-sm text-slate-700 leading-relaxed text-left">
-                Gut-brain neurobiology shows that nearly 80% of vagus nerve fibers are afferent (upward sensory lines)—sending continuous updates <i>from</i> the digestive tract <i>to</i> the brain.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">8</sup> Within nervous-system models such as Dr. Stephen Porges&apos; Polyvagal Theory, healthy vagal tone anchors parasympathetic &ldquo;rest and digest&rdquo; calm.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">9</sup> Ongoing physical pain from trapped stool, reflux, or esophageal inflammation floods those upward lines with alarm signals, pushing a sensitive nervous system into fight-or-flight distress.
-              </p>
+              <div className="space-y-2">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Upward Gut-to-Brain Lines:</strong> Gut-brain neurobiology shows that nearly 80% of vagus nerve fibers are afferent (upward sensory lines), sending continuous updates <i>from</i> the digestive tract <i>to</i> the brain.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">8</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Autonomic Calm vs. Alarm:</strong> Within nervous-system models such as Dr. Stephen Porges&apos; Polyvagal Theory, healthy vagal tone anchors parasympathetic &ldquo;rest and digest&rdquo; calm.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">9</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] border border-[#0c264d]/30 mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Pain-Driven Dysregulation:</strong> Ongoing physical pain from trapped stool, reflux, or esophageal inflammation floods those upward lines with alarm signals, pushing a sensitive nervous system into fight-or-flight distress.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Inverted Twin Badge (Cyan + Navy Ring) */}
+          {/* Block 2: Treatable Medical Conditions */}
           <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#2abcd4] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d] mt-0.5">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+            <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0A9DC4] mt-0.5">
               <Stethoscope className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
             </div>
             <div className="pr-2 flex-1 min-w-0">
-              <h3 className="text-[#0c264d] font-bold text-base mb-1.5">
+              <h3 className="text-[#0c264d] font-bold text-base mb-2">
                 Treatable Medical Conditions Often Dismissed as &ldquo;Behavior&rdquo;
               </h3>
-              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left pb-2.5 mb-2.5 border-b border-gray-200">
+              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5 mb-3">
                 <strong className="font-bold">The Big Picture:</strong> When an autistic child or adult suddenly becomes more irritable, stops sleeping well, or refuses favorite foods, people too often brush it off as &ldquo;just autism.&rdquo; In reality, everyday treatable medical problems—like painful swallowing inflammation, severe acid reflux, hidden constipation, or celiac disease—frequently sit behind sudden distress. Standard medical doctors can test for and treat all of these conditions directly. Checking for physical pain first often brings major relief without needing unproven alternative regimens.
               </p>
-              <p className="text-xs uppercase tracking-wider font-bold text-[#0c264d]/70 mb-1 text-left">
+              <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] mb-2 text-left">
                 The Deeper Science
               </p>
-              <p className="text-sm text-slate-700 leading-relaxed text-left mb-2">
-                Foundational consensus guidelines emphasize checking for physical causes whenever distress spikes suddenly.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup> Common culprits include:
-              </p>
-              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed text-left">
-                <li>
-                  <strong className="text-[#0c264d]">Eosinophilic Esophagitis (EoE):</strong> An allergic inflammation of the food pipe (diagnosed via scope) that makes swallowing severely painful and can spark abrupt food refusal.
-                </li>
-                <li>
-                  <strong className="text-[#0c264d]">Severe Acid Reflux (GERD) &amp; Hidden Constipation:</strong> Even someone who passes small or loose stools daily can have backed-up hard stool stretching the bowel wall and causing nonstop pain.
-                </li>
-                <li>
-                  <strong className="text-[#0c264d]">Celiac Disease &amp; Inflammatory Bowel Disease (IBD):</strong> Standard blood screenings, stool inflammation tests (calprotectin), and specialist scopes remain essential whenever GI pain persists.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
-                </li>
-              </ul>
+              <div className="space-y-2">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Pediatric Consensus Guidelines:</strong> Foundational clinical reports emphasize screening for physical GI illness whenever distress spikes abruptly.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Eosinophilic Esophagitis (EoE):</strong> An allergic inflammation of the food pipe (diagnosed via scope) that makes swallowing severely painful and can spark abrupt food refusal.
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] border border-[#0c264d]/30 mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Severe Acid Reflux (GERD) &amp; Hidden Constipation:</strong> Even someone who passes small or loose stools daily can have backed-up hard stool stretching the bowel wall and causing nonstop pain.
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Celiac Disease &amp; Inflammatory Bowel Disease (IBD):</strong> Standard blood screenings, stool inflammation tests (calprotectin), and specialist scopes remain essential whenever GI pain persists.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Standard Badge (Navy + Cyan Ring) */}
+          {/* Block 3: 2026 Pediatric GI Pathways */}
           <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#2abcd4] mt-0.5">
-              <ClipboardList className="w-5 h-5 text-[#2abcd4]" color="#2abcd4" strokeWidth={2.25} />
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+            <div className="w-10 h-10 rounded-full bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+              <ClipboardList className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
             </div>
             <div className="pr-2 flex-1 min-w-0">
-              <h3 className="text-[#0c264d] font-bold text-base mb-1.5">
+              <h3 className="text-[#0c264d] font-bold text-base mb-2">
                 2026 Pediatric GI Pathways &amp; Atypical Pain Cues
               </h3>
-              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left pb-2.5 mb-2.5 border-b border-gray-200">
+              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5 mb-3">
                 <strong className="font-bold">The Big Picture:</strong> Many autistic kids and teens either cannot describe internal aches in words or sense body signals differently, so stomach pain rarely sounds like &ldquo;my belly hurts.&rdquo; Updated 2026 pediatric care guidelines urge families and doctors to look for physical body-language clues instead. Pressing the belly over a couch arm, waking up distressed at night, frequent throat clearing, or sudden refusal of safe foods are all important warning signs. Jotting down these patterns for a week gives your doctor clear, actionable clues.
               </p>
-              <p className="text-xs uppercase tracking-wider font-bold text-[#0c264d]/70 mb-1 text-left">
+              <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] mb-2 text-left">
                 The Deeper Science
               </p>
-              <p className="text-sm text-slate-700 leading-relaxed text-left">
-                Updated clinical guidance—including the April 2026 AGA–NASPGHAN Pediatric Functional Constipation Clinical Care Pathway and the 2026 Rome V Pediatric Upper GI Criteria—reaffirms that GI discomfort in autistic youth frequently shows up through nonverbal cues rather than verbal complaints.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup> Key signs to track before a clinic visit include sudden spikes in irritability or aggression, nighttime waking, posturing (pressing the belly over furniture), grimacing, frequent throat clearing, and abrupt refusal of previously accepted safe foods.
-              </p>
+              <div className="space-y-2">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">April 2026 AGA–NASPGHAN &amp; Rome V Guidelines:</strong> Updated pediatric pathways (Pediatric Functional Constipation Clinical Care Pathway and 2026 Rome V Pediatric Upper GI Criteria) reaffirm that GI discomfort in autistic youth frequently appears through nonverbal cues rather than verbal complaints.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Key Cues to Log Before a Visit:</strong> Sudden spikes in irritability or aggression, nighttime waking, posturing (pressing the belly over furniture), grimacing, frequent throat clearing, and abrupt refusal of previously accepted safe foods.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Inverted Twin Badge (Cyan + Navy Ring) */}
+          {/* Block 4: Zonulin Biology vs. Commercial Tests */}
           <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#2abcd4] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d] mt-0.5">
+            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
+            <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0A9DC4] mt-0.5">
               <FlaskConical className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
             </div>
             <div className="pr-2 flex-1 min-w-0">
-              <h3 className="text-[#0c264d] font-bold text-base mb-1.5">
+              <h3 className="text-[#0c264d] font-bold text-base mb-2">
                 Zonulin Biology vs. Commercial &ldquo;Leaky Gut&rdquo; Lab Tests
               </h3>
-              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left pb-2.5 mb-2.5 border-b border-gray-200">
+              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5 mb-3">
                 <strong className="font-bold">The Big Picture:</strong> The intestinal wall uses microscopic seals to control what passes from digested food into the bloodstream, and a natural protein called zonulin helps open and close those gates. University researchers are genuinely studying whether zonulin runs higher early in life, which is legitimate emerging science. However, cash-pay &ldquo;leaky gut&rdquo; stool kits marketed to families are a completely different story: independent lab checks showed that widely sold commercial kits often miss real zonulin and accidentally measure look-alike proteins instead. Families are much better served starting with a standard medical gastroenterology checkup.
               </p>
-              <p className="text-xs uppercase tracking-wider font-bold text-[#0c264d]/70 mb-1 text-left">
+              <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] mb-2 text-left">
                 The Deeper Science
               </p>
-              <p className="text-sm text-slate-700 leading-relaxed text-left">
-                Dr. Alessio Fasano&apos;s research identified <i>zonulin</i> (pre-haptoglobin-2) as a regulator of the tiny seals between intestinal cells,<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">10</sup> and the 2026 GEMMA birth cohort reported elevated zonulin months ahead of behavioral autism signs in at-risk infants.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">11</sup> However, parents should separate university research tests from cash-pay clinics: an independent lab validation study proved that widely marketed commercial zonulin antibody kits (ELISA kits) frequently miss true zonulin and pick up look-alike proteins like properdin instead.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup> Standard medical gastroenterology workups should always come before unvalidated direct-to-consumer stool or permeability panels.
-              </p>
+              <div className="space-y-2">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Foundational Zonulin Biology (Fasano, 2012):</strong> Identified <i>zonulin</i> (pre-haptoglobin-2) as a physiological regulator of the tight-junction seals between intestinal cells.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">10</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">GEMMA Infant Birth Cohort (2026):</strong> Reported elevated zonulin months ahead of behavioral autism signs in at-risk infants in a university research setting.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">11</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] border border-[#0c264d]/30 mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Commercial Kit Validation Warning (Scheffler et al., 2018):</strong> Proved that widely marketed commercial zonulin antibody kits (ELISA kits) frequently miss true zonulin and pick up look-alike proteins like properdin instead—reinforcing that standard GI workups come first.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup>
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* ==========================================
-          SECTION 4: SPECIALIZED DIETARY PROTOCOLS (Navy Outer Card — Strictly Icon-Free Split-Rail Dossier)
+          SECTION 4: SPECIALIZED DIETARY PROTOCOLS (Gold #ffd166 Outer Card — Unpacked Inline Editable Cards with Canva Slate Headers, Individual w-64 WebPs & 4-Color Diamond Study Bullets)
       ========================================== */}
       <section
         id="gut-diet-protocols"
-        className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root scroll-mt-6"
+        className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root scroll-mt-6"
       >
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
           Food Choices &amp; Safe-Food Guardrails
@@ -734,68 +629,269 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
           Dietary changes are among the most common gut strategies families explore—yet also one of the easiest ways to unintentionally trigger constipation or nutrient shortfalls when sensory selectivity is present. Weighing sample-size limits alongside nutritional trade-offs protects growth and mealtime peace.
         </p>
 
-        {/* Icon-Free Split-Rail Dossier (4 / 8 Layout inside Navy Outer Card — Zero Inner Icons/Dots) */}
-        <div className="w-full space-y-4">
-          {dietaryProtocols.map((protocol) => (
-            <div
-              key={protocol.name}
-              className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200"
-            >
-              <div className={`absolute left-0 top-0 bottom-0 w-1.5 ${protocol.stripe}`}></div>
-              <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
-                <span
-                  className={`${protocol.tagClass} text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0 self-start`}
-                >
-                  {protocol.tag}
-                </span>
-                <h3 className="text-[#0c264d] font-bold text-base">
-                  {protocol.name}
-                  {protocol.citation && (
-                    <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">
-                      {protocol.citation}
-                    </sup>
-                  )}
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed text-left">
-                  {protocol.subtitle}
-                </p>
-              </div>
-              <div className="lg:col-span-8 min-w-0 p-5 space-y-3">
-                <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left pb-3 border-b border-gray-200">
-                  <strong className="font-bold">The Big Picture:</strong> {protocol.bigPicture}
-                </p>
-                <p className="text-xs uppercase tracking-wider font-bold text-[#0c264d]/70 text-left">
-                  The Deeper Science
-                </p>
-                <p className="text-sm text-slate-700 leading-relaxed text-left">
-                  {protocol.summary}
-                </p>
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
-                  <li>
-                    <strong className="text-[#0c264d]">Potential Upside:</strong> {protocol.pros}
-                  </li>
-                  <li>
-                    <strong className="text-[#0c264d]">Key Downside / Risk:</strong> {protocol.cons}
-                  </li>
-                  {protocol.takeaway && (
-                    <li>
-                      <strong className="text-[#0c264d]">Evidence &amp; Practical Takeaway:</strong>{' '}
-                      {protocol.takeaway}
-                    </li>
-                  )}
-                </ul>
-              </div>
+        <div className="w-full space-y-5">
+          {/* DIET CARD 1: GLUTEN-FREE / CASEIN-FREE (GFCF) */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+
+            <div className="bg-[#576d8e]/15 pl-6 pr-5 py-4 border-b border-[#576d8e]/25 flex flex-col items-center text-center gap-1.5">
+              <span className="bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug">
+                Most Studied
+              </span>
+              <h3 className="text-[#0c264d] font-bold text-base text-center">
+                Gluten-Free / Casein-Free (GFCF)
+                <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5, 12, 13</sup>
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed text-center max-w-2xl">
+                Small Sample Sizes (n), Blinding Trade-Offs &amp; Fiber Risks
+              </p>
             </div>
-          ))}
+
+            <div className="pl-6 pr-5 py-5 space-y-3.5">
+              <ImageWithFallback
+                src="/images/autism/autism-support-biomed-gut-diet-gfcf.webp"
+                alt="Editorial illustration showing wheat bread, a milk carton, fortified leafy greens, and a neat clinic folder representing medical-first GFCF evaluation"
+                className="block mx-auto w-96 max-w-full h-auto mb-5 rounded-lg shadow-sm border border-[#576d8e] bg-white"
+              />
+
+              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5">
+                <strong className="font-bold">The Big Picture:</strong> Going gluten-free and dairy-free is the most talked-about autism diet, yet the science behind it remains surprisingly murky because almost every study has been tiny. When a trial only includes 14 to 20 children, it can easily miss a real benefit in a smaller subgroup—or make a normal developmental leap look like a breakthrough by chance. What we do know with certainty is that cutting dairy and fortified grains brings documented risks for calcium, vitamin D, B12, protein, constipation, and family mealtime stress. Because the downsides are well-known while group benefits remain unproven, doctors advise checking for celiac disease or dairy allergy first rather than starting a blanket GFCF diet.
+              </p>
+
+              <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] text-left">
+                The Deeper Science
+              </p>
+              <div className="space-y-2.5">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Origin &amp; Study Limits:</strong> Originally proposed under the &ldquo;opioid excess&rdquo; idea (suggesting partly digested wheat and dairy proteins slip across a leaky gut wall), GFCF research is constrained by tiny sample sizes (<i>n</i>), high dropout rates from picky eating, and limited funding for large non-drug trials.
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Strict Double-Blind Trials (Risk of Missed Responders):</strong> Studies where neither families nor researchers knew who ate real gluten/casein versus identical decoy snacks stayed very small—Hyman et al. (2016, <i>n</i> = 14) and Elder et al. (2006, <i>n</i> = 15)—creating a high risk of false negatives (Type II error) if only a small subgroup reacts.
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] border border-[#0c264d]/30 mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Larger Single-Blind Trials (Risk of Expectation Bias):</strong> Trials where parents knew what their child ate—Knivsberg et al. (2002, <i>n</i> = 20), Whiteley et al. (2010, <i>n</i> = 72), and Piwowarczyk et al. (2020, <i>n</i> = 66 testing gluten-free)—carry a higher risk of false positives (Type I error) from natural developmental leaps or parent hope.
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Pooled Meta-Analyses (Low GRADE Certainty):</strong> Keller et al. (2021; 6 trials, <i>N</i> = 143) found no significant change in clinician-rated core traits,<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">12</sup> whereas Quan et al. (2022; 8 mostly single-blind trials, <i>N</i> = 297) noted modest dips in repetitive behaviors and cognition without social or communication changes.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">13</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">2025 Fiber &amp; Microbiome Caveat:</strong> Recent nutrition reviews warn that cutting grains often drops fermentable fiber, lowering beneficial <i>Bifidobacterium</i> and worsening chronic constipation.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup>
+                  </p>
+                </div>
+              </div>
+
+<ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left pt-2 border-t border-gray-100">
+                <li>
+                  <strong className="text-[#0c264d]">Potential Upside:</strong> Provides clear, meaningful GI relief when an individual has confirmed celiac disease (always test before removing gluten), wheat or dairy allergy, or clinically observed lactose/casein intolerance.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Key Downside / Risk:</strong> Eliminating dairy and fortified grains without careful dietitian-guided replacements carries well-documented risks for calcium, vitamin D, protein, and B12 shortfalls—alongside lower bone mineral density, worsened constipation, and substantial financial and mealtime burden.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Evidence &amp; Practical Takeaway:</strong> Current evidence shows an absence of proof rather than proof of absence: researchers cannot credibly claim GFCF treats core autism traits, nor rule out benefit in a specific subgroup. Because nutritional downsides are well-documented while group-level benefits remain uncertain, clinicians generally advise medical rule-outs first—especially celiac blood testing <i>before</i> stopping gluten (since removing gluten beforehand can cause false-negative results) and allergy or lactose screening. If someone has already tried a GFCF diet and shows a clear, lasting improvement in comfort, sleep, or overall demeanor, treat that as a valuable medical clue rather than a cure for autism: follow up with a pediatrician or gastroenterologist to evaluate underlying causes such as celiac disease (noting that reintroducing gluten under medical guidance may be needed for accurate testing), lactose intolerance, EoE, or IBS-type sensitivity to wheat fructans. Keep in mind that non-celiac gluten sensitivity has no single reliable lab test—it is typically identified by ruling out medical conditions first and then confirming triggers through a time-limited, dietitian-guided personal elimination and reintroduction trial (<i>n</i>-of-1) with structured comfort logs rather than cash-pay IgG panels.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* DIET CARD 2: LOW-FODMAP, SCD & GAPS DIETS */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+
+            <div className="bg-[#576d8e]/15 pl-6 pr-5 py-4 border-b border-[#576d8e]/25 flex flex-col items-center text-center gap-1.5">
+              <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug">
+                Highly Restrictive
+              </span>
+              <h3 className="text-[#0c264d] font-bold text-base text-center">
+                Low-FODMAP, SCD &amp; GAPS Diets
+                <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup>
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed text-center max-w-2xl">
+                Restricting Fermentable Carbohydrates &amp; Complex Sugars
+              </p>
+            </div>
+
+            <div className="pl-6 pr-5 py-5 space-y-3.5">
+              <ImageWithFallback
+                src="/images/autism/autism-support-biomed-gut-diet-fodmap.webp"
+                alt="Editorial illustration showing sliced apples, whole-grain oats, warm soup, and a gentle calendar page representing short-term versus overly restrictive carbohydrate diets"
+                className="block mx-auto w-96 max-w-full h-auto mb-5 rounded-lg shadow-sm border border-[#576d8e] bg-white"
+              />
+
+              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5">
+                <strong className="font-bold">The Big Picture:</strong> These strict diets cut out large families of carbohydrates, grains, starches, and natural sugars in hopes of calming gas, bloating, or unwanted gut bacteria. While a short, dietitian-guided low-FODMAP check can sometimes help older teens or adults pinpoint IBS-type bloating triggers, none of these diets has strong clinical trials supporting routine use for autism. Staying on grain-free or low-FODMAP plans long-term actually starves helpful fiber-loving bacteria. For someone who already eats a narrow list of foods, heavy restrictions can quickly cause weight loss, nutrient gaps, and severe mealtime burnout.
+              </p>
+
+              <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] text-left">
+                The Deeper Science
+              </p>
+              <div className="space-y-2.5">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Low-FODMAP Mechanism:</strong> Temporarily pauses specific fermentable carbohydrates (sugars that gas easily in the gut) to calm bloating or IBS-like abdominal pain before systematically reintroducing tolerated foods.
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">SCD &amp; GAPS Evidence Gap:</strong> The Specific Carbohydrate Diet (SCD) and GAPS cut grains, starches, and complex sugars in favor of broths and fermented foods, yet neither has large randomized controlled trials supporting routine autism use.
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] border border-[#0c264d]/30 mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">2025 Prebiotic Fuel Warning:</strong> Nutritional reviews caution that staying on low-FODMAP or grain-free diets long-term cuts prebiotic fuel for beneficial <i>Bifidobacterium</i> and reduces microbial diversity.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup>
+                  </p>
+                </div>
+              </div>
+
+              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left pt-2 border-t border-gray-100">
+                <li>
+                  <strong className="text-[#0c264d]">Potential Upside:</strong> Short-term, dietitian-guided low-FODMAP trials may help identify specific carbohydrate triggers in older youth or adults with painful IBS-type bloating.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Key Downside / Risk:</strong> Extended restriction is hard to sustain alongside sensory food selectivity, raising risks of calorie deficits, weight loss, micronutrient gaps, reduced microbial diversity, and family mealtime burnout.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* DIET CARD 3: EMULSIFIERS & TARGETED ELIMINATION TRIALS */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+
+            <div className="bg-[#576d8e]/15 pl-6 pr-5 py-4 border-b border-[#576d8e]/25 flex flex-col items-center text-center gap-1.5">
+              <span className="bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug">
+                Symptom-Guided
+              </span>
+              <h3 className="text-[#0c264d] font-bold text-base text-center">
+                Emulsifiers &amp; Targeted Elimination Trials
+                <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">14</sup>
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed text-center max-w-2xl">
+                Food Additives, Dyes &amp; Structured Reintroduction
+              </p>
+            </div>
+
+            <div className="pl-6 pr-5 py-5 space-y-3.5">
+              <ImageWithFallback
+                src="/images/autism/autism-support-biomed-gut-diet-emulsifiers.webp"
+                alt="Editorial illustration showing packaged snack swaps beside fresh whole foods and a daily comfort notebook representing targeted single-variable food trials"
+                className="block mx-auto w-96 max-w-full h-auto mb-5 rounded-lg shadow-sm border border-[#576d8e] bg-white"
+              />
+
+              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5">
+                <strong className="font-bold">The Big Picture:</strong> Instead of banning entire food groups like all wheat or all dairy indefinitely, newer research points toward smaller, smarter experiments. A major 2025 study found that gut bacteria in autistic children may react more strongly to certain packaged-food stabilizers called emulsifiers. Pausing just one specific additive or suspected trigger food for a short window—keeping a simple comfort log, then reintroducing it to check—lets families test real-life effects cleanly. This narrower approach protects safe foods while keeping family meals far less stressful.
+              </p>
+
+              <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] text-left">
+                The Deeper Science
+              </p>
+              <div className="space-y-2.5">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">818-Child Emulsifier Cohort (December 2025, <i>Nature Communications</i>):</strong> Noted heightened microbial sensitivity to synthetic emulsifiers (packaged-food stabilizers such as polysorbate-80 and carrageenan) in autistic participants compared to peers.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">14</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Single-Variable Reintroduction Method:</strong> Short-term, symptom-logged trials pausing synthetic dyes, specific emulsifiers, or one suspected allergen—followed by planned reintroduction—let families test triggers without shrinking safe foods unnecessarily.
+                  </p>
+                </div>
+              </div>
+
+              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left pt-2 border-t border-gray-100">
+                <li>
+                  <strong className="text-[#0c264d]">Potential Upside:</strong> Keeps the overall diet broader and less stressful while testing whether specific ultra-processed additives or food triggers worsen bloating, stools, or irritability.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Key Downside / Risk:</strong> Multi-trigger or low-oxalate protocols have limited autism-specific trial evidence; stacking restrictions without systematic reintroduction often narrows an already small food repertoire.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* DIET CARD 4: SENSORY SELECTIVITY, ARFID & BREAKING THE CYCLE */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+
+            <div className="bg-[#576d8e]/15 pl-6 pr-5 py-4 border-b border-[#576d8e]/25 flex flex-col items-center text-center gap-1.5">
+              <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug">
+                Critical Guardrail
+              </span>
+              <h3 className="text-[#0c264d] font-bold text-base text-center">
+                Sensory Selectivity, ARFID &amp; Breaking the Cycle
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed text-center max-w-2xl">
+                Protecting Safe Foods, Fiber &amp; Micronutrients
+              </p>
+            </div>
+
+            <div className="pl-6 pr-5 py-5 space-y-3.5">
+              <ImageWithFallback
+                src="/images/autism/autism-support-biomed-gut-diet-arfid.webp"
+                alt="Editorial illustration showing a calm divided plate with familiar safe foods alongside a clear glass of dissolvable prebiotic fiber representing sensory-respectful nutrition"
+                className="block mx-auto w-96 max-w-full h-auto mb-5 rounded-lg shadow-sm border border-[#576d8e] bg-white"
+              />
+
+              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5">
+                <strong className="font-bold">The Big Picture:</strong> Many autistic children and adults experience intense sensory aversions to food textures, smells, or flavors—or a clinical feeding condition called ARFID—meaning they depend on a small set of predictable safe foods to stay nourished. This can create a tough loop where low fiber leads to constipation and stomach pain, which in turn makes trying new foods feel even harder. Removing a person&apos;s few accepted foods without sensory-friendly replacements can rapidly backfire, deepening food refusal and anxiety. Protecting reliable nourishment and a calm relationship with eating always comes first.
+              </p>
+
+              <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] text-left">
+                The Deeper Science
+              </p>
+              <div className="space-y-2.5">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Sensory Selectivity &amp; ARFID Overlap:</strong> Many autistic children and adults experience intense sensory food aversions or co-occurring Avoidant/Restrictive Food Intake Disorder (ARFID), relying on a small set of predictable safe foods.
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">The Fiber–Pain Feedback Loop:</strong> Current nutrition guidance highlights a self-reinforcing cycle where sensory restriction lowers fiber and micronutrient intake, narrowing microbial diversity and worsening constipation and abdominal pain—meaning removing accepted foods without sensory-safe replacements quickly backfires.
+                  </p>
+                </div>
+              </div>
+
+              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left pt-2 border-t border-gray-100">
+                <li>
+                  <strong className="text-[#0c264d]">Potential Upside:</strong> Gradual, pressure-free food expansion paired with clinician-guided, clear dissolvable prebiotic fibers (such as partially hydrolyzed guar gum or GOS) supports regularity while honoring sensory limits.
+                </li>
+                <li>
+                  <strong className="text-[#0c264d]">Key Downside / Risk:</strong> Unmonitored elimination diets deepen mealtime anxiety, heighten food refusal, and increase risks of iron, zinc, calcium, vitamin D, and B12 deficiencies.
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ==========================================
-          SECTION 5: MICROBIOME THERAPIES, ACTIVE TRIALS & VIDEO (Cyan Outer Card — Broadsheet Monograph + Style B Video + Bare Icon)
+          SECTION 5: MICROBIOME THERAPIES, ACTIVE TRIALS & VIDEO (Dark Cyan #0A9DC4 Outer Card — Aligned Canva Slate 2-Column Header Cards with Snug Next-Line Pills + 4-Color Diamond Study Bullets)
       ========================================== */}
       <section
         id="gut-microbiome-therapies"
-        className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root scroll-mt-6"
+        className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root scroll-mt-6"
       >
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
           Deeper Science &amp; Clinical Trials Archive
@@ -808,71 +904,111 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
           Clinical research on probiotics, prebiotics, and fecal microbiota transplantation (FMT) accelerated sharply in 2025 and 2026. Comparing completed trial data against active Phase II protocols clarifies what is safe today versus what remains strictly experimental.
         </p>
 
-        {/* Broadsheet Monograph 2-Column Comparison Ledger */}
-        <div className="w-full bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden mb-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200">
-            {/* Left Column: Probiotics, Prebiotics & Active Strain Trials */}
-            <div className="p-6 border-t-2 border-[#0c264d] min-w-0">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-gray-100">
-                <h3 className="text-[#0c264d] font-bold text-base">
-                  Probiotics, Prebiotics &amp; Defined-Strain RCTs
-                </h3>
-                <span className="bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0">
-                  GI-Focused
-                </span>
-              </div>
-              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left pb-3 mb-3 border-b border-gray-200">
+        {/* 2-Column Comparison Cards — Canva Slate Header Bars & Side Borders, Snug Next-Line Pills */}
+        <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          {/* Left Card: Probiotics, Prebiotics & Active Strain Trials */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col min-w-0">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+            <div className="bg-[#576d8e]/15 pl-6 pr-5 py-3 border-b border-[#576d8e]/25 flex flex-col items-start justify-start gap-1.5 md:min-h-[5.5rem]">
+              <h3 className="text-[#0c264d] font-bold text-base leading-snug">
+                Probiotics, Prebiotics &amp; Defined-Strain RCTs
+              </h3>
+              <span className="bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug">
+                GI-Focused
+              </span>
+            </div>
+            <div className="pl-6 pr-5 py-5 flex-1 space-y-3">
+              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5">
                 <strong className="font-bold">The Big Picture:</strong> Probiotics are live helpful bacteria, while prebiotics are gentle fibers that feed the good bacteria already living in your gut. Looking across 15 clinical trials, these supplements are generally safe and help relieve constipation or stomach aches far more reliably than they change core autism traits. Because different bacterial strains do different jobs, researchers now test exact named strains rather than generic store blends. Families should still review any supplement with a doctor first—especially for anyone with a weakened immune system.
               </p>
-              <p className="text-xs uppercase tracking-wider font-bold text-[#0c264d]/70 mb-2 text-left">
+              <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] text-left">
                 The Deeper Science
               </p>
-              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2.5 leading-relaxed text-left">
-                <li>
-                  <strong className="text-[#0c264d]">What Pooled Evidence Shows:</strong> Whereas an earlier 2022 meta-analysis found no statistically significant pooled change from small studies,<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">15</sup> a March 2025 randomized trial of 180 autistic children (90 probiotics, 90 placebo) in <i>BMJ Paediatrics Open</i> reported greater reductions on a standard social-behavior rating scale (SRS-2).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">16</sup> A September 2026 systematic review pooling 15 trials (1,015 participants) concluded that prebiotics and probiotics are generally safe and more consistently helpful for relieving GI symptoms (constipation and abdominal discomfort) than altering core autism traits—noting that prebiotic fibers (GOS and FOS) reliably boost beneficial <i>Bifidobacterium</i>.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup> GEMMA also evaluated a 6-month synbiotic (combined probiotic + prebiotic) arm with modest symptom signals.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">11</sup>
-                </li>
-                <li>
-                  <strong className="text-[#0c264d]">Active 2025–2026 Strain-Specific Trials:</strong> Because each bacterial strain behaves differently, current trials test exact formulas and doses: <i>Limosilactobacillus reuteri</i> oil drops (6-month double-blind trial, NCT07845253, tracking ADOS-2 and GI symptoms); <i>Lactobacillus rhamnosus</i> GG (2026 PASD trial, NCT07345585, for functional pain and gut-wall integrity); a 50-billion-CFU three-strain <i>Lactobacillus</i> formula (Bio-K+ <i>L. acidophilus</i> CL1285, <i>L. casei</i> LBC80R, <i>L. rhamnosus</i> CLR2; 14-week PROBI-O-TISM trial, NCT06906068); and an 8-strain multispecies blend (PROBAUT, NCT06448767, tracking symptoms and urinary <i>p</i>-cresol).
-                </li>
-                <li>
-                  <strong className="text-[#0c264d]">Practical Reality:</strong> Results vary widely by strain, dose, and baseline diet, so no single probiotic is an established standard of care. Over-the-counter supplements are not pre-approved by the FDA for purity and require physician clearance for anyone who is immunocompromised or has a central line.
-                </li>
-              </ul>
-            </div>
-
-            {/* Right Column: FMT / MTT Trials, Criteria & Safety */}
-            <div className="p-6 border-t-2 border-[#2abcd4] min-w-0">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-gray-100">
-                <h3 className="text-[#0c264d] font-bold text-base">
-                  FMT / MTT Trials, Eligibility &amp; Safety
-                </h3>
-                <span className="bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0">
-                  Experimental
-                </span>
+              <div className="space-y-2.5">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Earlier Meta-Analysis (Song et al., 2022):</strong> Found no statistically significant pooled change from small earlier trials.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">15</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">180-Child Placebo-Controlled Trial (March 2025, <i>BMJ Paediatrics Open</i>):</strong> Randomized 90 autistic children to probiotics vs. 90 to placebo and reported greater reductions on a standard social-behavior rating scale (SRS-2).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">16</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] border border-[#0c264d]/30 mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">15-Trial Systematic Review (September 2026; 1,015 Participants):</strong> Concluded prebiotics and probiotics are generally safe and more consistently helpful for relieving GI symptoms (constipation and belly discomfort) than altering core traits—noting GOS and FOS fibers reliably boost <i>Bifidobacterium</i>; GEMMA also tested a 6-month synbiotic arm with modest signals.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 11</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Active 2025–2026 Strain-Specific Trials:</strong> Testing exact doses—<i>Limosilactobacillus reuteri</i> oil drops (NCT07845253), <i>Lactobacillus rhamnosus</i> GG (PASD, NCT07345585), 50-billion-CFU three-strain <i>Lactobacillus</i> (Bio-K+ PROBI-O-TISM, NCT06906068), and an 8-strain blend (PROBAUT, NCT06448767).
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Practical Reality:</strong> Results vary by strain, dose, and baseline diet, so no single probiotic is standard of care; OTC supplements lack pre-market FDA purity approval and require doctor clearance if immunocompromised or using a central line.
+                  </p>
+                </div>
               </div>
-              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left pb-3 mb-3 border-b border-gray-200">
+            </div>
+          </div>
+
+          {/* Right Card: FMT / MTT Trials, Criteria & Safety */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col min-w-0">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+            <div className="bg-[#576d8e]/15 pl-6 pr-5 py-3 border-b border-[#576d8e]/25 flex flex-col items-start justify-start gap-1.5 md:min-h-[5.5rem]">
+              <h3 className="text-[#0c264d] font-bold text-base leading-snug">
+                FMT / MTT Trials, Eligibility &amp; Safety
+              </h3>
+              <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug">
+                Experimental
+              </span>
+            </div>
+            <div className="pl-6 pr-5 py-5 flex-1 space-y-3">
+              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5">
                 <strong className="font-bold">The Big Picture:</strong> Fecal microbiota transplantation—often called a stool transplant—transfers screened gut microbes from a healthy donor to try to rebalance an unsettled digestive tract. Small early studies without placebo groups sparked excitement, and tightly monitored hospital trials are now testing both standard and gentler methods. Even so, FMT is strictly experimental and is not FDA-approved for autism. Trying unregulated clinics or do-it-yourself versions carries serious infection risks, so this approach belongs only inside approved medical trials.
               </p>
-              <p className="text-xs uppercase tracking-wider font-bold text-[#0c264d]/70 mb-2 text-left">
+              <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] text-left">
                 The Deeper Science
               </p>
-              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2.5 leading-relaxed text-left">
-                <li>
-                  <strong className="text-[#0c264d]">From Open-Label to Phase II Trials:</strong> Building on an unblinded 2-year follow-up of 18 children reporting sustained GI and behavioral improvements after Microbiota Transfer Therapy,<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">17</sup> multiple Phase II trials ran through 2025–2026 in France (EU CT 2025-520539-17-00), Taiwan (NCT06290258), and additional centers (NCT06503978, NCT07105267). A March 2026 <i>Frontiers in Pediatrics</i> study also tested a gentler hydrogen-nanobubble FMT preparation without pre-treatment antibiotics, including children without GI symptoms.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">18</sup>
-                </li>
-                <li>
-                  <strong className="text-[#0c264d]">Typical Clinical Trial Criteria &amp; Regimens:</strong> Regulated trials generally require a standardized diagnosis (ADOS-2, ADI-R, or CARS-2), persistent chronic GI symptoms lasting 6 to 12+ months (in most protocols), and baseline stability (no medication, supplement, diet, or therapy changes for at least 2 months and no recent antibiotics). Traditional MTT pairs 4–14 days of oral vancomycin, a bowel cleanse, and stomach-acid suppression with encapsulated or liquid donor microbiota; newer protocols investigate gentler delivery methods to minimize antibiotic exposure.
-                </li>
-                <li>
-                  <strong className="text-[#0c264d]">Safety &amp; Regulatory Status:</strong> A 2025 review in <i>Gut Microbes</i> noted that rigorously screened trial donor preparations caused mostly mild, temporary side effects (transient abdominal discomfort, loose stools, or nausea).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">19</sup> However, because most published studies lacked placebo controls, <strong>FMT is not FDA-approved for autism</strong> and carries serious risks of antibiotic-resistant infection if pursued via DIY methods or unregulated private clinics.
-                </li>
-              </ul>
+              <div className="space-y-2.5">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Unblinded Follow-Up (Kang et al., 2019):</strong> An 18-child open-label 2-year follow-up reported sustained GI and behavioral improvements after Microbiota Transfer Therapy.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">17</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Active Phase II &amp; Antibiotic-Sparing Trials (2025–2026):</strong> Phase II studies ran in France (EU CT 2025-520539-17-00), Taiwan (NCT06290258), and additional centers (NCT06503978, NCT07105267), alongside a March 2026 <i>Frontiers in Pediatrics</i> study testing a gentler hydrogen-nanobubble FMT preparation without pre-treatment antibiotics.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">18</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] border border-[#0c264d]/30 mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Typical Trial Criteria &amp; Regimens:</strong> Regulated protocols usually require a standardized diagnosis (ADOS-2, ADI-R, or CARS-2), chronic GI symptoms lasting 6–12+ months, and 2+ months of stable baseline care; traditional MTT pairs 4–14 days of oral vancomycin, a bowel cleanse, and acid suppression with donor microbiota.
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Safety &amp; Regulatory Status (2025, <i>Gut Microbes</i>):</strong> Rigorously screened trial preparations caused mostly mild, temporary side effects (loose stools, nausea, mild cramping),<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">19</sup> yet <strong>FMT is not FDA-approved for autism</strong> and carries serious antibiotic-resistant infection risks in DIY or unregulated clinic settings.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* V5 Style B: Dark Slate YouTube Feature Card */}
-        <div className="bg-slate-900 p-6 rounded-lg shadow-lg max-w-2xl mx-auto w-full my-6">
+        {/* V5 Style B: Dark Slate YouTube Feature Card with Warm Gold Frame */}
+        <div className="bg-slate-900 p-6 rounded-lg shadow-lg border-2 border-[#ffd166] max-w-2xl mx-auto w-full my-6">
           <h3 className="text-white font-bold mb-4 text-xl text-center font-spartan">
             Video: The Microbiome, Autism &amp; the Gut-Brain Axis (Dr. Alexander Khoruts)
           </h3>
@@ -891,12 +1027,12 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
         </div>
 
         {/* Bare Open High-Contrast Icon Safety Callout */}
-        <div className="w-full bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-          <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+        <div className="w-full bg-white p-5 rounded-xl border border-[#ffd166] shadow-sm relative overflow-hidden">
+          <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
           <div className="pl-2 flex flex-col sm:flex-row items-start gap-4">
             <ShieldAlert
-              className="w-6 h-6 text-[#0c264d] shrink-0 mt-0.5"
-              color="#0c264d"
+              className="w-6 h-6 text-[#0A9DC4] shrink-0 mt-0.5"
+              color="#0A9DC4"
               strokeWidth={2.25}
             />
             <div className="flex-1 min-w-0">
@@ -912,11 +1048,11 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
       </section>
 
       {/* ==========================================
-          SECTION 6: EMERGING DIAGNOSTICS (Navy Outer Card — Strictly Icon-Free 3D Accent Cards)
+          SECTION 6: EMERGING DIAGNOSTICS (Gold #ffd166 Outer Card — Canva Slate Header Drawers & Side Borders, Snug Next-Line Pills + 4-Color Diamond Study Bullets)
       ========================================== */}
       <section
         id="gut-emerging-diagnostics"
-        className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root scroll-mt-6"
+        className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root scroll-mt-6"
       >
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
           Reading Lab Headlines Critically
@@ -929,71 +1065,97 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
           Headlines in 2026 drew wide attention to a new urine-based screening test measuring chemical byproducts from gut microbes. Understanding exactly what the test measures—and its important current limits—helps parents read lab marketing with clear eyes.
         </p>
 
-        {/* Icon-Free 3D Accent Border Cards (Strict Navy Outer Card Rule — Zero Inner Icons/Dots) */}
         <div className="w-full space-y-4">
-          {/* Full-Width Overview Card */}
-          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="pl-2">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-2 border-b border-gray-100 pb-2">
-                <h3 className="text-[#0c264d] font-bold text-base">
-                  The Microbially-Derived Metabolite (MDM) System (May 2026)<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7</sup>
-                </h3>
-                <span className="bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0">
-                  Early Validation
-                </span>
-              </div>
-              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left pb-2.5 mb-2.5 border-b border-gray-200">
+          {/* Full-Width Overview Card — Canva Slate Header & Side Border */}
+          <div className="bg-white rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+            <div className="bg-[#576d8e]/15 pl-6 pr-5 py-3.5 border-b border-[#576d8e]/25 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-[#0c264d] font-bold text-base min-w-0 leading-snug">
+                The Microbially-Derived Metabolite (MDM) System (May 2026)<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7</sup>
+              </h3>
+              <span className="bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug">
+                Early Validation
+              </span>
+            </div>
+            <div className="pl-6 pr-5 py-5 space-y-3">
+              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5">
                 <strong className="font-bold">The Big Picture:</strong> In 2026, news stories highlighted a new morning urine test developed by university researchers to screen for gut-linked biology in autism. Rather than scanning human DNA, the test looks for 17 tiny chemical leftovers produced by gut bacteria and yeast. The goal is to explore whether a specific subgroup of autistic children shares a recognizable gut-chemistry pattern. While the lab technology itself is very precise, the test is still in early pilot research rather than routine medical care.
               </p>
-              <p className="text-xs uppercase tracking-wider font-bold text-[#0c264d]/70 mb-1 text-left">
+              <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] text-left">
                 The Deeper Science
               </p>
-              <p className="text-sm text-slate-700 leading-relaxed text-left">
-                In May 2026, researchers at Arizona State University and Harvard Medical School published results in <i>Molecular Psychiatry</i> describing a high-precision lab technique (liquid chromatography–mass spectrometry, or LC-MS) that measures <strong>17 small molecules produced by gut bacteria and yeast</strong> in a morning urine sample rather than human DNA.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7</sup>
-              </p>
+              <div className="space-y-2">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">ASU &amp; Harvard Medical School Study (May 2026, <i>Molecular Psychiatry</i>):</strong> Described a high-precision liquid chromatography–mass spectrometry (LC-MS) method measuring <strong>17 small molecules produced by gut bacteria and yeast</strong> in a morning urine sample rather than human DNA.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7</sup>
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* 2-Column 3D Accent Breakdown */}
+          {/* 2-Column Breakdown — Canva Slate Header Bars & Side Borders, Snug Next-Line Pills */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
-              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
-              <div className="pl-2">
-                <h3 className="text-[#0c264d] font-bold text-base mb-2 border-b border-gray-100 pb-1">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-200 relative overflow-hidden flex flex-col">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+              <div className="bg-[#576d8e]/15 pl-6 pr-5 py-3 border-b border-[#576d8e]/25 flex flex-col items-start justify-start gap-1.5 md:min-h-[5.5rem]">
+                <h3 className="text-[#0c264d] font-bold text-base leading-snug">
                   What It Measures &amp; Initial Trial Scoring
                 </h3>
-                <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left pb-2.5 mb-2.5 border-b border-gray-200">
+                <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug">
+                  99-Child Pilot
+                </span>
+              </div>
+              <div className="pl-6 pr-5 py-5 flex-1 space-y-3">
+                <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5">
                   <strong className="font-bold">The Big Picture:</strong> The test checks for breakdown chemicals that enter urine after gut bacteria and yeast process protein building blocks from food. In its first pilot study of 99 children, most autistic participants had several of these markers running far higher than neurotypical peers. On paper, those initial accuracy scores looked remarkably strong, which explains why the study generated major headlines.
                 </p>
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
-                  <li>
-                    <strong className="text-[#0c264d]">Chemical Groups:</strong> Tracks breakdown products of amino acids from food (tyrosine, tryptophan, and phenylalanine—such as phenolic and indolic byproducts including <i>p</i>-cresol and indole compounds) alongside yeast markers tied to gut <i>Candida</i>.
-                  </li>
-                  <li>
-                    <strong className="text-[#0c264d]">99-Child Pilot Findings:</strong> Across 52 autistic and 47 neurotypical children (ages 2–11), autistic participants averaged three metabolites elevated above the highest neurotypical reference levels (sometimes 100 to 1,000 times higher). Having one or more elevated metabolites identified a proposed &ldquo;ASD-MDM&rdquo; metabolic subgroup with 90% sensitivity and 100% specificity.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7</sup>
-                  </li>
-                </ul>
+                <div className="space-y-2.5">
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                    <p className="text-xs text-slate-700 leading-relaxed text-left">
+                      <strong className="text-[#0c264d]">Chemical Groups:</strong> Tracks breakdown products of dietary amino acids (tyrosine, tryptophan, and phenylalanine—such as phenolic and indolic byproducts including <i>p</i>-cresol and indole compounds) alongside yeast markers tied to gut <i>Candida</i>.
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                    <p className="text-xs text-slate-700 leading-relaxed text-left">
+                      <strong className="text-[#0c264d]">99-Child Pilot Findings:</strong> Across 52 autistic and 47 neurotypical children (ages 2–11), autistic participants averaged three metabolites elevated above the highest neurotypical reference levels (sometimes 100 to 1,000 times higher), identifying a proposed &ldquo;ASD-MDM&rdquo; subgroup with 90% sensitivity and 100% specificity.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7</sup>
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
-              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-              <div className="pl-2">
-                <h3 className="text-[#0c264d] font-bold text-base mb-2 border-b border-gray-100 pb-1">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-200 relative overflow-hidden flex flex-col">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+              <div className="bg-[#576d8e]/15 pl-6 pr-5 py-3 border-b border-[#576d8e]/25 flex flex-col items-start justify-start gap-1.5 md:min-h-[5.5rem]">
+                <h3 className="text-[#0c264d] font-bold text-base leading-snug">
                   Critical Limitations Parents Should Know
                 </h3>
-                <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left pb-2.5 mb-2.5 border-b border-gray-200">
+                <span className="bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug">
+                  Caveats
+                </span>
+              </div>
+              <div className="pl-6 pr-5 py-5 flex-1 space-y-3">
+                <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5">
                   <strong className="font-bold">The Big Picture:</strong> Early results from a small 99-child study often look cleaner than they hold up once tested in everyday clinics. Most importantly, this pilot did not account for what the children ate, their body weight, or what medications they took—all of which strongly change urine chemistry. Even though commercial partner labs have begun selling the test, it cannot diagnose autism on its own and still needs large multi-center trials to prove what those markers really mean.
                 </p>
-                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
-                  <li>
-                    <strong className="text-[#0c264d]">Uncontrolled Factors:</strong> The 99-child sample is small, excluded single-gene syndromes (such as Fragile X), and <strong>did not control for diet, body mass index (BMI), or medications</strong>—all of which heavily shift urine levels of microbial byproducts.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7</sup>
-                  </li>
-                  <li>
-                    <strong className="text-[#0c264d]">Not a Standalone Diagnostic:</strong> Although commercial testing has begun through partner laboratories, both the authors and independent clinicians stress that the test cannot replace a full developmental evaluation and needs large multi-site trials to verify whether these markers reflect a true biological subtype or downstream diet and GI effects.
-                  </li>
-                </ul>
+                <div className="space-y-2.5">
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] border border-[#0c264d]/30 mt-1.5 shrink-0" />
+                    <p className="text-xs text-slate-700 leading-relaxed text-left">
+                      <strong className="text-[#0c264d]">Uncontrolled Factors:</strong> The 99-child sample is small, excluded single-gene syndromes (such as Fragile X), and <strong>did not control for diet, body mass index (BMI), or medications</strong>—all of which heavily shift urine levels of microbial byproducts.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7</sup>
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0" />
+                    <p className="text-xs text-slate-700 leading-relaxed text-left">
+                      <strong className="text-[#0c264d]">Not a Standalone Diagnostic:</strong> Although commercial testing has begun through partner labs, both the authors and independent clinicians stress that the test cannot replace a full developmental evaluation and needs large multi-site trials to verify whether markers reflect a true biological subtype or downstream diet and GI effects.
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1001,11 +1163,11 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
       </section>
 
       {/* ==========================================
-          SECTION 7: RESEARCH HISTORY — THE CAUSE-VS-DIET DEBATE (Cyan Outer Card — Scientific Cascade with Consistent Smaller Double-Ring Badges)
+          SECTION 7: RESEARCH HISTORY — THE CAUSE-VS-DIET DEBATE (Dark Cyan #0A9DC4 Outer Card — Scientific Cascade with Dark Cyan & Gold Double-Ring Badges + 4-Color Diamond Study Bullets)
       ========================================== */}
       <section
         id="gut-history-debate"
-        className="bg-[#2abcd4]/20 border-2 border-[#2abcd4] rounded-xl p-6 shadow-sm flow-root scroll-mt-6"
+        className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root scroll-mt-6"
       >
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
           Historical Context &amp; Research Evolution
@@ -1020,135 +1182,192 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
 
         {/* Scientific Cascade: How the Evidence Evolved (No Misleading Numbers) */}
         <div className="w-full relative pl-6 sm:pl-8 space-y-5 mb-8">
-          <div className="absolute left-2 sm:left-3 top-4 bottom-4 w-0.5 bg-[#0c264d]/30"></div>
+          <div className="absolute left-2 sm:left-3 top-4 bottom-4 w-0.5 bg-[#0A9DC4]/50"></div>
 
           {/* Stage 1: Then */}
           <div className="relative bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-            <div className="absolute -left-[22px] sm:-left-[26px] top-6 w-3 h-3 rounded-full bg-[#0c264d] ring-4 ring-white"></div>
+            <div className="absolute -left-[22px] sm:-left-[26px] top-6 w-3 h-3 rounded-full bg-[#0A9DC4] ring-4 ring-white"></div>
             <div className="flex flex-col sm:flex-row items-start gap-4">
-              <div className="w-10 h-10 rounded-full bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#2abcd4] mt-0.5">
-                <Clock className="w-5 h-5 text-[#2abcd4]" color="#2abcd4" strokeWidth={2.25} />
+              <div className="w-10 h-10 rounded-full bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+                <Clock className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
               </div>
               <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-2.5 mb-2">
-                  <span className="bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0">
+                <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
+                  <span className="bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug">
                     Then · Early Hypotheses
                   </span>
                   <h3 className="text-[#0c264d] font-bold text-base">
                     Small Snapshots &amp; Preclinical Mouse Models
                   </h3>
                 </div>
-                <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left pb-2.5 mb-2.5 border-b border-gray-200">
+                <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5 mb-3">
                   <strong className="font-bold">The Big Picture:</strong> Early interest in the gut-autism connection came mostly from small, one-time stool tests in older children and laboratory experiments on mice. Those mouse studies showed that changing gut bacteria could change animal behavior, which sparked big hopes that fixing the gut might reshape autism. The catch was that one-time snapshots of older children could never solve the chicken-and-egg problem: did different gut bacteria influence brain development, or did years of selective eating and medications simply change the gut?
                 </p>
-                <p className="text-xs uppercase tracking-wider font-bold text-[#0c264d]/70 mb-1 text-left">
+                <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] mb-2 text-left">
                   The Deeper Science
                 </p>
-                <p className="text-sm text-slate-700 leading-relaxed text-left">
-                  Early gut-autism studies relied heavily on small cross-sectional stool comparisons in older children and influential rodent experiments—such as Dr. Derrick MacFabe&apos;s research on propionic acid (PPA) and Dr. Elaine Hsiao&apos;s maternal immune activation mouse models showing that microbial byproducts and gut-wall shifts could alter rodent behavior.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">20, 21</sup> While useful for sparking new questions, snapshots of older children could not distinguish whether gut microbes shaped brain development or simply reflected years of selective eating and medication use.
-                </p>
+                <div className="space-y-2">
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                    <p className="text-xs text-slate-700 leading-relaxed text-left">
+                      <strong className="text-[#0c264d]">Preclinical Rodent Experiments (MacFabe, 2012; Hsiao et al., 2013):</strong> Research on propionic acid (PPA) and maternal immune activation mouse models showed that microbial byproducts and gut-wall shifts could alter rodent behavior.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">20, 21</sup>
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                    <p className="text-xs text-slate-700 leading-relaxed text-left">
+                      <strong className="text-[#0c264d]">Snapshot Limitation:</strong> Small cross-sectional stool comparisons in older children could not distinguish whether gut microbes shaped brain development or simply reflected years of selective eating and medication use.
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Stage 2: Why It Shifted */}
           <div className="relative bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-            <div className="absolute -left-[22px] sm:-left-[26px] top-6 w-3 h-3 rounded-full bg-[#2abcd4] ring-4 ring-white"></div>
+            <div className="absolute -left-[22px] sm:-left-[26px] top-6 w-3 h-3 rounded-full bg-[#ffd166] ring-4 ring-white"></div>
             <div className="flex flex-col sm:flex-row items-start gap-4">
-              <div className="w-10 h-10 rounded-full bg-[#2abcd4] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d] mt-0.5">
+              <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0A9DC4] mt-0.5">
                 <Scale className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
               </div>
               <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-2.5 mb-2">
-                  <span className="bg-[#2abcd4] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0">
+                <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
+                  <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug">
                     Why It Shifted · Rigorous Critique
                   </span>
                   <h3 className="text-[#0c264d] font-bold text-base">
                     Diet Confounding &amp; The 2025 Scientific Pushback
                   </h3>
                 </div>
-                <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left pb-2.5 mb-2.5 border-b border-gray-200">
+                <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5 mb-3">
                   <strong className="font-bold">The Big Picture:</strong> When scientists finally ran larger human studies that tracked what kids actually ate, a much simpler explanation jumped out. Sensory picky eating—such as eating a smaller variety of foods and fewer vegetables—accounted for a large share of the gut differences researchers had been seeing. In late 2025, leading neuroscientists pushed back publicly on older gut-autism headlines, pointing out that tiny sample sizes, contradictory results, and mouse studies had been stretched far beyond what the human evidence proved.
                 </p>
-                <p className="text-xs uppercase tracking-wider font-bold text-[#0c264d]/70 mb-1 text-left">
+                <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] mb-2 text-left">
                   The Deeper Science
                 </p>
-                <p className="text-sm text-slate-700 leading-relaxed text-left">
-                  A landmark 2021 study in <i>Cell</i> showed that autism-related food selectivity largely mediated (drove) gut microbiome differences and looser stool consistency.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">22</sup> Echoing that pattern, a November 2025 observational family study in <i>Nutrients</i> found similar gut microbial diversity across autistic children and their non-autistic relatives even while eating habits differed sharply (fewer vegetables and more sweets).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">23</sup> That same month, a high-profile critique in <i>Neuron</i> (covered by <i>Science</i>) argued that much older gut-autism literature suffered from small samples, inconsistent results, and over-reliance on mouse models—urging far stricter statistical standards.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">24</sup>
-                </p>
+                <div className="space-y-2">
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                    <p className="text-xs text-slate-700 leading-relaxed text-left">
+                      <strong className="text-[#0c264d]">Landmark Diet-Mediation Study (Yap et al., 2021, <i>Cell</i>):</strong> Showed that autism-related food selectivity largely mediated (drove) gut microbiome differences and looser stool consistency.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">22</sup>
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                    <p className="text-xs text-slate-700 leading-relaxed text-left">
+                      <strong className="text-[#0c264d]">Family Comparison Study (November 2025, <i>Nutrients</i>):</strong> Found similar gut microbial diversity across autistic children and their non-autistic relatives even while eating habits differed sharply (fewer vegetables and more sweets).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">23</sup>
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] border border-[#0c264d]/30 mt-1.5 shrink-0" />
+                    <p className="text-xs text-slate-700 leading-relaxed text-left">
+                      <strong className="text-[#0c264d]">Methodological Critique (November 2025, <i>Neuron</i> / <i>Science</i>):</strong> Argued that much older gut-autism literature suffered from small samples, inconsistent results, and over-reliance on mouse models—urging far stricter statistical standards.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">24</sup>
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Stage 3: Now */}
           <div className="relative bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-            <div className="absolute -left-[22px] sm:-left-[26px] top-6 w-3 h-3 rounded-full bg-[#0c264d] ring-4 ring-white"></div>
+            <div className="absolute -left-[22px] sm:-left-[26px] top-6 w-3 h-3 rounded-full bg-[#0A9DC4] ring-4 ring-white"></div>
             <div className="flex flex-col sm:flex-row items-start gap-4">
-              <div className="w-10 h-10 rounded-full bg-[#0c264d] text-[#2abcd4] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#2abcd4] mt-0.5">
-                <Sparkles className="w-5 h-5 text-[#2abcd4]" color="#2abcd4" strokeWidth={2.25} />
+              <div className="w-10 h-10 rounded-full bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
+                <Sparkles className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
               </div>
               <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-2.5 mb-2">
-                  <span className="bg-[#0c264d] text-[#2abcd4] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0">
+                <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
+                  <span className="bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug">
                     Now · 2025–2026 Breakthroughs
                   </span>
                   <h3 className="text-[#0c264d] font-bold text-base">
                     Diet-Sensitive Biology &amp; The GEMMA Birth Cohort
                   </h3>
                 </div>
-                <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left pb-2.5 mb-2.5 border-b border-gray-200">
+                <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5 mb-3">
                   <strong className="font-bold">The Big Picture:</strong> Today&apos;s science points to a two-way street rather than an all-or-nothing answer. Selective eating clearly shapes gut bacteria, yet newer large studies also suggest that autistic microbiomes may react differently to certain packaged-food additives. Even more intriguing, a decade-long study tracking babies from birth found subtle gut and inflammation shifts appearing months before autism traits emerged. Researchers are now working to confirm whether those early clues hold up in the broader public.
                 </p>
-                <p className="text-xs uppercase tracking-wider font-bold text-[#0c264d]/70 mb-1 text-left">
+                <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] mb-2 text-left">
                   The Deeper Science
                 </p>
-                <p className="text-sm text-slate-700 leading-relaxed text-left">
-                  Newer human studies suggest a nuanced two-way interaction rather than an either/or answer. Building on 2023–2024 multi-layer biological findings,<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">25, 26</sup> a December 2025 <i>Nature Communications</i> cohort of 818 children (462 ASD, 356 controls) confirmed that poorer diet quality tracked with selective eating and GI symptoms while also uncovering ASD-specific diet-microbiome links—including heightened microbial sensitivity to synthetic emulsifiers (food stabilizers) like polysorbate-80 and carrageenan.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">14</sup> Even more notably, the 10-year international <strong>GEMMA birth cohort</strong> (~300 families with an older autistic sibling tracked from birth through age 3) reported at its April 2026 final conference that early microbiome shifts and elevated zonulin (a gut-wall permeability and inflammation marker) preceded behavioral signs of autism by several months—though independent validation in broader populations is still underway.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">11</sup>
-                </p>
+                <div className="space-y-2">
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                    <p className="text-xs text-slate-700 leading-relaxed text-left">
+                      <strong className="text-[#0c264d]">Multi-Layer Biological Profiles (Morton et al., 2023; Su et al., 2024):</strong> Large multi-omic datasets identified reproducible molecular and multikingdom gut-brain signatures pointing to a nuanced two-way interaction.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">25, 26</sup>
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                    <p className="text-xs text-slate-700 leading-relaxed text-left">
+                      <strong className="text-[#0c264d]">818-Child Cohort (December 2025, <i>Nature Communications</i>):</strong> Across 462 ASD and 356 control children, confirmed poorer diet quality tracked with selective eating and GI symptoms while uncovering heightened microbial sensitivity to synthetic emulsifiers like polysorbate-80 and carrageenan.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">14</sup>
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] border border-[#0c264d]/30 mt-1.5 shrink-0" />
+                    <p className="text-xs text-slate-700 leading-relaxed text-left">
+                      <strong className="text-[#0c264d]">10-Year GEMMA Birth Cohort (April 2026 Final Report):</strong> Tracking ~300 families with an older autistic sibling from birth through age 3 found early microbiome shifts and elevated zonulin preceded behavioral autism signs by several months—though independent validation in broader populations is still underway.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">11</sup>
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* How Researchers Separate Diet From Biology (Matching Smaller Double-Ring Circle Badge for Section Consistency) */}
+        {/* How Researchers Separate Diet From Biology (Matching Smaller Double-Ring Circle Badge + 4-Color Diamonds) */}
         <div className="w-full bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-          <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#2abcd4]"></div>
+          <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
           <div className="flex flex-col sm:flex-row items-start gap-4 pr-2">
-            <div className="w-10 h-10 rounded-full bg-[#2abcd4] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d] mt-0.5">
+            <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0A9DC4] mt-0.5">
               <Microscope className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
             </div>
             <div className="flex-1 min-w-0">
               <h3 className="text-[#0c264d] font-bold text-base mb-2">
                 How 2025–2026 Studies Untangle Selective Eating From Biology
               </h3>
-              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left pb-2.5 mb-2.5 border-b border-gray-200">
+              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5 mb-3">
                 <strong className="font-bold">The Big Picture:</strong> Separating picky eating from underlying biology is tricky because food changes gut bacteria within days. To avoid confusing cause and effect, modern research teams stopped relying on simple one-time stool swabs. Instead, they combine four sharper tools—tracking babies before solid foods begin, logging exact packaged ingredients, checking natural genetic clues, and accounting for medications and stool habits all at once.
               </p>
-              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
-                <li>
-                  <strong className="text-[#0c264d]">Detailed Food &amp; Additive Logs:</strong> Cohorts like the 818-child study pair stool sequencing with nutrient and emulsifier logs to see whether autistic microbiomes react differently to the same foods.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">14</sup>
-                </li>
-                <li>
-                  <strong className="text-[#0c264d]">Following Babies From Birth (Birth Cohorts):</strong> Studies such as GEMMA collect monthly blood, stool, urine, saliva, and feeding logs starting in infancy—months before solid-food selectivity or behavioral signs emerge.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">11</sup>
-                </li>
-                <li>
-                  <strong className="text-[#0c264d]">Natural Genetic Sorting (Mendelian Randomization):</strong> Using large DNA databases (such as UK Biobank and MiBioGen), researchers use naturally inherited gene variants linked to gut microbes to test cause and effect without food preferences getting in the way.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">27</sup>
-                </li>
-                <li>
-                  <strong className="text-[#0c264d]">Adjusting for Everything at Once (Multi-Omics Modeling):</strong> Modern analyses factor in age, sex, medications, stool texture, and calorie or fiber intake simultaneously before linking gut signals to brain scans or symptom scores, cutting down false-positive clues.
-                </li>
-              </ul>
+              <div className="space-y-2.5">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Detailed Food &amp; Additive Logs:</strong> Cohorts like the 818-child study pair stool sequencing with nutrient and emulsifier logs to see whether autistic microbiomes react differently to the same foods.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">14</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Following Babies From Birth (Birth Cohorts):</strong> Studies such as GEMMA collect monthly blood, stool, urine, saliva, and feeding logs starting in infancy—months before solid-food selectivity or behavioral signs emerge.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">11</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] border border-[#0c264d]/30 mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Natural Genetic Sorting (Mendelian Randomization):</strong> Using large DNA databases (such as UK Biobank and MiBioGen), researchers use naturally inherited gene variants linked to gut microbes to test cause and effect without food preferences getting in the way.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">27</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Adjusting for Everything at Once (Multi-Omics Modeling):</strong> Modern analyses factor in age, sex, medications, stool texture, and calorie or fiber intake simultaneously before linking gut signals to brain scans or symptom scores, cutting down false-positive clues.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* ==========================================
-          SECTION 8: BEYOND BACTERIA & METABOLITE PATHWAYS (Navy Outer Card — Strictly Icon-Free Split-Rail Dossier)
+          SECTION 8: BEYOND BACTERIA & METABOLITE PATHWAYS (Gold #ffd166 Outer Card — Unpacked Inline Editable Cards with Canva Slate Headers & 4-Color Diamond Study Bullets)
       ========================================== */}
       <section
         id="gut-ecosystem"
-        className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root scroll-mt-6"
+        className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root scroll-mt-6"
       >
         <p className="text-xs uppercase tracking-wider text-[#0c264d] font-bold text-center mb-1">
           Deep Microbiome Science Reference
@@ -1161,41 +1380,294 @@ export function BiomedicalGut({ setCurrentArticle }: BiomedicalGutProps) {
           Research in 2025 and 2026 looks well past single bacterial counts—mapping the full gut ecosystem (fungi and harmless gut viruses) alongside the chemical messengers that connect digestion, brain circuits, and immune tone. Read <strong>The Big Picture</strong> first for the plain-English takeaway, or scan <strong>The Deeper Science</strong> beneath it for the full study details.
         </p>
 
-        {/* Icon-Free Split-Rail Dossier (4 / 8 Layout inside Navy Outer Card — Zero Inner Icons/Dots) */}
         <div className="w-full space-y-4">
-          {ecosystemAndPathways.map((item) => (
-            <div
-              key={item.name}
-              className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200"
-            >
-              <div className={`absolute left-0 top-0 bottom-0 w-1.5 ${item.stripe}`}></div>
-              <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
-                <span
-                  className={`${item.tagClass} text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0 self-start`}
-                >
-                  {item.tag}
-                </span>
-                <h3 className="text-[#0c264d] font-bold text-base">
-                  {item.name}
-                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">
-                    {item.citation}
-                  </sup>
+          {/* ECOSYSTEM CARD 1: BACTERIAL COHORTS & FAMILY PATTERNS */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+            <div className="bg-[#576d8e]/15 pl-6 pr-5 py-3.5 border-b border-[#576d8e]/25 flex flex-wrap items-center justify-between gap-3">
+              <div className="min-w-0 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                <h3 className="text-[#0c264d] font-bold text-base leading-snug">
+                  Bacterial Cohorts &amp; Family Patterns
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">26, 28</sup>
                 </h3>
-                <p className="text-xs text-slate-600 leading-relaxed text-left">
-                  {item.subtitle}
-                </p>
+                <span className="text-xs text-slate-700 leading-snug">
+                  · Age-Specific Shifts &amp; Shared Household Signatures
+                </span>
               </div>
-              <div className="lg:col-span-8 min-w-0 p-5 flex flex-col justify-center">
-                <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left pb-3 mb-3 border-b border-gray-200">
-                  <strong className="font-bold">The Big Picture:</strong> {item.bigPicture}
-                </p>
-                <p className="text-xs uppercase tracking-wider font-bold text-[#0c264d]/70 mb-1 text-left">
-                  The Deeper Science
-                </p>
-                <p className="text-sm text-slate-700 leading-relaxed text-left">{item.summary}</p>
+              <span className="bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block shrink-0 leading-snug">
+                Bacteria
+              </span>
+            </div>
+            <div className="pl-6 pr-5 py-5 space-y-3">
+              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5">
+                <strong className="font-bold">The Big Picture:</strong> There is no single &ldquo;autism gut bacteria&rdquo; signature that looks the same in every person. Instead, gut bacteria shift naturally as children grow, with the biggest imbalances typically showing up during the toddler and preschool years. Family studies also reveal that autistic children share many gut patterns with their mothers and siblings simply because they share genetics, homes, and everyday meals. What shows up on a stool test reflects age, household habits, and biology working together.
+              </p>
+              <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] text-left">
+                The Deeper Science
+              </p>
+              <div className="space-y-2.5">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">1,627-Child Metagenomic Study (Su et al., 2024, <i>Nature Microbiology</i>):</strong> Identified multikingdom microbial markers alongside reduced antioxidant and vitamin-making pathways (including ubiquinol-7 and thiamine diphosphate).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">26</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Bulgarian Youth Cohort (2025; 302 Participants, Ages 2–19):</strong> Reported lower Actinobacteria and higher Proteobacteria, with microbial imbalances most pronounced between ages 0 and 4.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">28</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] border border-[#0c264d]/30 mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">19-Family Sibling Study (2025):</strong> Found lower <i>Bifidobacterium</i> and higher <i>Bacteroides</i> and <i>Clostridium</i> in autistic children compared to their siblings.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">28</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0c264d] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Mexican Family Transmission Study (2026):</strong> Observed closer microbiome similarity between autistic children and their mothers than their fathers, reinforcing shared genetic and household influences.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">28</sup>
+                  </p>
+                </div>
               </div>
             </div>
-          ))}
+          </div>
+
+          {/* ECOSYSTEM CARD 2: GUT FUNGI (THE MYCOBIOME) */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+            <div className="bg-[#576d8e]/15 pl-6 pr-5 py-3.5 border-b border-[#576d8e]/25 flex flex-wrap items-center justify-between gap-3">
+              <div className="min-w-0 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                <h3 className="text-[#0c264d] font-bold text-base leading-snug">
+                  Gut Fungi (The Mycobiome)
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">29</sup>
+                </h3>
+                <span className="text-xs text-slate-700 leading-snug">
+                  · Candida Signals vs. Family Dietary Controls
+                </span>
+              </div>
+              <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block shrink-0 leading-snug">
+                Fungi
+              </span>
+            </div>
+            <div className="pl-6 pr-5 py-5 space-y-3">
+              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5">
+                <strong className="font-bold">The Big Picture:</strong> Bacteria are not the only residents of the digestive tract—healthy guts also contain small amounts of natural yeasts and fungi, including <i>Candida</i>. Some studies have picked up higher <i>Candida</i> signals in autistic children, which is why &ldquo;yeast overgrowth&rdquo; comes up so often in online parent groups. However, most of those studies are one-time snapshots that cannot tell whether yeast caused symptoms or simply grew after antibiotics, constipation, or a sweeter diet. When researchers compared whole families using weekly food logs, overall fungal variety looked much the same across autistic kids, siblings, and parents.
+              </p>
+              <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] text-left">
+                The Deeper Science
+              </p>
+              <div className="space-y-2.5">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Pooled Fungal Review (2026, <i>Frontiers in Microbiology</i>):</strong> Combined human fungal data (254 ASD cases vs. 161 controls) and reported higher <i>Candida</i>-related yeast detection and antibody positivity in autistic children.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">29</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Causation Caveats:</strong> Review authors emphasized that most fungal studies are one-time snapshots, mix stool fungal DNA with blood antibody tests, and cannot tell whether fungal shifts cause symptoms or follow diet, antibiotic exposure, or GI issues.
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] border border-[#0c264d]/30 mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Family Food-Log Study (Di Benedetto et al., 2025):</strong> Paired fungal sequencing with 7-day food logs across autistic children, siblings, and parents and found no significant differences in overall fungal diversity—noting that eating patterns tracked more closely with behavioral challenges.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">29</sup>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ECOSYSTEM CARD 3: GUT VIRUSES (THE VIROME & BACTERIOPHAGES) */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+            <div className="bg-[#576d8e]/15 pl-6 pr-5 py-3.5 border-b border-[#576d8e]/25 flex flex-wrap items-center justify-between gap-3">
+              <div className="min-w-0 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                <h3 className="text-[#0c264d] font-bold text-base leading-snug">
+                  Gut Viruses (The Virome &amp; Bacteriophages)
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">30</sup>
+                </h3>
+                <span className="text-xs text-slate-700 leading-snug">
+                  · Lower Viral Diversity &amp; Shifts in Bacterial-Targeting Phages
+                </span>
+              </div>
+              <span className="bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block shrink-0 leading-snug">
+                Virome
+              </span>
+            </div>
+            <div className="pl-6 pr-5 py-5 space-y-3">
+              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5">
+                <strong className="font-bold">The Big Picture:</strong> Hearing about &ldquo;gut viruses&rdquo; can sound alarming, but most viruses living in the digestive tract do not infect human cells or make people sick. Instead, they act like microscopic gardeners—infecting gut bacteria to keep different bacterial populations in healthy balance. Early research found less variety in these helpful bacterial viruses among autistic children compared to non-autistic peers. Still, scientists are cautious because everyday diet and home environments can easily shift viral populations too.
+              </p>
+              <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] text-left">
+                The Deeper Science
+              </p>
+              <div className="space-y-2.5">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Viral Stool-Sequencing Study (October 2025, <i>Frontiers in Cellular and Infection Microbiology</i>):</strong> Reported lower overall viral diversity and distinct viral community structures in autistic children compared to neurotypical peers.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">30</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Bacteriophage Shifts:</strong> Specialized viruses that infect gut bacteria rather than human cells accounted for the largest differences—including higher proportions of <i>Podoviridae</i> and altered levels of <i>Microviridae</i> targeting <i>Bacteroides</i> and <i>Prevotella</i>.
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] border border-[#0c264d]/30 mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Diet &amp; Environment Caution:</strong> As with bacterial cohorts, authors cautioned that unmeasured dietary preferences and household exposures may drive part of these viral differences.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ECOSYSTEM CARD 4: TRYPTOPHAN, KYNURENATE & BRAIN IMAGING */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+            <div className="bg-[#576d8e]/15 pl-6 pr-5 py-3.5 border-b border-[#576d8e]/25 flex flex-wrap items-center justify-between gap-3">
+              <div className="min-w-0 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                <h3 className="text-[#0c264d] font-bold text-base leading-snug">
+                  Tryptophan, Kynurenate &amp; Brain Imaging
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">31</sup>
+                </h3>
+                <span className="text-xs text-slate-700 leading-snug">
+                  · Protective Gut Messengers Linked to Brain Activity
+                </span>
+              </div>
+              <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block shrink-0 leading-snug">
+                Metabolites
+              </span>
+            </div>
+            <div className="pl-6 pr-5 py-5 space-y-3">
+              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5">
+                <strong className="font-bold">The Big Picture:</strong> When you eat everyday protein foods, gut microbes help break down an amino acid called tryptophan and steer it down different chemical paths. Depending on which path it takes, it can become either soothing, brain-protective messengers or more irritating ones. In a 2025 brain-scan study of children and teens, autistic youth had lower levels of one key protective gut messenger, and those lower levels lined up with noticeable differences in brain activity. That offers a compelling clue that gut chemistry and brain signaling interact, though it still does not prove one causes the other.
+              </p>
+              <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] text-left">
+                The Deeper Science
+              </p>
+              <div className="space-y-2.5">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Tryptophan Pathway Routing:</strong> Gut microbes help steer whether dietary tryptophan converts into serotonin or enters the kynurenine pathway—producing protective kynurenic acid (kynurenate) or potentially irritating quinolinic acid.
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">UCLA &amp; USC Brain-Imaging Study (June 2025, <i>Nature Communications</i>):</strong> Combined stool chemistry tests, functional MRI scans, and behavioral assessments in 84 children and teens (ages 8–17, half with ASD), finding significantly lower gut-derived metabolites—especially kynurenate—correlated with task-based brain activity and symptom severity.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">31</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] border border-[#0c264d]/30 mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">2026 Stress-Response Reviews:</strong> Align with scoping reviews noting altered blood serotonin levels and heightened stress-hormone (HPA-axis) reactivity alongside tryptophan pathway shifts.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ECOSYSTEM CARD 5: GABA, GLUTAMATE & BRAIN SIGNALING BALANCE */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+            <div className="bg-[#576d8e]/15 pl-6 pr-5 py-3.5 border-b border-[#576d8e]/25 flex flex-wrap items-center justify-between gap-3">
+              <div className="min-w-0 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                <h3 className="text-[#0c264d] font-bold text-base leading-snug">
+                  GABA, Glutamate &amp; Brain Signaling Balance
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">32</sup>
+                </h3>
+                <span className="text-xs text-slate-700 leading-snug">
+                  · Calming vs. Activating Pathways &amp; Realistic Effect Sizes
+                </span>
+              </div>
+              <span className="bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block shrink-0 leading-snug">
+                Signaling
+              </span>
+            </div>
+            <div className="pl-6 pr-5 py-5 space-y-3">
+              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5">
+                <strong className="font-bold">The Big Picture:</strong> Your brain relies on a steady balance between calming chemical signals (like GABA) and revving-up signals (like glutamate) to handle sensory input and daily stress. Interestingly, certain gut bacteria also produce and recycle those exact same chemicals, leading scientists to explore how they might talk to the brain along the vagus nerve. While recent studies noticed modest shifts in GABA-making bacteria among children with higher support needs, a massive 2026 study gave a healthy reality check. Across hundreds of children, autism traits themselves explained less than 1% of overall gut microbiome differences.
+              </p>
+              <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] text-left">
+                The Deeper Science
+              </p>
+              <div className="space-y-2.5">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Microbial Neurotransmitter Pathways (2026 Reviews):</strong> Explore how gut bacteria that synthesize or break down GABA (calming messenger) and glutamate (activating messenger) may interact with vagus nerve signaling and sensory processing.
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">871-Child Metagenomic Analysis (November 2026):</strong> Across 720 children with ASD and 151 controls, identified lower levels of fiber-fermenting <i>Lachnospiraceae</i> AM48_27BH alongside altered GABA-making and putrescine-degradation pathways in children with higher clinical severity.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">32</sup>
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] border border-[#0c264d]/30 mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Crucial Effect-Size Reality Check:</strong> That same 871-child analysis underscored that clinical autism traits explained <strong>less than 1%</strong> of overall gut microbiome variance.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ECOSYSTEM CARD 6: SHORT-CHAIN FATTY ACIDS (SCFAS) & INFLAMMATION */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#576d8e]"></div>
+            <div className="bg-[#576d8e]/15 pl-6 pr-5 py-3.5 border-b border-[#576d8e]/25 flex flex-wrap items-center justify-between gap-3">
+              <div className="min-w-0 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                <h3 className="text-[#0c264d] font-bold text-base leading-snug">
+                  Short-Chain Fatty Acids (SCFAs) &amp; Inflammation
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">33</sup>
+                </h3>
+                <span className="text-xs text-slate-700 leading-snug">
+                  · Gut-Wall Fuel, Brain Immune Cells &amp; Mixed Findings
+                </span>
+              </div>
+              <span className="bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block shrink-0 leading-snug">
+                SCFAs
+              </span>
+            </div>
+            <div className="pl-6 pr-5 py-5 space-y-3">
+              <p className="text-sm font-medium text-[#0c264d] leading-relaxed text-left bg-[#ffd166]/15 border-l-4 border-[#ffd166] rounded-r-lg p-3.5">
+                <strong className="font-bold">The Big Picture:</strong> When friendly gut bacteria digest fiber from fruits, grains, beans, or vegetables, they produce soothing fuels called short-chain fatty acids. One of the most important, butyrate, feeds the cells lining the colon, keeps the gut barrier tightly sealed, and helps keep brain immune cells calm. If fiber intake runs low or these helpful fuels dip, the digestive wall can become more irritated and reactive. Even so, studies still disagree on which exact acids run high or low in autism because age, daily diet, and lab techniques vary widely.
+              </p>
+              <p className="text-xs uppercase tracking-wider font-bold text-[#0A9DC4] text-left">
+                The Deeper Science
+              </p>
+              <div className="space-y-2.5">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#0A9DC4] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Butyrate &amp; Gut-Wall Protection:</strong> Beneficial bacteria ferment fiber into SCFAs—primarily butyrate, acetate, and propionate. Butyrate fuels colon cells, tightens the intestinal barrier via GPR41 and GPR43 receptors, and helps calm brain immune cells (microglia).
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#576d8e] mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Inflammatory Signaling When Fuels Dip:</strong> When butyrate drops or the gut wall weakens, bacterial byproducts and inflammatory immune signals (such as IL-1β and IL-6) can enter circulation.
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#ffd166] border border-[#0c264d]/30 mt-1.5 shrink-0" />
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">2026 SCFA Systematic Review &amp; Meta-Analysis:</strong> Found individual studies frequently conflict on acetate, propionate, and butyrate levels, while pooled data showed elevated valeric and hexanoic acids and a more consistent signal for isobutyric acid—with wide variation driven by age, diet, and lab methods.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">33</sup>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

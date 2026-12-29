@@ -179,7 +179,7 @@ export function ADHDSymptomsTabMyths({
             </div>
           </div>
 
-          {/* Card 3: Inverted Twin Square Badge (Gold + Dark Cyan Ring) — NEW */}
+          {/* Card 3: Inverted Twin Square Badge (Gold + Dark Cyan Ring) */}
           <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col min-w-0">
             <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
             <div className="flex items-center gap-3 mb-3 pb-2 border-b border-gray-100 pr-2">
@@ -259,7 +259,7 @@ export function ADHDSymptomsTabMyths({
             </p>
           </div>
 
-          {/* Card 8: Standard Square Badge (Dark Cyan + Gold Ring) — NEW */}
+          {/* Card 8: Standard Square Badge (Dark Cyan + Gold Ring) */}
           <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col min-w-0">
             <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
             <div className="flex items-center gap-3 mb-3 pb-2 border-b border-gray-100 pr-2">
@@ -297,29 +297,31 @@ export function ADHDSymptomsTabMyths({
           {classicMythRows.map((row) => (
             <div
               key={row.name}
-              className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200"
+              className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden"
             >
               <div className={`absolute left-0 top-0 bottom-0 w-1.5 ${row.stripe}`}></div>
-              <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
-                <span
-                  className={`${row.tagClass} text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full whitespace-nowrap shrink-0 self-start`}
-                >
-                  {row.tag}
-                </span>
-                <h3 className="text-[#0c264d] font-bold text-base">
-                  {row.name}
-                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">
-                    {row.citation}
-                  </sup>
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed text-left">
-                  {row.subtitle}
-                </p>
-              </div>
-              <div className="lg:col-span-8 min-w-0 p-5 flex items-center">
-                <p className="text-sm text-slate-700 leading-relaxed text-left">
-                  {row.body}
-                </p>
+              <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+                <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
+                  <span
+                    className={`${row.tagClass} text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded inline-block max-w-full leading-snug self-start`}
+                  >
+                    {row.tag}
+                  </span>
+                  <h3 className="text-[#0c264d] font-bold text-base">
+                    {row.name}
+                    <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">
+                      {row.citation}
+                    </sup>
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed text-left">
+                    {row.subtitle}
+                  </p>
+                </div>
+                <div className="lg:col-span-8 min-w-0 p-5 flex items-center">
+                  <p className="text-sm text-slate-700 leading-relaxed text-left">
+                    {row.body}
+                  </p>
+                </div>
               </div>
             </div>
           ))}
@@ -403,7 +405,7 @@ export function ADHDSymptomsTabMyths({
         <ImageWithFallback
           src="/images/adhd/adhd-myths-justice.webp"
           alt="Lady Justice statue"
-          className="block mx-auto w-64 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#ffd166]"
         />
 
         {/* 6 Cards — Alternating Dark Cyan & Gold CSS Diamonds */}
@@ -476,7 +478,7 @@ export function ADHDSymptomsTabMyths({
               </h3>
             </div>
             <p className="text-xs text-slate-700 leading-relaxed text-left">
-              Cutesy slang that many disabled people find infantilizing or dismissive of real impairment. ADHD is a legally recognized disability under the ADA—not a fun personality quirk.
+              &ldquo;Neurospicy&rdquo; is popular online slang with genuinely mixed reactions inside the neurodivergent community. For many people with ADHD or autism, calling themselves &ldquo;neurospicy&rdquo; is a joyful, lighthearted way to embrace their neurodivergence, build community, and push back against cold, deficit-focused medical labels. At the same time, many other disabled and neurodivergent people—especially those navigating heavy daily impairment or higher support needs—find the term infantilizing, cutesy, or minimizing when applied broadly, because it can make a real, ADA-recognized disability sound like a quirky personality aesthetic. As with most identity slang, context matters: using it freely to describe yourself is completely valid, while letting others choose their own words—and using clear, direct language in medical, workplace, or advocacy spaces—respects the full reality of ADHD.
             </p>
           </div>
         </div>
@@ -494,25 +496,25 @@ export function ADHDSymptomsTabMyths({
         </h2>
 
         <div className="max-w-5xl mx-auto w-full space-y-4">
-          {/* High-Contrast Navy Spotlight Band */}
-          <div className="bg-[#0c264d] text-white rounded-xl px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
-            <h3 className="font-bold text-base text-white">
+          {/* High-Contrast Navy Spotlight Band (Flex-Wrap Safe) */}
+          <div className="bg-[#0c264d] text-white rounded-xl px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
+            <h3 className="font-bold text-base text-white min-w-0 leading-snug">
               Real ADHD Experiences That Get Flattened Into Soundbites
             </h3>
-            <span className="inline-block max-w-full bg-[#ffd166] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+            <span className="inline-block max-w-full bg-[#ffd166] text-[#0c264d] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
               Clinical Context
             </span>
           </div>
 
-          {/* Balanced 2x2 Architectural Bento Grid (Replaces Skinny 3-Column Row) */}
+          {/* Balanced 2x2 Architectural Bento Grid (Flex-Wrap Header Drawers — Zero Text Clipping) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
               <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
-              <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
-                <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
+              <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d] min-w-0 leading-snug">
                   Associated Feature
                 </span>
-                <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
                   ~70% Prevalence
                 </span>
               </div>
@@ -529,11 +531,11 @@ export function ADHDSymptomsTabMyths({
 
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
               <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-              <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
-                <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
+              <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d] min-w-0 leading-snug">
                   Core Challenge
                 </span>
-                <span className="inline-block max-w-full bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                <span className="inline-block max-w-full bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
                   Oversimplified Slang
                 </span>
               </div>
@@ -550,11 +552,11 @@ export function ADHDSymptomsTabMyths({
 
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
               <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-              <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
-                <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
+              <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d] min-w-0 leading-snug">
                   Attention Regulation
                 </span>
-                <span className="inline-block max-w-full bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                <span className="inline-block max-w-full bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
                   Not a Superpower
                 </span>
               </div>
@@ -571,11 +573,11 @@ export function ADHDSymptomsTabMyths({
 
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col">
               <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
-              <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
-                <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
+              <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d] min-w-0 leading-snug">
                   Neurobiology
                 </span>
-                <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+                <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
                   Pop-Science Myth
                 </span>
               </div>
