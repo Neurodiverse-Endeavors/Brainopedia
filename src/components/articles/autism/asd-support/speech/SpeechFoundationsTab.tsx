@@ -7,6 +7,7 @@ import {
   Users,
   Volume2,
 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { ImageWithFallback } from '../../../../figma/ImageWithFallback';
 import { YouTubeVideoCard } from '../../../../YouTubeVideoCard';
 
@@ -17,6 +18,8 @@ interface SpeechFoundationsTabProps {
 export function SpeechFoundationsTab({
   setCurrentArticle,
 }: SpeechFoundationsTabProps) {
+  const navigate = useNavigate();
+
   return (
     <div className="space-y-8 font-spartan w-full max-w-full min-w-0 animate-fadeIn">
       {/* SECTION 1: AUTONOMOUS COMMUNICATION & ENVIRONMENT (Dark Cyan Outer Card) */}
@@ -103,19 +106,19 @@ export function SpeechFoundationsTab({
         </div>
       </section>
 
-      {/* SECTION 2: GESTALT LANGUAGE PROCESSING, ECHOLALIA & SCRIPTING (Gold Outer Card — Icon-Free Split-Rail + Paired Infographics & Videos) */}
+      {/* SECTION 2: GESTALT LANGUAGE PROCESSING, ECHOLALIA & SCRIPTING (Gold Outer Card — Icon-Free Split-Rail + Infographics + Clinical How-To Guides + Supplementary Videos) */}
       <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Gestalt Language Processing, Echolalia &amp; Scripting
         </h2>
 
         <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
-          While analytic language processors learn single words first and build sentences piece by piece, many autistic individuals are <strong className="text-[#0c264d]">Gestalt Language Processors (GLP)</strong>.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 2</sup> They acquire language &ldquo;top-down,&rdquo; storing rich, emotionally meaningful whole phrases or scripts first and gradually breaking them apart and recombining them into original language over time.
+          While analytic language learners acquire single words first and assemble sentences piece by piece, many autistic individuals are <strong className="text-[#0c264d]">Gestalt Language Processors (GLP)</strong>.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 6</sup> They acquire language &ldquo;top-down,&rdquo; storing emotionally meaningful whole phrases or scripts first and gradually breaking them apart and recombining them into self-generated language over time.
         </p>
 
-        {/* Paired Split-Rail Dossier + Matching Infographic + Embedded Video */}
+        {/* Paired Split-Rail Overview + Infographic + Independent Clinical How-To Card + Supplementary Video */}
         <div className="max-w-5xl mx-auto space-y-10">
-          {/* Pair 1: Gestalt Language Processing + GLP Video & Summary */}
+          {/* Pair 1: Gestalt Language Processing */}
           <div className="space-y-4">
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
               <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
@@ -125,108 +128,96 @@ export function SpeechFoundationsTab({
                 </span>
                 <h3 className="text-[#0c264d] font-bold text-base">
                   Gestalt Language Processing
-                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 6</sup>
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed text-left">
-                  Whole phrases learned in rich emotional context
+                  Whole phrases anchored to melody, emotion, and lived context
                 </p>
               </div>
               <div className="lg:col-span-8 min-w-0 p-5 space-y-3">
                 <p className="text-sm text-slate-700 leading-relaxed text-left">
-                  Described in Natural Language Acquisition frameworks, gestalt processors remember language linked to melody, intonation, and lived moments—such as saying <em>&ldquo;I can do it myself!&rdquo;</em>, <em>&ldquo;What&apos;s that?&rdquo;</em>, or <em>&ldquo;Here you go!&rdquo;</em> as complete units before mixing and matching words later.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup>
+                  First linked to autism in Barry Prizant&apos;s 1983 language-acquisition work and later organized into a six-stage clinical model in Marge Blanc&apos;s <strong className="text-[#0c264d]">Natural Language Acquisition (NLA)</strong> framework, gestalt processing describes learners who capture whole multi-word chunks tied to rich intonation and memorable situations before parsing individual words.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 6</sup>
                 </p>
                 <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed text-left">
-                  <li><strong className="text-[#0c264d]">Context is Key:</strong> Phrases carry the feeling of the original moment where they were heard, not always the literal dictionary meaning.</li>
-                  <li><strong className="text-[#0c264d]">Growth Over Time:</strong> With affirming modeling, whole scripts naturally break into smaller mix-and-match phrases and self-generated grammar.</li>
-                  <li><strong className="text-[#0c264d]">Current Research Context:</strong> While research strongly affirms that echolalia carries real communicative meaning, formal six-stage NLA protocols remain an emerging clinical framework still being evaluated in ongoing peer-reviewed research.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3, 4, 5</sup></li>
+                  <li><strong className="text-[#0c264d]">Episodic Meaning Over Literal Words:</strong> A learner might announce <em>&ldquo;We have liftoff!&rdquo;</em> whenever starting an exciting game or repeat <em>&ldquo;Please stand clear of the doors&rdquo;</em> when feeling crowded during a hallway transition.</li>
+                  <li><strong className="text-[#0c264d]">Current Research Context:</strong> Decades of research confirm that echoed scripts serve real communicative functions, while formal six-stage NLA intervention protocols remain an emerging clinical approach still undergoing independent empirical evaluation.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 3, 9, 10</sup></li>
                 </ul>
               </div>
             </div>
 
             <ImageWithFallback
               src="/images/autism/autism-support-TTtab-speech-gestalt.webp"
-              alt="Infographic showing the four stages of Gestalt Language Processing from whole phrases to original sentences"
+              alt="Infographic showing the stages of Gestalt Language Processing from whole phrases to original sentences"
               className="block mx-auto w-full max-w-3xl h-auto rounded-lg shadow-sm border border-[#ffd166]"
             />
 
-            {/* Featured GLP Video & Timestamped Summary Directly Under Gestalt */}
-            <YouTubeVideoCard
-              videoId="O6Sbqktp_5o"
-              heading="Featured Video: Introduction to Gestalt Language Processing (Ryann Sutera, SLP)"
-              iframeTitle="Introduction to Gestalt Language Processing"
-              sourceLabel="Speech-Language Pathologist Overview"
-              caption="Speech-language pathologist Ryann Sutera introduces Gestalt Language Processing (GLP) as a natural language acquisition path used by many autistic individuals and intonation-driven learners (0:09–1:01, 2:22–2:25)."
-              variant="light"
-            />
-
+            {/* Independent Clinical How-To Card: Supporting Gestalt Language Development */}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
               <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
               <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-[#0c264d] font-bold text-base">
-                  Video Summary &amp; Key Timestamps: Gestalt Language Processing
+                  How Gestalt Language Develops &amp; Ways to Support Each Phase
                 </h3>
                 <span className="inline-block max-w-full bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
-                  GLP &amp; NLA Guide
+                  Clinical How-To Guide
                 </span>
               </div>
 
               <div className="pl-6 pr-5 py-5 space-y-5">
                 <p className="text-sm text-slate-700 leading-relaxed text-left">
-                  In this video, speech-language pathologist Ryann Sutera introduces Gestalt Language Processing (GLP) as a natural language acquisition path used by many autistic individuals and intonation-driven learners (0:09–1:01, 2:22–2:25).
+                  Clinicians frequently report that a large share of autistic communicators draw on gestalt processing—though because internal language pathways are difficult to measure directly across speaking and nonspeaking profiles, prevalence estimates vary widely.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">9, 10</sup> Rather than treating language styles as a strict all-or-nothing binary, affirming therapy meets learners where they are and models natural chunks they can gradually remix.
                 </p>
 
-                {/* Subsection 1: History & Language Learner Types (Top Border Only) */}
+                {/* Subsection 1: How Whole Chunks Break Down Into Flexible Grammar (Top Border Only) */}
                 <div className="bg-[#f4f4f4]/70 rounded-lg p-4 border-t-2 border-[#0A9DC4] space-y-2">
                   <h4 className="text-[#0c264d] font-bold text-sm">
-                    History &amp; Language Learner Types
+                    From Whole Scripts to Self-Generated Grammar
+                    <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 6</sup>
                   </h4>
                   <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
                     <li>
-                      <strong className="text-[#0c264d]">Research Background (1:04–1:53):</strong> Sutera highlights foundational work from Barry Prizant (1983), Ann Peters, and Lillian Stiegler, along with Marge Blanc&apos;s Natural Language Acquisition (NLA) framework (developed in 2005 and published in 2012).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 2, 3</sup>
+                      <strong className="text-[#0c264d]">Whole Scripts to Mitigated Frames (NLA Stages 1–2):</strong> Communicators typically begin with intact scripts, song melodies, or expressive sound patterns (Stage 1), then start trimming and swapping pieces across situations—such as splitting <em>&ldquo;Time to head home&rdquo;</em> into reusable frames like <em>&ldquo;Time to...&rdquo;</em> + <em>&ldquo;...eat lunch&rdquo;</em> or <em>&ldquo;...grab headphones&rdquo;</em> (Stage 2).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup>
                     </li>
                     <li>
-                      <strong className="text-[#0c264d]">Analytic vs. Gestalt Learners (3:05–4:51):</strong> Unlike analytic language learners (&ldquo;word babies&rdquo;) who build language one word at a time, gestalt language processors (&ldquo;intonation babies&rdquo;) store emotional, intonation-rich chunks or sounds as single units of meaning before breaking them down.
+                      <strong className="text-[#0c264d]">Isolating Single Concepts &amp; Building Grammar (NLA Stages 3–6):</strong> Learners next pull standalone words out of chunks to form novel two-concept pairs like <em>&ldquo;quiet porch&rdquo;</em> or <em>&ldquo;cold juice&rdquo;</em> (Stage 3)—which can temporarily sound less polished than fluent movie quotes even though it reflects growing independence—before constructing original verb sentences and spontaneous questions across Stages 4–6.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup>
+                    </li>
+                    <li>
+                      <strong className="text-[#0c264d]">Fluid Movement Under Stress:</strong> Even fluent speakers and advanced gestalt learners commonly lean back on comforting scripts during sensory overload, illness, or fatigue.
                     </li>
                   </ul>
                 </div>
 
-                {/* Subsection 2: How Gestalts Work (Top Border Only) */}
+                {/* Subsection 2: Everyday Partner & Therapy Strategies (Top Border Only) */}
                 <div className="bg-[#f4f4f4]/70 rounded-lg p-4 border-t-2 border-[#ffd166] space-y-2">
                   <h4 className="text-[#0c264d] font-bold text-sm">
-                    How Gestalts Work
+                    Everyday Partner &amp; AAC Modeling Strategies
                   </h4>
                   <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
                     <li>
-                      <strong className="text-[#0c264d]">Emotion &amp; Echolalia (7:33–8:18, 9:57–10:40):</strong> Sutera shares that most autistic people are estimated to be gestalt language processors, often communicating through delayed or immediate echolalia, media scripts, songs, noises, or motor actions tied to emotions and episodic memories <em>(note: because language-processing styles are difficult to measure directly across the full spectrum, estimates vary widely)</em>.
+                      <strong className="text-[#0c264d]">Trace the Lived Context Together:</strong> Notice when a script appears, what sensory shifts just happened, and the speaker&apos;s facial or body cues so you can validate the underlying feeling rather than correcting literal wording.
                     </li>
                     <li>
-                      <strong className="text-[#0c264d]">Validation &amp; AAC (11:55–12:30, 18:18–19:17):</strong> Ignoring or invalidating gestalts can cause learners to mask or hide them, whereas validating scripts and matching AAC tools to their inner voice helps communication flourish.
-                    </li>
-                  </ul>
-                </div>
-
-                {/* Subsection 3: Natural Language Acquisition Stages (Top Border Only) */}
-                <div className="bg-[#f4f4f4]/70 rounded-lg p-4 border-t-2 border-[#0c264d] space-y-2">
-                  <h4 className="text-[#0c264d] font-bold text-sm">
-                    Natural Language Acquisition Stages
-                  </h4>
-                  <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
-                    <li>
-                      <strong className="text-[#0c264d]">Non-Linear Progression (13:01–13:31):</strong> GLP stages are not linear, and learners may return to earlier stages during stress, illness, or emotional overwhelm.
+                      <strong className="text-[#0c264d]">Model Mitigable First-Person &amp; Shared Frames:</strong> Offer short, natural comments from a shared or first-person perspective during daily routines (<em>&ldquo;Let&apos;s take five,&rdquo; &ldquo;That blender is loud,&rdquo; &ldquo;I&apos;m ready to roll&rdquo;</em>) instead of second-person prompts (<em>&ldquo;Do you want a break?&rdquo;</em>) that often get echoed back with reversed pronouns.
                     </li>
                     <li>
-                      <strong className="text-[#0c264d]">Stages 1–3 (14:34–15:14, 25:04–25:26):</strong> Learners move from Stage 1 (storing and scripting gestalts) to Stage 2 (mixing and mitigating chunks) and Stage 3 (isolating single words and two-word combinations, which can look like regression).
-                    </li>
-                    <li>
-                      <strong className="text-[#0c264d]">Stages 4–6 &amp; Support Strategies (15:14–15:19, 19:49–21:50, 25:28–26:41, 27:00–27:30):</strong> Stage 4 introduces beginning grammar and <i>wh</i>-questions, followed by Stages 5–6 for fuller grammatical accuracy using guidelines like DSS or DST. Sutera advises validating language, doing detective work on scripts, modeling first-person pronouns like <i>&ldquo;I,&rdquo;</i> and avoiding questions until Stage 4.
+                      <strong className="text-[#0c264d]">Pair Phrase Buttons With Core Words on AAC:</strong> Include whole-phrase buttons and favorite scripts alongside individual core vocabulary on AAC systems so multimodal learners can express immediate emotions while exploring word-by-word combinations at their own pace.
                     </li>
                   </ul>
                 </div>
               </div>
             </div>
+
+            <YouTubeVideoCard
+              videoId="O6Sbqktp_5o"
+              heading="Featured Video: Introduction to Gestalt Language Processing (Ryann Sutera, SLP)"
+              iframeTitle="Introduction to Gestalt Language Processing"
+              sourceLabel="Supplementary SLP Walkthrough"
+              caption="In this supplementary video overview, speech-language pathologist Ryann Sutera walks through how intonation-driven learners store emotional scripts and gradually remix chunks toward self-generated speech."
+              variant="light"
+            />
           </div>
 
-          {/* Pair 2: Immediate & Delayed Echolalia + Echolalia Parent Guide Video & Summary */}
+          {/* Pair 2: Immediate & Delayed Echolalia */}
           <div className="space-y-4">
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
               <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
@@ -239,16 +230,16 @@ export function SpeechFoundationsTab({
                   <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 3</sup>
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed text-left">
-                  Meaningful repetition for processing and connection
+                  Functional repetition for turn-taking, processing, and regulation
                 </p>
               </div>
               <div className="lg:col-span-8 min-w-0 p-5 space-y-3">
                 <p className="text-sm text-slate-700 leading-relaxed text-left">
-                  Research shows echolalia serves genuine communicative and self-regulatory purposes—moving through <strong className="text-[#0c264d]">hearing → processing → repeating → connecting</strong>.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 3</sup>
+                  Landmark functional analyses identified <strong className="text-[#0c264d]">seven communicative categories of immediate echolalia</strong> and <strong className="text-[#0c264d]">14 functional categories of delayed echolalia</strong>—demonstrating that echoing supports turn-taking, verbal rehearsal, motor self-regulation, protesting, requesting, and affirming choices.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 3</sup>
                 </p>
                 <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed text-left">
-                  <li><strong className="text-[#0c264d]">Immediate Echolalia:</strong> Repeating words right after hearing them (e.g., answering <em>&ldquo;Let&apos;s go outside?&rdquo;</em> with <em>&ldquo;Let&apos;s go outside&rdquo;</em> to say yes or buy processing time).</li>
-                  <li><strong className="text-[#0c264d]">Delayed Echolalia:</strong> Recalling lines from movies, songs, books, or past conversations hours, days, or months later to express a parallel feeling or need.</li>
+                  <li><strong className="text-[#0c264d]">Immediate Echolalia:</strong> Repeating words right after hearing them—for instance, echoing <em>&ldquo;Ready for your boots?&rdquo;</em> while stepping toward the door to confirm &ldquo;yes&rdquo; and hold a conversational turn.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup></li>
+                  <li><strong className="text-[#0c264d]">Delayed Echolalia:</strong> Recalling lines from books, shows, songs, or earlier conversations hours or months later to label a parallel emotion, request a familiar routine, or steady the nervous system.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">3</sup></li>
                 </ul>
               </div>
             </div>
@@ -259,75 +250,70 @@ export function SpeechFoundationsTab({
               className="block mx-auto w-full max-w-3xl h-auto rounded-lg shadow-sm border border-[#ffd166]"
             />
 
-            {/* Featured Echolalia Video & Timestamped Summary Directly Under Echolalia */}
-            <YouTubeVideoCard
-              videoId="gQz5mAH8Gh8"
-              heading="Featured Video: Supporting Children Who Rely on Echolalia Toward Flexible Communication"
-              iframeTitle="Step-by-Step Parent Guide to Moving From Echolalia to Flexible Communication"
-              sourceLabel="Agents of Speech · Parent Guide"
-              caption="This walkthrough shares a step-by-step approach for parents to help children who rely on echolalia (repeating or scripting phrases) build comprehension and move toward flexible, meaningful communication (00:00–00:41)."
-              variant="light"
-            />
-
+            {/* Independent Clinical How-To Card: Supporting Echolalia & Scaffolding Comprehension */}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
               <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
               <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-[#0c264d] font-bold text-base">
-                  Video Summary &amp; Key Timestamps: Supporting Echolalia at Home
+                  How to Respond to Echolalia &amp; Scaffold Receptive Understanding
                 </h3>
                 <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
-                  Echolalia Parent Guide
+                  Comprehension &amp; Recasting
                 </span>
               </div>
 
               <div className="pl-6 pr-5 py-5 space-y-5">
                 <p className="text-sm text-slate-700 leading-relaxed text-left">
-                  The video explains a step-by-step approach for parents to help children who rely on echolalia (repeating or scripting phrases) move toward flexible, meaningful communication, illustrated with concrete home examples.
+                  Clinical studies comparing <strong className="text-[#0c264d]">high-constraint utterances</strong> (direct test questions and commands) with <strong className="text-[#0c264d]">low-constraint utterances</strong> (relaxed comments and pauses) show that heavy adult questioning tends to increase reflexive echoing when auditory comprehension is taxed.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">5</sup> Lowering verbal demand while making meaning visible helps communicators move from automatic repetition toward flexible expression.
                 </p>
 
-                {/* Subsection 1: Understanding Echolalia and Why Kids Repeat (Top Border Only) */}
+                {/* Subsection 1: Reading Prosody & Lowering Linguistic Constraint (Top Border Only) */}
                 <div className="bg-[#f4f4f4]/70 rounded-lg p-4 border-t-2 border-[#0A9DC4] space-y-2">
                   <h4 className="text-[#0c264d] font-bold text-sm">
-                    Understanding Echolalia &amp; Why Kids Repeat
+                    Read Prosody Cues &amp; Lower Question Pressure
+                    <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 5</sup>
                   </h4>
                   <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
                     <li>
-                      <strong className="text-[#0c264d]">Common Warning Signs (00:00, 00:19):</strong> Repeating full sentences, relying on phrases like &ldquo;I want,&rdquo; and struggling with questions like &ldquo;what&apos;s your name&rdquo; or &ldquo;which one do you want.&rdquo;
+                      <strong className="text-[#0c264d]">Listen to Tone, Pacing &amp; Posture:</strong> Repeating <em>&ldquo;Clean-up time&rdquo;</em> in a bright cadence while reaching for a bin usually signals cooperation, whereas repeating the same phrase sharply while turning away often signals protest or transition overload—and whispering steps aloud while zipping a jacket supports motor self-guidance.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
                     </li>
                     <li>
-                      <strong className="text-[#0c264d]">Why Repetition Happens (07:12, 18:04, 18:36):</strong> Echoing often signals a lack of understanding or acts as a way to dismiss demands and avoid constant quizzing like &ldquo;say this, say that.&rdquo;
+                      <strong className="text-[#0c264d]">Swap Spoken Either/Or Traps for Visual Choices:</strong> When a spoken choice like <em>&ldquo;Do you want your raincoat or fleece?&rdquo;</em> simply triggers an echo of the final word (<em>&ldquo;fleece&rdquo;</em>) even when the person dislikes it, hold both items up silently or point to photo icons so the learner can scan, reach, or tap with clear comprehension.
                     </li>
                   </ul>
                 </div>
 
-                {/* Subsection 2: Step-by-Step Communication Roadmap (Top Border Only) */}
+                {/* Subsection 2: Visual Anchors & Naturalistic Recasting (Top Border Only) */}
                 <div className="bg-[#f4f4f4]/70 rounded-lg p-4 border-t-2 border-[#ffd166] space-y-2">
                   <h4 className="text-[#0c264d] font-bold text-sm">
-                    Step-by-Step Communication Roadmap
+                    Scaffold Flexible Meaning With Visuals &amp; Low-Pressure Recasts
                   </h4>
-                  <ol className="list-decimal ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
+                  <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
                     <li>
-                      <strong className="text-[#0c264d]">Find the Expressive Breakdown Level (00:41, 01:37, 02:14):</strong> Model a sentence like &ldquo;the boy is kicking the ball&rdquo; on picture cards, then test if your child can use that structure on a new card like a man falling down stairs.
+                      <strong className="text-[#0c264d]">Recast Echoes Into Short, Functional Phrases:</strong> Acknowledge the echo and gently model a concise phrase matching the learner&apos;s intent—for example, if they repeat <em>&ldquo;Backpack feels heavy?&rdquo;</em> while dropping their bag, reply warmly, <em>&ldquo;Heavy backpack—let&apos;s set it down.&rdquo;</em>
                     </li>
                     <li>
-                      <strong className="text-[#0c264d]">Test Receptive Questions (02:53, 04:09, 04:49):</strong> Use non-preference contrasts like a piece of rubbish versus a cookie, or ask &ldquo;is this a turtle&rdquo; while holding a tissue roll to check yes/no comprehension.
+                      <strong className="text-[#0c264d]">Build Multi-Concept Links Inside Real Tasks:</strong> Pair concrete visuals with everyday actions so two-part relationships make immediate sense, such as <em>action + spot</em> (<em>&ldquo;hang by the door&rdquo;</em>), <em>attribute + object</em> (<em>&ldquo;striped mug,&rdquo; &ldquo;shaded bench&rdquo;</em>), or <em>tool + purpose</em> (<em>&ldquo;earplugs for assembly&rdquo;</em>).
                     </li>
                     <li>
-                      <strong className="text-[#0c264d]">Build Multi-Element Chunks (09:03, 09:45, 12:16, 22:03):</strong> Test commands with two key pieces of info—such as &ldquo;give Ming the pen&rdquo; or &ldquo;put it on the sofa&rdquo;—and practice two-word structures like &ldquo;she eats&rdquo; or &ldquo;blue ball.&rdquo;
+                      <strong className="text-[#0c264d]">Keep Necessities Unconditional:</strong> Keep food, water, comfort items, and sensory regulation tools freely accessible rather than withholding basic needs to demand non-echoed speech.
                     </li>
-                    <li>
-                      <strong className="text-[#0c264d]">Teach Real <i>Who</i> &amp; <i>Where</i> Questions (05:38, 06:05, 06:18, 16:18):</strong> Ask attribute questions like &ldquo;who has the collar&rdquo; or &ldquo;who&apos;s wearing glasses,&rdquo; and place familiar characters on known spots like a swimming pool.
-                    </li>
-                    <li>
-                      <strong className="text-[#0c264d]">Fix Incentives &amp; Stop Quizzing (17:57, 20:09, 24:05, 24:24):</strong> Hold back a desired item, snack, screen time, bubbles, or game so responding earns a real reward instead of relying on praise alone.
-                    </li>
-                  </ol>
+                  </ul>
                 </div>
               </div>
             </div>
+
+            <YouTubeVideoCard
+              videoId="gQz5mAH8Gh8"
+              heading="Featured Video: Supporting Children Who Rely on Echolalia Toward Flexible Communication"
+              iframeTitle="Step-by-Step Parent Guide to Moving From Echolalia to Flexible Communication"
+              sourceLabel="Supplementary Parent Walkthrough"
+              caption="This supplementary parent walkthrough illustrates practical home ways to check receptive understanding, pair spoken words with concrete visuals, and step back from constant quizzing."
+              variant="light"
+            />
           </div>
 
-          {/* Pair 3: Purposeful Scripting + Structured Play & Language Routines Video & Summary */}
+          {/* Pair 3: Purposeful Scripting & Shared Routines */}
           <div className="space-y-4">
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
               <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
@@ -339,16 +325,16 @@ export function SpeechFoundationsTab({
                   Purposeful Scripting
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed text-left">
-                  Mental libraries of rehearsed phrases and exchanges
+                  Rehearsed dialogue, media quotes, and low-drain social bridges
                 </p>
               </div>
               <div className="lg:col-span-8 min-w-0 p-5 space-y-3">
                 <p className="text-sm text-slate-700 leading-relaxed text-left">
-                  Across all ages, autistic individuals may intentionally draw from memorized phrases or rehearsed conversations to participate safely without the heavy cognitive drain of generating real-time spontaneous speech.
+                  Across childhood, adolescence, and adulthood, autistic people commonly draw from memorized media lines or pre-planned conversational scripts—such as rehearsing a café order in advance, trading favorite game quotes with friends, or keeping reliable hallway greetings ready—to connect without the heavy cognitive drain of improvising speech on the spot.
                 </p>
                 <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed text-left">
-                  <li><strong className="text-[#0c264d]">Reduces Cognitive Load &amp; Anxiety:</strong> Predictable dialogue frees up mental bandwidth for sensory regulation.</li>
-                  <li><strong className="text-[#0c264d]">How to Support It:</strong> Validate scripts warmly, learn their emotional source, and expand gently (e.g., <em>&ldquo;To infinity and beyond!&rdquo;</em> → <em>&ldquo;Yes, to infinity! We are heading to the car.&rdquo;</em>).</li>
+                  <li><strong className="text-[#0c264d]">Conserves Executive &amp; Sensory Bandwidth:</strong> Familiar phrasing lowers social uncertainty and leaves energy available for listening and sensory regulation.</li>
+                  <li><strong className="text-[#0c264d]">Shared Cultural Shorthand:</strong> Quoting favorite shows, lyrics, or podcasts often serves as affectionate humor and community bonding rather than a symptom to extinguish.</li>
                 </ul>
               </div>
             </div>
@@ -359,66 +345,65 @@ export function SpeechFoundationsTab({
               className="block mx-auto w-full max-w-3xl h-auto rounded-lg shadow-sm border border-[#ffd166]"
             />
 
-            {/* Featured Structured Play Video & Timestamped Summary Directly Under Scripting */}
-            <YouTubeVideoCard
-              videoId="H22zNSY5338"
-              heading="Featured Video: How to Stop Children from Scripting and Initiate Conversations"
-              iframeTitle="How to Stop Children from Scripting and Initiate Conversations"
-              sourceLabel="Agents of Speech · Play & Language"
-              caption="Ming treats play as the real-world foundation for building language functions and natural conversation, using early rewards to help children enjoy structured routines before fading them out (08:40, 09:33, 12:31)."
-              variant="light"
-            />
-
+            {/* Independent Clinical How-To Card: Expanding Spontaneous Dialogue Around Scripts, Routines & Interests */}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
               <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
               <div className="bg-[#f4f4f4] pl-6 pr-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-[#0c264d] font-bold text-base">
-                  Video Summary &amp; Key Timestamps: Play-Based Language Routines
+                  Building Spontaneous Dialogue Around Scripts, Joint Routines &amp; Passions
                 </h3>
                 <span className="inline-block max-w-full bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
-                  Play &amp; Language
+                  Routines &amp; Interests
                 </span>
               </div>
 
               <div className="pl-6 pr-5 py-5 space-y-5">
                 <p className="text-sm text-slate-700 leading-relaxed text-left">
-                  Ming treats play as the real-world foundation for building language functions and natural conversation, using early rewards to help children enjoy structured routines before fading them out (08:40, 09:33, 12:31).
+                  Rather than trying to eliminate comforting or expressive scripts, evidence-based naturalistic therapies help communicators expand into spontaneous initiation when memorized lines alone don&apos;t cover a new moment—combining <strong className="text-[#0c264d]">Joint Action Routines (JARs)</strong>, <strong className="text-[#0c264d]">Naturalistic Developmental Behavioral Interventions (NDBIs)</strong>, and special-interest engagement.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 7, 8</sup>
                 </p>
 
-                {/* Subsection 1: Play as the Foundation for Language (Top Border Only) */}
+                {/* Subsection 1: Joint Action Routines & Environmental Arrangement (Top Border Only) */}
                 <div className="bg-[#f4f4f4]/70 rounded-lg p-4 border-t-2 border-[#0A9DC4] space-y-2">
                   <h4 className="text-[#0c264d] font-bold text-sm">
-                    Play as the Foundation for Language
+                    Use Joint Action Routines &amp; Playful Openings
+                    <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 7</sup>
                   </h4>
                   <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
                     <li>
-                      <strong className="text-[#0c264d]">Build on Play as Real-Life Simulation (08:46, 08:53):</strong> Toys like miniature washing machines, ovens, and sweepers mirror everyday adult routines, creating familiar contexts for communication.
+                      <strong className="text-[#0c264d]">Predictable Roles Lower Initiation Friction:</strong> Joint Action Routines organize shared activities—such as assembling a marble run, potting herbs, mixing smoothie ingredients, or co-building a digital map—around a clear theme, logical step sequence, and defined partner roles.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup> Knowing the routine frees learners to initiate turns, direct a partner, or comment when something changes.
                     </li>
                     <li>
-                      <strong className="text-[#0c264d]">Layer Play, Function &amp; Language (04:58, 09:33):</strong> Ming places play at the base, language functions in the middle, and language on top, progressing through skills like requesting, commenting, questioning, and turn-taking.
-                    </li>
-                    <li>
-                      <strong className="text-[#0c264d]">Teach Repeatable Play Sequences (10:13, 10:22):</strong> Instead of relying only on new toys, break play into clear, repeatable steps—such as a toy laundry routine—to give children structure.
+                      <strong className="text-[#0c264d]">Create Natural Openings Inside Learner-Led Play:</strong> Drawing on NDBI environmental-arrangement strategies, invite genuine initiation without tabletop drills—such as setting out watercolor paper before the brush, pausing expectantly mid-countdown before launching a foam rocket, or adding a playful surprise (like placing a winter hat on a dinosaur model) and waiting quietly for a laugh, gesture, AAC tap, or comment.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7</sup>
                     </li>
                   </ul>
                 </div>
 
-                {/* Subsection 2: Using & Fading Early Rewards (Top Border Only) */}
+                {/* Subsection 2: Special Interests & Intrinsic Social Payoffs (Top Border Only) */}
                 <div className="bg-[#f4f4f4]/70 rounded-lg p-4 border-t-2 border-[#ffd166] space-y-2">
                   <h4 className="text-[#0c264d] font-bold text-sm">
-                    Using &amp; Fading Early Rewards
+                    Bridge From Special Interests &amp; Rely on Intrinsic Payoffs
+                    <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7, 8</sup>
                   </h4>
                   <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
                     <li>
-                      <strong className="text-[#0c264d]">Use Rewards to Build a Positive Experience (09:47, 11:13, 12:31):</strong> Early rewards, such as a snack or a toy train, help make unfamiliar play routines enjoyable rather than feeling like work.
+                      <strong className="text-[#0c264d]">Meet Inside Preferred Interests:</strong> In a survey of autistic adults, 96.2% reported that preferred interests should be encouraged and 46.8% actively used their passions to engage others in conversation.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">8</sup> Joining a person&apos;s favorite topic—transit systems, astronomy, animation, or coding—turns familiar scripts into natural springboards for back-and-forth commentary and peer clubs.
                     </li>
                     <li>
-                      <strong className="text-[#0c264d]">Fade Rewards as Engagement Grows (10:56, 11:42, 11:47):</strong> In his 2014 train-track example, a reluctant client moved from guided track building and snacks to a full oval, motorized train, and independent requesting without needing a snack.
+                      <strong className="text-[#0c264d]">Keep Consequences Natural to the Activity:</strong> In naturalistic practice, the payoff for communicating is the shared moment itself—watching the marble drop through the chute, seeing a partner act out a silly direction, or trading favorite facts—so initiating conversation feels intrinsically worthwhile rather than transactional.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7</sup>
                     </li>
                   </ul>
                 </div>
               </div>
             </div>
+
+            <YouTubeVideoCard
+              videoId="H22zNSY5338"
+              heading="Featured Video: How to Stop Children from Scripting and Initiate Conversations"
+              iframeTitle="How to Stop Children from Scripting and Initiate Conversations"
+              sourceLabel="Supplementary Play Walkthrough"
+              caption="While its title uses traditional phrasing, this supplementary walkthrough shows how repeatable everyday play routines give young learners structured openings to practice requesting, commenting, and turn-taking."
+              variant="light"
+            />
           </div>
         </div>
       </section>
@@ -436,7 +421,7 @@ export function SpeechFoundationsTab({
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
-          Autistic communication spans speaking, inconsistently speaking, and nonspeaking profiles. Recognizing natural speech characteristics alongside motor-speech, vocal tic, and sensory factors ensures therapy supports comfort and clarity—never forced conformity.
+          Autistic communication spans speaking, inconsistently speaking, and nonspeaking profiles. Recognizing natural speech characteristics alongside motor-speech, vocal tic, and sensory factors ensures therapy supports comfort and clarity rather than forced conformity.
         </p>
 
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -476,19 +461,35 @@ export function SpeechFoundationsTab({
                 Clinical Support
               </span>
             </div>
-            <div className="p-5 flex-1">
-              <div className="flex items-start gap-3 mb-3">
-                <MonitorSmartphone className="w-6 h-6 text-[#0c264d] shrink-0 mt-0.5" color="#0c264d" strokeWidth={2.25} />
-                <h3 className="text-[#0c264d] font-bold text-base">
-                  Common Speech Challenges &amp; AAC
-                </h3>
+            <div className="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div className="flex items-start gap-3 mb-3">
+                  <MonitorSmartphone className="w-6 h-6 text-[#0c264d] shrink-0 mt-0.5" color="#0c264d" strokeWidth={2.25} />
+                  <h3 className="text-[#0c264d] font-bold text-base">
+                    Common Speech Challenges &amp; AAC
+                  </h3>
+                </div>
+                <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
+                  <li><strong className="text-[#0c264d]">Motor Speech (Apraxia / Dyspraxia):</strong> Difficulty coordinating lips, jaw, and tongue to turn clear internal thoughts into spoken words.</li>
+                  <li><strong className="text-[#0c264d]">Situational Mutism &amp; Shutdowns:</strong> Temporary loss of reliable speech during intense anxiety, burnout, or sensory overload.</li>
+                  <li><strong className="text-[#0c264d]">Auditory &amp; Receptive Processing:</strong> Needing visual cues or extra pause time to unpack fast multi-step spoken instructions.</li>
+                  <li><strong className="text-[#0c264d]">AAC Does Not Hinder Speech:</strong> Research consistently shows Augmentative and Alternative Communication supports language growth and lowers frustration.</li>
+                </ul>
               </div>
-              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
-                <li><strong className="text-[#0c264d]">Motor Speech (Apraxia / Dyspraxia):</strong> Difficulty coordinating lips, jaw, and tongue to turn clear internal thoughts into spoken words.</li>
-                <li><strong className="text-[#0c264d]">Situational Mutism &amp; Shutdowns:</strong> Temporary loss of reliable speech during intense anxiety, burnout, or sensory overload.</li>
-                <li><strong className="text-[#0c264d]">Auditory &amp; Receptive Processing:</strong> Needing visual cues or extra pause time to unpack fast multi-step spoken instructions.</li>
-                <li><strong className="text-[#0c264d]">AAC Does Not Hinder Speech:</strong> Research consistently shows Augmentative and Alternative Communication supports language growth and lowers frustration.</li>
-              </ul>
+
+              {/* Option A Cross-Link to Standalone Social AAC Guide */}
+              <div className="mt-4 pt-3 border-t-2 border-[#0A9DC4] flex flex-col gap-2.5 print:hidden">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  <strong className="text-[#0c264d]">Teaching AAC for hangouts and conversation?</strong> Explore step-by-step modeling, special-interest pages, and quick-fire pacing buttons.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setCurrentArticle?.('autism-aac-social')}
+                  className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-bold py-2 px-3.5 rounded-lg transition-colors duration-200 self-start shadow-sm text-xs"
+                >
+                  Using AAC for Social Communication →
+                </button>
+              </div>
             </div>
           </div>
 
@@ -556,6 +557,23 @@ export function SpeechFoundationsTab({
                   <strong className="text-[#0c264d]">Protect Vocal Comfort &amp; Access:</strong> Affirming speech support centers on gentle vocal hygiene when tics cause throat strain, pacing tools for vocal blocking, stigma-free sensory breaks, and backup AAC options during intense tic flares.
                 </li>
               </ul>
+
+              {/* Cross-Link Bridge Directly to Repetitive Behaviors Tab (?tab=repetitive) */}
+              <div className="bg-[#f4f4f4]/70 rounded-lg p-4 border-t-2 border-[#0A9DC4] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 print:hidden">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  <strong className="text-[#0c264d]">Looking beyond voice and speech?</strong> Physical premonitory urges and &ldquo;not just right&rdquo; sensory tension also show up in body-wide repetitive patterns—helping separate <strong className="text-[#0c264d]">autistic stimming</strong> from <strong className="text-[#0c264d]">classic OCD</strong> and <strong className="text-[#0c264d]">Tourettic OCD (TOCD)</strong>.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurrentArticle?.('autism-symptoms');
+                    navigate('/autism-symptoms?tab=repetitive', { replace: true });
+                  }}
+                  className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-bold py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-sm text-xs"
+                >
+                  Stimming, OCD &amp; Tourettic OCD →
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -681,7 +699,7 @@ export function SpeechFoundationsTab({
                   The Power of &ldquo;No&rdquo; &amp; Requesting Breaks
                 </h3>
                 <p className="text-xs text-slate-700 leading-relaxed text-left">
-                  Honoring refusals (&ldquo;No,&rdquo; &ldquo;Stop,&rdquo; &ldquo;I need a break,&rdquo; &ldquo;Too loud&rdquo;) is the highest priority in affirming speech therapy—protecting bodily autonomy and building trust across every age group.
+                  Honoring refusals (&ldquo;No,&rdquo; &ldquo;Stop,&rdquo; &ldquo;I need a break,&rdquo; &ldquo;Too loud&rdquo;) is a top priority in affirming speech therapy—protecting bodily autonomy and building trust across every age group.
                 </p>
               </div>
             </div>
@@ -763,7 +781,7 @@ export function SpeechFoundationsTab({
                   <strong className="text-[#0c264d]">Keep High-Priority Comfort &amp; Core AAC Ready:</strong> Maintain predictable routines and low-effort visual or AAC access to essential self-advocacy words (<em>eat, drink, bathroom, hurt, stop, break, all done</em>) across home, school, and medical visits.
                 </li>
                 <li>
-                  <strong className="text-[#0c264d]">Offer Connection Without Requiring a Reply:</strong> Warm, predictable greetings (<em>&ldquo;Good morning, I&apos;m right here with you&rdquo;</em>), shared sensory moments, and calm companionship build genuine belonging without ever requiring conversation.
+                  <strong className="text-[#0c264d]">Offer Connection Without Requiring a Reply:</strong> Warm, predictable greetings (<em>&ldquo;Good morning, I&apos;m right here with you&rdquo;</em>), shared sensory moments, and calm companionship build genuine belonging without requiring spoken conversation.
                 </li>
               </ul>
             </div>
@@ -794,7 +812,7 @@ export function SpeechFoundationsTab({
         </button>
       </div>
 
-      {/* REFERENCES SECTION (FLUSH, SELF-CONTAINED, CLEAN CITATION FORMAT) */}
+      {/* REFERENCES SECTION (FLUSH, SELF-CONTAINED, CHRONOLOGICAL CLEAN CITATION FORMAT) */}
       <div className="clear-both mt-16 font-spartan">
         <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
         <div className="mb-6">
@@ -806,19 +824,34 @@ export function SpeechFoundationsTab({
             style={{ textIndent: 0 }}
           >
             <p>
-              1. Prizant, B. M. (1983). Language acquisition and communicative behavior in autism: Toward an understanding of the &apos;whole&apos; of it. <i>Journal of Speech and Hearing Disorders</i>.
+              1. Prizant, B. M., &amp; Duchan, J. F. (1981). The functions of immediate echolalia in autistic children. <i>Journal of Speech and Hearing Disorders</i>.
             </p>
             <p>
-              2. Blanc, M. (2012). <i>Natural Language Acquisition on the Autism Spectrum: The Journey from Echolalia to Self-Generated Language</i>. Communication Development Center.
+              2. Prizant, B. M. (1983). Language acquisition and communicative behavior in autism: Toward an understanding of the &apos;whole&apos; of it. <i>Journal of Speech and Hearing Disorders</i>.
             </p>
             <p>
-              3. Stiegler, L. N. (2015). Examining the echolalia literature: Where do we go from here? <i>American Journal of Speech-Language Pathology</i>.
+              3. Prizant, B. M., &amp; Rydell, P. J. (1984). Analysis of functions of delayed echolalia in autistic children. <i>Journal of Speech and Hearing Research</i>.
             </p>
             <p>
-              4. Hutchins, T. L., Knox, S. E., &amp; Fletcher, E. C. (2024). Natural language acquisition and gestalt language processing: A critical analysis of their application to autism and speech language therapy. <i>Autism &amp; Developmental Language Impairments</i>.
+              4. Snyder-McLean, L. K., Solomonson, B., McLean, J. E., &amp; Sack, S. (1984). Structuring joint action routines: A strategy for facilitating communication and language development in the classroom. <i>Seminars in Speech and Language</i>.
             </p>
             <p>
-              5. Bryant, L., Bowen, C., et al. (2024). Systematic review of interventions based on gestalt language processing and Natural Language Acquisition (GLP/NLA): Clinical implications of absence of evidence and cautions for clinicians and parents. <i>Current Developmental Disorders Reports</i>.
+              5. Rydell, P. J., &amp; Mirenda, P. (1994). Effects of high and low constraint utterances on the production of immediate and delayed echolalia in young children with autism. <i>Journal of Autism and Developmental Disorders</i>.
+            </p>
+            <p>
+              6. Blanc, M. (2012). <i>Natural Language Acquisition on the Autism Spectrum: The Journey from Echolalia to Self-Generated Language</i>. Communication Development Center.
+            </p>
+            <p>
+              7. Schreibman, L., Dawson, G., Stahmer, A. C., et al. (2015). Naturalistic Developmental Behavioral Interventions: Empirically validated treatments for autism spectrum disorder. <i>Journal of Autism and Developmental Disorders</i>.
+            </p>
+            <p>
+              8. Koenig, K. P., &amp; Williams, L. H. (2017). Characterization and utilization of preferred interests: A survey of adults on the autism spectrum. <i>Occupational Therapy in Mental Health</i>.
+            </p>
+            <p>
+              9. Hutchins, T. L., Knox, S. E., &amp; Fletcher, E. C. (2024). Natural language acquisition and gestalt language processing: A critical analysis of their application to autism and speech language therapy. <i>Autism &amp; Developmental Language Impairments</i>.
+            </p>
+            <p>
+              10. Bryant, L., Bowen, C., Grove, R., et al. (2024). Systematic review of interventions based on gestalt language processing and Natural Language Acquisition (GLP/NLA): Clinical implications of absence of evidence and cautions for clinicians and parents. <i>Current Developmental Disorders Reports</i>.
             </p>
           </div>
         </div>
@@ -844,6 +877,12 @@ export function SpeechFoundationsTab({
             </li>
             <li>
               Peters, A. M. (1983). <i>The Units of Language Acquisition</i>. Cambridge University Press.
+            </li>
+            <li>
+              Sterponi, L., &amp; Shankey, J. (2014). Rethinking echolalia: Repetition as interactional resource in the communication of a child with autism. <i>Journal of Child Language</i>.
+            </li>
+            <li>
+              Stiegler, L. N. (2015). Examining the echolalia literature: Where do we go from here? <i>American Journal of Speech-Language Pathology</i>.
             </li>
             <li>
               Sutherland, R., Bryant, L., Dray, J., &amp; Roberts, J. (2024). Prevalence of echolalia in autism: A rapid review of current findings and a journey back to historical data. <i>Current Developmental Disorders Reports</i>.

@@ -284,6 +284,10 @@ const seoMap: Record<string, { title: string; description: string; noindex?: boo
     title: 'Rejection Sensitive Dysphoria (RSD) | Brainopedia',
     description: 'Take a deep dive into Rejection Sensitive Dysphoria (RSD), exploring its connection to ADHD, emotional regulation, and effective coping strategies.',
   },
+  'autism-aac-social': {
+    title: 'Using AAC for Social Communication | Brainopedia',
+    description: 'Step-by-step neurodiversity-affirming guide to introducing and using AAC devices for social connection, special interests, gestalt scripts, and low-pressure conversation across the autism spectrum.',
+  },
   'autism-neuromodulation': {
     title: 'Neuromodulation & Emerging Supports for Autism | Brainopedia',
     description: 'Explore investigational neurotechnology, including rTMS, tDCS, vagus nerve stimulation, and median nerve research for autonomic and sensory regulation in autism.',
@@ -292,7 +296,7 @@ const seoMap: Record<string, { title: string; description: string; noindex?: boo
     title: 'Autism & Gut Symptoms | Brainopedia',
     description: 'Recognize common digestive patterns in autism, hidden nonverbal pain clues, interoception and sensory bathroom barriers, medical red flags, and 7-day doctor visit tracking.',
   },
-'autism-safety-childhood': {
+  'autism-safety-childhood': {
     title: 'Childhood Safety & Protection for Autism | Brainopedia',
     description: 'Practical childhood autism safety guide covering wandering and water safety, layered home locks, pica, fire drills, abduction prevention, and bodily autonomy.',
   },
@@ -308,7 +312,6 @@ const seoMap: Record<string, { title: string; description: string; noindex?: boo
     title: 'Autism Wandering Safety: Tracking Tech & Home Prevention | Brainopedia',
     description: 'Compare police radio-frequency programs (Project Lifesaver), special-needs GPS trackers, kids smartwatches, Apple Find My and AirTags, home alarms, and funding options.',
   },
-
 
   'biomedical-pathways': {
     title: 'Biological Pathways & OTC Support | Brainopedia',
