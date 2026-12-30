@@ -255,7 +255,11 @@ export function TherapiesContent({ setCurrentArticle }: TherapiesContentProps) {
         />
 
         <p className="w-full text-sm text-slate-700 leading-relaxed text-left mb-6">
-          No autistic person needs every therapy on this page. Stacking too many appointments at once drains energy and leaves little room for rest, play, and real life. Pick the one or two areas that matter most right now to see a practical starting combination—or scroll below to browse all 14 therapy options, followed by a full decision-making guide, red-flag audit, and everyday vetting questions.
+          No autistic person needs every therapy on this page. Stacking too many appointments at once drains energy and leaves little room for rest, play, and real life.{' '}
+          <strong className="text-[#0c264d]">
+            You can use the quick matcher below to pick the one or two areas that matter most right now for a practical starting combination, or scroll down to browse all 14 therapy options.
+          </strong>{' '}
+          Further down the page, you&apos;ll also find a full decision-making guide, red-flag audit, and everyday vetting questions.
         </p>
 
         {/* INTERACTIVE PRIORITY MATCHER (Navy Spotlight Header + Selector Grid + Dynamic Starter Card) */}
