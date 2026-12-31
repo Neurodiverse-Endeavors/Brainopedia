@@ -118,7 +118,7 @@ export function SpeechPatternsTicsTab({
               Vocal tics are sudden, rapid, largely involuntary sounds—such as throat clearing, sniffing, grunting, coughing without illness, brief word bursts, or vocal blocking that interrupts speech flow. While tics are not a core trait of autism, clinical studies report co-occurring motor or vocal tics in roughly 22% of autistic youth (including about 11% meeting Tourette syndrome criteria), notably higher than general-population rates.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2</sup> Because tics typically follow an uncomfortable physical urge (a premonitory sensation in the throat or chest), distinguishing them from vocal stims and echolalia ensures support matches the true mechanism.
             </p>
 
-            {/* 3-Way Neutral Comparison Strip (Top Borders Only) */}
+            {/* 3-Way Neutral Comparison Strip (Top Borders Strictly Alternating Dark Cyan & Gold) */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div className="bg-[#f4f4f4]/70 rounded-lg p-4 border-t-2 border-[#0A9DC4]">
                 <h3 className="text-[#0c264d] font-bold text-sm mb-1">
@@ -139,7 +139,7 @@ export function SpeechPatternsTicsTab({
                 </p>
               </div>
 
-              <div className="bg-[#f4f4f4]/70 rounded-lg p-4 border-t-2 border-[#0c264d]">
+              <div className="bg-[#f4f4f4]/70 rounded-lg p-4 border-t-2 border-[#0A9DC4]">
                 <h3 className="text-[#0c264d] font-bold text-sm mb-1">
                   Echolalia &amp; Scripting
                 </h3>
@@ -169,55 +169,113 @@ export function SpeechPatternsTicsTab({
         </div>
       </section>
 
-      {/* SECTION 3: AFFIRMING CARE FOR VOCAL COMFORT, FLUENCY & TICS (Dark Cyan Outer Card — Wide Horizontal Blocks With Double-Ring Badges) */}
+      {/* SECTION 3: AFFIRMING CARE FOR VOCAL COMFORT, FLUENCY & TICS (Dark Cyan Outer Card — Unified 3-Column Broadsheet Trio Sheet With Rounded-Square Badges) */}
       <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Affirming Support for Voice Comfort, Fluency &amp; Tic Flares
         </h2>
 
-        <div className="max-w-5xl mx-auto space-y-4">
-          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
-              <Activity className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
+        {/* Unified 3-Column Vertical Hairline Panel */}
+        <div className="max-w-5xl mx-auto bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+          {/* Column 1 — Standard Dark Cyan Rounded-Square Badge */}
+          <div className="flex flex-col justify-between min-w-0">
+            <div>
+              <div className="h-1.5 bg-[#0A9DC4]"></div>
+              <div className="bg-[#f4f4f4]/70 px-5 py-4 border-b border-gray-200 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="w-10 h-10 rounded-lg bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <Activity className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
+                  </div>
+                  <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
+                    Low-Pressure Space
+                  </span>
+                </div>
+                <h3 className="text-[#0c264d] font-bold text-base leading-snug text-left">
+                  Skip Shaming, Eye-Contact Demands &amp; Forced Suppression
+                </h3>
+              </div>
+
+              <div className="p-5">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  Harmless prosody differences, vocal stims, stuttering blocks, and vocal tics do not require elimination for social appearance; calling negative attention to tics or rushing a disfluent speaker typically raises autonomic tension and intensifies blocks.
+                </p>
+              </div>
             </div>
-            <div className="pr-2 flex-1 min-w-0">
-              <h3 className="text-[#0c264d] font-bold text-base mb-1">
-                Skip Shaming, Eye-Contact Demands &amp; Forced Suppression
-              </h3>
-              <p className="text-sm text-slate-700 leading-relaxed text-left">
-                Harmless prosody differences, vocal stims, stuttering blocks, and vocal tics do not require elimination for social appearance; calling negative attention to tics or rushing a disfluent speaker typically raises autonomic tension and intensifies blocks.
-              </p>
+
+            <div className="px-5 pb-5">
+              <div className="bg-[#f4f4f4]/70 rounded-lg p-3 border-t-2 border-[#0A9DC4]">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  <strong className="text-[#0c264d]">Partner Habit:</strong> Let speakers finish at their own pace without commenting on tics, blocks, or vocal melody.
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0A9DC4] mt-0.5">
-              <MessageSquare className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
+          {/* Column 2 — Inverted Gold Rounded-Square Badge (Explicit Navy Icon Contrast) */}
+          <div className="flex flex-col justify-between min-w-0">
+            <div>
+              <div className="h-1.5 bg-[#ffd166]"></div>
+              <div className="bg-[#f4f4f4]/70 px-5 py-4 border-b border-gray-200 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="w-10 h-10 rounded-lg bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 flex items-center justify-center shrink-0 shadow-sm">
+                    <MessageSquare className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
+                  </div>
+                  <span className="inline-block max-w-full bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
+                    Specialist Triage
+                  </span>
+                </div>
+                <h3 className="text-[#0c264d] font-bold text-base leading-snug text-left">
+                  Differentiate Mechanisms &amp; Coordinate Specialist Care
+                </h3>
+              </div>
+
+              <div className="p-5">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  Speech-language pathologists help distinguish cluttering, stuttering, vocal stims, echolalia, and vocal tics—collaborating with pediatricians, neurologists, or CBIT-trained clinicians (Comprehensive Behavioral Intervention for Tics) when painful or disruptive tics warrant targeted medical or behavioral options.
+                </p>
+              </div>
             </div>
-            <div className="pr-2 flex-1 min-w-0">
-              <h3 className="text-[#0c264d] font-bold text-base mb-1">
-                Differentiate Mechanisms &amp; Coordinate Specialist Care
-              </h3>
-              <p className="text-sm text-slate-700 leading-relaxed text-left">
-                Speech-language pathologists help distinguish cluttering, stuttering, vocal stims, echolalia, and vocal tics—collaborating with pediatricians, neurologists, or CBIT-trained clinicians (Comprehensive Behavioral Intervention for Tics) when painful or disruptive tics warrant targeted medical or behavioral options.
-              </p>
+
+            <div className="px-5 pb-5">
+              <div className="bg-[#f4f4f4]/70 rounded-lg p-3 border-t-2 border-[#ffd166]">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  <strong className="text-[#0c264d]">Clinical Focus:</strong> Match support to the underlying driver rather than treating tics, stims, and disfluency alike.
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
-              <Volume2 className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
+          {/* Column 3 — Standard Dark Cyan Rounded-Square Badge */}
+          <div className="flex flex-col justify-between min-w-0">
+            <div>
+              <div className="h-1.5 bg-[#0A9DC4]"></div>
+              <div className="bg-[#f4f4f4]/70 px-5 py-4 border-b border-gray-200 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="w-10 h-10 rounded-lg bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <Volume2 className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
+                  </div>
+                  <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
+                    Vocal &amp; AAC Relief
+                  </span>
+                </div>
+                <h3 className="text-[#0c264d] font-bold text-base leading-snug text-left">
+                  Protect Vocal Hygiene &amp; Keep Multimodal Backups Ready
+                </h3>
+              </div>
+
+              <div className="p-5">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  When throat-clearing tics, vocal blocking, or cluttering cause physical fatigue or listener breakdowns, affirming care focuses on hydration and gentle vocal-strain relief, self-chosen pacing cues, stigma-free sensory breaks, and part-time text or tablet AAC during heavy flare days.
+                </p>
+              </div>
             </div>
-            <div className="pr-2 flex-1 min-w-0">
-              <h3 className="text-[#0c264d] font-bold text-base mb-1">
-                Protect Vocal Hygiene &amp; Keep Multimodal Backups Ready
-              </h3>
-              <p className="text-sm text-slate-700 leading-relaxed text-left">
-                When throat-clearing tics, vocal blocking, or cluttering cause physical fatigue or listener breakdowns, affirming care focuses on hydration and gentle vocal-strain relief, self-chosen pacing cues, stigma-free sensory breaks, and part-time text or tablet AAC during heavy flare days.
-              </p>
+
+            <div className="px-5 pb-5">
+              <div className="bg-[#f4f4f4]/70 rounded-lg p-3 border-t-2 border-[#0A9DC4]">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  <strong className="text-[#0c264d]">Daily Backup:</strong> Pair throat-comfort habits with low-effort text or tablet AAC on high-fatigue days.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -235,9 +293,11 @@ export function SpeechPatternsTicsTab({
         </button>
       </div>
 
-      {/* REFERENCES SECTION (FLUSH, SELF-CONTAINED, CHRONOLOGICAL CLEAN CITATION FORMAT) */}
+      {/* ===== REFERENCES SECTION (FLUSH, SELF-CONTAINED, CHRONOLOGICAL CLEAN CITATION FORMAT) ===== */}
       <div className="clear-both mt-16 font-spartan">
         <h3 className="font-bold mb-5 text-xl text-[#0c264d]">References</h3>
+
+        {/* CITED STUDIES: GREEN */}
         <div className="mb-6">
           <h4 className="text-sm uppercase tracking-wider text-[#10b981] font-bold mb-3 border-b border-[#10b981] border-opacity-20 pb-1">
             Cited Studies &amp; Statistics
@@ -257,6 +317,8 @@ export function SpeechPatternsTicsTab({
             </p>
           </div>
         </div>
+
+        {/* BACKGROUND SOURCES: CYAN */}
         <div>
           <h4 className="text-sm uppercase tracking-wider text-[#2abcd4] font-bold mb-3 border-b border-[#2abcd4] border-opacity-20 pb-1">
             Background Sources
