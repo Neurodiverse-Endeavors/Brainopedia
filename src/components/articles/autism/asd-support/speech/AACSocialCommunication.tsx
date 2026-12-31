@@ -18,32 +18,30 @@ export function AACSocialCommunication({
   isTab = false,
 }: AACSocialCommunicationProps) {
   return (
-    <article className="space-y-8 text-[#0c264d] font-spartan w-full max-w-full min-w-0 animate-fadeIn">
-      {/* 1. HEADER WRAPPER (H1 + Single Responsive Compact Back Button ONLY — Omitted When Mounted as a Child Tab) */}
+    <div className="space-y-8 text-[#0c264d] font-spartan w-full max-w-full min-w-0 animate-fadeIn">
+      {/* 1. HEADER WRAPPER (Omitted When Mounted as Tab 6 Inside SpeechPathwaysHub) */}
       {!isTab && (
-        <>
-          <div className="pb-6 border-b-4 border-[#0c264d] mb-8 mt-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <h1 className="text-2xl lg:text-3xl font-normal text-[#0c264d] leading-tight min-w-0">
-              Using AAC for Social Communication
-            </h1>
-            <button
-              type="button"
-              onClick={() => setCurrentArticle?.('autism')}
-              className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-sm self-start md:self-center text-sm"
-            >
-              <span className="text-lg leading-none">←</span>
-              All About Autism
-            </button>
-          </div>
-
-          {/* OPTIONAL INTRO BELOW HEADER (Strictly Left-Aligned) */}
-          <div className="mb-8 text-left">
-            <p className="text-sm text-slate-700 leading-relaxed text-left">
-              Augmentative and Alternative Communication (AAC) is often introduced narrowly for requesting snacks or answering classroom prompts, yet social connection thrives on sharing humor, boundaries, opinions, and favorite interests.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> Whether an autistic person is nonspeaking, learns in whole gestalt scripts, or speaks most days and uses AAC during burnout or situational mutism, low-pressure modeling and conversational shortcuts make social AAC feel natural rather than performative.
-            </p>
-          </div>
-        </>
+        <div className="pb-6 border-b-4 border-[#0c264d] mb-8 mt-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <h1 className="text-2xl lg:text-3xl font-normal text-[#0c264d] leading-tight min-w-0">
+            Using AAC for Social Communication
+          </h1>
+          <button
+            type="button"
+            onClick={() => setCurrentArticle?.('autism-speech-therapy')}
+            className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-sm self-start md:self-center text-sm"
+          >
+            <span className="text-lg leading-none">←</span>
+            Speech &amp; Language Therapy
+          </button>
+        </div>
       )}
+
+      {/* INTRO BELOW HEADER / TAB BAR (Strictly Left-Aligned) */}
+      <div className="mb-8 text-left">
+        <p className="text-sm text-slate-700 leading-relaxed text-left">
+          Augmentative and Alternative Communication (AAC) is often introduced narrowly for requesting snacks or answering classroom prompts, yet social connection thrives on sharing humor, boundaries, opinions, and favorite interests.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> Whether an autistic person is nonspeaking, learns in whole gestalt scripts, or speaks most days and uses AAC during burnout or situational mutism, low-pressure modeling and conversational shortcuts make social AAC feel natural rather than performative.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 3, 4</sup>
+        </p>
+      </div>
 
       {/* SECTION 1: FRAMING AAC DIRECTLY TO THE AUTISTIC PERSON (Gold Outer Card — Consistent Double-Ring Badges) */}
       <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
@@ -104,14 +102,14 @@ export function AACSocialCommunication({
                 Set a Zero-Quiz Ground Rule From Day One
               </h3>
               <p className="text-sm text-slate-700 leading-relaxed text-left">
-                Reassure the communicator—through both your words and your actions—that their AAC system belongs to them, not to adults running drills. Nobody should grab their hand to force button presses, hide folders as punishment, or require them to &ldquo;earn&rdquo; breaks by performing polite scripts.
+                Reassure the communicator—through both your words and your actions—that their AAC system belongs to them, not to adults running drills. Avoid grabbing their hand to force button presses, hiding folders as punishment, or requiring them to &ldquo;earn&rdquo; breaks by performing polite scripts.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 2: 7-STEP SOCIAL AAC ROADMAP (Navy Outer Card — Strictly Icon-Free Split-Rail Dossier) */}
+      {/* SECTION 2: 7-STEP SOCIAL AAC ROADMAP (Navy Outer Card — Icon-Free Split-Rail Dossier) */}
       <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Step-by-Step Guide to Introducing &amp; Using AAC Socially
@@ -127,7 +125,7 @@ export function AACSocialCommunication({
           Moving from basic setup to genuine back-and-forth hangout communication works best as an unhurried progression. Follow these seven ordered steps to build trust, motor familiarity, and real-world conversational control.
         </p>
 
-        {/* Icon-Free Split-Rail Dossier (4 / 8 Layout Inside Navy Outer Card — Zero Icons, Numbered Circles, or CSS Dots/Diamonds) */}
+        {/* Icon-Free Split-Rail Dossier (4 / 8 Layout Inside Navy Outer Card) */}
         <div className="max-w-5xl mx-auto space-y-4">
           {/* Step 1 */}
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
@@ -356,7 +354,7 @@ export function AACSocialCommunication({
         />
 
         <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
-          There is no single &ldquo;autistic AAC layout.&rdquo; Matching the explanation style, screen organization, and starting social goals to an individual&apos;s actual processing profile keeps communication intuitive across support levels.
+          Different autistic learners thrive with different layouts. Matching the explanation style, screen organization, and starting social goals to an individual&apos;s processing profile keeps communication intuitive across support levels.
         </p>
 
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -435,7 +433,7 @@ export function AACSocialCommunication({
                 </div>
               </div>
               <ul className="list-disc ml-5 text-xs text-slate-700 space-y-2 leading-relaxed text-left">
-                <li><strong className="text-[#0c264d]">How to Introduce It:</strong> Collaborate on AAC as a zero-shame, energy-conserving tool they control—never an all-or-nothing choice between speaking and typing.</li>
+                <li><strong className="text-[#0c264d]">How to Introduce It:</strong> Collaborate on AAC as a stigma-free, energy-conserving tool they control rather than an all-or-nothing choice between speaking and typing.</li>
                 <li><strong className="text-[#0c264d]">Best Starting Setup:</strong> Phone- or tablet-based text-to-speech apps with customizable voices, word prediction, saved quick-fire bars, and large-print display cards for noisy environments.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup></li>
                 <li><strong className="text-[#0c264d]">First Social Entry Points:</strong> Floor-holding cues, pre-scripted community or medical outings, special-interest group chats, and fluidly alternating between spoken words and typed speech in the same conversation.</li>
               </ul>
@@ -444,7 +442,7 @@ export function AACSocialCommunication({
         </div>
       </section>
 
-      {/* SECTION 4: PARTNER HABITS & COMMON PITFALLS TO AVOID (Navy Outer Card — Strictly Icon-Free 3D Accent Cards) */}
+      {/* SECTION 4: PARTNER HABITS & COMMON PITFALLS TO AVOID (Navy Outer Card — Icon-Free 3D Accent Cards) */}
       <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Social Partner Habits &amp; Common Pitfalls to Avoid
@@ -460,7 +458,6 @@ export function AACSocialCommunication({
           Even a thoughtfully customized AAC device falls flat if conversation partners rush past the user or treat the screen like a compliance test. Pairing patient listener habits with clear boundaries keeps social AAC welcoming.
         </p>
 
-        {/* Icon-Free 3D Accent Cards (2-Column Side-by-Side Inside Navy Outer Card) */}
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Left Card: Supportive Partner Habits */}
           <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden">
@@ -516,34 +513,34 @@ export function AACSocialCommunication({
                   <strong className="text-[#0c264d]">Turning Social AAC Into Politeness Drills:</strong> Requiring <em>&ldquo;Tap &lsquo;hi Grandma&rsquo; before you can go play&rdquo;</em> turns greetings into a tollbooth; offer low-pressure options like waving, sharing a favorite fact, or taking quiet space.
                 </li>
                 <li>
-                  <strong className="text-[#0c264d]">Storing the Device Out of Reach:</strong> Leaving the tablet in a backpack or high cabinet until &ldquo;therapy time&rdquo; prevents spontaneous social comments when real moments happen.
+                  <strong className="text-[#0c264d]">Storing the Device Out of Reach:</strong> Leaving the tablet in a backpack or high cabinet until &ldquo;therapy time&rdquo; blocks spontaneous social comments when real moments happen.
                 </li>
               </ul>
             </div>
           </div>
         </div>
 
-        {/* Cross-Link to Speech Therapy & Speech Foundations */}
+        {/* Cross-Link to Speech Foundations */}
         <div className="mt-6 flex justify-center print:hidden">
           <button
             type="button"
             onClick={() => setCurrentArticle?.('autism-speech-therapy')}
             className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-bold py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 shadow-sm text-sm"
           >
-            Explore Speech Foundations, Gestalt Processing &amp; Echolalia, read more →
+            Explore Speech Foundations &amp; Core Self-Advocacy, read more →
           </button>
         </div>
       </section>
 
-      {/* BOTTOM BACK BUTTON (V5.29 COMPACT LABEL RULE) */}
+      {/* BOTTOM BACK BUTTON (RETURNS TO SPEECH & LANGUAGE THERAPY) */}
       <div className="mt-8 mb-12 flex justify-end w-full clear-both">
         <button
           type="button"
-          onClick={() => setCurrentArticle?.(isTab ? 'autism-support-therapies' : 'autism')}
+          onClick={() => setCurrentArticle?.('autism-speech-therapy')}
           className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-sm text-sm"
         >
           <span className="text-lg leading-none">←</span>
-          {isTab ? 'Therapies & Treatment' : 'All About Autism'}
+          Speech &amp; Language Therapy
         </button>
       </div>
 
@@ -599,6 +596,6 @@ export function AACSocialCommunication({
           </ul>
         </div>
       </div>
-    </article>
+    </div>
   );
 }

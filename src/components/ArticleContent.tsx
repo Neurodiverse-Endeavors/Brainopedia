@@ -284,6 +284,10 @@ const seoMap: Record<string, { title: string; description: string; noindex?: boo
     title: 'Rejection Sensitive Dysphoria (RSD) | Brainopedia',
     description: 'Take a deep dive into Rejection Sensitive Dysphoria (RSD), exploring its connection to ADHD, emotional regulation, and effective coping strategies.',
   },
+  'autism-speech-pathways': {
+    title: 'Autism Speech Pathways, Motor Planning & Social AAC | Brainopedia',
+    description: 'Explore Gestalt Language Processing, echolalia, scripting, vocal tics vs. stimming, Childhood Apraxia of Speech (CAS) and motor-speech barriers, and social AAC across the autism spectrum.',
+  },
   'autism-aac-social': {
     title: 'Using AAC for Social Communication | Brainopedia',
     description: 'Step-by-step neurodiversity-affirming guide to introducing and using AAC devices for social connection, special interests, gestalt scripts, and low-pressure conversation across the autism spectrum.',

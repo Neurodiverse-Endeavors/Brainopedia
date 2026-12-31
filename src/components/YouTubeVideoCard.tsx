@@ -33,7 +33,7 @@ export function YouTubeVideoCard({
     : `https://www.youtube.com/embed/${videoId}?rel=0&autoplay=1`;
 
   return (
-    <div className="max-w-2xl mx-auto w-full my-6 rounded-xl font-spartan bg-white p-5 shadow-sm border border-[#0c264d]/20">
+    <div className="max-w-lg mx-auto w-full my-6 rounded-xl font-spartan bg-white p-5 shadow-sm border border-[#0c264d]/20">
       <h3 className="font-bold mb-4 text-center font-spartan text-[#0c264d] text-base">
         {heading}
       </h3>

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SpeechFoundationsTab } from './speech/SpeechFoundationsTab';
 import { SpeechEarlyChildhoodTab } from './speech/SpeechEarlyChildhoodTab';
@@ -7,6 +8,7 @@ import { SpeechAdultsTab } from './speech/SpeechAdultsTab';
 
 export type SpeechTabId =
   | 'foundations'
+  | 'pathways'
   | 'early-childhood'
   | 'kids'
   | 'teens'
@@ -19,6 +21,7 @@ interface SpeechTherapyProps {
 
 const speechTabs: { id: SpeechTabId; label: string }[] = [
   { id: 'foundations', label: 'Foundations & Core Concepts' },
+  { id: 'pathways', label: 'Speech Pathways, Patterns & Social AAC' },
   { id: 'early-childhood', label: 'Early Childhood (0–5)' },
   { id: 'kids', label: 'School-Age Kids (6–12)' },
   { id: 'teens', label: 'Teens (13–17)' },
@@ -38,7 +41,15 @@ export function SpeechTherapy({
   initialTab = 'foundations',
 }: SpeechTherapyProps) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const tabParam = searchParams.get('tab') as SpeechTabId | null;
+  const rawTabParam = searchParams.get('tab');
+
+  useEffect(() => {
+    if (rawTabParam === 'pathways' || initialTab === 'pathways') {
+      setCurrentArticle?.('autism-speech-pathways');
+    }
+  }, [rawTabParam, initialTab, setCurrentArticle]);
+
+  const tabParam = rawTabParam as SpeechTabId | null;
 
   const activeTab: SpeechTabId =
     tabParam && validTabs.includes(tabParam)
@@ -48,6 +59,11 @@ export function SpeechTherapy({
         : 'foundations';
 
   const handleTabChange = (tabId: SpeechTabId) => {
+    if (tabId === 'pathways') {
+      setCurrentArticle?.('autism-speech-pathways');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     setSearchParams({ tab: tabId });
   };
 
@@ -71,11 +87,11 @@ export function SpeechTherapy({
         </button>
       </div>
 
-      {/* ===== FULL-WIDTH CENTERED TAB NAVIGATION (V5.29 font-normal, Active Dark Cyan) ===== */}
+      {/* ===== FULL-WIDTH SYMMETRICAL 2x3 TAB NAVIGATION (V5.29 font-normal, Active Dark Cyan) ===== */}
       <div
         role="tablist"
         aria-label="Speech and Language Therapy sections"
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-8 clear-both"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8 clear-both"
       >
         {speechTabs.map((tab) => {
           const isActive = activeTab === tab.id;
