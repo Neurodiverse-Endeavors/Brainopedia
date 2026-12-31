@@ -35,12 +35,18 @@ export function SpeechMotorPathwaysTab({
       {/* SECTION 1: THE OVERLOOKED MOTOR-SPEECH CONNECTION — APRAXIA (CAS) & DYSARTHRIA (Dark Cyan Outer Card — Architectural Bento With Bare Icons) */}
       <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-          The Overlooked Motor Connection: Apraxia &amp; Oral-Motor Execution
+          The Overlooked Motor Connection: <br />Apraxia & Oral-Motor Execution
         </h2>
 
-        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-6 max-w-3xl mx-auto">
           Spoken speech is one of the fastest fine-motor acts in the human body, requiring split-second coordination across breath support, vocal folds, soft palate, jaw, lips, and tongue. Research with minimally speaking autistic youth shows that motor-speech impairment strongly predicts expressive spoken word production—often far more than receptive vocabulary does.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">10</sup>
         </p>
+
+        <ImageWithFallback
+          src="/images/autism/autism-support-speech-motor-apraxia.webp"
+          alt="Diagram illustrating motor speech planning and neuromuscular coordination from brain sequencing to breath support, vocal folds, jaw, lips, and tongue"
+          className="block mx-auto w-full max-w-full h-auto mb-8 rounded-lg shadow-sm border border-[#0A9DC4]"
+        />
 
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Bento Tile 1: Childhood Apraxia of Speech (CAS) */}
@@ -121,7 +127,7 @@ export function SpeechMotorPathwaysTab({
       {/* SECTION 2: SEVEN SPEAKING BARRIERS & PATHWAYS IN AUTISM (Navy Outer Card — Strictly Icon-Free, Unnumbered Split-Rail Dossier) */}
       <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-          Seven Speaking Barriers &amp; Pathways in Autism: Identifying Which Patterns Fit
+          Seven Speaking Barriers &amp; Pathways in Autism: <br />Identifying Which Patterns Fit
         </h2>
 
         <ImageWithFallback
@@ -301,12 +307,18 @@ export function SpeechMotorPathwaysTab({
       {/* SECTION 3: ADAPTING APRAXIA & MOTOR-SPEECH CARE FOR AUTISM (Dark Cyan Outer Card — Wide Horizontal Blocks With Double-Ring Badges) */}
       <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-          Adapting Motor-Speech &amp; Apraxia Therapy for Autistic Nervous Systems
+          Adapting Motor-Speech &amp; Apraxia Therapy<br /> for Autistic Nervous Systems
         </h2>
 
-        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-6 max-w-3xl mx-auto">
           Unmodified traditional apraxia protocols often lean on sustained watch-my-mouth eye contact, uninvited tactile prompts on the jaw or lips, and high-repetition table drills—all of which can trigger sensory overload in autism. Affirming motor-speech care adapts practice around regulation and agency.
         </p>
+
+        <ImageWithFallback
+          src="/images/autism/autism-support-speech-motor-adaptations.webp"
+          alt="Illustration showing neurodiversity-affirming motor-speech therapy combining speech-generating AAC, consent-based visual and rhythmic cues, and motivating movement words"
+          className="block mx-auto w-full max-w-full h-auto mb-8 rounded-lg shadow-sm border border-[#0A9DC4]"
+        />
 
         <div className="max-w-5xl mx-auto space-y-4">
           <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
