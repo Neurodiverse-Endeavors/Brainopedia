@@ -31,19 +31,50 @@ export function AACSocialCommunication({
             className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-sm self-start md:self-center text-sm"
           >
             <span className="text-lg leading-none">←</span>
-            Speech &amp; Language Therapy
+            All About Autism
           </button>
         </div>
       )}
 
-      {/* INTRO BELOW HEADER / TAB BAR (Strictly Left-Aligned) */}
-      <div className="mb-8 text-left">
+      {/* INTRO BELOW HEADER / TAB BAR (Strictly Left-Aligned + V5.29 16:9 Intro Video) */}
+      <div className="mb-8 text-left space-y-4">
         <p className="text-sm text-slate-700 leading-relaxed text-left">
           Augmentative and Alternative Communication (AAC) is often introduced narrowly for requesting snacks or answering classroom prompts, yet social connection thrives on sharing humor, boundaries, opinions, and favorite interests.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup> Whether an autistic person is nonspeaking, learns in whole gestalt scripts, or speaks most days and uses AAC during burnout or situational mutism, low-pressure modeling and conversational shortcuts make social AAC feel natural rather than performative.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 3, 4</sup>
         </p>
+
+        {/* V5.29 Two-Div 16:9 Intro Video Wrapper */}
+        <div className="max-w-2xl mx-auto w-full my-6">
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+            <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
+                Introductory SLP Walkthrough
+              </span>
+              <span className="inline-block max-w-full bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
+                The Speech Scoop
+              </span>
+            </div>
+            <div className="p-4 space-y-3">
+              <h3 className="text-[#0c264d] font-bold text-base text-left">
+                Featured Video: Getting Started With AAC — Setup &amp; Live Modeling Basics
+              </h3>
+              <div className="relative w-full overflow-hidden pt-[56.25%] rounded-lg shadow-inner border border-[#0c264d] border-opacity-10 bg-slate-50">
+                <iframe
+                  className="absolute top-0 left-0 w-full h-full rounded-lg"
+                  src="https://www.youtube.com/embed/YQClChMaLFM?rel=0"
+                  title="Getting Started With AAC: What Parents Need to Know From an SLP"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed text-left">
+                In this practical starter overview, <em>The Speech Scoop</em> walks through protecting a dedicated communication tablet, keeping the device accessible as the communicator&apos;s voice, and modeling core words naturally during everyday routines.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* SECTION 1: FRAMING AAC DIRECTLY TO THE AUTISTIC PERSON (Gold Outer Card — Consistent Double-Ring Badges) */}
+      {/* SECTION 1: FRAMING AAC DIRECTLY TO THE AUTISTIC PERSON (Gold Outer Card — Architectural Bento Mosaic With Unringed Rounded-Square Badges) */}
       <section className="bg-[#ffd166]/20 border-2 border-[#ffd166] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           How to Frame Social AAC to the Autistic Person
@@ -59,51 +90,99 @@ export function AACSocialCommunication({
           Before teaching folder navigation or conversation strategies, set clear expectations that remove testing pressure. How you explain the device shifts depending on whether the communicator learns best through brief touch-modeled demonstrations or collaborative discussion.
         </p>
 
-        {/* Wide Horizontal Feature Blocks — Alternating Standard Navy+Gold & Inverted Gold+Navy Double-Ring Badges */}
-        <div className="max-w-5xl mx-auto space-y-4">
-          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
-              <MessageSquare className="w-5 h-5 text-[#ffd166]" color="#ffd166" strokeWidth={2.25} />
+        {/* Architectural Bento Mosaic (2 Even Top Tiles + Full-Width Foundation Tile — Replaces Wide Stacked Rows) */}
+        <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {/* Bento Tile 1 — Standard Navy Rounded-Square Badge */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col justify-between">
+            <div>
+              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
+                  Touch-Modeled Entry
+                </span>
+                <span className="inline-block max-w-full bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
+                  Emerging Users
+                </span>
+              </div>
+              <div className="p-5 space-y-3">
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-sm">
+                    <MessageSquare className="w-5 h-5 text-[#ffd166]" color="#ffd166" strokeWidth={2.25} />
+                  </div>
+                  <h3 className="text-[#0c264d] font-bold text-base leading-snug text-left">
+                    Emerging Communicators &amp; Higher Support Needs: Keep Words Brief + Touch-Model
+                  </h3>
+                </div>
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  Long verbal explanations can create auditory overload. Pair one short, warm sentence with 1–2 live button taps on their screen: <em>&ldquo;This is your talker—your words live here. You can tell me &lsquo;stop,&rsquo; &lsquo;funny,&rsquo; &lsquo;let&apos;s go,&rsquo; or share your favorite things whenever you want.&rdquo;</em>
+                </p>
+              </div>
             </div>
-            <div className="pr-2 flex-1 min-w-0">
-              <h3 className="text-[#0c264d] font-bold text-base mb-1">
-                Emerging Communicators &amp; Higher Support Needs: Keep Words Brief + Touch-Model
-              </h3>
-              <p className="text-sm text-slate-700 leading-relaxed text-left">
-                Long verbal explanations can create auditory overload. Pair one short, warm sentence with 1–2 live button taps on their screen: <em>&ldquo;This is your talker—your words live here. You can tell me &lsquo;stop,&rsquo; &lsquo;funny,&rsquo; &lsquo;let&apos;s go,&rsquo; or share your favorite things whenever you want.&rdquo;</em>
-              </p>
+            <div className="px-5 pb-5">
+              <div className="bg-[#f4f4f4]/70 rounded-lg p-3 border-t-2 border-[#0c264d]">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  <strong className="text-[#0c264d]">First Impression:</strong> Show what the buttons do in real life instead of explaining folder menus aloud.
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#ffd166]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#ffd166] text-[#0c264d] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d] mt-0.5">
-              <MonitorSmartphone className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
+          {/* Bento Tile 2 — Inverted Gold Rounded-Square Badge (Explicit Navy Icon Contrast) */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col justify-between">
+            <div>
+              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
+                  Part-Time &amp; Multimodal
+                </span>
+                <span className="inline-block max-w-full bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
+                  Energy Saver
+                </span>
+              </div>
+              <div className="p-5 space-y-3">
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-[#ffd166] text-[#0c264d] border border-[#0c264d]/25 flex items-center justify-center shrink-0 shadow-sm">
+                    <MonitorSmartphone className="w-5 h-5 text-[#0c264d]" color="#0c264d" strokeWidth={2.25} />
+                  </div>
+                  <h3 className="text-[#0c264d] font-bold text-base leading-snug text-left">
+                    Speaking &amp; Part-Time Users: Frame AAC as an Energy-Saving Option
+                    <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup>
+                  </h3>
+                </div>
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  Many speaking teens and adults hesitate to try AAC because they worry they aren&apos;t &ldquo;nonspeaking enough.&rdquo; Address that directly: <em>&ldquo;Speaking part of the time doesn&apos;t disqualify you from AAC. When mouth speech takes too much energy or loud rooms make words stick, tapping or typing lets you stay in the hangout without burning out.&rdquo;</em><sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup>
+                </p>
+              </div>
             </div>
-            <div className="pr-2 flex-1 min-w-0">
-              <h3 className="text-[#0c264d] font-bold text-base mb-1">
-                Speaking &amp; Part-Time Users: Frame AAC as an Energy-Saving Option
-                <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup>
-              </h3>
-              <p className="text-sm text-slate-700 leading-relaxed text-left">
-                Many speaking teens and adults hesitate to try AAC because they worry they aren&apos;t &ldquo;nonspeaking enough.&rdquo; Address that directly: <em>&ldquo;Speaking part of the time doesn&apos;t disqualify you from AAC. When mouth speech takes too much energy or loud rooms make words stick, tapping or typing lets you stay in the hangout without burning out.&rdquo;</em><sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup>
-              </p>
+            <div className="px-5 pb-5">
+              <div className="bg-[#f4f4f4]/70 rounded-lg p-3 border-t-2 border-[#ffd166]">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  <strong className="text-[#0c264d]">No Gatekeeping:</strong> Switching between mouth speech and AAC inside the same hangout is normal and healthy.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4</sup>
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#ffd166] mt-0.5">
-              <ShieldCheck className="w-5 h-5 text-[#ffd166]" color="#ffd166" strokeWidth={2.25} />
+          {/* Full-Width Foundation Tile — Standard Navy Rounded-Square Badge */}
+          <div className="lg:col-span-2 bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+            <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
+                Autonomy &amp; Ownership
+              </span>
+              <span className="inline-block max-w-full bg-[#0c264d] text-[#ffd166] text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
+                Zero-Quiz Rule
+              </span>
             </div>
-            <div className="pr-2 flex-1 min-w-0">
-              <h3 className="text-[#0c264d] font-bold text-base mb-1">
-                Set a Zero-Quiz Ground Rule From Day One
-              </h3>
-              <p className="text-sm text-slate-700 leading-relaxed text-left">
-                Reassure the communicator—through both your words and your actions—that their AAC system belongs to them, not to adults running drills. Avoid grabbing their hand to force button presses, hiding folders as punishment, or requiring them to &ldquo;earn&rdquo; breaks by performing polite scripts.
-              </p>
+            <div className="p-5 flex flex-col sm:flex-row items-start gap-4">
+              <div className="w-10 h-10 rounded-lg bg-[#0c264d] text-[#ffd166] flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+                <ShieldCheck className="w-5 h-5 text-[#ffd166]" color="#ffd166" strokeWidth={2.25} />
+              </div>
+              <div className="min-w-0 space-y-1.5">
+                <h3 className="text-[#0c264d] font-bold text-base text-left">
+                  Set a Zero-Quiz Ground Rule From Day One
+                </h3>
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  Reassure the communicator—through both your words and your actions—that their AAC system belongs to them, not to adults running drills. Avoid grabbing their hand to force button presses, hiding folders as punishment, or requiring them to &ldquo;earn&rdquo; breaks by performing polite scripts.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -532,7 +611,7 @@ export function AACSocialCommunication({
         </div>
       </section>
 
-      {/* BOTTOM BACK BUTTON (RETURNS TO SPEECH & LANGUAGE THERAPY) */}
+      {/* BOTTOM BACK BUTTON */}
       <div className="mt-8 mb-12 flex justify-end w-full clear-both">
         <button
           type="button"
@@ -540,7 +619,7 @@ export function AACSocialCommunication({
           className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-sm text-sm"
         >
           <span className="text-lg leading-none">←</span>
-          Speech &amp; Language Therapy
+          {isTab ? 'Speech & Language Therapy' : 'All About Autism'}
         </button>
       </div>
 
@@ -592,6 +671,9 @@ export function AACSocialCommunication({
             </li>
             <li>
               Stiegler, L. N. (2015). Examining the echolalia literature: Where do we go from here? <i>American Journal of Speech-Language Pathology</i>.
+            </li>
+            <li>
+              The Speech Scoop. (2022). <i>Getting Started With AAC: What Parents Need to Know From an SLP</i>. YouTube.
             </li>
           </ul>
         </div>

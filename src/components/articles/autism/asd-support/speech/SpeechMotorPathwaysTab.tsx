@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { ImageWithFallback } from '../../../../figma/ImageWithFallback';
+import { YouTubeVideoCard } from '../../../../YouTubeVideoCard';
 
 interface SpeechMotorPathwaysTabProps {
   setCurrentArticle?: (article: string) => void;
@@ -26,13 +27,197 @@ export function SpeechMotorPathwaysTab({
   return (
     <div className="space-y-8 font-spartan w-full max-w-full min-w-0 animate-fadeIn">
       {/* LEFT-ALIGNED TAB INTRO */}
-      <div className="mb-8 text-left">
+      <div className="mb-8 text-left space-y-3">
         <p className="text-sm text-slate-700 leading-relaxed text-left">
-          In schools and clinics, limited, effortful, or intermittent speech in autism is often flattened into vague labels like &ldquo;speech delay&rdquo; or &ldquo;nonverbal.&rdquo; In reality, speaking barriers can stem from distinct—and frequently overlapping—motor-planning, neuromuscular, linguistic, autonomic, or interoceptive pathways.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 5, 10, 14</sup> Identifying which mechanisms fit a child, student, or adult prevents mismatched compliance drills and points directly to effective, affirming support.
+          In schools and clinics, limited, effortful, or intermittent speech in autism is often flattened into vague labels like &ldquo;speech delay&rdquo; or &ldquo;nonverbal.&rdquo; In reality, speaking barriers can stem from distinct—and frequently overlapping—<strong className="text-[#0c264d]">motor-planning, postural, neuromuscular, linguistic, autonomic, or interoceptive pathways</strong>.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1, 4, 6, 12, 16</sup>
         </p>
+
+        <ul className="list-disc ml-5 text-sm text-slate-700 space-y-2 leading-relaxed text-left">
+          <li>
+            <strong className="text-[#0c264d]">Hands-On Home &amp; Classroom Guide (Top Half):</strong> Adapted from and paired with the featured YouTube walkthroughs by speech-language pathologist <strong className="text-[#0c264d]">Kelly Vess</strong>—showing how inside-out posture, motor imitation, commenting-first strips (<em>&ldquo;look&rdquo;</em> over <em>&ldquo;want&rdquo;</em>), and slow DTTC cueing support apraxia and speech readiness.
+          </li>
+          <li>
+            <strong className="text-[#0c264d]">Brainopedia Textbook Section (Bottom Half):</strong> Covers motor-speech sequencing (CAS) and dysarthria findings, a seven-pathway speaking-barrier comparison, and neurodiversity-affirming SLP adaptations.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 3, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16</sup>
+          </li>
+        </ul>
       </div>
 
-      {/* SECTION 1: THE OVERLOOKED MOTOR-SPEECH CONNECTION — APRAXIA (CAS) & DYSARTHRIA (Dark Cyan Outer Card — Architectural Bento With Bare Icons) */}
+      {/* SECTION 1: PRACTICAL HOME & CLASSROOM GUIDE — INSIDE-OUT MOTOR READINESS, APRAXIA CUEING & PLAYFUL IMITATION (Dark Cyan Outer Card) */}
+      <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
+        <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
+          Home &amp; Classroom Quick-Start:
+          <br />
+          Core Stability, Motor Imitation &amp; Apraxia Cueing
+        </h2>
+
+        <ImageWithFallback
+          src="/images/autism/autism-support-motor-inside-out-readiness.webp"
+          alt="Diagram showing inside-out motor readiness from core posture and shoulder stability to hand pointing, lip proprioception, and parallel AAC"
+          className="block mx-auto w-96 max-w-full h-auto mb-6 rounded-lg shadow-sm border border-[#0A9DC4]"
+        />
+
+        <p className="text-sm text-slate-700 leading-relaxed text-left mb-8 max-w-3xl mx-auto">
+          In a large cohort analysis of 707 autistic preschoolers receiving 10 hours per week of structured intervention (such as ABA, ESDM, or TEACCH), roughly one-third did not advance in spoken language by kindergarten—with <strong className="text-[#0c264d]">motor imitation</strong> standing out as a major predictor alongside oral-motor pathways.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6, 12</sup> Building body anchors, commenting habits, and slow multimodal cues helps prevent table-drill burnout.
+        </p>
+
+        <div className="max-w-5xl mx-auto space-y-6">
+          {/* Top 2-Column Bento: Inside-Out Progression + Prefrontal-to-Cerebellar Timing */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
+                  Developmental Order
+                </span>
+                <span className="inline-block max-w-full bg-[#0c264d] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
+                  Inside-Out Anchor
+                </span>
+              </div>
+              <div className="p-5 flex-1 space-y-2.5">
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Why Speech Develops After Core &amp; Posture Control
+                </h3>
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  Motor readiness typically matures from the core outward—trunk and pelvic stability first, then proximal neck and shoulder control, and finally distal actions like finger pointing, gaze shifts, and rapid lip-and-tongue speech movements.
+                </p>
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  Children who struggle to sit upright without bracing, keep their mouth closed comfortably, or sense where their lips sit in space (proprioception) often hit a wall when therapists demand mouth imitation first.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+              <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
+                  Timing &amp; Peer Entry
+                </span>
+                <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
+                  Social Gatekeeper
+                </span>
+              </div>
+              <div className="p-5 flex-1 space-y-2.5">
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Motor Imitation, Planning Loops &amp; Joining Play
+                </h3>
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  Preschoolers frequently enter peer games by copying movement—stacking blocks or building train tracks—rather than asking verbally. Task-oriented imitation exercises prefrontal-to-cerebellar planning and timing loops that support smoother automaticity.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup>
+                </p>
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  In Kelly Vess&apos;s walkthroughs, she highlights mirror-neuron activation during imitation as a proposed empathy and social-connection pathway—while researchers continue debating mirror-neuron measurement across autism.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 4-Row Icon-Free Split-Rail Dossier: Apraxia Cueing, Playful Movement, Multimodal Cues & Parallel AAC/Literacy */}
+          <div className="space-y-4">
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+              <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
+                <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
+                  Apraxia &amp; DTTC
+                </span>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Lead With Commenting Strips &amp; Slow Continuant Cueing
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">17</sup>
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed text-left">
+                  Visual sharing anchors and stretched auditory-motor models
+                </p>
+              </div>
+              <div className="lg:col-span-8 min-w-0 p-5 space-y-2">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  For minimally speaking learners with suspected apraxia, Kelly Vess uses visual sentence strips anchored to commenting (such as <em>&ldquo;look at safari animals&rdquo;</em> or <em>&ldquo;look a bus&rdquo;</em>) rather than only requesting, drawing on social-communication frameworks such as Amy Wetherby&apos;s CSBS where sharing carries strong predictive value.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">17</sup> Stretching continuant sounds like <em>&ldquo;l&rdquo;</em> (~150 ms) with consent-based Dynamic Tactile Temporal Cueing (DTTC) gives auditory processing and mouth sequencing more breathing room than clipped stop consonants.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+              <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
+                <span className="inline-block max-w-full bg-[#0c264d] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
+                  Play Over Drills
+                </span>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Swap Repetitive Clapping Drills for Movement Books &amp; Courses
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed text-left">
+                  Whole-body sequences with real sensory payoffs
+                </p>
+              </div>
+              <div className="lg:col-span-8 min-w-0 p-5 space-y-2">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  Instead of food-bribed clapping tables, weave imitation into rich shared routines: act out movement books (such as <em>From Head to Toe</em>), sing action songs, or build obstacle courses with crawling, pushing, and balancing steps.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+              <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
+                <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
+                  Clearer Cues
+                </span>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Pair Slower Speech With Gestures &amp; Explicit Anchors
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed text-left">
+                  Reducing hidden social and motor guesswork
+                </p>
+              </div>
+              <div className="lg:col-span-8 min-w-0 p-5 space-y-2">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  Slow your own speaking pace, pair words with natural hand gestures, and state implicit expectations out loud so learners do not have to guess both social subtext and oral-motor sequences at once.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+              <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
+                <span className="inline-block max-w-full bg-[#0c264d] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
+                  Zero-Wait Voice
+                </span>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Keep AAC &amp; Literacy Pathways Open From Day One
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 7</sup>
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed text-left">
+                  Never hold expression hostage to mouth-speech milestones
+                </p>
+              </div>
+              <div className="lg:col-span-8 min-w-0 p-5 space-y-2">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  Introduce robust speech-generating AAC, visual choices, and early letter/keyboard literacy instruction right alongside motor-speech care so learners can argue, joke, protest, and learn while speech pathways mature.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 7</sup>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Supplementary Video Walkthroughs (16:9 Wrapper per V5.29) */}
+        <div className="max-w-2xl mx-auto w-full mt-8 space-y-6">
+          <YouTubeVideoCard
+            videoId="-afZ8LHG7iM"
+            heading="Featured Video: Motor Imitation, Core Stability & Speech Readiness (Kelly Vess, SLP)"
+            iframeTitle="Motor Imitation and Core Development in Autism Speech Therapy"
+            sourceLabel="Supplementary SLP Walkthrough"
+            caption="Speech-language pathologist Kelly Vess discusses the 707-preschooler motor-imitation findings, inside-out postural development, playful movement books, and early AAC/literacy support."
+            variant="light"
+          />
+
+        </div>
+      </section>
+
+      {/* SECTION DIVIDER BANNER BETWEEN PRACTICAL GUIDE & BRAINOPEDIA TEXTBOOK SECTION */}
+      <div className="w-full flow-root">
+        <ImageWithFallback
+          src="/images/autism/autism-support-motor-pathways-brainopedia-textbook-section.webp"
+          alt="Brainopedia Textbook Section divider banner introducing the clinical research on apraxia, dysarthria, seven speaking barriers, and SLP adaptations"
+          className="block mx-auto w-full max-w-full h-auto rounded-xl shadow-sm border-2 border-[#0c264d]"
+        />
+      </div>
+
+  {/* SECTION 2: THE OVERLOOKED MOTOR-SPEECH CONNECTION — APRAXIA (CAS) & DYSARTHRIA (Dark Cyan Outer Card — Architectural Bento With Bare Icons + Apraxia Video After 2nd Mini-Card) */}
       <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           The Overlooked Motor Connection: <br />Apraxia &amp; Oral-Motor Execution
@@ -49,7 +234,7 @@ export function SpeechMotorPathwaysTab({
         />
 
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Bento Tile 1: Childhood Apraxia of Speech (CAS) */}
+          {/* Bento Mini-Card 1: Childhood Apraxia of Speech (CAS) */}
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
             <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
@@ -73,7 +258,7 @@ export function SpeechMotorPathwaysTab({
             </div>
           </div>
 
-          {/* Bento Tile 2: Dysarthria & Perceptual Motor-Speech Signs */}
+          {/* Bento Mini-Card 2: Dysarthria & Perceptual Motor-Speech Signs */}
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
             <div className="bg-[#f4f4f4] px-5 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs uppercase tracking-wider font-bold text-[#0c264d]">
@@ -95,6 +280,18 @@ export function SpeechMotorPathwaysTab({
                 In an auditory-perceptual analysis of 54 low and minimally speaking autistic youth, clinicians identified widespread motor-speech signs across subgroups—including vowel distortions (72%), consonant errors (61%), resonance/nasality differences (56%), and voicing differences (48%)—pointing to both motor-planning (CAS) and neuromuscular execution (dysarthria) barriers.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">14</sup>
               </p>
             </div>
+          </div>
+
+          {/* Second Video Placed Immediately After the 2nd Mini-Card */}
+          <div className="md:col-span-2 max-w-lg mx-auto w-full my-2">
+            <YouTubeVideoCard
+              videoId="slpd0wzHh4A"
+              heading="Featured Video: Addressing Apraxia of Speech in Minimally Verbal Autistic Children (Kelly Vess, SLP)"
+              iframeTitle="Addressing Apraxia of Speech in Pre-Verbal and Minimally Verbal Autistic Children"
+              sourceLabel="Supplementary Apraxia Walkthrough"
+              caption="Speech-language pathologist Kelly Vess demonstrates commenting-first visual sentence strips ('look' over 'want'), motor-imitation pairing, and slow multimodal Dynamic Tactile Temporal Cueing (DTTC) around stretched continuant sounds."
+              variant="light"
+            />
           </div>
 
           {/* Full-Width Foundation Tile */}
@@ -123,8 +320,8 @@ export function SpeechMotorPathwaysTab({
           </div>
         </div>
       </section>
-
-      {/* SECTION 2: SEVEN SPEAKING BARRIERS & PATHWAYS IN AUTISM (Navy Outer Card — Strictly Icon-Free 2-Column 3D Grid + Full-Width Foundation Tile) */}
+      
+      {/* SECTION 3: SEVEN SPEAKING BARRIERS & PATHWAYS IN AUTISM (Navy Outer Card) */}
       <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Seven Speaking Barriers &amp; Pathways in Autism: <br />Identifying Which Patterns Fit
@@ -140,7 +337,6 @@ export function SpeechMotorPathwaysTab({
           Speaking difficulties in autism do not share one single root cause, and two or three pathways commonly overlap in the same individual—such as a minimally speaking child navigating both apraxia and gestalt processing, or a speaking adult experiencing situational mutism during burnout. Compare everyday signs below to match support to the active barrier.
         </p>
 
-        {/* Balanced 2-Column Icon-Free 3D Accent Cards (3 Rows of 2 + 1 Full-Width Anchor Card) */}
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Pathway A: Motor Speech Planning (CAS) */}
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col justify-between">
@@ -152,7 +348,7 @@ export function SpeechMotorPathwaysTab({
                 </span>
                 <h3 className="text-[#0c264d] font-bold text-base">
                   Motor Speech Planning (Childhood Apraxia of Speech)
-                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">8, 10</sup>
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">10, 12</sup>
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed text-left">
                   Sequencing jaw, lip, and tongue movements on demand
@@ -164,7 +360,7 @@ export function SpeechMotorPathwaysTab({
                     What You Commonly Notice
                   </h4>
                   <p className="text-xs text-slate-700 leading-relaxed text-left">
-                    Receptive understanding outpaces spoken words; visible mouth &ldquo;groping&rdquo; or silent positioning; vowel distortions; saying the same word differently across attempts; spontaneous scripts sounding clearer than on-demand words.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">10, 14</sup>
+                    Receptive understanding outpaces spoken words; visible mouth &ldquo;groping&rdquo; or silent positioning; vowel distortions; saying the same word differently across attempts; spontaneous scripts sounding clearer than on-demand words.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">12, 16</sup>
                   </p>
                 </div>
               </div>
@@ -172,7 +368,7 @@ export function SpeechMotorPathwaysTab({
             <div className="pl-6 pr-5 pb-4">
               <div className="bg-[#f4f4f4]/70 rounded-lg p-3 border-t-2 border-[#0c264d]">
                 <p className="text-xs text-slate-700 leading-relaxed text-left">
-                  <strong className="text-[#0c264d]">Matched Affirming Support:</strong> Dynamic motor-speech evaluation, sensory-respecting motor-planning practice around motivating words, and immediate parallel AAC so expression is not bottlenecked by oral coordination.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup>
+                  <strong className="text-[#0c264d]">Matched Affirming Support:</strong> Dynamic motor-speech evaluation, sensory-respecting motor-planning practice around motivating words, and immediate parallel AAC so expression is not bottlenecked by oral coordination.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7</sup>
                 </p>
               </div>
             </div>
@@ -188,7 +384,7 @@ export function SpeechMotorPathwaysTab({
                 </span>
                 <h3 className="text-[#0c264d] font-bold text-base">
                   Neuromuscular Execution (Dysarthria &amp; Oral Tone)
-                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">14</sup>
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">16</sup>
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed text-left">
                   Muscle tone, breath support, resonance, and vocal endurance
@@ -200,7 +396,7 @@ export function SpeechMotorPathwaysTab({
                     What You Commonly Notice
                   </h4>
                   <p className="text-xs text-slate-700 leading-relaxed text-left">
-                    Consistent consonant slurring or imprecision, hyper- or hyponasal resonance, breathy or quiet voice volume, rapid physical fatigue during longer utterances, and sometimes co-occurring chewing or swallowing differences.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">14</sup>
+                    Consistent consonant slurring or imprecision, hyper- or hyponasal resonance, breathy or quiet voice volume, rapid physical fatigue during longer utterances, and sometimes co-occurring chewing or swallowing differences.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">16</sup>
                   </p>
                 </div>
               </div>
@@ -260,7 +456,7 @@ export function SpeechMotorPathwaysTab({
                 </span>
                 <h3 className="text-[#0c264d] font-bold text-base">
                   Situational Mutism, Shutdowns &amp; Autistic Burnout
-                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">9, 12, 13</sup>
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">11, 14, 15</sup>
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed text-left">
                   Context-dependent or overload-triggered loss of mouth speech
@@ -272,7 +468,7 @@ export function SpeechMotorPathwaysTab({
                     What You Commonly Notice
                   </h4>
                   <p className="text-xs text-slate-700 leading-relaxed text-left">
-                    Speaks comfortably in low-demand settings, yet speech locks up, drops to whispers, or vanishes in noisy rooms, unfamiliar clinics, social spotlights, or sustained burnout (in one clinical selective mutism cohort, 63% of children also met autism spectrum criteria).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">9, 13</sup>
+                    Speaks comfortably in low-demand settings, yet speech locks up, drops to whispers, or vanishes in noisy rooms, unfamiliar clinics, social spotlights, or sustained burnout (in one clinical selective mutism cohort, 63% of children also met autism spectrum criteria).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">11, 15</sup>
                   </p>
                 </div>
               </div>
@@ -280,7 +476,7 @@ export function SpeechMotorPathwaysTab({
             <div className="pl-6 pr-5 pb-4">
               <div className="bg-[#f4f4f4]/70 rounded-lg p-3 border-t-2 border-[#0c264d]">
                 <p className="text-xs text-slate-700 leading-relaxed text-left">
-                  <strong className="text-[#0c264d]">Matched Affirming Support:</strong> Lower sensory and performance pressure immediately, welcome texting, display cards, or phone-based AAC without saying <em>&ldquo;use your mouth words,&rdquo;</em> and reduce cumulative masking load.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">12, 13</sup>
+                  <strong className="text-[#0c264d]">Matched Affirming Support:</strong> Lower sensory and performance pressure immediately, welcome texting, display cards, or phone-based AAC without saying <em>&ldquo;use your mouth words,&rdquo;</em> and reduce cumulative masking load.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">14, 15</sup>
                 </p>
               </div>
             </div>
@@ -296,7 +492,7 @@ export function SpeechMotorPathwaysTab({
                 </span>
                 <h3 className="text-[#0c264d] font-bold text-base">
                   Interoceptive &amp; Emotional-Lexical Bottlenecks (Alexithymia)
-                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">11</sup>
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">13</sup>
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed text-left">
                   Translating internal body sensations into spoken state labels
@@ -308,7 +504,7 @@ export function SpeechMotorPathwaysTab({
                     What You Commonly Notice
                   </h4>
                   <p className="text-xs text-slate-700 leading-relaxed text-left">
-                    Converses fluently about concrete projects or deep interests, yet freezes, echoes, or answers <em>&ldquo;I don&apos;t know&rdquo;</em> when asked open internal questions like <em>&ldquo;How are you feeling?&rdquo;</em> or <em>&ldquo;Where does it hurt?&rdquo;</em> (meta-analyses estimate alexithymia in roughly 50% of autistic people).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">11</sup>
+                    Converses fluently about concrete projects or deep interests, yet freezes, echoes, or answers <em>&ldquo;I don&apos;t know&rdquo;</em> when asked open internal questions like <em>&ldquo;How are you feeling?&rdquo;</em> or <em>&ldquo;Where does it hurt?&rdquo;</em> (meta-analyses estimate alexithymia in roughly 50% of autistic people).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">13</sup>
                   </p>
                 </div>
               </div>
@@ -332,7 +528,7 @@ export function SpeechMotorPathwaysTab({
                 </span>
                 <h3 className="text-[#0c264d] font-bold text-base">
                   Fluency, Cluttering &amp; Premonitory Interruptions
-                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 7</sup>
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 8</sup>
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed text-left">
                   Airflow blocks, rapid collapsed rate, or tic-driven vocal stops
@@ -344,7 +540,7 @@ export function SpeechMotorPathwaysTab({
                     What You Commonly Notice
                   </h4>
                   <p className="text-xs text-slate-700 leading-relaxed text-left">
-                    Sound/syllable repetitions or tense blocks (stuttering), rapid bursts with telescoped syllables (cluttering), word-final repetitions, or sudden involuntary throat-clearing and vocal blocking preceded by physical pressure (tics).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 7</sup>
+                    Sound/syllable repetitions or tense blocks (stuttering), rapid bursts with telescoped syllables (cluttering), word-final repetitions, or sudden involuntary throat-clearing and vocal blocking preceded by physical pressure (tics).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 8</sup>
                   </p>
                 </div>
               </div>
@@ -358,7 +554,7 @@ export function SpeechMotorPathwaysTab({
             </div>
           </div>
 
-          {/* Pathway G: Full-Width Foundation Tile — Global Symbolic & Multimodal Access */}
+          {/* Pathway G: Full-Width Foundation Tile */}
           <div className="md:col-span-2 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
             <div className="bg-[#f4f4f4]/70 pl-6 pr-5 py-3.5 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
@@ -386,7 +582,7 @@ export function SpeechMotorPathwaysTab({
               </div>
               <div className="bg-[#f4f4f4]/70 rounded-lg p-3 border-t-2 border-[#0A9DC4]">
                 <p className="text-xs text-slate-700 leading-relaxed text-left">
-                  <strong className="text-[#0c264d]">Matched Affirming Support:</strong> Presuming competence, no-prerequisite access to robust object/photo/symbol AAC, aided partner modeling, binary concrete choices, and proactive physical pain/comfort screening.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 6</sup>
+                  <strong className="text-[#0c264d]">Matched Affirming Support:</strong> Presuming competence, no-prerequisite access to robust object/photo/symbol AAC, aided partner modeling, binary concrete choices, and proactive physical pain/comfort screening.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 7</sup>
                 </p>
               </div>
             </div>
@@ -394,7 +590,7 @@ export function SpeechMotorPathwaysTab({
         </div>
       </section>
 
-      {/* SECTION 3: ADAPTING APRAXIA & MOTOR-SPEECH CARE FOR AUTISM (Dark Cyan Outer Card — Unified 2x2 Broadsheet Quartet Sheet With Unringed Rounded-Square Badges) */}
+      {/* SECTION 4: ADAPTING APRAXIA & MOTOR-SPEECH CARE FOR AUTISM (Dark Cyan Outer Card) */}
       <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Adapting Motor-Speech &amp; Apraxia Therapy<br /> for Autistic Nervous Systems
@@ -410,11 +606,8 @@ export function SpeechMotorPathwaysTab({
           className="block mx-auto w-full max-w-full h-auto mb-8 rounded-lg shadow-sm border border-[#0A9DC4]"
         />
 
-        {/* Unified 2x2 Broadsheet Quartet Panel Divided by Crisp Hairlines */}
         <div className="max-w-5xl mx-auto bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden divide-y divide-gray-200">
-          {/* Top Pair Row */}
           <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200">
-            {/* Column 1 — Standard Navy Rounded-Square Badge */}
             <div className="flex flex-col justify-between min-w-0">
               <div>
                 <div className="h-1.5 bg-[#0c264d]"></div>
@@ -429,12 +622,12 @@ export function SpeechMotorPathwaysTab({
                   </div>
                   <h3 className="text-[#0c264d] font-bold text-base leading-snug text-left">
                     Pair Motor-Speech Practice Immediately With Speech-Generating AAC
-                    <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup>
+                    <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7</sup>
                   </h3>
                 </div>
                 <div className="p-5">
                   <p className="text-xs text-slate-700 leading-relaxed text-left">
-                    In a landmark randomized trial with minimally speaking autistic children, blending naturalistic communication therapy with a speech-generating device produced significantly greater gains in spontaneous communicative utterances—including spoken words—than intervention without AAC.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup> Consistent acoustic output from AAC lowers frustration while giving the motor system a steady auditory model.
+                    In a landmark randomized trial with minimally speaking autistic children, blending naturalistic communication therapy with a speech-generating device produced significantly greater gains in spontaneous communicative utterances—including spoken words—than intervention without AAC.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">7</sup> Consistent acoustic output from AAC lowers frustration while giving the motor system a steady auditory model.
                   </p>
                 </div>
               </div>
@@ -447,7 +640,6 @@ export function SpeechMotorPathwaysTab({
               </div>
             </div>
 
-            {/* Column 2 — Inverted Dark Cyan Rounded-Square Badge */}
             <div className="flex flex-col justify-between min-w-0">
               <div>
                 <div className="h-1.5 bg-[#0A9DC4]"></div>
@@ -480,9 +672,7 @@ export function SpeechMotorPathwaysTab({
             </div>
           </div>
 
-          {/* Bottom Pair Row */}
           <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200">
-            {/* Column 3 — Inverted Dark Cyan Rounded-Square Badge */}
             <div className="flex flex-col justify-between min-w-0">
               <div>
                 <div className="h-1.5 bg-[#0A9DC4]"></div>
@@ -514,7 +704,6 @@ export function SpeechMotorPathwaysTab({
               </div>
             </div>
 
-            {/* Column 4 — Standard Navy Rounded-Square Badge */}
             <div className="flex flex-col justify-between min-w-0">
               <div>
                 <div className="h-1.5 bg-[#0c264d]"></div>
@@ -529,12 +718,12 @@ export function SpeechMotorPathwaysTab({
                   </div>
                   <h3 className="text-[#0c264d] font-bold text-base leading-snug text-left">
                     What to Request in a Comprehensive SLP Assessment
-                    <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 14</sup>
+                    <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 16</sup>
                   </h3>
                 </div>
                 <div className="p-5">
                   <p className="text-xs text-slate-700 leading-relaxed text-left">
-                    When speech remains minimal or effortful, ask an SLP experienced in both autism and motor speech to observe spontaneous versus imitated sound transitions, vowel accuracy, oral-motor coordination, hearing history, and multimodal AAC access—using play-based observation when standardized repetition tests are not yet accessible.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 14</sup>
+                    When speech remains minimal or effortful, ask an SLP experienced in both autism and motor speech to observe spontaneous versus imitated sound transitions, vowel accuracy, oral-motor coordination, hearing history, and multimodal AAC access—using play-based observation when standardized repetition tests are not yet accessible.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 16</sup>
                   </p>
                 </div>
               </div>
@@ -556,7 +745,7 @@ export function SpeechMotorPathwaysTab({
             onClick={jumpToAACTab}
             className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-bold py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 shadow-sm text-sm"
           >
-            Explore Step-by-Step Social AAC Setup Across Profiles, read more →
+            Explore Step-by-Step Social AAC Setup Across Profiles, read more &rarr;
           </button>
         </div>
       </section>
@@ -568,7 +757,7 @@ export function SpeechMotorPathwaysTab({
           onClick={() => setCurrentArticle?.('autism-speech-therapy')}
           className="bg-[#ffd166] hover:bg-[#0c264d] text-[#0c264d] hover:text-white font-normal py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-sm text-sm"
         >
-          <span className="text-lg leading-none">←</span>
+          <span className="text-lg leading-none">&larr;</span>
           Speech &amp; Language Therapy
         </button>
       </div>
@@ -626,6 +815,15 @@ export function SpeechMotorPathwaysTab({
             <p>
               14. Maffei, M. F., Chenausky, K. V., Haenssler, A., et al. (2024). Exploring motor speech disorders in low and minimally verbal autistic individuals: An auditory-perceptual analysis. <i>American Journal of Speech-Language Pathology</i>.
             </p>
+            <p>
+              15. Wetherby, A. M., &amp; Prizant, B. M. (2002). <i>Communication and Symbolic Behavior Scales Developmental Profile</i>. Paul H. Brookes Publishing.
+            </p>
+            <p>
+              16. Strand, E. A. (2020). Dynamic Temporal and Tactile Cueing: A treatment strategy for childhood apraxia of speech. <i>American Journal of Speech-Language Pathology</i>.
+            </p>
+            <p>
+              17. Vess, K. <i>Addressing Apraxia of Speech in Pre-Verbal and Minimally Verbal Autistic Children</i>. YouTube.
+            </p>
           </div>
         </div>
         <div>
@@ -646,7 +844,7 @@ export function SpeechMotorPathwaysTab({
               Prizant, B. M. (1983). Language acquisition and communicative behavior in autism: Toward an understanding of the &apos;whole&apos; of it. <i>Journal of Speech and Hearing Disorders</i>.
             </li>
             <li>
-              Strand, E. A. (2020). Dynamic Temporal and Tactile Cueing: A treatment strategy for childhood apraxia of speech. <i>American Journal of Speech-Language Pathology</i>.
+              Vess, K. <i>Motor Imitation and Core Development in Autism Speech Therapy</i>. YouTube.
             </li>
           </ul>
         </div>
