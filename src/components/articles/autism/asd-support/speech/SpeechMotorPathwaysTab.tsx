@@ -35,7 +35,7 @@ export function SpeechMotorPathwaysTab({
       {/* SECTION 1: THE OVERLOOKED MOTOR-SPEECH CONNECTION — APRAXIA (CAS) & DYSARTHRIA (Dark Cyan Outer Card — Architectural Bento With Bare Icons) */}
       <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
-          The Overlooked Motor Connection: <br />Apraxia & Oral-Motor Execution
+          The Overlooked Motor Connection: <br />Apraxia &amp; Oral-Motor Execution
         </h2>
 
         <p className="text-sm text-slate-700 leading-relaxed text-left mb-6 max-w-3xl mx-auto">
@@ -124,7 +124,7 @@ export function SpeechMotorPathwaysTab({
         </div>
       </section>
 
-      {/* SECTION 2: SEVEN SPEAKING BARRIERS & PATHWAYS IN AUTISM (Navy Outer Card — Strictly Icon-Free, Unnumbered Split-Rail Dossier) */}
+      {/* SECTION 2: SEVEN SPEAKING BARRIERS & PATHWAYS IN AUTISM (Navy Outer Card — Strictly Icon-Free 2-Column 3D Grid + Full-Width Foundation Tile) */}
       <section className="bg-[#0c264d]/20 border-2 border-[#0c264d] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Seven Speaking Barriers &amp; Pathways in Autism: <br />Identifying Which Patterns Fit
@@ -140,171 +140,261 @@ export function SpeechMotorPathwaysTab({
           Speaking difficulties in autism do not share one single root cause, and two or three pathways commonly overlap in the same individual—such as a minimally speaking child navigating both apraxia and gestalt processing, or a speaking adult experiencing situational mutism during burnout. Compare everyday signs below to match support to the active barrier.
         </p>
 
-        <div className="max-w-5xl mx-auto space-y-4">
+        {/* Balanced 2-Column Icon-Free 3D Accent Cards (3 Rows of 2 + 1 Full-Width Anchor Card) */}
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Pathway A: Motor Speech Planning (CAS) */}
-          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col justify-between">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
-              <span className="inline-block max-w-full bg-[#0c264d] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
-                Motor Planning · CAS
-              </span>
-              <h3 className="text-[#0c264d] font-bold text-base">
-                Motor Speech Planning (Childhood Apraxia of Speech)
-                <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">8, 10</sup>
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed text-left">
-                Sequencing jaw, lip, and tongue movements on demand
-              </p>
+            <div>
+              <div className="bg-[#f4f4f4]/70 pl-6 pr-5 py-3.5 border-b border-gray-200 space-y-1.5">
+                <span className="inline-block max-w-full bg-[#0c264d] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
+                  Motor Planning · CAS
+                </span>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Motor Speech Planning (Childhood Apraxia of Speech)
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">8, 10</sup>
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed text-left">
+                  Sequencing jaw, lip, and tongue movements on demand
+                </p>
+              </div>
+              <div className="pl-6 pr-5 py-4 space-y-3">
+                <div>
+                  <h4 className="text-[#0c264d] font-bold text-xs mb-1">
+                    What You Commonly Notice
+                  </h4>
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    Receptive understanding outpaces spoken words; visible mouth &ldquo;groping&rdquo; or silent positioning; vowel distortions; saying the same word differently across attempts; spontaneous scripts sounding clearer than on-demand words.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">10, 14</sup>
+                  </p>
+                </div>
+              </div>
             </div>
-            <div className="lg:col-span-8 min-w-0 p-5 space-y-2">
-              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed text-left">
-                <li><strong className="text-[#0c264d]">What You Commonly Notice:</strong> Receptive understanding outpaces spoken words; visible mouth &ldquo;groping&rdquo; or silent positioning; vowel distortions; saying the same word differently across attempts; spontaneous scripts sounding clearer than on-demand words.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">10, 14</sup></li>
-                <li><strong className="text-[#0c264d]">Matched Affirming Support:</strong> Dynamic motor-speech evaluation, sensory-respecting motor-planning practice around motivating words, and immediate parallel AAC so expression is not bottlenecked by oral coordination.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup></li>
-              </ul>
+            <div className="pl-6 pr-5 pb-4">
+              <div className="bg-[#f4f4f4]/70 rounded-lg p-3 border-t-2 border-[#0c264d]">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  <strong className="text-[#0c264d]">Matched Affirming Support:</strong> Dynamic motor-speech evaluation, sensory-respecting motor-planning practice around motivating words, and immediate parallel AAC so expression is not bottlenecked by oral coordination.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup>
+                </p>
+              </div>
             </div>
           </div>
 
           {/* Pathway B: Neuromuscular Execution (Dysarthria) */}
-          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col justify-between">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
-            <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
-              <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
-                Neuromuscular
-              </span>
-              <h3 className="text-[#0c264d] font-bold text-base">
-                Neuromuscular Execution (Dysarthria &amp; Oral Tone)
-                <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">14</sup>
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed text-left">
-                Muscle tone, breath support, resonance, and vocal endurance
-              </p>
+            <div>
+              <div className="bg-[#f4f4f4]/70 pl-6 pr-5 py-3.5 border-b border-gray-200 space-y-1.5">
+                <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
+                  Neuromuscular
+                </span>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Neuromuscular Execution (Dysarthria &amp; Oral Tone)
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">14</sup>
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed text-left">
+                  Muscle tone, breath support, resonance, and vocal endurance
+                </p>
+              </div>
+              <div className="pl-6 pr-5 py-4 space-y-3">
+                <div>
+                  <h4 className="text-[#0c264d] font-bold text-xs mb-1">
+                    What You Commonly Notice
+                  </h4>
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    Consistent consonant slurring or imprecision, hyper- or hyponasal resonance, breathy or quiet voice volume, rapid physical fatigue during longer utterances, and sometimes co-occurring chewing or swallowing differences.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">14</sup>
+                  </p>
+                </div>
+              </div>
             </div>
-            <div className="lg:col-span-8 min-w-0 p-5 space-y-2">
-              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed text-left">
-                <li><strong className="text-[#0c264d]">What You Commonly Notice:</strong> Consistent consonant slurring or imprecision, hyper- or hyponasal resonance, breathy or quiet voice volume, rapid physical fatigue during longer utterances, and sometimes co-occurring chewing or swallowing differences.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">14</sup></li>
-                <li><strong className="text-[#0c264d]">Matched Affirming Support:</strong> Postural and breath-pacing strategies, collaboration with feeding/oral-motor specialists when indicated, acoustic amplification or quiet listening spaces, and low-effort AAC options to conserve physical energy.</li>
-              </ul>
+            <div className="pl-6 pr-5 pb-4">
+              <div className="bg-[#f4f4f4]/70 rounded-lg p-3 border-t-2 border-[#0A9DC4]">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  <strong className="text-[#0c264d]">Matched Affirming Support:</strong> Postural and breath-pacing strategies, collaboration with feeding/oral-motor specialists when indicated, acoustic amplification or quiet listening spaces, and low-effort AAC options to conserve physical energy.
+                </p>
+              </div>
             </div>
           </div>
 
           {/* Pathway C: Structural & Phonological Language Processing (DLD & GLP) */}
-          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
-              <span className="inline-block max-w-full bg-[#0c264d] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
-                Language Structure
-              </span>
-              <h3 className="text-[#0c264d] font-bold text-base">
-                Structural &amp; Gestalt Language Processing (Co-Occurring DLD / GLP)
-                <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed text-left">
-                Syntax assembly, phonological working memory, and top-down chunks
-              </p>
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col justify-between">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
+            <div>
+              <div className="bg-[#f4f4f4]/70 pl-6 pr-5 py-3.5 border-b border-gray-200 space-y-1.5">
+                <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
+                  Language Structure
+                </span>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Structural &amp; Gestalt Language Processing (Co-Occurring DLD / GLP)
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed text-left">
+                  Syntax assembly, phonological working memory, and top-down chunks
+                </p>
+              </div>
+              <div className="pl-6 pr-5 py-4 space-y-3">
+                <div>
+                  <h4 className="text-[#0c264d] font-bold text-xs mb-1">
+                    What You Commonly Notice
+                  </h4>
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    Clear articulation on familiar scripts or single words paired with difficulty holding fast multi-step spoken directions in phonological memory, retrieving specific words, or building novel grammatical sentences on the spot.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup>
+                  </p>
+                </div>
+              </div>
             </div>
-            <div className="lg:col-span-8 min-w-0 p-5 space-y-2">
-              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed text-left">
-                <li><strong className="text-[#0c264d]">What You Commonly Notice:</strong> Clear articulation on familiar scripts or single words paired with difficulty holding fast multi-step spoken directions in phonological memory, retrieving specific words, or building novel grammatical sentences on the spot.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">1</sup></li>
-                <li><strong className="text-[#0c264d]">Matched Affirming Support:</strong> Visual schedules and written anchors, 10–15 second pause times, declarative modeling, and gestalt-aware phrase scaffolding rather than rapid-fire verbal quizzes.</li>
-              </ul>
+            <div className="pl-6 pr-5 pb-4">
+              <div className="bg-[#f4f4f4]/70 rounded-lg p-3 border-t-2 border-[#0A9DC4]">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  <strong className="text-[#0c264d]">Matched Affirming Support:</strong> Visual schedules and written anchors, 10–15 second pause times, declarative modeling, and gestalt-aware phrase scaffolding rather than rapid-fire verbal quizzes.
+                </p>
+              </div>
             </div>
           </div>
 
           {/* Pathway D: Situational Mutism, Sensory Shutdowns & Burnout */}
-          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
-            <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
-              <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
-                Autonomic &amp; Burnout
-              </span>
-              <h3 className="text-[#0c264d] font-bold text-base">
-                Situational Mutism, Shutdowns &amp; Autistic Burnout
-                <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">9, 12, 13</sup>
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed text-left">
-                Context-dependent or overload-triggered loss of mouth speech
-              </p>
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col justify-between">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
+            <div>
+              <div className="bg-[#f4f4f4]/70 pl-6 pr-5 py-3.5 border-b border-gray-200 space-y-1.5">
+                <span className="inline-block max-w-full bg-[#0c264d] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
+                  Autonomic &amp; Burnout
+                </span>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Situational Mutism, Shutdowns &amp; Autistic Burnout
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">9, 12, 13</sup>
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed text-left">
+                  Context-dependent or overload-triggered loss of mouth speech
+                </p>
+              </div>
+              <div className="pl-6 pr-5 py-4 space-y-3">
+                <div>
+                  <h4 className="text-[#0c264d] font-bold text-xs mb-1">
+                    What You Commonly Notice
+                  </h4>
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    Speaks comfortably in low-demand settings, yet speech locks up, drops to whispers, or vanishes in noisy rooms, unfamiliar clinics, social spotlights, or sustained burnout (in one clinical selective mutism cohort, 63% of children also met autism spectrum criteria).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">9, 13</sup>
+                  </p>
+                </div>
+              </div>
             </div>
-            <div className="lg:col-span-8 min-w-0 p-5 space-y-2">
-              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed text-left">
-                <li><strong className="text-[#0c264d]">What You Commonly Notice:</strong> Speaks comfortably in low-demand settings, yet speech locks up, drops to whispers, or vanishes in noisy rooms, unfamiliar clinics, social spotlights, or sustained burnout (in one clinical selective mutism cohort, 63% of children also met autism spectrum criteria).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">9, 13</sup></li>
-                <li><strong className="text-[#0c264d]">Matched Affirming Support:</strong> Lower sensory and performance pressure immediately, welcome texting, display cards, or phone-based AAC without saying <em>&ldquo;use your mouth words,&rdquo;</em> and reduce cumulative masking load.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">12, 13</sup></li>
-              </ul>
+            <div className="pl-6 pr-5 pb-4">
+              <div className="bg-[#f4f4f4]/70 rounded-lg p-3 border-t-2 border-[#0c264d]">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  <strong className="text-[#0c264d]">Matched Affirming Support:</strong> Lower sensory and performance pressure immediately, welcome texting, display cards, or phone-based AAC without saying <em>&ldquo;use your mouth words,&rdquo;</em> and reduce cumulative masking load.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">12, 13</sup>
+                </p>
+              </div>
             </div>
           </div>
 
           {/* Pathway E: Interoceptive & Emotional-Lexical Bottlenecks (Alexithymia) */}
-          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col justify-between">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
-              <span className="inline-block max-w-full bg-[#0c264d] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
-                Interoceptive Access
-              </span>
-              <h3 className="text-[#0c264d] font-bold text-base">
-                Interoceptive &amp; Emotional-Lexical Bottlenecks (Alexithymia)
-                <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">11</sup>
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed text-left">
-                Translating internal body sensations into spoken state labels
-              </p>
+            <div>
+              <div className="bg-[#f4f4f4]/70 pl-6 pr-5 py-3.5 border-b border-gray-200 space-y-1.5">
+                <span className="inline-block max-w-full bg-[#0c264d] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
+                  Interoceptive Access
+                </span>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Interoceptive &amp; Emotional-Lexical Bottlenecks (Alexithymia)
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">11</sup>
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed text-left">
+                  Translating internal body sensations into spoken state labels
+                </p>
+              </div>
+              <div className="pl-6 pr-5 py-4 space-y-3">
+                <div>
+                  <h4 className="text-[#0c264d] font-bold text-xs mb-1">
+                    What You Commonly Notice
+                  </h4>
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    Converses fluently about concrete projects or deep interests, yet freezes, echoes, or answers <em>&ldquo;I don&apos;t know&rdquo;</em> when asked open internal questions like <em>&ldquo;How are you feeling?&rdquo;</em> or <em>&ldquo;Where does it hurt?&rdquo;</em> (meta-analyses estimate alexithymia in roughly 50% of autistic people).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">11</sup>
+                  </p>
+                </div>
+              </div>
             </div>
-            <div className="lg:col-span-8 min-w-0 p-5 space-y-2">
-              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed text-left">
-                <li><strong className="text-[#0c264d]">What You Commonly Notice:</strong> Converses fluently about concrete projects or deep interests, yet freezes, echoes, or answers <em>&ldquo;I don&apos;t know&rdquo;</em> when asked open internal questions like <em>&ldquo;How are you feeling?&rdquo;</em> or <em>&ldquo;Where does it hurt?&rdquo;</em> (meta-analyses estimate alexithymia in roughly 50% of autistic people).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">11</sup></li>
-                <li><strong className="text-[#0c264d]">Matched Affirming Support:</strong> Visual body-sensation maps, concrete 1–10 energy scales, specific physical comfort checks, and visual health/pain charts instead of abstract emotion prompts.</li>
-              </ul>
+            <div className="pl-6 pr-5 pb-4">
+              <div className="bg-[#f4f4f4]/70 rounded-lg p-3 border-t-2 border-[#0c264d]">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  <strong className="text-[#0c264d]">Matched Affirming Support:</strong> Visual body-sensation maps, concrete 1–10 energy scales, specific physical comfort checks, and visual health/pain charts instead of abstract emotion prompts.
+                </p>
+              </div>
             </div>
           </div>
 
           {/* Pathway F: Fluency, Rate & Premonitory Interruptions */}
-          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden flex flex-col justify-between">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
-            <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
-              <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
-                Fluency &amp; Vocal Tics
-              </span>
-              <h3 className="text-[#0c264d] font-bold text-base">
-                Fluency, Cluttering &amp; Premonitory Interruptions
-                <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 7</sup>
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed text-left">
-                Airflow blocks, rapid collapsed rate, or tic-driven vocal stops
-              </p>
+            <div>
+              <div className="bg-[#f4f4f4]/70 pl-6 pr-5 py-3.5 border-b border-gray-200 space-y-1.5">
+                <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
+                  Fluency &amp; Vocal Tics
+                </span>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Fluency, Cluttering &amp; Premonitory Interruptions
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 7</sup>
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed text-left">
+                  Airflow blocks, rapid collapsed rate, or tic-driven vocal stops
+                </p>
+              </div>
+              <div className="pl-6 pr-5 py-4 space-y-3">
+                <div>
+                  <h4 className="text-[#0c264d] font-bold text-xs mb-1">
+                    What You Commonly Notice
+                  </h4>
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    Sound/syllable repetitions or tense blocks (stuttering), rapid bursts with telescoped syllables (cluttering), word-final repetitions, or sudden involuntary throat-clearing and vocal blocking preceded by physical pressure (tics).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 7</sup>
+                  </p>
+                </div>
+              </div>
             </div>
-            <div className="lg:col-span-8 min-w-0 p-5 space-y-2">
-              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed text-left">
-                <li><strong className="text-[#0c264d]">What You Commonly Notice:</strong> Sound/syllable repetitions or tense blocks (stuttering), rapid bursts with telescoped syllables (cluttering), word-final repetitions, or sudden involuntary throat-clearing and vocal blocking preceded by physical pressure (tics).<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">2, 7</sup></li>
-                <li><strong className="text-[#0c264d]">Matched Affirming Support:</strong> Unhurried listener patience, SLP differentiation between disfluency, stimming, and vocal tics, self-directed pacing tools, and neurology/CBIT collaboration when tics cause strain.</li>
-              </ul>
+            <div className="pl-6 pr-5 pb-4">
+              <div className="bg-[#f4f4f4]/70 rounded-lg p-3 border-t-2 border-[#0A9DC4]">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  <strong className="text-[#0c264d]">Matched Affirming Support:</strong> Unhurried listener patience, SLP differentiation between disfluency, stimming, and vocal tics, self-directed pacing tools, and neurology/CBIT collaboration when tics cause strain.
+                </p>
+              </div>
             </div>
           </div>
 
-          {/* Pathway G: Global Symbolic & Multimodal Access (Minimally Speaking & Profound Autism) */}
-          <div className="bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+          {/* Pathway G: Full-Width Foundation Tile — Global Symbolic & Multimodal Access */}
+          <div className="md:col-span-2 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="lg:col-span-4 min-w-0 bg-[#f4f4f4]/70 p-5 pl-6 flex flex-col justify-center gap-2">
-              <span className="inline-block max-w-full bg-[#0c264d] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug self-start">
+            <div className="bg-[#f4f4f4]/70 pl-6 pr-5 py-3.5 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-[#0c264d] font-bold text-base">
+                  Global Symbolic &amp; Multimodal Access (Minimally Speaking Profiles)
+                  <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 5</sup>
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed text-left mt-0.5">
+                  Intersecting motor, symbolic, sensory, and cognitive pathways
+                </p>
+              </div>
+              <span className="inline-block max-w-full bg-[#0c264d] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
                 Multimodal &amp; Profound
               </span>
-              <h3 className="text-[#0c264d] font-bold text-base">
-                Global Symbolic &amp; Multimodal Access (Minimally Speaking Profiles)
-                <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 5</sup>
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed text-left">
-                Intersecting motor, symbolic, sensory, and cognitive pathways
-              </p>
             </div>
-            <div className="lg:col-span-8 min-w-0 p-5 space-y-2">
-              <ul className="list-disc ml-5 text-xs text-slate-700 space-y-1.5 leading-relaxed text-left">
-                <li><strong className="text-[#0c264d]">What You Commonly Notice:</strong> Roughly 25% to 30% of autistic children remain minimally speaking into school age, often reflecting intersecting motor-speech, joint-attention, symbolic, or cognitive profiles while communicating meaningfully through body movement, vocal tone, reaching, or eye gaze.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 5</sup></li>
-                <li><strong className="text-[#0c264d]">Matched Affirming Support:</strong> Presuming competence, no-prerequisite access to robust object/photo/symbol AAC, aided partner modeling, binary concrete choices, and proactive physical pain/comfort screening.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 6</sup></li>
-              </ul>
+            <div className="pl-6 pr-5 py-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <h4 className="text-[#0c264d] font-bold text-xs mb-1">
+                  What You Commonly Notice
+                </h4>
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  Roughly 25% to 30% of autistic children remain minimally speaking into school age, often reflecting intersecting motor-speech, joint-attention, symbolic, or cognitive profiles while communicating meaningfully through body movement, vocal tone, reaching, or eye gaze.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 5</sup>
+                </p>
+              </div>
+              <div className="bg-[#f4f4f4]/70 rounded-lg p-3 border-t-2 border-[#0A9DC4]">
+                <p className="text-xs text-slate-700 leading-relaxed text-left">
+                  <strong className="text-[#0c264d]">Matched Affirming Support:</strong> Presuming competence, no-prerequisite access to robust object/photo/symbol AAC, aided partner modeling, binary concrete choices, and proactive physical pain/comfort screening.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 6</sup>
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 3: ADAPTING APRAXIA & MOTOR-SPEECH CARE FOR AUTISM (Dark Cyan Outer Card — Wide Horizontal Blocks With Double-Ring Badges) */}
+      {/* SECTION 3: ADAPTING APRAXIA & MOTOR-SPEECH CARE FOR AUTISM (Dark Cyan Outer Card — Unified 2x2 Broadsheet Quartet Sheet With Unringed Rounded-Square Badges) */}
       <section className="bg-[#0A9DC4]/15 border-2 border-[#0A9DC4] rounded-xl p-6 shadow-sm flow-root">
         <h2 className="text-[#0c264d] font-bold mb-6 text-2xl text-center">
           Adapting Motor-Speech &amp; Apraxia Therapy<br /> for Autistic Nervous Systems
@@ -320,66 +410,141 @@ export function SpeechMotorPathwaysTab({
           className="block mx-auto w-full max-w-full h-auto mb-8 rounded-lg shadow-sm border border-[#0A9DC4]"
         />
 
-        <div className="max-w-5xl mx-auto space-y-4">
-          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#0c264d] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0A9DC4] mt-0.5">
-              <MonitorSmartphone className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
+        {/* Unified 2x2 Broadsheet Quartet Panel Divided by Crisp Hairlines */}
+        <div className="max-w-5xl mx-auto bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden divide-y divide-gray-200">
+          {/* Top Pair Row */}
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+            {/* Column 1 — Standard Navy Rounded-Square Badge */}
+            <div className="flex flex-col justify-between min-w-0">
+              <div>
+                <div className="h-1.5 bg-[#0c264d]"></div>
+                <div className="bg-[#f4f4f4]/70 px-5 py-4 border-b border-gray-200 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-10 h-10 rounded-lg bg-[#0c264d] text-white flex items-center justify-center shrink-0 shadow-sm">
+                      <MonitorSmartphone className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
+                    </div>
+                    <span className="inline-block max-w-full bg-[#0c264d] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
+                      Parallel AAC
+                    </span>
+                  </div>
+                  <h3 className="text-[#0c264d] font-bold text-base leading-snug text-left">
+                    Pair Motor-Speech Practice Immediately With Speech-Generating AAC
+                    <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup>
+                  </h3>
+                </div>
+                <div className="p-5">
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    In a landmark randomized trial with minimally speaking autistic children, blending naturalistic communication therapy with a speech-generating device produced significantly greater gains in spontaneous communicative utterances—including spoken words—than intervention without AAC.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup> Consistent acoustic output from AAC lowers frustration while giving the motor system a steady auditory model.
+                  </p>
+                </div>
+              </div>
+              <div className="px-5 pb-5">
+                <div className="bg-[#f4f4f4]/70 rounded-lg p-3 border-t-2 border-[#0c264d]">
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Core Principle:</strong> Introduce robust AAC alongside spoken motor practice—never as a last resort.
+                  </p>
+                </div>
+              </div>
             </div>
-            <div className="pr-2 flex-1 min-w-0">
-              <h3 className="text-[#0c264d] font-bold text-base mb-1">
-                Pair Motor-Speech Practice Immediately With Speech-Generating AAC
-                <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup>
-              </h3>
-              <p className="text-sm text-slate-700 leading-relaxed text-left">
-                In a landmark randomized trial with minimally speaking autistic children, blending naturalistic communication therapy with a speech-generating device produced significantly greater gains in spontaneous communicative utterances—including spoken words—than intervention without AAC.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">6</sup> Consistent acoustic output from AAC lowers frustration while giving the motor system a steady auditory model.
-              </p>
+
+            {/* Column 2 — Inverted Dark Cyan Rounded-Square Badge */}
+            <div className="flex flex-col justify-between min-w-0">
+              <div>
+                <div className="h-1.5 bg-[#0A9DC4]"></div>
+                <div className="bg-[#f4f4f4]/70 px-5 py-4 border-b border-gray-200 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-10 h-10 rounded-lg bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-sm">
+                      <ShieldCheck className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
+                    </div>
+                    <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
+                      Sensory Consent
+                    </span>
+                  </div>
+                  <h3 className="text-[#0c264d] font-bold text-base leading-snug text-left">
+                    Use Consent-Based Visual, Rhythmic &amp; Gestural Cues Over Forced Face Touch
+                  </h3>
+                </div>
+                <div className="p-5">
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    Replace forced eye-gaze demands and uninvited facial touch with side-by-side mirror play, hand-shape sound cues, melodic or rhythmic pacing, visual mouth-shape cards, or tactile cues used strictly with clear bodily consent.
+                  </p>
+                </div>
+              </div>
+              <div className="px-5 pb-5">
+                <div className="bg-[#f4f4f4]/70 rounded-lg p-3 border-t-2 border-[#0A9DC4]">
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Sensory Boundary:</strong> Motor learning stalls when touch or eye contact triggers autonomic defense.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d] mt-0.5">
-              <ShieldCheck className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
+          {/* Bottom Pair Row */}
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+            {/* Column 3 — Inverted Dark Cyan Rounded-Square Badge */}
+            <div className="flex flex-col justify-between min-w-0">
+              <div>
+                <div className="h-1.5 bg-[#0A9DC4]"></div>
+                <div className="bg-[#f4f4f4]/70 px-5 py-4 border-b border-gray-200 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-10 h-10 rounded-lg bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-sm">
+                      <MessageSquare className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
+                    </div>
+                    <span className="inline-block max-w-full bg-[#0A9DC4] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
+                      High-Agency Words
+                    </span>
+                  </div>
+                  <h3 className="text-[#0c264d] font-bold text-base leading-snug text-left">
+                    Build Motor Plans Around High-Agency, Personally Meaningful Words
+                  </h3>
+                </div>
+                <div className="p-5">
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    Practice motor transitions inside a small set of deeply motivating real-life words—such as movement commands (<em>go, stop, spin, up</em>), boundary words (<em>no, mine, done</em>), or favorite passion names—embedded inside joyful movement rather than flashcards.
+                  </p>
+                </div>
+              </div>
+              <div className="px-5 pb-5">
+                <div className="bg-[#f4f4f4]/70 rounded-lg p-3 border-t-2 border-[#0A9DC4]">
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Practice Design:</strong> Embed target sound transitions inside preferred movement and play, not compliance drills.
+                  </p>
+                </div>
+              </div>
             </div>
-            <div className="pr-2 flex-1 min-w-0">
-              <h3 className="text-[#0c264d] font-bold text-base mb-1">
-                Use Consent-Based Visual, Rhythmic &amp; Gestural Cues Over Forced Face Touch
-              </h3>
-              <p className="text-sm text-slate-700 leading-relaxed text-left">
-                Replace forced eye-gaze demands and uninvited facial touch with side-by-side mirror play, hand-shape sound cues, melodic or rhythmic pacing, visual mouth-shape cards, or tactile cues used strictly with clear bodily consent.
-              </p>
-            </div>
-          </div>
 
-          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0c264d]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#0c264d] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0A9DC4] mt-0.5">
-              <MessageSquare className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
-            </div>
-            <div className="pr-2 flex-1 min-w-0">
-              <h3 className="text-[#0c264d] font-bold text-base mb-1">
-                Build Motor Plans Around High-Agency, Personally Meaningful Words
-              </h3>
-              <p className="text-sm text-slate-700 leading-relaxed text-left">
-                Practice motor transitions inside a small set of deeply motivating real-life words—such as movement commands (<em>go, stop, spin, up</em>), boundary words (<em>no, mine, done</em>), or favorite passion names—embedded inside joyful movement rather than flashcards.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-start gap-4 p-5 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-            <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#0A9DC4]"></div>
-            <div className="w-10 h-10 rounded-full bg-[#0A9DC4] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-offset-2 ring-[#0c264d] mt-0.5">
-              <Compass className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
-            </div>
-            <div className="pr-2 flex-1 min-w-0">
-              <h3 className="text-[#0c264d] font-bold text-base mb-1">
-                What to Request in a Comprehensive SLP Assessment
-                <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 14</sup>
-              </h3>
-              <p className="text-sm text-slate-700 leading-relaxed text-left">
-                When speech remains minimal or effortful, ask an SLP experienced in both autism and motor speech to observe spontaneous versus imitated sound transitions, vowel accuracy, oral-motor coordination, hearing history, and multimodal AAC access—using play-based observation when standardized repetition tests are not yet accessible.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 14</sup>
-              </p>
+            {/* Column 4 — Standard Navy Rounded-Square Badge */}
+            <div className="flex flex-col justify-between min-w-0">
+              <div>
+                <div className="h-1.5 bg-[#0c264d]"></div>
+                <div className="bg-[#f4f4f4]/70 px-5 py-4 border-b border-gray-200 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-10 h-10 rounded-lg bg-[#0c264d] text-white flex items-center justify-center shrink-0 shadow-sm">
+                      <Compass className="w-5 h-5 text-white" color="#ffffff" strokeWidth={2.25} />
+                    </div>
+                    <span className="inline-block max-w-full bg-[#0c264d] text-white text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded leading-snug">
+                      SLP Evaluation
+                    </span>
+                  </div>
+                  <h3 className="text-[#0c264d] font-bold text-base leading-snug text-left">
+                    What to Request in a Comprehensive SLP Assessment
+                    <sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 14</sup>
+                  </h3>
+                </div>
+                <div className="p-5">
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    When speech remains minimal or effortful, ask an SLP experienced in both autism and motor speech to observe spontaneous versus imitated sound transitions, vowel accuracy, oral-motor coordination, hearing history, and multimodal AAC access—using play-based observation when standardized repetition tests are not yet accessible.<sup className="text-[#10b981] font-bold ml-[2px] text-[10px]">4, 14</sup>
+                  </p>
+                </div>
+              </div>
+              <div className="px-5 pb-5">
+                <div className="bg-[#f4f4f4]/70 rounded-lg p-3 border-t-2 border-[#0c264d]">
+                  <p className="text-xs text-slate-700 leading-relaxed text-left">
+                    <strong className="text-[#0c264d]">Evaluation Focus:</strong> Observe natural play alongside motor-speech cues rather than relying on on-demand repetition tests alone.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
